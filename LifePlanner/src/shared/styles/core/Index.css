@@ -1,0 +1,23 @@
+/**
+ * Created at: 04/06/2026
+ * Author: Vitor Guimarães TI
+ * Description: Central stylesheet entry. Imports global, component, feature, and page styles.
+ */
+
+@import './Global.css';
+
+/**
+ * Components
+ */
+@import '../components/shared/buttons/BaseButton.css';
+
+/**
+ * Features
+ */
+@import '../features/sys/login/LoginForm.css';
+
+/**
+ * Pages
+ */
+@import '../pages/modules/usr/LoginPage.css';
+@import '../pages/modules/usr/HomeUserPage.css';

@@ -1,3 +1,7 @@
+/**
+ * Global reset and app-wide base styles.
+ */
+
 *,
 *::before,
 *::after {
@@ -13,4 +17,11 @@ body {
 
 #root {
   min-height: 100svh;
+}
+
+.app-loading {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  color: #475569;
 }

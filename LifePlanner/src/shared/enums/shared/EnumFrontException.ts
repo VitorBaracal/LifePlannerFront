@@ -32,6 +32,14 @@ export const EnumFrontException = {
     code: 'FNT00004',
     message: 'Bearer token is missing or empty.',
   },
+  FNT00005: {
+    code: 'FNT00005',
+    message: 'Session has expired. Please sign in again.',
+  },
+  FNT00006: {
+    code: 'FNT00006',
+    message: 'Invalid email or password.',
+  },
 } as const satisfies Record<string, EnumFrontExceptionEntry>
 
 
