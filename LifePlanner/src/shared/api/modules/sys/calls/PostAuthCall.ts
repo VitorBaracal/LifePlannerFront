@@ -1,5 +1,4 @@
 import type { ApiManager } from '@/shared/api/core/ApiManager'
-import { ApiRequestError } from '@/shared/api/core/ApiRequestError'
 import type { BaseResponse } from '@/shared/api/core/types/BaseResponse'
 import { EnumTypeEndpoint } from '@/shared/enums/shared/EnumTypeEndpoint'
 import {
@@ -34,11 +33,8 @@ export class PostAuthCall {
       BaseResponse<ResponsePostAuthType[]>
     >(EnumTypeMethod.POST, EnumTypeEndpoint.WEB_SERVICE_POST_AUTH, request)
 
-    if (response.errors) {
-      throw new ApiRequestError(response.errors.code, response.errors.message)
-    }
-
-    const authData = response.data?.[0]
+    const authList = this.apiManager.resolveResponse(response)
+    const authData = authList[0]
 
     if (!authData) {
       throw new Error(formatFrontException(EnumFrontException.FNT00003))

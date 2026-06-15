@@ -11,6 +11,7 @@
  * Components
  */
 @import '../components/shared/buttons/BaseButton.css';
+@import '../components/shared/toast/Toast.css';
 
 /**
  * Features

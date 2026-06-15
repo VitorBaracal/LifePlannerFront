@@ -12,8 +12,14 @@ import {
   EnumFrontException,
   formatFrontException,
 } from '@/shared/enums/shared/EnumFrontException'
+import {
+  EnumSuccessMessage,
+  formatSuccessMessage,
+} from '@/shared/enums/shared/EnumSuccessMessage'
+import { EnumTypeToast } from '@/shared/enums/shared/EnumTypeToast'
 import { mapPostAuthToSession } from '@/shared/mappers/entities/modules/usr/MapPostAuthToSession'
 import type { AuthSession } from '@/shared/mappers/entities/modules/usr/AuthSession'
+import { toastManager } from '@/shared/services/toast/ToastManagerInstance'
 
 /**
  * Created at: 04/06/2026
@@ -58,6 +64,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
       try {
         const response = await authDispatcher.login({ email, password })
         applySession(mapPostAuthToSession(response))
+        toastManager.showToast(
+          EnumTypeToast.Success,
+          EnumSuccessMessage.SUC00001.code,
+          formatSuccessMessage(EnumSuccessMessage.SUC00001),
+        )
       } catch (error) {
         if (error instanceof ApiRequestError) {
           throw new Error(error.message)
