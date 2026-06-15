@@ -4,6 +4,7 @@
  * Description: Central stylesheet entry. Imports global, component, feature, and page styles.
  */
 
+@import './Theme.css';
 @import './Global.css';
 
 /**

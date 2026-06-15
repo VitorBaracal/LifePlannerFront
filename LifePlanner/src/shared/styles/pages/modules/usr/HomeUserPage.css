@@ -15,15 +15,15 @@
 .home-page__header h1 {
   margin: 0;
   font-size: 1.5rem;
-  color: #0f172a;
+  color: var(--color-text);
 }
 
 .home-page__welcome h2 {
   margin: 0 0 0.75rem;
-  color: #0f172a;
+  color: var(--color-text);
 }
 
 .home-page__welcome p {
   margin: 0.25rem 0;
-  color: #475569;
+  color: var(--color-text-secondary);
 }

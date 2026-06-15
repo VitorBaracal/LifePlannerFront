@@ -12,6 +12,8 @@ body {
   margin: 0;
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -23,5 +25,5 @@ body {
   display: grid;
   place-items: center;
   min-height: 100svh;
-  color: #475569;
+  color: var(--color-text-secondary);
 }
