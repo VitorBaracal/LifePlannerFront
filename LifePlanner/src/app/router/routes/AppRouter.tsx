@@ -2,7 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ProtectedRoute } from '@/app/router/middlewares/ProtectedRoute'
 import { PublicRoute } from '@/app/router/middlewares/PublicRoute'
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
-import { HomeUserPage } from '@/pages/modules/usr/HomeUserPage'
+import { HomePage } from '@/pages/modules/sys/HomePage'
 import { LoginPage } from '@/pages/modules/usr/LoginPage'
 
 /**
@@ -19,7 +19,7 @@ export function AppRouter() {
         </Route>
 
         <Route element={<ProtectedRoute />}>
-          <Route path={AppRoutes.HOME} element={<HomeUserPage />} />
+          <Route path={AppRoutes.HOME} element={<HomePage />} />
         </Route>
 
         <Route
