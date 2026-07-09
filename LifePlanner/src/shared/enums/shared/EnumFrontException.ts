@@ -40,6 +40,10 @@ export const EnumFrontException = {
     code: 'FNT00006',
     message: 'Invalid email or password.',
   },
+  FNT00007: {
+    code: 'FNT00007',
+    message: 'SVG asset must contain at least one path element.',
+  },
 } as const satisfies Record<string, EnumFrontExceptionEntry>
 
 

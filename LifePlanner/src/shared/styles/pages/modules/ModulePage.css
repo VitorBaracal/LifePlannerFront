@@ -1,0 +1,14 @@
+.module-page {
+  padding: 1.5rem 2rem;
+}
+
+.module-page__title {
+  margin: 0;
+  font-size: 1.75rem;
+  color: var(--color-text);
+}
+
+.module-page__subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-muted);
+}

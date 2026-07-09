@@ -24,6 +24,7 @@
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
+  --radius-icon: 0.75rem;
 }
 
 [data-theme='dark'] {
