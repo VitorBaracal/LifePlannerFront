@@ -15,6 +15,7 @@
 @import '../components/shared/inputs/BaseTextField.css';
 @import '../components/shared/icons/BaseIcon.css';
 @import '../components/core/navigation/topbar/TopBar.css';
+@import '../components/core/navigation/sidebar/SideBar.css';
 @import '../components/shared/toast/Toast.css';
 
 /**
