@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import type { AuthSession } from '@/shared/mappers/entities/modules/usr/AuthSession'
+import type { AuthSession } from '@/shared/types/app/modules/usr/AuthSession'
 
 /**
  * Created at: 04/06/2026

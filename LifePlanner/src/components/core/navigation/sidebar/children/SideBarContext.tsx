@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import type {
   SideBarContextItem,
   SideBarContextSection,
-} from '@/shared/mappers/entities/navigation/SideBarTypes'
+} from '@/shared/types/app/core/SideBarTypes'
 
 type SideBarContextProps = {
   readonly context: SideBarContextSection

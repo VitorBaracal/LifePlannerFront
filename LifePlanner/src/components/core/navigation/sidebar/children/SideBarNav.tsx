@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import type { SideBarNavItem } from '@/shared/mappers/entities/navigation/SideBarTypes'
+import type { SideBarNavItem } from '@/shared/types/app/core/SideBarTypes'
 
 type SideBarNavProps = {
   readonly items: readonly SideBarNavItem[]

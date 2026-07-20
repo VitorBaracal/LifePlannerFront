@@ -1,8 +1,8 @@
 import { useLocation } from 'react-router-dom'
 import { SideBarNav } from '@/components/core/navigation/sidebar/children/SideBarNav'
-import { mapSideBarNavItems } from '@/shared/mappers/entities/navigation/MapSideBarNavItems'
-import { getSideBarFooterNavList } from '@/shared/enums/navigation/EnumSideBarFooterRegistry'
-import { resolveModuleFromPath } from '@/shared/navigation/ResolveModuleFromPath'
+import { mapSideBarNavItems } from '@/shared/types/app/core/MapSideBarNavItems'
+import { getSideBarFooterNavList } from '@/shared/enums/app/navigation/EnumSideBarFooterRegistry'
+import { resolveModuleFromPath } from '@/shared/utils/core/ResolveModuleFromPath'
 
 /**
  * Created at: 15/07/2026

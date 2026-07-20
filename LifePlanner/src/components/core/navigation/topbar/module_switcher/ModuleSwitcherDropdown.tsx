@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 import { ModuleIcon } from '@/components/shared/icons/ModuleIcon'
-import { MODULE_LIST } from '@/shared/navigation/ModuleRegistry'
-import type { ModuleSystemId } from '@/shared/enums/navigation/EnumModuleSystem'
-import type { ModuleSystemDefinition } from '@/shared/mappers/entities/navigation/ModuleSystemDefinition'
+import { MODULE_LIST } from '@/shared/enums/app/navigation/EnumModuleRegistry'
+import type { ModuleSystemId } from '@/shared/enums/app/navigation/EnumModuleSystem'
+import type { ModuleSystemDefinition } from '@/shared/types/app/core/ModuleSystemDefinition'
 
 type ModuleSwitcherDropdownProps = {
   readonly activeModuleId: ModuleSystemId

@@ -1,5 +1,5 @@
 import { ModuleIcon } from '@/components/shared/icons/ModuleIcon'
-import type { SideBarHeaderConfig } from '@/shared/mappers/entities/navigation/SideBarTypes'
+import type { SideBarHeaderConfig } from '@/shared/types/app/core/SideBarTypes'
 
 type SideBarHeaderProps = {
   readonly header: SideBarHeaderConfig

@@ -1,25 +1,25 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { AuthContext } from '@/app/providers/AuthContext'
-import { apiManager } from '@/shared/api/core/ApiManagerInstance'
-import { ApiRequestError } from '@/shared/api/core/ApiRequestError'
+import { apiManager } from '@/shared/api/core/manager/ApiManagerInstance'
+import { ApiRequestError } from '@/shared/api/core/manager/ApiRequestError'
 import { authDispatcher } from '@/shared/api/modules/sys/dispatcher/AuthDispatcher'
 import {
   clearSession,
   loadSession,
   saveSession,
-} from '@/shared/config/AuthSessionStorage'
+} from '@/shared/core/config/AuthSessionStorage'
 import {
   EnumFrontException,
   formatFrontException,
-} from '@/shared/enums/shared/EnumFrontException'
+} from '@/shared/enums/app/exceptions/EnumFrontException'
 import {
   EnumSuccessMessage,
   formatSuccessMessage,
-} from '@/shared/enums/shared/EnumSuccessMessage'
-import { EnumTypeToast } from '@/shared/enums/shared/EnumTypeToast'
-import { mapPostAuthToSession } from '@/shared/mappers/entities/modules/usr/MapPostAuthToSession'
-import type { AuthSession } from '@/shared/mappers/entities/modules/usr/AuthSession'
-import { toastManager } from '@/shared/services/toast/ToastManagerInstance'
+} from '@/shared/enums/app/exceptions/EnumSuccessMessage'
+import { EnumTypeToast } from '@/shared/enums/app/toast/EnumTypeToast'
+import { mapPostAuthToSession } from '@/shared/types/app/modules/usr/MapPostAuthToSession'
+import type { AuthSession } from '@/shared/types/app/modules/usr/AuthSession'
+import { toastManager } from '@/shared/core/toast/ToastManagerInstance'
 
 /**
  * Created at: 04/06/2026

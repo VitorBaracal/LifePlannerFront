@@ -1,13 +1,13 @@
-import type { ApiManager } from '@/shared/api/core/ApiManager'
-import type { BaseResponse } from '@/shared/api/core/types/BaseResponse'
-import { EnumTypeEndpoint } from '@/shared/enums/shared/EnumTypeEndpoint'
+import type { ApiManager } from '@/shared/api/core/manager/ApiManager'
+import type { BaseResponse } from '@/shared/api/core/structures/BaseResponse'
+import { EnumTypeEndpoint } from '@/shared/enums/api/core/EnumTypeEndpoint'
 import {
   EnumFrontException,
   formatFrontException,
-} from '@/shared/enums/shared/EnumFrontException'
-import { EnumTypeMethod } from '@/shared/enums/shared/EnumTypeMethod'
-import type { RequestPostAuthType } from '@/shared/mappers/types/modules/sys/auth/webServicePostAuth/structures/RequestPostAuthType'
-import type { ResponsePostAuthType } from '@/shared/mappers/types/modules/sys/auth/webServicePostAuth/structures/ResponsePostAuthType'
+} from '@/shared/enums/app/exceptions/EnumFrontException'
+import { EnumTypeMethod } from '@/shared/enums/api/core/EnumTypeMethod'
+import type { RequestPostAuthType } from '@/shared/types/api/modules/sys/auth/webServicePostAuth/structures/RequestPostAuthType'
+import type { ResponsePostAuthType } from '@/shared/types/api/modules/sys/auth/webServicePostAuth/structures/ResponsePostAuthType'
 
 /**
  * Created at: 04/06/2026

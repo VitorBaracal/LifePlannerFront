@@ -1,4 +1,4 @@
-import type { ResponsePostAuthUserType } from '@/shared/mappers/types/modules/sys/auth/webServicePostAuth/types/ResponsePostAuthUserType'
+import type { ResponsePostAuthUserType } from '@/shared/types/api/modules/sys/auth/webServicePostAuth/types/ResponsePostAuthUserType'
 
 type TopBarUserMenuProps = {
   readonly user: ResponsePostAuthUserType

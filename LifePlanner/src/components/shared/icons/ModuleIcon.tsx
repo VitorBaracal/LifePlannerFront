@@ -2,8 +2,8 @@ import { BaseIcon, type BaseIconSize } from '@/components/shared/icons/BaseIcon'
 import {
   getModuleIconAccentColor,
   MODULE_ICON_PATHS,
-} from '@/shared/icons/ModuleIconPaths'
-import type { ModuleSystemIcon } from '@/shared/mappers/entities/navigation/ModuleSystemDefinition'
+} from '@/shared/enums/app/navigation/EnumModuleIconPaths'
+import type { ModuleSystemIcon } from '@/shared/types/app/core/ModuleSystemDefinition'
 
 type ModuleIconProps = {
   readonly icon: ModuleSystemIcon

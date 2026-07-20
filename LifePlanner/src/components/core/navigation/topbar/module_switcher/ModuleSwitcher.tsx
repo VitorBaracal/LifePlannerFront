@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ModuleSwitcherDropdown } from '@/components/core/navigation/topbar/module_switcher/ModuleSwitcherDropdown'
 import { ModuleIcon } from '@/components/shared/icons/ModuleIcon'
-import { getModuleDefinition } from '@/shared/navigation/ModuleRegistry'
-import type { ModuleSystemId } from '@/shared/enums/navigation/EnumModuleSystem'
+import { getModuleDefinition } from '@/shared/enums/app/navigation/EnumModuleRegistry'
+import type { ModuleSystemId } from '@/shared/enums/app/navigation/EnumModuleSystem'
 
 type ModuleSwitcherProps = {
   readonly activeModuleId: ModuleSystemId

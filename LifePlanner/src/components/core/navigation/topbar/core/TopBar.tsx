@@ -2,7 +2,7 @@ import { TopBarActions } from '@/components/core/navigation/topbar/children/TopB
 import { TopBarBrand } from '@/components/core/navigation/topbar/children/TopBarBrand'
 import { TopBarSearch } from '@/components/core/navigation/topbar/children/TopBarSearch'
 import { ModuleSwitcher } from '@/components/core/navigation/topbar/module_switcher/ModuleSwitcher'
-import type { ModuleSystemId } from '@/shared/enums/navigation/EnumModuleSystem'
+import type { ModuleSystemId } from '@/shared/enums/app/navigation/EnumModuleSystem'
 
 type TopBarProps = {
   readonly activeModuleId: ModuleSystemId

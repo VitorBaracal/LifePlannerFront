@@ -2,7 +2,7 @@ import { createContext } from 'react'
 import type {
   ResolvedTheme,
   ThemeMode,
-} from '@/shared/types/theme/ThemeMode'
+} from '@/shared/types/app/core/ThemeMode'
 
 /**
  * Created at: 04/06/2026

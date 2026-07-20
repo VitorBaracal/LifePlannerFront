@@ -1,7 +1,7 @@
 import {
   EnumFrontException,
   formatFrontException,
-} from '@/shared/enums/shared/EnumFrontException'
+} from '@/shared/enums/app/exceptions/EnumFrontException'
 
 export type ParsedSvgIcon = {
   readonly viewBox: string

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import type { SideBarQuickAction } from '@/shared/mappers/entities/navigation/SideBarTypes'
+import type { SideBarQuickAction } from '@/shared/types/app/core/SideBarTypes'
 
 type SideBarQuickActionsProps = {
   readonly actions: readonly SideBarQuickAction[]

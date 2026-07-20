@@ -3,7 +3,7 @@ import { SideBarFooter } from '@/components/core/navigation/sidebar/children/Sid
 import { SideBarHeader } from '@/components/core/navigation/sidebar/children/SideBarHeader'
 import { SideBarNav } from '@/components/core/navigation/sidebar/children/SideBarNav'
 import { SideBarQuickActions } from '@/components/core/navigation/sidebar/children/SideBarQuickActions'
-import type { SideBarProps } from '@/shared/mappers/entities/navigation/SideBarTypes'
+import type { SideBarProps } from '@/shared/types/app/core/SideBarTypes'
 
 /**
  * Created at: 13/07/2026
