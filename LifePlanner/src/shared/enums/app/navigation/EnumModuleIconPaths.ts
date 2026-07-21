@@ -1,6 +1,6 @@
-import financeIconSvg from '@/assets/icons/modules/finance_icon.svg?raw'
-import taskIconSvg from '@/assets/icons/modules/task_icon.svg?raw'
-import travelIconSvg from '@/assets/icons/modules/travel_icon.svg?raw'
+import financeIconSvg from '@/assets/icons/modules/fin/finance_icon.svg?raw'
+import taskIconSvg from '@/assets/icons/modules/tsk/task_icon.svg?raw'
+import travelIconSvg from '@/assets/icons/modules/trv/travel_icon.svg?raw'
 import {
   EnumModuleSystem,
   type ModuleSystemId,
