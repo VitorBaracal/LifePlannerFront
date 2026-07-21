@@ -37,8 +37,8 @@ Ask the user until this table is complete. Example for a hypothetical Health mod
 | **Folder code** | `hlt` | short folder under `pages/modules`, `components/modules`, `enums/app/modules` (like `tsk`/`fin`/`trv`) |
 | **Display label** | `Health` | `label` / `shortLabel` in registry |
 | **Accent color** | `#0d9488` | hex used as `--module-accent` |
-| **ModuleSystemIcon** | `health` | extend union in `ModuleSystemDefinition.ts` |
-| **SVG asset** | `health_icon.svg` | under `assets/icons/modules/<folder>/` (e.g. `tsk/task_icon.svg`) |
+| **ModuleSystemIcon** | `health` | extend union in `ModuleSystemDefinition.ts` (same string as id) |
+| **Lucide icon** | `HeartPulse` | entry in `MODULE_LUCIDE_ICON_REGISTRY` |
 | **Home route key** | `HEALTH_OVERVIEW` | AppRoutes constant |
 | **Home path** | `/health/overview` | **must** start with `/${ModuleSystemId}` so `resolveModuleFromPath` works |
 | **Home page** | `HealthOverviewPage` | `pages/modules/<folder>/` |
@@ -51,41 +51,31 @@ If any field is missing, ask — do **not** invent a URL prefix that fails `path
 1. Everything in the naming map above.
 2. **Initial sidebar nav items** (ids, labels, icon keys from `SideBarNavIconKey`, which one is the navigable home).
 3. **Quick actions** (optional but usual): labels, icons, stub paths (`navigable: false` until real pages exist).
-4. Whether the user supplies an **SVG** for the module icon, or should reuse/temporarily copy a peer SVG (prefer asking for a real asset).
+4. Whether the user wants a specific **Lucide** icon for the module (or pick a sensible default).
 
 ## Primary workflow (strict order)
 
-### 1. Identity — `EnumModuleSystem`
+### 1. Module registry — `EnumModuleRegistry`
 
-File: `LifePlanner/src/shared/enums/app/navigation/EnumModuleSystem.ts`
+File: `LifePlanner/src/shared/enums/app/core/EnumModuleRegistry.ts`
 
-- Add `KEY: 'id'` to the const object.
-- `ModuleSystemId` updates automatically via `typeof`.
+In the **same file**, add:
+
+1. `EnumModuleSystem.KEY: 'id'` (ModuleSystemId updates via `typeof`)
+2. `MODULE_REGISTRY[EnumModuleSystem.KEY]` with `id`, `label`, `shortLabel`, `accentColor`, `icon`, `basePath: AppRoutes.HOME_KEY`
+3. Append to `MODULE_LIST` (order = module switcher order — ask if unsure; default append at end)
+4. `MODULE_LUCIDE_ICON_REGISTRY[EnumModuleSystem.KEY]` with the Lucide outline icon
+5. `SIDEBAR_REGISTRY[EnumModuleSystem.KEY]` with the module SideBar component (after the component file exists — wire in step 7)
+
+> Note: `basePath` references `AppRoutes` — add the route constant in step 3 **in the same change** so TypeScript stays valid (route file first if needed).
 
 ### 2. Icon type — `ModuleSystemDefinition`
 
 File: `LifePlanner/src/shared/types/app/core/ModuleSystemDefinition.ts`
 
-- Extend `ModuleSystemIcon` union with the new icon key.
+- Extend `ModuleSystemIcon` union with the new icon key (same string as `ModuleSystemId`).
 
-### 3. Icon asset + paths
-
-- Place SVG at `LifePlanner/src/assets/icons/modules/<folder>/<name>_icon.svg` (e.g. `tsk/task_icon.svg`, `fin/finance_icon.svg`).
-- Update `LifePlanner/src/shared/enums/app/navigation/EnumModuleIconPaths.ts`:
-  - import `?raw` from `@/assets/icons/modules/<folder>/<name>_icon.svg`
-  - entry in `MODULE_ICON_PATHS`
-  - entry in `MODULE_ICON_TO_ID`
-
-### 4. Module registry
-
-File: `LifePlanner/src/shared/enums/app/navigation/EnumModuleRegistry.ts`
-
-- Add `MODULE_REGISTRY[EnumModuleSystem.KEY]` with `id`, `label`, `shortLabel`, `accentColor`, `icon`, `basePath: AppRoutes.HOME_KEY`.
-- Append to `MODULE_LIST` (order = module switcher order — ask if unsure; default append at end).
-
-> Note: `basePath` references `AppRoutes` — add the route constant in step 5 **in the same change** so TypeScript stays valid (route file first if needed).
-
-### 5. Home route + base page + router
+### 3. Home route + base page + router
 
 Follow **`lifeplanner-route-page-creator`** conventions for this single home screen:
 
@@ -93,7 +83,7 @@ Follow **`lifeplanner-route-page-creator`** conventions for this single home scr
 2. Page under `pages/modules/<folder>/<HomePage>.tsx` using `module-page` shell + `getModuleDefinition(EnumModuleSystem.KEY)`
 3. `AppRouter`: protected + `AuthenticatedLayout` `<Route path={AppRoutes.HOME_KEY} element={<HomePage />} />`
 
-### 6. Sidebar nav registry
+### 4. Sidebar nav registry
 
 File: `LifePlanner/src/shared/enums/app/modules/<folder>/EnumSideBar<Name>NavRegistry.ts`
 
@@ -106,14 +96,14 @@ Mirror Finance/Tasks:
 - Other stubs: path strings under `/<id>/…`, `navigable: false` until real pages exist
 - Icons must already exist on `SideBarNavIconKey` / `MapSideBarNavItems` — **reuse** existing keys; only extend the union + mapper if the user needs a new glyph
 
-### 7. Quick actions registry
+### 5. Quick actions registry
 
 File: `LifePlanner/src/shared/enums/app/modules/<folder>/EnumSideBar<Name>QuickActionsRegistry.ts`
 
 - Same shape as Finance quick actions
 - Default `navigable: false` for stubs
 
-### 8. SideBar component
+### 6. SideBar component
 
 File: `LifePlanner/src/components/modules/<folder>/sidebar/<Name>SideBar.tsx`
 
@@ -123,9 +113,9 @@ Mirror `FinanceSideBar` / `TasksSideBar`:
 - `mapSideBarNavItems` / `mapSideBarQuickActions` on the new lists
 - Render `<SideBar {...config} />`
 
-### 9. Wire sidebar into shell
+### 7. Wire sidebar into shell
 
-File: `LifePlanner/src/shared/enums/app/navigation/EnumSideBarModuleRegistry.ts`
+In `LifePlanner/src/shared/enums/app/core/EnumModuleRegistry.ts`:
 
 - Import the new SideBar
 - Add `[EnumModuleSystem.KEY]: NameSideBar` to `SIDEBAR_REGISTRY`
@@ -146,11 +136,10 @@ File: `LifePlanner/src/shared/enums/app/navigation/EnumSideBarModuleRegistry.ts`
 
 ## Done checklist
 
-- [ ] `EnumModuleSystem` + `ModuleSystemIcon` extended
-- [ ] SVG + `EnumModuleIconPaths` wired
-- [ ] `MODULE_REGISTRY` + `MODULE_LIST` entry
+- [ ] `EnumModuleRegistry` updated (`EnumModuleSystem`, `MODULE_REGISTRY`, `MODULE_LIST`, Lucide icon, `SIDEBAR_REGISTRY`)
+- [ ] `ModuleSystemIcon` extended
 - [ ] `AppRoutes` home + page + `AppRouter` route
 - [ ] Nav + quick-action registries under `enums/app/modules/<folder>/`
-- [ ] `<Name>SideBar` + `SIDEBAR_REGISTRY` entry
+- [ ] `<Name>SideBar` created and registered
 - [ ] Switcher shows the module; navigating home activates correct sidebar/accent
 - [ ] TSDoc headers on all new files

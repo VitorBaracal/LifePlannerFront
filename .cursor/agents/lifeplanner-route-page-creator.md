@@ -39,8 +39,10 @@ If something is missing, ask in chat and do **not** invent paths that conflict w
 Mirror the module placeholder pattern:
 
 ```tsx
-import { getModuleDefinition } from '@/shared/enums/app/navigation/EnumModuleRegistry'
-import { EnumModuleSystem } from '@/shared/enums/app/navigation/EnumModuleSystem'
+import {
+  EnumModuleSystem,
+  getModuleDefinition,
+} from '@/shared/enums/app/core/EnumModuleRegistry'
 
 /**
  * Created at: <DD/MM/YYYY>

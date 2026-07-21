@@ -7,7 +7,7 @@ import {
   EnumFrontException,
   formatFrontException,
 } from '@/shared/enums/app/exceptions/EnumFrontException'
-import { EnumTypeToast } from '@/shared/enums/app/toast/EnumTypeToast'
+import { EnumToastRegistry } from '@/shared/enums/app/core/EnumToastRegistry'
 import {
   EnumTypeMethod,
   type EnumTypeMethod as EnumTypeMethodValue,
@@ -161,7 +161,7 @@ export class ApiManager {
    * Shows an error toast with the API code and message, then throws {@link ApiRequestError}.
    */
   private failApiError(code: string, message: string): never {
-    toastManager.showToast(EnumTypeToast.Error, code, message)
+    toastManager.showToast(EnumToastRegistry.Error, code, message)
 
     throw new ApiRequestError(code, message)
   }

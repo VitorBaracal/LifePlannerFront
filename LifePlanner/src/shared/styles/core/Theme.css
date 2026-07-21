@@ -7,9 +7,9 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  --color-bg: #f8fafc;
-  --color-bg-gradient-start: #f8fafc;
-  --color-bg-gradient-end: #e2e8f0;
+  --color-bg: #f1f1f1;
+  --color-bg-gradient-start: #f1f1f1;
+  --color-bg-gradient-end: #e4e4e4;
   --color-surface: #ffffff;
   --color-text: #0f172a;
   --color-text-muted: #64748b;

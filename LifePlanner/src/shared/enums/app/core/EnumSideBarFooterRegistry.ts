@@ -1,10 +1,10 @@
-import type { ModuleSystemId } from '@/shared/enums/app/navigation/EnumModuleSystem'
+import type { ModuleSystemId } from '@/shared/enums/app/core/EnumModuleRegistry'
 import type { SideBarNavDefinition } from '@/shared/types/app/core/SideBarNavDefinition'
 
 /**
  * Created at: 15/07/2026
  * Author: Vitor Guimarães TI
- * Module: Navigation
+ * Module: Core
  * Description: Shared sidebar footer item identifiers (preferences, tags, trash).
  */
 export const EnumSideBarFooterNav = {
@@ -23,7 +23,7 @@ type SideBarFooterRegistryEntry = Omit<SideBarNavDefinition, 'navigate'> & {
 /**
  * Created at: 15/07/2026
  * Author: Vitor Guimarães TI
- * Module: Navigation
+ * Module: Core
  * Description: Registry of fixed sidebar footer entries (name, icon, navigate resolver).
  */
 export const EnumSideBarFooterRegistry: Record<

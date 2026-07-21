@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import type { ResponsePostAuthUserType } from '@/shared/types/api/modules/sys/auth/webServicePostAuth/types/ResponsePostAuthUserType'
 
 type TopBarUserMenuProps = {
@@ -29,20 +30,12 @@ export function TopBarUserMenu({ user }: TopBarUserMenuProps) {
         {getInitials(user.name)}
       </span>
       <span className="top-bar__user-name">{user.name}</span>
-      <svg
+      <ChevronDown
         className="top-bar__user-chevron"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        size={16}
+        strokeWidth={2}
         aria-hidden="true"
-      >
-        <polyline points="6 9 12 15 18 9" />
-      </svg>
+      />
     </button>
   )
 }

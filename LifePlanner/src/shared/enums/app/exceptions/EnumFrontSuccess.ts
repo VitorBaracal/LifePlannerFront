@@ -3,7 +3,7 @@
  * Author: Vitor Guimarães TI
  * Description: Enum containing success messages displayed to the user (toasts, confirmations, etc.).
  */
-export type EnumSuccessMessageEntry = {
+export type EnumFrontSuccessEntry = {
   readonly code: string
   readonly message: string
 }
@@ -11,23 +11,23 @@ export type EnumSuccessMessageEntry = {
 /**
  * Frontend success message catalog. Message templates support {@code %s} and {@code %d} placeholders.
  */
-export const EnumSuccessMessage = {
+export const EnumFrontSuccess = {
   SUC00001: {
     code: 'SUC00001',
     message: 'Login successful.',
   },
-} as const satisfies Record<string, EnumSuccessMessageEntry>
+} as const satisfies Record<string, EnumFrontSuccessEntry>
 
-export type EnumSuccessMessageKey = keyof typeof EnumSuccessMessage
+export type EnumFrontSuccessKey = keyof typeof EnumFrontSuccess
 
-export type EnumSuccessMessageValue =
-  (typeof EnumSuccessMessage)[EnumSuccessMessageKey]
+export type EnumFrontSuccessValue =
+  (typeof EnumFrontSuccess)[EnumFrontSuccessKey]
 
 /**
  * Formats a success message by replacing {@code %s} and {@code %d} placeholders with the given params.
  */
-export function formatSuccessMessage(
-  entry: EnumSuccessMessageValue,
+export function formatFrontSuccess(
+  entry: EnumFrontSuccessValue,
   ...params: (string | number)[]
 ): string {
   let index = 0
@@ -36,14 +36,12 @@ export function formatSuccessMessage(
 }
 
 /**
- * Resolves a success message entry by code. Falls back to {@link EnumSuccessMessage.SUC00001}.
+ * Resolves a success message entry by code. Falls back to {@link EnumFrontSuccess.SUC00001}.
  */
-export function fromSuccessMessageCode(
-  code: string,
-): EnumSuccessMessageValue {
-  const match = Object.values(EnumSuccessMessage).find(
+export function fromFrontSuccessCode(code: string): EnumFrontSuccessValue {
+  const match = Object.values(EnumFrontSuccess).find(
     (entry) => entry.code === code,
   )
 
-  return match ?? EnumSuccessMessage.SUC00001
+  return match ?? EnumFrontSuccess.SUC00001
 }

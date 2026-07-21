@@ -1,7 +1,16 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import {
-  EnumTypeToast,
-  type EnumTypeToast as EnumTypeToastValue,
-} from '@/shared/enums/app/toast/EnumTypeToast'
+  CircleAlert,
+  CircleCheck,
+  Info,
+  TriangleAlert,
+  X,
+} from 'lucide-react'
+import {
+  EnumToastRegistry,
+  type EnumToastRegistry as EnumToastRegistryValue,
+} from '@/shared/enums/app/core/EnumToastRegistry'
 
 /**
  * Created at: 04/06/2026
@@ -12,42 +21,35 @@ import {
 const TOAST_STACK_ID = 'lifeplanner-toast-stack'
 const TOAST_AUTO_DISMISS_MS = 5000
 
-const TOAST_MODIFIER: Record<EnumTypeToastValue, string> = {
-  [EnumTypeToast.Success]: 'success',
-  [EnumTypeToast.Error]: 'error',
-  [EnumTypeToast.Warning]: 'warning',
-  [EnumTypeToast.Information]: 'information',
+const TOAST_MODIFIER: Record<EnumToastRegistryValue, string> = {
+  [EnumToastRegistry.Success]: 'success',
+  [EnumToastRegistry.Error]: 'error',
+  [EnumToastRegistry.Warning]: 'warning',
+  [EnumToastRegistry.Information]: 'information',
 }
 
-const TOAST_ICON: Record<EnumTypeToastValue, string> = {
-  [EnumTypeToast.Success]: `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M8 12.5 10.5 15 16 9.5" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-  `,
-  [EnumTypeToast.Error]: `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 8v5" stroke-linecap="round" />
-      <circle cx="12" cy="16" r="0.75" fill="currentColor" stroke="none" />
-    </svg>
-  `,
-  [EnumTypeToast.Warning]: `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <path d="M12 3.5 21.5 20H2.5L12 3.5Z" stroke-linejoin="round" />
-      <path d="M12 9.5v5" stroke-linecap="round" />
-      <circle cx="12" cy="17" r="0.75" fill="currentColor" stroke="none" />
-    </svg>
-  `,
-  [EnumTypeToast.Information]: `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 10v6" stroke-linecap="round" />
-      <circle cx="12" cy="7.25" r="0.75" fill="currentColor" stroke="none" />
-    </svg>
-  `,
+function renderLucideIcon(
+  icon: typeof CircleCheck,
+  size = 20,
+  strokeWidth = 2,
+): string {
+  return renderToStaticMarkup(
+    createElement(icon, {
+      size,
+      strokeWidth,
+      'aria-hidden': true,
+    }),
+  )
 }
+
+const TOAST_ICON: Record<EnumToastRegistryValue, string> = {
+  [EnumToastRegistry.Success]: renderLucideIcon(CircleCheck),
+  [EnumToastRegistry.Error]: renderLucideIcon(CircleAlert),
+  [EnumToastRegistry.Warning]: renderLucideIcon(TriangleAlert),
+  [EnumToastRegistry.Information]: renderLucideIcon(Info),
+}
+
+const TOAST_CLOSE_ICON = renderLucideIcon(X, 16, 2.25)
 
 export class ToastManager {
   private stackElement: HTMLElement | null = null
@@ -60,7 +62,7 @@ export class ToastManager {
    * @param message Description shown below the code.
    */
   public showToast(
-    type: EnumTypeToastValue,
+    type: EnumToastRegistryValue,
     code: string,
     message: string,
   ): void {
@@ -112,7 +114,7 @@ export class ToastManager {
    * Builds the toast DOM structure for the given type, code, and message.
    */
   private createToastElement(
-    type: EnumTypeToastValue,
+    type: EnumToastRegistryValue,
     code: string,
     message: string,
   ): HTMLElement {
@@ -131,9 +133,7 @@ export class ToastManager {
         </div>
       </div>
       <button type="button" class="toast__close" aria-label="Fechar notificação">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
-          <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round" />
-        </svg>
+        ${TOAST_CLOSE_ICON}
       </button>
     `
 

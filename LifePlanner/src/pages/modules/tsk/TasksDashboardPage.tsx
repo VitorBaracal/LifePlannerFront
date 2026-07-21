@@ -1,5 +1,7 @@
-import { getModuleDefinition } from '@/shared/enums/app/navigation/EnumModuleRegistry'
-import { EnumModuleSystem } from '@/shared/enums/app/navigation/EnumModuleSystem'
+import {
+  EnumModuleSystem,
+  getModuleDefinition,
+} from '@/shared/enums/app/core/EnumModuleRegistry'
 
 /**
  * Created at: 07/07/2026

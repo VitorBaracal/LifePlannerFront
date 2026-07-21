@@ -13,6 +13,7 @@
 @import '../components/shared/buttons/BaseButton.css';
 @import '../components/shared/buttons/BaseIconButton.css';
 @import '../components/shared/inputs/BaseTextField.css';
+@import '../components/shared/dropdowns/BaseDropdown.css';
 @import '../components/shared/icons/BaseIcon.css';
 @import '../components/core/navigation/topbar/TopBar.css';
 @import '../components/core/navigation/sidebar/SideBar.css';

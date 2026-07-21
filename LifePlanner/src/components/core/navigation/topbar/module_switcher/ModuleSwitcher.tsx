@@ -1,8 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
-import { ModuleSwitcherDropdown } from '@/components/core/navigation/topbar/module_switcher/ModuleSwitcherDropdown'
-import { ModuleIcon } from '@/components/shared/icons/ModuleIcon'
-import { getModuleDefinition } from '@/shared/enums/app/navigation/EnumModuleRegistry'
-import type { ModuleSystemId } from '@/shared/enums/app/navigation/EnumModuleSystem'
+import { useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { LayoutGrid } from 'lucide-react'
+import {
+  BaseDropdown,
+  type BaseDropdownOption,
+} from '@/components/shared/dropdowns/BaseDropdown'
+import {
+  getModuleLucideIcon,
+  MODULE_LIST,
+  type ModuleSystemId,
+} from '@/shared/enums/app/core/EnumModuleRegistry'
 
 type ModuleSwitcherProps = {
   readonly activeModuleId: ModuleSystemId
@@ -12,77 +19,47 @@ type ModuleSwitcherProps = {
  * Created at: 07/07/2026
  * Author: Vitor Guimarães TI
  * Module: Navigation
- * Description: Module switcher button with dropdown for changing the active system module.
+ * Description: Icon-trigger module switcher built on {@link BaseDropdown} for changing the active system module.
  */
 export function ModuleSwitcher({ activeModuleId }: ModuleSwitcherProps) {
-  const [isOpen, setIsOpen] = useState(false)
-  const containerRef = useRef<HTMLDivElement>(null)
-  const activeModule = getModuleDefinition(activeModuleId)
+  const navigate = useNavigate()
 
-  useEffect(() => {
-    if (!isOpen) {
-      return
-    }
+  const options = useMemo<BaseDropdownOption<ModuleSystemId>[]>(
+    () =>
+      MODULE_LIST.map((module) => {
+        const Icon = getModuleLucideIcon(module.id)
 
-    function handlePointerDown(event: MouseEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false)
-      }
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setIsOpen(false)
-      }
-    }
-
-    document.addEventListener('mousedown', handlePointerDown)
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isOpen])
+        return {
+          id: module.id,
+          label: module.shortLabel,
+          icon: <Icon size={16} strokeWidth={2} aria-hidden="true" />,
+        }
+      }),
+    [],
+  )
 
   return (
-    <div className="module-switcher" ref={containerRef}>
-      <button
-        type="button"
-        className="module-switcher__trigger"
-        onClick={() => setIsOpen((open) => !open)}
-        aria-expanded={isOpen}
-        aria-haspopup="menu"
-      >
-        <ModuleIcon icon={activeModule.icon} size="sm" />
-        <span className="module-switcher__trigger-label">
-          {activeModule.shortLabel}
-        </span>
-        <svg
-          className={`module-switcher__trigger-chevron${isOpen ? ' module-switcher__trigger-chevron--open' : ''}`}
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
-      </button>
+    <BaseDropdown
+      className="module-switcher"
+      selectionMode="single"
+      value={activeModuleId}
+      options={options}
+      triggerVariant="icon"
+      triggerContent={<LayoutGrid size={20} strokeWidth={2} aria-hidden="true" />}
+      menuAlign="end"
+      showOptionIcons
+      searchable
+      searchPlaceholder="Search"
+      aria-label="Switch module"
+      onChange={(moduleId) => {
+        const module = MODULE_LIST.find((entry) => entry.id === moduleId)
 
-      {isOpen && (
-        <ModuleSwitcherDropdown
-          activeModuleId={activeModuleId}
-          onClose={() => setIsOpen(false)}
-        />
-      )}
-    </div>
+        if (!module || module.id === activeModuleId) {
+          return
+        }
+
+        navigate(module.basePath)
+      }}
+    />
   )
 }

@@ -6,8 +6,10 @@ import {
 } from '@/shared/types/app/core/MapSideBarNavItems'
 import { SIDEBAR_TRAVEL_QUICK_ACTIONS_LIST } from '@/shared/enums/app/modules/trv/EnumSideBarTravelQuickActionsRegistry'
 import { SIDEBAR_TRAVEL_NAV_LIST } from '@/shared/enums/app/modules/trv/EnumSideBarTravelNavRegistry'
-import { EnumModuleSystem } from '@/shared/enums/app/navigation/EnumModuleSystem'
-import { getModuleDefinition } from '@/shared/enums/app/navigation/EnumModuleRegistry'
+import {
+  EnumModuleSystem,
+  getModuleDefinition,
+} from '@/shared/enums/app/core/EnumModuleRegistry'
 
 /**
  * Created at: 13/07/2026

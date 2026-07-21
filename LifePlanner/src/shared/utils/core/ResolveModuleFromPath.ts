@@ -1,8 +1,8 @@
 import {
   EnumModuleSystem,
+  MODULE_LIST,
   type ModuleSystemId,
-} from '@/shared/enums/app/navigation/EnumModuleSystem'
-import { MODULE_LIST } from '@/shared/enums/app/navigation/EnumModuleRegistry'
+} from '@/shared/enums/app/core/EnumModuleRegistry'
 
 /**
  * Created at: 07/07/2026

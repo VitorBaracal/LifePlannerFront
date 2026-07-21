@@ -6,8 +6,10 @@ import {
 } from '@/shared/types/app/core/MapSideBarNavItems'
 import { SIDEBAR_FINANCE_QUICK_ACTIONS_LIST } from '@/shared/enums/app/modules/fin/EnumSideBarFinanceQuickActionsRegistry'
 import { SIDEBAR_FINANCE_NAV_LIST } from '@/shared/enums/app/modules/fin/EnumSideBarFinanceNavRegistry'
-import { EnumModuleSystem } from '@/shared/enums/app/navigation/EnumModuleSystem'
-import { getModuleDefinition } from '@/shared/enums/app/navigation/EnumModuleRegistry'
+import {
+  EnumModuleSystem,
+  getModuleDefinition,
+} from '@/shared/enums/app/core/EnumModuleRegistry'
 
 /**
  * Created at: 13/07/2026

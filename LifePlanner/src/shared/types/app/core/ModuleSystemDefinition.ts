@@ -1,4 +1,4 @@
-import type { ModuleSystemId } from '@/shared/enums/app/navigation/EnumModuleSystem'
+import type { ModuleSystemId } from '@/shared/enums/app/core/EnumModuleRegistry'
 
 /**
  * Created at: 07/07/2026

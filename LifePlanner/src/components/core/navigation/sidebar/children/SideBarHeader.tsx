@@ -14,7 +14,7 @@ type SideBarHeaderProps = {
 export function SideBarHeader({ header }: SideBarHeaderProps) {
   return (
     <div className="side-bar__header">
-      <ModuleIcon icon={header.icon} size="sm" />
+      <ModuleIcon icon={header.icon} size="md" />
       <span className="side-bar__header-title">{header.title}</span>
     </div>
   )

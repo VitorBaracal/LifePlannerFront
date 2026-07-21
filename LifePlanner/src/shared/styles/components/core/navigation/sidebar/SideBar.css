@@ -268,8 +268,8 @@ a.side-bar__context-item:hover {
   border-radius: var(--radius-md);
   background: color-mix(
     in srgb,
-    var(--module-accent, var(--color-primary)) 8%,
-    var(--color-bg)
+    var(--module-accent, var(--color-primary)) 14%,
+    var(--color-surface)
   );
 }
 

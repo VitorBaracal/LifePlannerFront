@@ -8,21 +8,21 @@
 }
 
 .base-icon svg {
-  width: 78%;
-  height: 78%;
+  width: 62%;
+  height: 62%;
 }
 
 .base-icon--sm {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.625rem;
+  height: 1.625rem;
 }
 
 .base-icon--md {
-  width: 1.875rem;
-  height: 1.875rem;
+  width: 2.125rem;
+  height: 2.125rem;
 }
 
 .base-icon--lg {
-  width: 2.125rem;
-  height: 2.125rem;
+  width: 2.5rem;
+  height: 2.5rem;
 }
