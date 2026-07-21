@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
 import type { SideBarNavItem } from '@/shared/types/app/core/SideBarTypes'
 
 type SideBarNavProps = {
@@ -16,10 +17,13 @@ export function SideBarNav({
   items,
   ariaLabel = 'Module navigation',
 }: SideBarNavProps) {
+  const { isCollapsed } = useSideBarCollapse()
+
   return (
     <nav className="side-bar__nav" aria-label={ariaLabel}>
       <ul className="side-bar__nav-list">
         {items.map((item) => {
+          const tooltip = isCollapsed ? item.label : undefined
           const content = (
             <>
               {item.icon ? (
@@ -37,6 +41,7 @@ export function SideBarNav({
                 <button
                   type="button"
                   className="side-bar__nav-item"
+                  title={tooltip}
                   onClick={(event) => event.preventDefault()}
                 >
                   {content}
@@ -49,6 +54,7 @@ export function SideBarNav({
             <li key={item.id}>
               <NavLink
                 to={item.to}
+                title={tooltip}
                 className={({ isActive }) =>
                   [
                     'side-bar__nav-item',

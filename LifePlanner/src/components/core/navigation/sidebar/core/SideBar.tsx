@@ -1,3 +1,4 @@
+import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
 import { SideBarContext } from '@/components/core/navigation/sidebar/children/SideBarContext'
 import { SideBarFooter } from '@/components/core/navigation/sidebar/children/SideBarFooter'
 import { SideBarHeader } from '@/components/core/navigation/sidebar/children/SideBarHeader'
@@ -17,8 +18,19 @@ export function SideBar({
   context,
   quickActions,
 }: SideBarProps) {
+  const { isCollapsed } = useSideBarCollapse()
+
   return (
-    <aside className="side-bar" aria-label={`${header.title} sidebar`}>
+    <aside
+      className={[
+        'side-bar',
+        isCollapsed ? 'side-bar--collapsed' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      aria-label={`${header.title} sidebar`}
+      aria-expanded={!isCollapsed}
+    >
       <div className="side-bar__top">
         <SideBarHeader header={header} />
         <SideBarNav items={navItems} />

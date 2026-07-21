@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
 import type { SideBarQuickAction } from '@/shared/types/app/core/SideBarTypes'
 
 type SideBarQuickActionsProps = {
@@ -12,10 +13,13 @@ type SideBarQuickActionsProps = {
  * Description: Quick-action block for frequent module operations.
  */
 export function SideBarQuickActions({ actions }: SideBarQuickActionsProps) {
+  const { isCollapsed } = useSideBarCollapse()
+
   return (
     <section className="side-bar__quick-actions" aria-label="Quick actions">
       <ul className="side-bar__quick-actions-list">
         {actions.map((action) => {
+          const tooltip = isCollapsed ? action.label : undefined
           const content = (
             <>
               {action.icon ? (
@@ -33,6 +37,7 @@ export function SideBarQuickActions({ actions }: SideBarQuickActionsProps) {
                 <button
                   type="button"
                   className="side-bar__quick-action"
+                  title={tooltip}
                   onClick={action.onClick}
                 >
                   {content}
@@ -45,6 +50,7 @@ export function SideBarQuickActions({ actions }: SideBarQuickActionsProps) {
             <li key={action.id}>
               <Link
                 to={action.to}
+                title={tooltip}
                 className="side-bar__quick-action"
                 onClick={action.onClick}
               >

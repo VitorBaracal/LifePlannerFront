@@ -1,10 +1,10 @@
 /**
- * Authenticated layout shell — top bar + sidebar + main content area.
+ * Authenticated layout shell — full-height sidebar + top bar / content column.
  */
 
 .app-shell {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   height: 100%;
   overflow: hidden;
   --module-accent: #2563eb;
@@ -22,9 +22,11 @@
   --module-accent: #7c3aed;
 }
 
-.app-shell__body {
+.app-shell__main {
   display: flex;
+  flex-direction: column;
   flex: 1;
+  min-width: 0;
   min-height: 0;
   overflow: hidden;
 }
