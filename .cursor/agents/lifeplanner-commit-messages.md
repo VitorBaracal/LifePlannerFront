@@ -48,10 +48,10 @@ feat: add TasksMyTasks page with AppRoutes.TASKS_MY_TASKS and AppRouter wiring, 
 feat: add GetTag API call with Request/Response types, GetTagCall, and TagDispatcher, plus EnumTypeEndpoint WEB_SERVICE_GET_TAG.
 ```
 
-### New shared / module component
+### New core / module component
 
 ```text
-feat: add <ComponentName> shared button component with props and styles.
+feat: add <ComponentName> core button component with props and styles.
 ```
 
 ## Other changes (refactors, fixes, small chores)

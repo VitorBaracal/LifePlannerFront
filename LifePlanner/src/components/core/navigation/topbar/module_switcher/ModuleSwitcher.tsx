@@ -4,7 +4,7 @@ import { LayoutGrid } from 'lucide-react'
 import {
   BaseDropdown,
   type BaseDropdownOption,
-} from '@/components/shared/dropdowns/BaseDropdown'
+} from '@/components/core/dropdowns/BaseDropdown'
 import {
   getModuleLucideIcon,
   MODULE_LIST,

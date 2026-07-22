@@ -1,4 +1,4 @@
-import { ModuleIcon } from '@/components/shared/icons/ModuleIcon'
+import { ModuleIcon } from '@/components/core/icons/ModuleIcon'
 import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
 import type { SideBarHeaderConfig } from '@/shared/types/app/core/SideBarTypes'
 

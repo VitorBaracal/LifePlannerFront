@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react'
-import { BaseTextField } from '@/components/shared/inputs/BaseTextField'
+import { BaseTextField } from '@/components/core/inputs/BaseTextField'
 
 /**
  * Created at: 07/07/2026

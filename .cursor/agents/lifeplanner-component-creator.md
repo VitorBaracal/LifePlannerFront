@@ -1,6 +1,6 @@
 ---
 name: lifeplanner-component-creator
-description: Creates LifePlannerFront React components following project layout (shared, core, modules, features), props types, BEM-ish CSS, and TSDoc headers. Use when the user wants a new UI component, form feature block, sidebar piece, button, input, or icon wrapper.
+description: Creates LifePlannerFront React components following project layout (core, modules, features), props types, BEM-ish CSS, and TSDoc headers. Use when the user wants a new UI component, form feature block, sidebar piece, button, input, or icon wrapper.
 model: inherit
 readonly: false
 is_background: false
@@ -20,21 +20,22 @@ Choose **one** location by role:
 
 | Role | Path | Examples |
 | --- | --- | --- |
-| Reusable primitives | `LifePlanner/src/components/shared/<category>/` | `buttons/BaseButton`, `inputs/…`, `icons/…` |
-| App chrome / navigation | `LifePlanner/src/components/core/navigation/...` | sidebar, topbar |
+| Reusable primitives (design system) | `LifePlanner/src/components/core/<category>/` | `buttons/BaseButton`, `inputs/…`, `icons/…`, `dropdowns/…` |
+| App chrome / navigation | `LifePlanner/src/components/core/navigation/...` | sidebar, topbar, profile |
 | Module-specific UI | `LifePlanner/src/components/modules/<mod>/...` | `fin/sidebar/FinanceSideBar` |
 | Feature composition (forms, flows) | `LifePlanner/src/features/<mod>/<feature>/` | `sys/login/LoginForm` |
 
+- Do **not** create files under `components/shared/` — that folder is retired; primitives live under `components/core/`.
 - `<mod>` folders: `tsk`, `fin`, `trv`, `usr`, `sys`.
-- Prefer extending an existing **Base\*** shared component before inventing a parallel primitive.
+- Prefer extending an existing **Base\*** core primitive before inventing a parallel one.
 - Named exports only (`export function ComponentName`); match file name.
 
 ## Information you must obtain before generating code
 
-1. **Name** (PascalCase) and **category** (shared / core / modules / features).
+1. **Name** (PascalCase) and **category** (core primitive / core navigation / modules / features).
 2. **Module** (if modules or features).
 3. **Props** / variants / children behavior.
-4. Whether it needs **new CSS** under `LifePlanner/src/shared/styles/...` mirroring the component tree (`components/shared`, `components/core`, `features/...`).
+4. Whether it needs **new CSS** under `LifePlanner/src/shared/styles/...` mirroring the component tree (`components/core`, `features/...`).
 5. Whether it should be wired into an existing page or sidebar.
 
 Ask if unclear; do **not** invent a second design system (no random card grids, purple glow, or emoji decoration).
@@ -59,10 +60,10 @@ Ask if unclear; do **not** invent a second design system (no random card grids, 
 
 - Class names: block `component-name`, elements `component-name__element`, modifiers `component-name--modifier` (match `base-button`, `module-page`, `app-shell`).
 - Put CSS next to the style domain:
-  - shared → `shared/styles/components/shared/...`
-  - core → `shared/styles/components/core/...`
+  - core primitives / navigation → `shared/styles/components/core/...` (e.g. `core/buttons/`, `core/navigation/topbar/`)
   - features → `shared/styles/features/<mod>/...`
   - pages → `shared/styles/pages/...`
+- **Legacy note:** some Base\* CSS may still live under `shared/styles/components/shared/` until migrated — when adding **new** primitive styles, prefer `styles/components/core/<category>/` and wire them in `Index.css`. When editing an existing Base\* peer whose CSS is still under `shared/`, keep co-located with that peer until a style move happens.
 - Ensure the stylesheet is imported where the project already imports peer CSS (global entry or parent stylesheet) — follow existing import patterns; do not invent a CSS-in-JS layer.
 
 ### React patterns
@@ -70,11 +71,13 @@ Ask if unclear; do **not** invent a second design system (no random card grids, 
 - Function components only.
 - Hooks (`useAuth`, theme, etc.) only when needed; follow existing provider hooks under `app/providers`.
 - Keep components presentational when possible; put orchestration in features or pages.
-- Reuse `BaseIcon` / `ModuleIcon` / `BaseButton` / `BaseIconButton` instead of duplicating SVG or button markup.
+- Reuse `BaseIcon` / `ModuleIcon` / `BaseButton` / `BaseIconButton` from `@/components/core/...` instead of duplicating SVG or button markup.
 
 ### Reference peers before coding
 
-- Shared button: `components/shared/buttons/BaseButton.tsx`
+- Core button: `components/core/buttons/BaseButton.tsx`
+- Core icon button: `components/core/buttons/BaseIconButton.tsx`
+- Core dropdown: `components/core/dropdowns/BaseDropdown.tsx`
 - Module sidebar: `components/modules/fin/sidebar/FinanceSideBar.tsx`
 - Feature form: `features/sys/login/LoginForm.tsx`
 - Core shell pieces: `components/core/navigation/sidebar/core/SideBar.tsx`
@@ -87,7 +90,8 @@ Ask if unclear; do **not** invent a second design system (no random card grids, 
 
 ## Done checklist
 
-- [ ] File in the correct `shared` / `core` / `modules` / `features` folder
+- [ ] File in the correct `core` / `modules` / `features` folder (never `components/shared`)
+- [ ] Imports use `@/components/core/...` for primitives
 - [ ] TSDoc header present
 - [ ] Props typed; named export
 - [ ] CSS added and wired only if needed

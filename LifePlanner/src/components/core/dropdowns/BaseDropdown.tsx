@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from 'react'
 import { ChevronDown, Search } from 'lucide-react'
-import { BaseTextField } from '@/components/shared/inputs/BaseTextField'
+import { BaseTextField } from '@/components/core/inputs/BaseTextField'
 
 /**
  * Created at: 21/07/2026

@@ -14,7 +14,7 @@ is_background: false
 | --- | --- |
 | **New system module** (switcher entry, own sidebar, own URL prefix) | **This agent** |
 | Extra page inside an existing module | `lifeplanner-route-page-creator` |
-| Shared/UI piece only | `lifeplanner-component-creator` |
+| Core UI / primitive piece only | `lifeplanner-component-creator` |
 | HTTP call layer | `lifeplanner-api-call-creator` |
 
 Do **not** use this agent for `usr`/`sys` auth chrome unless the user explicitly wants a new **switchable product module** like Tasks / Finance / Travel.

@@ -18,7 +18,7 @@ import {
   NavIconTransfer,
   NavIconTrash,
   NavIconWallet,
-} from '@/components/shared/icons/SideBarNavIcons'
+} from '@/components/core/icons/SideBarNavIcons'
 import type {
   SideBarNavDefinition,
   SideBarNavIconKey,

@@ -2,8 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/app/providers/UseAuth'
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
-import { BaseButton } from '@/components/shared/buttons/BaseButton'
-import { BaseTextField } from '@/components/shared/inputs/BaseTextField'
+import { BaseButton } from '@/components/core/buttons/BaseButton'
+import { BaseTextField } from '@/components/core/inputs/BaseTextField'
 
 /**
  * Created at: 04/06/2026

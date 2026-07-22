@@ -1,4 +1,4 @@
-import type { BaseIconSize } from '@/components/shared/icons/BaseIcon'
+import type { BaseIconSize } from '@/components/core/icons/BaseIcon'
 import {
   getModuleDefinition,
   getModuleLucideIcon,
