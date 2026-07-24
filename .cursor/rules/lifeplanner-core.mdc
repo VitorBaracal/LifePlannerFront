@@ -1,0 +1,48 @@
+---
+description: LifePlannerFront core agent rules — English, ask before acting, no auto-commits, orchestrator-first, pillars
+alwaysApply: true
+---
+
+# LifePlannerFront — core rules
+
+These rules apply to **every** chat and subagent in this repository.
+
+## Development pillars
+
+1. **Architecture** — clear layers; registries as source of truth; no parallel structures.
+2. **Documentation** — English TSDoc on exports.
+3. **Organization** — folders by responsibility; styles mirror components.
+4. **Clean code** — small diffs; reuse Base*; no drive-by refactors.
+5. **Ask before acting** — clarify ambiguity before shipping.
+6. **Consistency** — mirror peer modules (Tasks / Finance / Travel) for the same change type.
+
+Full product vision and pillar detail: consult `lifeplanner-context`.
+
+## Language
+
+- Write **all** code, UI copy, comments, TSDoc/JSDoc, commit messages, and agent docs in **English**.
+- Chat with the user may be in Portuguese when they write in Portuguese; repo artifacts stay English.
+
+## Ask before acting
+
+- If anything is ambiguous (scope, path, naming, module, behavior), **ask first**.
+- Prefer one or two focused questions over a long speculative implementation.
+- When the user asks for a plan, return a **clear, concrete plan** before large changes unless they already said to implement.
+
+## No automatic git / destructive actions
+
+- **Never** create commits, push, amend, rebase, force-push, or change git config unless the user **explicitly** asks in that message.
+- **Never** run destructive/irreversible commands without explicit confirmation.
+- Staging (`git add`) only when the user asked to commit (or clearly asked to stage).
+
+## Orchestrator-first
+
+- For multi-step or feature work in this repo, consult **`lifeplanner-orchestrator`** before implementing.
+- Prefer routing via the orchestrator when choosing specialists.
+- Use **`lifeplanner-context`** for domain/placement/vision questions (it must not edit app source).
+
+## Planning and delivery
+
+- Outline the approach briefly for architectural work, then execute only what was agreed.
+- Prefer small, reviewable diffs that match existing project patterns.
+- Do not invent parallel structures or a second design system.

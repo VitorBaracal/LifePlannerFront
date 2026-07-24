@@ -1,0 +1,37 @@
+---
+description: LifePlannerFront module and folder placement — pages, components, enums, styles
+alwaysApply: true
+---
+
+# Module placement
+
+## Pages
+
+- Tasks → `LifePlanner/src/pages/modules/tsk/`
+- Finance → `LifePlanner/src/pages/modules/fin/`
+- Travel → `LifePlanner/src/pages/modules/trv/`
+- User/auth pages → `LifePlanner/src/pages/modules/usr/`
+- System pages → `LifePlanner/src/pages/modules/sys/`
+
+## Components
+
+- Design-system Base* → `LifePlanner/src/components/core/<category>/`
+- Cross-module widgets → `LifePlanner/src/components/shared/<category>/`
+- Front shell (topbar, sidebar shell, profile) → `LifePlanner/src/components/modules/fnt/`
+- Product UI → `LifePlanner/src/components/modules/<tsk|fin|trv|usr|sys>/`
+
+## Enums
+
+- Module system registry → `shared/enums/app/core/`
+- Product module registries → `shared/enums/app/modules/<mod>/`
+- Front shell registries → `shared/enums/app/modules/fnt/`
+- API endpoints → `shared/enums/api/core/`
+
+## Styles
+
+- `LifePlanner/src/shared/styles/components/**` must mirror `LifePlanner/src/components/**`
+- Runtime-only CSS (e.g. toast) may live under `shared/styles/core/` when there is no matching component
+
+## Features
+
+- Feature compositions (forms, flows) → `LifePlanner/src/features/<mod>/<feature>/`
