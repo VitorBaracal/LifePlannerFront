@@ -32,7 +32,7 @@ export const EnumSideBarFooterRegistry: Record<
 > = {
   [EnumSideBarFooterNav.PREFERENCES]: {
     id: EnumSideBarFooterNav.PREFERENCES,
-    name: 'Preferências',
+    name: 'Preferences',
     icon: 'preferences',
     navigable: false,
     resolveNavigate: (moduleId) => `/preferences/${moduleId}`,
@@ -46,7 +46,7 @@ export const EnumSideBarFooterRegistry: Record<
   },
   [EnumSideBarFooterNav.TRASH]: {
     id: EnumSideBarFooterNav.TRASH,
-    name: 'Lixeira',
+    name: 'Trash',
     icon: 'trash',
     navigable: false,
     resolveNavigate: (moduleId) => `/${moduleId}/trash`,

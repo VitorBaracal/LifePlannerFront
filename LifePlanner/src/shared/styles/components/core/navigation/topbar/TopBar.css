@@ -43,50 +43,6 @@
   flex-shrink: 0;
 }
 
-.top-bar__user-menu {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: 0.25rem;
-  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-text);
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.top-bar__user-menu:hover {
-  background: var(--color-bg);
-}
-
-.top-bar__user-avatar {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: var(--module-accent, var(--color-primary));
-  color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.top-bar__user-name {
-  max-width: 8rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.top-bar__user-chevron {
-  flex-shrink: 0;
-  color: var(--color-text-muted);
-}
-
 /**
  * Module switcher — layout shell around {@link BaseDropdown}.
  */
@@ -97,10 +53,6 @@
 
 @media (max-width: 768px) {
   .top-bar__search {
-    display: none;
-  }
-
-  .top-bar__user-name {
     display: none;
   }
 }

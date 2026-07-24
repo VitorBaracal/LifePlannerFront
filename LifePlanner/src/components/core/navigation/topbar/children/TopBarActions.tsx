@@ -1,8 +1,7 @@
-import { Bell, Moon, Sun } from 'lucide-react'
+import { Bell } from 'lucide-react'
 import { useAuth } from '@/app/providers/UseAuth'
-import { useTheme } from '@/app/providers/UseTheme'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
-import { TopBarUserMenu } from '@/components/core/navigation/topbar/children/TopBarUserMenu'
+import { ProfileDropdown } from '@/components/core/navigation/profile/dropdown/ProfileDropdown'
 import { ModuleSwitcher } from '@/components/core/navigation/topbar/module_switcher/ModuleSwitcher'
 import type { ModuleSystemId } from '@/shared/enums/app/core/EnumModuleRegistry'
 
@@ -14,10 +13,9 @@ type TopBarActionsProps = {
  * Created at: 07/07/2026
  * Author: Vitor Guimarães TI
  * Module: Navigation
- * Description: Right-side top bar actions — module switcher, notifications, theme toggle, and user menu.
+ * Description: Right-side top bar actions — module switcher, notifications, and user menu.
  */
 export function TopBarActions({ activeModuleId }: TopBarActionsProps) {
-  const { toggleTheme, resolvedTheme } = useTheme()
   const { session } = useAuth()
 
   return (
@@ -28,18 +26,7 @@ export function TopBarActions({ activeModuleId }: TopBarActionsProps) {
         <Bell size={20} strokeWidth={2} aria-hidden="true" />
       </BaseIconButton>
 
-      <BaseIconButton
-        ariaLabel={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
-        onClick={toggleTheme}
-      >
-        {resolvedTheme === 'dark' ? (
-          <Sun size={20} strokeWidth={2} aria-hidden="true" />
-        ) : (
-          <Moon size={20} strokeWidth={2} aria-hidden="true" />
-        )}
-      </BaseIconButton>
-
-      {session && <TopBarUserMenu user={session.user} />}
+      {session && <ProfileDropdown user={session.user} />}
     </div>
   )
 }
