@@ -2,7 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/app/providers/UseAuth'
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
-import { BaseButton } from '@/components/shared/buttons/BaseButton'
+import { BaseButton } from '@/components/core/buttons/BaseButton'
+import { BaseTextField } from '@/components/core/inputs/BaseTextField'
 
 /**
  * Created at: 04/06/2026
@@ -26,7 +27,7 @@ export function LoginForm() {
 
     try {
       await login(email, password)
-      navigate(AppRoutes.HOME, { replace: true })
+      navigate(AppRoutes.TASKS_DASHBOARD, { replace: true })
     } catch (error) {
       const message =
         error instanceof Error ? error.message : 'Unable to sign in.'
@@ -47,29 +48,27 @@ export function LoginForm() {
         </p>
       )}
 
-      <label className="login-form__field">
-        <span>Email</span>
-        <input
-          type="email"
-          name="email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-      </label>
+      <BaseTextField
+        className="login-form__field"
+        label="Email"
+        type="email"
+        name="email"
+        autoComplete="email"
+        required
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+      />
 
-      <label className="login-form__field">
-        <span>Password</span>
-        <input
-          type="password"
-          name="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-        />
-      </label>
+      <BaseTextField
+        className="login-form__field"
+        label="Password"
+        type="password"
+        name="password"
+        autoComplete="current-password"
+        required
+        value={password}
+        onChange={(event) => setPassword(event.target.value)}
+      />
 
       <BaseButton
         variant="primary"

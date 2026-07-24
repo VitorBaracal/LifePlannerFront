@@ -3,7 +3,7 @@ import { ThemeContext } from '@/app/providers/ThemeContext'
 import {
   EnumFrontException,
   formatFrontException,
-} from '@/shared/enums/shared/EnumFrontException'
+} from '@/shared/enums/app/exceptions/EnumFrontException'
 
 /**
  * Created at: 04/06/2026

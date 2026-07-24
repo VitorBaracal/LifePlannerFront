@@ -1,0 +1,196 @@
+/**
+ * Base dropdown — clean single/multiple selection menu.
+ */
+
+.base-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.base-dropdown__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.3125rem 0.5rem 0.3125rem 0.3125rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.base-dropdown__trigger:hover:not(:disabled),
+.base-dropdown--open .base-dropdown__trigger {
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-bg));
+  border-color: color-mix(in srgb, var(--color-text) 18%, var(--color-border));
+}
+
+.base-dropdown__trigger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.base-dropdown__trigger--icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.base-dropdown__trigger--icon:hover:not(:disabled),
+.base-dropdown--open .base-dropdown__trigger--icon {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-color: transparent;
+}
+
+.base-dropdown__trigger-icon,
+.base-dropdown__option-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.base-dropdown__trigger-icon svg,
+.base-dropdown__option-icon svg {
+  display: block;
+}
+
+.base-dropdown__trigger-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.base-dropdown__trigger-chevron {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  transition: transform 0.15s ease;
+}
+
+.base-dropdown__trigger-chevron--open {
+  transform: rotate(180deg);
+}
+
+.base-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  z-index: 100;
+  width: max(100%, 11rem);
+  max-width: 12rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.base-dropdown__menu--align-center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.base-dropdown__menu--align-start {
+  left: 0;
+}
+
+.base-dropdown__menu--align-end {
+  right: 0;
+}
+
+.base-dropdown__search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.375rem;
+  padding: 0.1875rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background: var(--color-bg);
+}
+
+.base-dropdown__search-icon {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.base-dropdown__search-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.base-dropdown__search-field .base-text-field__input--plain {
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.base-dropdown__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 16rem;
+  overflow: auto;
+}
+
+.base-dropdown__empty {
+  padding: 0.75rem 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.base-dropdown__option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.5rem 0.5rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.base-dropdown__option:hover {
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+}
+
+.base-dropdown__option--selected {
+  background: color-mix(
+    in srgb,
+    var(--module-accent, var(--color-primary)) 14%,
+    var(--color-surface)
+  );
+  color: var(--module-accent, var(--color-primary));
+}
+
+.base-dropdown__option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

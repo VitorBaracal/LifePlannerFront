@@ -1,0 +1,28 @@
+.base-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.base-icon svg {
+  width: 62%;
+  height: 62%;
+}
+
+.base-icon--sm {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.base-icon--md {
+  width: 2.125rem;
+  height: 2.125rem;
+}
+
+.base-icon--lg {
+  width: 2.5rem;
+  height: 2.5rem;
+}

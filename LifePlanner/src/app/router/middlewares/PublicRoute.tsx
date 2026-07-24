@@ -15,7 +15,7 @@ export function PublicRoute() {
   }
 
   if (isAuthenticated) {
-    return <Navigate to={AppRoutes.HOME} replace />
+    return <Navigate to={AppRoutes.TASKS_DASHBOARD} replace />
   }
 
   return <Outlet />

@@ -1,7 +1,7 @@
-import { apiManager } from '@/shared/api/core/ApiManagerInstance'
+import { apiManager } from '@/shared/api/core/manager/ApiManagerInstance'
 import { PostAuthCall } from '@/shared/api/modules/sys/calls/PostAuthCall'
-import type { RequestPostAuthType } from '@/shared/mappers/types/modules/sys/auth/webServicePostAuth/structures/RequestPostAuthType'
-import type { ResponsePostAuthType } from '@/shared/mappers/types/modules/sys/auth/webServicePostAuth/structures/ResponsePostAuthType'
+import type { RequestPostAuthType } from '@/shared/types/api/modules/sys/auth/webServicePostAuth/structures/RequestPostAuthType'
+import type { ResponsePostAuthType } from '@/shared/types/api/modules/sys/auth/webServicePostAuth/structures/ResponsePostAuthType'
 
 /**
  * Created at: 04/06/2026
