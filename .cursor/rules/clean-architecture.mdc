@@ -1,0 +1,31 @@
+---
+description: LifePlannerFront clean architecture — core vs shared vs modules/fnt; reuse Base*; no parallel structures
+alwaysApply: true
+---
+
+# Clean architecture
+
+## Layers
+
+| Layer | Path | Allowed content |
+| --- | --- | --- |
+| Core | `components/core/` | Base* primitives only (buttons, inputs, dropdowns, icons, controls) |
+| Shared | `components/shared/` | Cross-module widgets (table, kanban, …) — not shell, not Base* |
+| Fnt | `components/modules/fnt/` | App chrome only (topbar, sidebar shell, profile) |
+| Modules | `components/modules/<tsk\|fin\|trv\|usr\|sys>/` | Product-specific UI |
+| Features | `features/<mod>/` | User flows composing primitives |
+| Pages | `pages/modules/<mod>/` | Routed screens |
+
+## Hard rules
+
+- Do **not** put Base* primitives under `modules/` or `shared/`.
+- Do **not** put topbar/sidebar/profile under `components/core/`.
+- Do **not** invent a second design system or duplicate button/input markup — reuse `BaseButton`, `BaseIconButton`, `BaseTextField`, `BaseDropdown`, `ToggleGroup`, `BaseIcon`, `ModuleIcon`.
+- Prefer named exports matching the file name.
+- Match existing peers (e.g. Finance sidebar pack) instead of new architecture for the same problem.
+- Keep diffs scoped to the request; no unrelated refactors.
+
+## Styles
+
+- Component CSS lives under `shared/styles/components/` with the **same** relative path as the component.
+- Wire new styles through `shared/styles/core/Index.css` when peers are imported there.

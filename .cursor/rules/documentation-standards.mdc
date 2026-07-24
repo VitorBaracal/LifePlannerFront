@@ -1,0 +1,36 @@
+---
+description: LifePlannerFront documentation standards — English TSDoc headers on exports
+alwaysApply: true
+---
+
+# Documentation standards
+
+## Language
+
+- All TSDoc/JSDoc, UI strings, comments intended for the repo, and commit messages: **English**.
+
+## Export header skeleton
+
+Every new or standardized exported file uses this opening block (order matters):
+
+```text
+/**
+ * Created at: <DD/MM/YYYY>
+ * Author: Vitor Guimarães TI
+ * Module: <Module>
+ * Description: <one or two short sentences>
+ */
+```
+
+- **Module:** `Tsk`, `Fin`, `Trv`, `Usr`, `Sys`, `Fnt`, `Navigation`, `Icons`, or omit only when peers in that folder omit it (e.g. some providers).
+- Prefer `{@link SymbolName}` when referencing another export.
+- Do not invent Module names that contradict folder paths (`pages/modules/tsk` → Tsk / Tasks).
+
+## By file role
+
+- **Pages:** `<Module> <purpose> page.` (or `… page placeholder.` for stubs)
+- **Core primitives:** role + optional variants note
+- **Module / fnt UI:** include Module line; describe shell or product role
+- **API calls:** `API call for <METHOD> <Entity> (<Module>). …`
+- **Dispatchers:** `Dispatcher for <domain> API calls. …`
+- **Enums / registries:** `Enum responsible for …` or `Registry of …`
