@@ -1,9 +1,9 @@
 import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
-import { SideBarContext } from '@/components/core/navigation/sidebar/children/SideBarContext'
-import { SideBarFooter } from '@/components/core/navigation/sidebar/children/SideBarFooter'
-import { SideBarHeader } from '@/components/core/navigation/sidebar/children/SideBarHeader'
-import { SideBarNav } from '@/components/core/navigation/sidebar/children/SideBarNav'
-import { SideBarQuickActions } from '@/components/core/navigation/sidebar/children/SideBarQuickActions'
+import { SideBarContext } from '@/components/modules/fnt/navigation/sidebar/children/SideBarContext'
+import { SideBarFooter } from '@/components/modules/fnt/navigation/sidebar/children/SideBarFooter'
+import { SideBarHeader } from '@/components/modules/fnt/navigation/sidebar/children/SideBarHeader'
+import { SideBarNav } from '@/components/modules/fnt/navigation/sidebar/children/SideBarNav'
+import { SideBarQuickActions } from '@/components/modules/fnt/navigation/sidebar/children/SideBarQuickActions'
 import type { SideBarProps } from '@/shared/types/app/core/SideBarTypes'
 
 /**

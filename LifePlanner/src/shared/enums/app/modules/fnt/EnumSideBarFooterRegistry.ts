@@ -4,7 +4,7 @@ import type { SideBarNavDefinition } from '@/shared/types/app/core/SideBarNavDef
 /**
  * Created at: 15/07/2026
  * Author: Vitor Guimarães TI
- * Module: Core
+ * Module: Fnt
  * Description: Shared sidebar footer item identifiers (preferences, tags, trash).
  */
 export const EnumSideBarFooterNav = {
@@ -23,7 +23,7 @@ type SideBarFooterRegistryEntry = Omit<SideBarNavDefinition, 'navigate'> & {
 /**
  * Created at: 15/07/2026
  * Author: Vitor Guimarães TI
- * Module: Core
+ * Module: Fnt
  * Description: Registry of fixed sidebar footer entries (name, icon, navigate resolver).
  */
 export const EnumSideBarFooterRegistry: Record<

@@ -42,19 +42,23 @@ Every new or standardized file should use this **skeleton** (order matters):
 - `Description: <Module> <purpose> page.` or `… page placeholder.` when still a stub.
 - Example: `Tasks module dashboard page placeholder.` / `Public login page.`
 
-### Core primitives (`components/core/{buttons,dropdowns,icons,inputs}/**`)
+### Core primitives (`components/core/{buttons,dropdowns,icons,inputs,controls}/**`)
 
 - First sentence: role of the component.
 - Optional second: variants, composition notes.
 - Example: `Reusable base button component. Supports visual variants and optional className override for layout tweaks.`
-- Do **not** document new files as living under `components/shared/` — that path is retired.
 
-### Core navigation / shell (`components/core/navigation/**`)
+### Shared cross-module widgets (`components/shared/**`)
 
-- Include **Module** line (usually `Navigation`).
+- First sentence: role of the reusable widget.
+- Example: `Shared data table used across product modules.`
+
+### Front shell (`components/modules/fnt/**`)
+
+- Include **Module** line (`Fnt` or `Navigation`).
 - Example: `Generic module sidebar shell with header, nav, optional context, actions, and shared footer.`
 
-### Module UI (`components/modules/**`)
+### Module UI (`components/modules/{tsk,fin,trv,usr,sys}/**`)
 
 - Include **Module** line (`Tsk`, `Fin`, `Trv`, …).
 - Example: `Finance module sidebar configuration.`

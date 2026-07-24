@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { SideBarCollapseProvider } from '@/app/providers/SideBarCollapseProvider'
-import { TopBar } from '@/components/core/navigation/topbar/core/TopBar'
+import { TopBar } from '@/components/modules/fnt/navigation/topbar/core/TopBar'
 import { getModuleDefinition, getSideBarComponent } from '@/shared/enums/app/core/EnumModuleRegistry'
 import { resolveModuleFromPath } from '@/shared/utils/core/ResolveModuleFromPath'
 

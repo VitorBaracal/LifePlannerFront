@@ -4,7 +4,7 @@ import { LogOut, Moon, Sun } from 'lucide-react'
 import { useAuth } from '@/app/providers/UseAuth'
 import { useTheme } from '@/app/providers/UseTheme'
 import { ToggleGroup } from '@/components/core/controls/ToggleGroup'
-import { ProfileDropdownItem } from '@/components/core/navigation/profile/dropdown/children/ProfileDropdownItem'
+import { ProfileDropdownItem } from '@/components/modules/fnt/navigation/profile/dropdown/children/ProfileDropdownItem'
 import { getProfileDropdownNavList } from '@/shared/enums/app/modules/fnt/EnumProfileDropdownRegistry'
 import type { ResponsePostAuthUserType } from '@/shared/types/api/modules/sys/auth/webServicePostAuth/types/ResponsePostAuthUserType'
 

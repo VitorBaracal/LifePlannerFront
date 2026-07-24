@@ -1,4 +1,4 @@
-import { SideBar } from '@/components/core/navigation/sidebar/core/SideBar'
+import { SideBar } from '@/components/modules/fnt/navigation/sidebar/core/SideBar'
 import type { SideBarProps } from '@/shared/types/app/core/SideBarTypes'
 import {
   mapSideBarNavItems,

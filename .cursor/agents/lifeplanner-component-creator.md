@@ -1,6 +1,6 @@
 ---
 name: lifeplanner-component-creator
-description: Creates LifePlannerFront React components following project layout (core, modules, features), props types, BEM-ish CSS, and TSDoc headers. Use when the user wants a new UI component, form feature block, sidebar piece, button, input, or icon wrapper.
+description: Creates LifePlannerFront React components following project layout (core, shared, modules, features), props types, BEM-ish CSS, and TSDoc headers. Use when the user wants a new UI component, form feature block, sidebar piece, button, input, or icon wrapper.
 model: inherit
 readonly: false
 is_background: false
@@ -20,22 +20,22 @@ Choose **one** location by role:
 
 | Role | Path | Examples |
 | --- | --- | --- |
-| Reusable primitives (design system) | `LifePlanner/src/components/core/<category>/` | `buttons/BaseButton`, `inputs/…`, `icons/…`, `dropdowns/…` |
-| App chrome / navigation | `LifePlanner/src/components/core/navigation/...` | sidebar, topbar, profile |
-| Module-specific UI | `LifePlanner/src/components/modules/<mod>/...` | `fin/sidebar/FinanceSideBar` |
+| Design-system primitives (Base*) | `LifePlanner/src/components/core/<category>/` | `buttons/BaseButton`, `inputs/…`, `icons/…`, `dropdowns/…`, `controls/ToggleGroup` |
+| Cross-module reusable widgets | `LifePlanner/src/components/shared/<category>/` | table, kanban, empty state (when they exist) |
+| Front shell (app chrome) | `LifePlanner/src/components/modules/fnt/navigation/...` | sidebar, topbar, profile |
+| Product module UI | `LifePlanner/src/components/modules/<mod>/...` | `fin/sidebar/FinanceSideBar` |
 | Feature composition (forms, flows) | `LifePlanner/src/features/<mod>/<feature>/` | `sys/login/LoginForm` |
 
-- Do **not** create files under `components/shared/` — that folder is retired; primitives live under `components/core/`.
-- `<mod>` folders: `tsk`, `fin`, `trv`, `usr`, `sys`.
+- `<mod>` folders: `fnt`, `tsk`, `fin`, `trv`, `usr`, `sys`.
 - Prefer extending an existing **Base\*** core primitive before inventing a parallel one.
 - Named exports only (`export function ComponentName`); match file name.
 
 ## Information you must obtain before generating code
 
-1. **Name** (PascalCase) and **category** (core primitive / core navigation / modules / features).
+1. **Name** (PascalCase) and **category** (core / shared / modules/fnt / modules / features).
 2. **Module** (if modules or features).
 3. **Props** / variants / children behavior.
-4. Whether it needs **new CSS** under `LifePlanner/src/shared/styles/...` mirroring the component tree (`components/core`, `features/...`).
+4. Whether it needs **new CSS** under `LifePlanner/src/shared/styles/...` mirroring the component tree.
 5. Whether it should be wired into an existing page or sidebar.
 
 Ask if unclear; do **not** invent a second design system (no random card grids, purple glow, or emoji decoration).
@@ -60,10 +60,14 @@ Ask if unclear; do **not** invent a second design system (no random card grids, 
 
 - Class names: block `component-name`, elements `component-name__element`, modifiers `component-name--modifier` (match `base-button`, `module-page`, `app-shell`).
 - Put CSS next to the style domain:
-  - core primitives / navigation → `shared/styles/components/core/...` (e.g. `core/buttons/`, `core/navigation/topbar/`)
+  - core primitives → `shared/styles/components/core/<category>/` (must mirror `components/core/`)
+  - shared widgets → `shared/styles/components/shared/<category>/` (must mirror `components/shared/`)
+  - fnt shell → `shared/styles/components/modules/fnt/...` (must mirror `components/modules/fnt/`)
+  - product modules → `shared/styles/components/modules/<mod>/...` when needed
   - features → `shared/styles/features/<mod>/...`
   - pages → `shared/styles/pages/...`
-- **Legacy note:** some Base\* CSS may still live under `shared/styles/components/shared/` until migrated — when adding **new** primitive styles, prefer `styles/components/core/<category>/` and wire them in `Index.css`. When editing an existing Base\* peer whose CSS is still under `shared/`, keep co-located with that peer until a style move happens.
+  - runtime/non-component styles (e.g. toast) → `shared/styles/core/` when there is no matching `components/` file
+- **Rule:** `shared/styles/components/**` folder layout must match `src/components/**` exactly.
 - Ensure the stylesheet is imported where the project already imports peer CSS (global entry or parent stylesheet) — follow existing import patterns; do not invent a CSS-in-JS layer.
 
 ### React patterns
@@ -78,9 +82,9 @@ Ask if unclear; do **not** invent a second design system (no random card grids, 
 - Core button: `components/core/buttons/BaseButton.tsx`
 - Core icon button: `components/core/buttons/BaseIconButton.tsx`
 - Core dropdown: `components/core/dropdowns/BaseDropdown.tsx`
+- Fnt sidebar shell: `components/modules/fnt/navigation/sidebar/core/SideBar.tsx`
 - Module sidebar: `components/modules/fin/sidebar/FinanceSideBar.tsx`
 - Feature form: `features/sys/login/LoginForm.tsx`
-- Core shell pieces: `components/core/navigation/sidebar/core/SideBar.tsx`
 
 ## Out of scope
 
@@ -90,8 +94,8 @@ Ask if unclear; do **not** invent a second design system (no random card grids, 
 
 ## Done checklist
 
-- [ ] File in the correct `core` / `modules` / `features` folder (never `components/shared`)
-- [ ] Imports use `@/components/core/...` for primitives
+- [ ] File in the correct `core` / `shared` / `modules/fnt` / `modules` / `features` folder
+- [ ] Imports use `@/components/core/...` for primitives and `@/components/modules/fnt/...` for shell
 - [ ] TSDoc header present
 - [ ] Props typed; named export
 - [ ] CSS added and wired only if needed

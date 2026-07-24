@@ -1,8 +1,8 @@
 import { Bell } from 'lucide-react'
 import { useAuth } from '@/app/providers/UseAuth'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
-import { ProfileDropdown } from '@/components/core/navigation/profile/dropdown/ProfileDropdown'
-import { ModuleSwitcher } from '@/components/core/navigation/topbar/module_switcher/ModuleSwitcher'
+import { ProfileDropdown } from '@/components/modules/fnt/navigation/profile/dropdown/ProfileDropdown'
+import { ModuleSwitcher } from '@/components/modules/fnt/navigation/topbar/module_switcher/ModuleSwitcher'
 import type { ModuleSystemId } from '@/shared/enums/app/core/EnumModuleRegistry'
 
 type TopBarActionsProps = {

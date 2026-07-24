@@ -1,5 +1,5 @@
-import { TopBarActions } from '@/components/core/navigation/topbar/children/TopBarActions'
-import { TopBarSearch } from '@/components/core/navigation/topbar/children/TopBarSearch'
+import { TopBarActions } from '@/components/modules/fnt/navigation/topbar/children/TopBarActions'
+import { TopBarSearch } from '@/components/modules/fnt/navigation/topbar/children/TopBarSearch'
 import type { ModuleSystemId } from '@/shared/enums/app/core/EnumModuleRegistry'
 
 type TopBarProps = {
