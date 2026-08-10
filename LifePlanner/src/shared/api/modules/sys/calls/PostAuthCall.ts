@@ -31,7 +31,7 @@ export class PostAuthCall {
   ): Promise<ResponsePostAuthType> {
     const response = await this.apiManager.callPublic<
       BaseResponse<ResponsePostAuthType[]>
-    >(EnumTypeMethod.POST, EnumTypeEndpoint.WEB_SERVICE_POST_AUTH, request)
+    >(EnumTypeMethod.POST, EnumTypeEndpoint.AUTH, request)
 
     const authList = this.apiManager.resolveResponse(response)
     const authData = authList[0]
