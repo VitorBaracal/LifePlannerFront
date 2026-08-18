@@ -35,3 +35,9 @@ alwaysApply: true
 ## Features
 
 - Feature compositions (forms, flows) → `LifePlanner/src/features/<mod>/<feature>/`
+
+## Assets
+
+- Main logo (all variants/sizes) → `LifePlanner/src/shared/assets/images/logo/`
+- Icon image files (non-inline-SVG, e.g. PNG/brand icons) → `LifePlanner/src/shared/assets/images/icons/`
+- Import assets directly in components; glyph icons rendered via paths still use `BaseIcon`
