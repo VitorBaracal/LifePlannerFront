@@ -1,36 +1,167 @@
 .login-form {
-  width: min(100%, 24rem);
-  padding: 2rem;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-surface);
+  width: 100%;
+  max-width: 360px;
+}
+
+.login-form__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.login-form__mark {
+  width: auto;
+  height: 2.25rem;
+  flex-shrink: 0;
+}
+
+.login-form__wordmark {
+  font-family: var(--auth-font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: var(--auth-ink);
+}
+
+.login-form__wordmark-accent {
+  color: var(--auth-teal-dark);
 }
 
 .login-form__title {
-  margin: 0;
-  font-size: 1.75rem;
-  color: var(--color-text);
+  margin: 0 0 0.625rem;
+  font-family: var(--auth-font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+  color: var(--auth-ink);
 }
 
 .login-form__subtitle {
-  margin: 0.5rem 0 1.5rem;
-  color: var(--color-text-muted);
+  margin: 0 0 2rem;
+  font-size: 0.90625rem;
+  line-height: 1.6;
+  color: var(--auth-ink-muted);
 }
 
 .login-form__error {
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
   padding: 0.75rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--auth-radius-sm);
   background: var(--color-error-bg);
   color: var(--color-error-text);
   font-size: 0.875rem;
 }
 
 .login-form__field {
-  margin-bottom: 1rem;
+  margin-bottom: 1.125rem;
 }
 
-.login-form__submit {
+/* Restyle the shared BaseTextField to match the auth visual language. */
+.login-form .base-text-field__label-text {
+  font-family: var(--auth-font-label);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--auth-ink-muted);
+}
+
+.login-form .base-text-field__input {
   width: 100%;
-  margin-top: 0.5rem;
+  font-size: 0.90625rem;
+  color: var(--auth-ink);
+}
+
+.login-form .base-text-field__input--default {
+  padding: 0.75rem 0.875rem;
+  border: 1.5px solid var(--auth-border);
+  border-radius: var(--auth-radius-sm);
+  background: #fff;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.login-form .base-text-field__input--default::placeholder {
+  color: #9fb2c2;
+}
+
+.login-form .base-text-field__input--default:focus {
+  border-color: var(--auth-navy);
+  box-shadow: 0 0 0 3px rgb(14 53 92 / 14%);
+  outline: none;
+}
+
+.login-form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.625rem;
+}
+
+.login-form__remember {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.84375rem;
+  color: var(--auth-ink-muted);
+}
+
+.login-form__remember input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--auth-navy);
+}
+
+.login-form__link {
+  font-size: 0.84375rem;
+  font-weight: 600;
+  color: var(--auth-navy);
+  text-decoration: none;
+}
+
+.login-form__link:hover {
+  text-decoration: underline;
+}
+
+.login-form .login-form__submit.base-button--primary {
+  width: 100%;
+  padding: 0.8125rem;
+  border-radius: var(--auth-radius-sm);
+  background: var(--auth-teal);
+  color: var(--auth-navy-deep);
+  font-family: var(--auth-font-body);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.login-form .login-form__submit.base-button--primary:hover:not(:disabled) {
+  background: var(--auth-teal-dark);
+  transform: translateY(-2px);
+}
+
+.login-form .login-form__submit.base-button--primary:focus-visible {
+  outline: 2px solid var(--auth-navy);
+  outline-offset: 2px;
+}
+
+.login-form__footer {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-size: 0.84375rem;
+  color: var(--auth-ink-muted);
+}
+
+.login-form__footer a {
+  color: var(--auth-navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-form__footer a:hover {
+  text-decoration: underline;
 }

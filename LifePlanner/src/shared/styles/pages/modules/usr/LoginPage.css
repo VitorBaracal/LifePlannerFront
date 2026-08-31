@@ -1,11 +1,51 @@
+/**
+ * Login page — split layout (branded visual panel + auth form).
+ * Palette/typography tokens are scoped to `.login-page` only; not part of the
+ * app-wide theme yet (see design spec open items).
+ */
+
 .login-page {
+  --auth-navy: #0e355c;
+  --auth-navy-deep: #081d33;
+  --auth-navy-deeper: #050f1d;
+  --auth-navy-light: #4a6e96;
+  --auth-teal: #22c7c4;
+  --auth-teal-dark: #0e9b98;
+  --auth-paper: #f5f8fa;
+  --auth-ink: #0e2740;
+  --auth-ink-muted: rgb(14 39 64 / 65%);
+  --auth-border: #dce6ed;
+  --auth-radius-sm: 12px;
+  --auth-radius-md: 16px;
+  --auth-font-display: 'Fraunces', Georgia, serif;
+  --auth-font-body: 'Inter', system-ui, sans-serif;
+  --auth-font-label: 'Space Grotesk', system-ui, sans-serif;
+
   display: grid;
-  place-items: center;
-  min-height: 100svh;
-  padding: 1.5rem;
-  background: linear-gradient(
-    160deg,
-    var(--color-bg-gradient-start) 0%,
-    var(--color-bg-gradient-end) 100%
-  );
+  grid-template-columns: 1.3fr 1fr;
+  height: 100%;
+  overflow-y: auto;
+  font-family: var(--auth-font-body);
+  color: var(--auth-ink);
+  background: var(--auth-paper);
+}
+
+.login-page__form-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .login-page__form-side {
+    padding: 3rem 2.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
 }

@@ -4,6 +4,10 @@ import { useAuth } from '@/app/providers/UseAuth'
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
 import { BaseButton } from '@/components/core/buttons/BaseButton'
 import { BaseTextField } from '@/components/core/inputs/BaseTextField'
+import { PasswordField } from '@/features/sys/login/PasswordField'
+import lpMark1x from '@/shared/styles/images/lp-mark-1x.png'
+import lpMark2x from '@/shared/styles/images/lp-mark-2x.png'
+import lpMark3x from '@/shared/styles/images/lp-mark-3x.png'
 
 /**
  * Created at: 04/06/2026
@@ -17,6 +21,7 @@ export function LoginForm() {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [remember, setRemember] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -30,7 +35,7 @@ export function LoginForm() {
       navigate(AppRoutes.TASKS_DASHBOARD, { replace: true })
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'Unable to sign in.'
+        error instanceof Error ? error.message : 'Não foi possível entrar.'
       setErrorMessage(message)
     } finally {
       setIsSubmitting(false)
@@ -39,8 +44,12 @@ export function LoginForm() {
 
   return (
     <form className="login-form" onSubmit={handleSubmit}>
-      <h1 className="login-form__title">LifePlanner</h1>
-      <p className="login-form__subtitle">Sign in to your account</p>
+
+
+      <h1 className="login-form__title">Bem-vindo ao LifePlanner</h1>
+      <p className="login-form__subtitle">
+        Continue organizando tarefas, finanças e viagens direto pela conversa no WhatsApp.
+      </p>
 
       {errorMessage && (
         <p className="login-form__error" role="alert">
@@ -50,25 +59,39 @@ export function LoginForm() {
 
       <BaseTextField
         className="login-form__field"
-        label="Email"
+        label="E-mail"
         type="email"
         name="email"
+        placeholder="voce@email.com"
         autoComplete="email"
         required
         value={email}
         onChange={(event) => setEmail(event.target.value)}
       />
 
-      <BaseTextField
+      <PasswordField
         className="login-form__field"
-        label="Password"
-        type="password"
+        label="Senha"
         name="password"
-        autoComplete="current-password"
+        placeholder="Sua senha"
         required
         value={password}
         onChange={(event) => setPassword(event.target.value)}
       />
+
+      <div className="login-form__row">
+        <label className="login-form__remember">
+          <input
+            type="checkbox"
+            checked={remember}
+            onChange={(event) => setRemember(event.target.checked)}
+          />
+          Lembrar de mim
+        </label>
+        <a href="#" className="login-form__link">
+          Esqueceu a senha?
+        </a>
+      </div>
 
       <BaseButton
         variant="primary"
@@ -76,8 +99,12 @@ export function LoginForm() {
         disabled={isSubmitting}
         className="login-form__submit"
       >
-        {isSubmitting ? 'Signing in...' : 'Sign in'}
+        {isSubmitting ? 'Entrando...' : 'Entrar'}
       </BaseButton>
+
+      <p className="login-form__footer">
+        Não tem conta? <a href="#">Criar conta</a>
+      </p>
     </form>
   )
 }
