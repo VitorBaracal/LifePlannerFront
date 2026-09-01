@@ -1,0 +1,22 @@
+---
+description: BaseTable shared widget — read use-base-table skill before changing lists, columns, or table layout
+globs: LifePlanner/src/components/shared/table/**,LifePlanner/src/shared/utils/components/shared/table/**,LifePlanner/src/shared/types/app/components/shared/table/**,LifePlanner/src/shared/enums/app/core/EnumBaseTable*.ts,LifePlanner/src/shared/enums/app/modules/**/Enum*TableColumnRegistry.ts,LifePlanner/src/shared/hooks/modules/**/use*List.ts,LifePlanner/src/shared/utils/modules/**/build*TableColumns.ts,LifePlanner/src/features/**/*ListView.tsx
+alwaysApply: false
+---
+
+# BaseTable
+
+Before editing entity lists or the shared table widget, read **`.cursor/skills/use-base-table/SKILL.md`**.
+
+## Non-negotiables
+
+- **Shared widget** stays in `components/shared/table/` — no module/entity imports.
+- **Feature views** (`*ListView.tsx`) compose shell slots only; no API or registry logic.
+- **Entity hook** → `shared/hooks/modules/<mod>/<entity>/use<Entity>List.ts`
+- **Column builder** → `shared/utils/modules/<mod>/<entity>/build<Entity>TableColumns.ts`
+- **Column registry** → `shared/enums/app/modules/<mod>/Enum<Entity>TableColumnRegistry.ts`
+- **Types** → `shared/types/app/components/shared/table/*Types.ts` (no `.types.ts`, not under `components/`).
+- **Toolbar drawers** use `BaseTableSideDrawer` slots — not dropdown pickers in the header.
+- **Pagination** is server-side; quick search/sort on loaded page is client-side until API supports it.
+
+Peer example: Sprint list paths in `use-base-table/examples.md`.
