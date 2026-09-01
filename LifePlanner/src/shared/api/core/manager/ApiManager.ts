@@ -1,6 +1,7 @@
 import axios, { isAxiosError, type AxiosRequestConfig } from 'axios'
 import { ApiRequestError } from '@/shared/api/core/manager/ApiRequestError'
 import type { BaseResponse } from '@/shared/api/core/structures/BaseResponse'
+import type { PaginatedDataResponse } from '@/shared/api/core/structures/PaginatedDataResponse'
 import type { ErrorResponse } from '@/shared/api/core/structures/ErrorResponse'
 import type { EnumTypeEndpoint } from '@/shared/enums/api/core/EnumTypeEndpoint'
 import {
@@ -100,6 +101,30 @@ export class ApiManager {
     }
 
     return response.data
+  }
+
+  /**
+   * Validates a paginated {@link BaseResponse} and returns {@code data} plus {@code pagination}.
+   */
+  public resolvePaginatedResponse<TData>(
+    response: BaseResponse<TData>,
+  ): PaginatedDataResponse<TData> {
+    if (response.errors) {
+      this.failApiError(response.errors.code, response.errors.message)
+    }
+
+    if (response.data === null || response.data === undefined) {
+      throw new Error(formatFrontException(EnumFrontException.FNT00003))
+    }
+
+    if (response.pagination === null || response.pagination === undefined) {
+      throw new Error(formatFrontException(EnumFrontException.FNT00003))
+    }
+
+    return {
+      data: response.data,
+      pagination: response.pagination,
+    }
   }
 
   /**
