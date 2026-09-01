@@ -12,10 +12,19 @@ import { BaseTextField } from '@/components/core/inputs/BaseTextField'
 /**
  * Created at: 21/07/2026
  * Author: Vitor Guimarães TI
- * Description: Reusable dropdown with single or multiple selection, optional search, and a clean icon+label menu.
+ * Description: Reusable dropdown with configurable trigger, single or multiple selection, and optional search.
  */
 
 export type BaseDropdownSelectionMode = 'single' | 'multiple'
+
+export type BaseDropdownTriggerMode = 'select' | 'fixed'
+
+export type BaseDropdownOptionPresentation = 'button' | 'checkbox'
+
+export type BaseDropdownTrigger = {
+  readonly label?: string
+  readonly icon?: ReactNode
+}
 
 export type BaseDropdownOption<TId extends string = string> = {
   readonly id: TId
@@ -25,11 +34,18 @@ export type BaseDropdownOption<TId extends string = string> = {
 
 type BaseDropdownCommonProps<TId extends string> = {
   readonly options: readonly BaseDropdownOption<TId>[]
+  readonly trigger?: BaseDropdownTrigger
+  readonly triggerMode?: BaseDropdownTriggerMode
+  readonly optionPresentation?: BaseDropdownOptionPresentation
+  readonly minSelection?: number
   readonly showOptionIcons?: boolean
+  /** @deprecated Prefer {@link BaseDropdownTrigger.icon} on the trigger prop. */
   readonly showTriggerIcon?: boolean
   readonly triggerVariant?: 'default' | 'icon'
+  /** @deprecated Prefer {@link BaseDropdownTrigger.icon} with triggerVariant="icon". */
   readonly triggerContent?: ReactNode
   readonly menuAlign?: 'start' | 'center' | 'end'
+  readonly menuPlacement?: 'bottom' | 'top'
   readonly searchable?: boolean
   readonly searchPlaceholder?: string
   readonly placeholder?: string
@@ -71,17 +87,54 @@ function getSelectedIds<TId extends string>(
   return props.value == null ? new Set() : new Set([props.value])
 }
 
+function resolveTriggerLabel<TId extends string>(
+  props: BaseDropdownProps<TId>,
+  selectedOptions: readonly BaseDropdownOption<TId>[],
+  placeholder: string,
+): string {
+  if (props.triggerMode === 'fixed') {
+    return props.trigger?.label ?? placeholder
+  }
+
+  if (props.selectionMode === 'multiple') {
+    return selectedOptions.length > 0
+      ? selectedOptions.map((option) => option.label).join(', ')
+      : placeholder
+  }
+
+  return selectedOptions[0]?.label ?? placeholder
+}
+
+function resolveTriggerIcon<TId extends string>(
+  props: BaseDropdownProps<TId>,
+  selectedOptions: readonly BaseDropdownOption<TId>[],
+): ReactNode | undefined {
+  if (props.trigger?.icon) {
+    return props.trigger.icon
+  }
+
+  if (props.showTriggerIcon === false) {
+    return undefined
+  }
+
+  return selectedOptions[0]?.icon
+}
+
 /**
  * Shared dropdown abstraction for single and multiple selection menus.
  */
 export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) {
   const {
     options,
+    triggerMode = 'select',
+    optionPresentation = 'button',
+    minSelection = 1,
     showOptionIcons = true,
     showTriggerIcon = true,
     triggerVariant = 'default',
     triggerContent,
     menuAlign = 'center',
+    menuPlacement = 'bottom',
     searchable = false,
     searchPlaceholder = 'Search',
     placeholder = 'Select',
@@ -163,7 +216,13 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
 
   function handleSelect(optionId: TId) {
     if (props.selectionMode === 'multiple') {
-      const next = props.value.includes(optionId)
+      const isSelected = props.value.includes(optionId)
+
+      if (isSelected && props.value.length <= minSelection) {
+        return
+      }
+
+      const next = isSelected
         ? props.value.filter((id) => id !== optionId)
         : [...props.value, optionId]
 
@@ -176,15 +235,15 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
     setSearchQuery('')
   }
 
-  const triggerIcon = showTriggerIcon ? selectedOptions[0]?.icon : undefined
-  const triggerLabel =
-    props.selectionMode === 'multiple'
-      ? selectedOptions.length > 0
-        ? selectedOptions.map((option) => option.label).join(', ')
-        : placeholder
-      : (selectedOptions[0]?.label ?? placeholder)
-
+  const triggerIcon = resolveTriggerIcon(
+    { ...props, showTriggerIcon },
+    selectedOptions,
+  )
+  const triggerLabel = resolveTriggerLabel(props, selectedOptions, placeholder)
   const isIconTrigger = triggerVariant === 'icon'
+  const isCheckboxMenu = optionPresentation === 'checkbox'
+  const hasVisibleTriggerLabel =
+    triggerMode === 'fixed' ? Boolean(props.trigger?.label) : true
 
   return (
     <div
@@ -192,6 +251,7 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
         'base-dropdown',
         isOpen && 'base-dropdown--open',
         isIconTrigger && 'base-dropdown--icon-trigger',
+        isCheckboxMenu && 'base-dropdown--checkbox-menu',
         className,
       )}
       ref={containerRef}
@@ -207,16 +267,20 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-controls={listId}
-        aria-label={ariaLabel}
+        aria-label={
+          isIconTrigger || !hasVisibleTriggerLabel ? ariaLabel : undefined
+        }
       >
         {isIconTrigger ? (
-          triggerContent
+          triggerContent ?? props.trigger?.icon
         ) : (
           <>
-            {triggerIcon && (
+            {triggerIcon ? (
               <span className="base-dropdown__trigger-icon">{triggerIcon}</span>
-            )}
-            <span className="base-dropdown__trigger-label">{triggerLabel}</span>
+            ) : null}
+            {hasVisibleTriggerLabel ? (
+              <span className="base-dropdown__trigger-label">{triggerLabel}</span>
+            ) : null}
             <ChevronDown
               className={joinClassNames(
                 'base-dropdown__trigger-chevron',
@@ -230,15 +294,16 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
         )}
       </button>
 
-      {isOpen && (
+      {isOpen ? (
         <div
           className={joinClassNames(
             'base-dropdown__menu',
             `base-dropdown__menu--align-${menuAlign}`,
+            `base-dropdown__menu--placement-${menuPlacement}`,
           )}
           role="presentation"
         >
-          {searchable && (
+          {searchable ? (
             <div className="base-dropdown__search">
               <Search
                 className="base-dropdown__search-icon"
@@ -255,12 +320,13 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
                 className="base-dropdown__search-field"
               />
             </div>
-          )}
+          ) : null}
 
           <ul
             id={listId}
             className="base-dropdown__list"
             role="listbox"
+            aria-label={ariaLabel}
             aria-multiselectable={props.selectionMode === 'multiple'}
           >
             {filteredOptions.length === 0 ? (
@@ -269,6 +335,29 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
               filteredOptions.map((option) => {
                 const isOptionSelected = selectedIds.has(option.id)
                 const showIcon = showOptionIcons && option.icon
+
+                if (isCheckboxMenu) {
+                  return (
+                    <li key={option.id} role="presentation">
+                      <label
+                        className={joinClassNames(
+                          'base-dropdown__option',
+                          'base-dropdown__option--checkbox',
+                        )}
+                      >
+                        <input
+                          type="checkbox"
+                          className="base-dropdown__checkbox"
+                          checked={isOptionSelected}
+                          onChange={() => handleSelect(option.id)}
+                        />
+                        <span className="base-dropdown__option-label">
+                          {option.label}
+                        </span>
+                      </label>
+                    </li>
+                  )
+                }
 
                 return (
                   <li key={option.id} role="presentation">
@@ -298,7 +387,7 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
             )}
           </ul>
         </div>
-      )}
+      ) : null}
     </div>
   )
 }
