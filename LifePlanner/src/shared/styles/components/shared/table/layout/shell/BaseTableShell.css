@@ -1,0 +1,45 @@
+/**
+ * Created at: 01/09/2026
+ * Author: Vitor Guimarães TI
+ * Description: Data table shell wrapper styles and theme tokens.
+ */
+
+.base-table-shell {
+  --dt-accent: var(--module-accent, var(--color-primary));
+  --dt-accent-text: var(--color-primary-text);
+  --dt-border: var(--color-border);
+  --dt-header-bg: color-mix(in srgb, var(--color-text) 3%, var(--color-surface));
+  --dt-text: var(--color-text);
+  --dt-text-muted: var(--color-text-muted);
+  --dt-row-hover: color-mix(in srgb, var(--dt-accent) 8%, var(--color-surface));
+  --dt-row-selected: color-mix(in srgb, var(--dt-accent) 12%, var(--color-surface));
+  --dt-row-selected-hover: color-mix(in srgb, var(--dt-accent) 16%, var(--color-surface));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--dt-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.base-table-shell__header {
+  flex: 0 0 auto;
+}
+
+.base-table-shell__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.base-table-shell__footer {
+  flex: 0 0 auto;
+}

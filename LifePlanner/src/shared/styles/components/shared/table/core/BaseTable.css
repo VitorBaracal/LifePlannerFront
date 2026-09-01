@@ -1,0 +1,167 @@
+/**
+ * Created at: 01/09/2026
+ * Author: Vitor Guimarães TI
+ * Description: Core data table grid styles (rows, column headers, badges).
+ */
+
+.base-table {
+  --dt-accent: var(--module-accent, var(--color-primary));
+  --dt-row-hover: color-mix(in srgb, var(--dt-accent) 8%, var(--color-surface));
+  --dt-row-selected: color-mix(in srgb, var(--dt-accent) 12%, var(--color-surface));
+  --dt-row-selected-hover: color-mix(in srgb, var(--dt-accent) 16%, var(--color-surface));
+
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.base-table__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.base-table__grid {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.base-table__head-cell,
+.base-table__cell {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--dt-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.base-table__head-cell {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--dt-header-bg);
+  color: var(--dt-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.base-table__head-cell--selection,
+.base-table__cell--selection {
+  width: 3.25rem;
+  padding-inline: 1rem;
+}
+
+.base-table__head-cell--align-center,
+.base-table__cell--align-center {
+  text-align: center;
+}
+
+.base-table__head-cell--align-end,
+.base-table__cell--align-end {
+  text-align: right;
+}
+
+.base-table__sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+}
+
+.base-table__sort-button svg {
+  color: var(--color-text-muted);
+}
+
+.base-table__row {
+  background: var(--color-surface);
+  transition: background-color 0.15s ease;
+}
+
+.base-table__row:hover {
+  background: var(--dt-row-hover);
+}
+
+.base-table__row--selected {
+  background: var(--dt-row-selected);
+}
+
+.base-table__row--selected:hover {
+  background: var(--dt-row-selected-hover);
+}
+
+.base-table__cell {
+  color: var(--dt-text);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.base-table__state-cell {
+  padding: 3rem 1rem;
+  color: var(--dt-text-muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.base-table__checkbox-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.base-table__checkbox {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  accent-color: var(--dt-accent);
+  cursor: pointer;
+}
+
+.base-table-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.625rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.base-table-badge--status {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.base-table-badge--priority {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.base-table-badge--priority-low {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.base-table-badge--priority-medium {
+  border-color: #fcd34d;
+  color: #b45309;
+}
+
+.base-table-badge--priority-high {
+  border-color: #fca5a5;
+  color: var(--color-error-text);
+}
