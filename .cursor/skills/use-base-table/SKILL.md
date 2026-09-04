@@ -128,14 +128,17 @@ Defaults: `DEFAULT_BASE_TABLE_PAGE_SIZE` (50), options in `BaseTableFooterTypes`
 
 Generic drawer shell: `BaseTableSideDrawer` (already in shell).
 
-Future generic panel UI lives under:
+Generic panel UI:
 
 ```text
 components/shared/table/layout/panels/filters/
-  BaseTableFiltersPanel.tsx   (dynamic schema — not implemented yet)
+  BaseTableFilterField.tsx
+  BaseTableFiltersPanel.tsx   (dynamic schema from structure=true)
 ```
 
-Entity-specific filter **schema** (not UI) will live in `shared/utils/modules/<mod>/<entity>/` or registries. View passes panel into `filtersPanel` slot.
+Filter structure types: `shared/types/api/core/structures/WebServiceFilterFieldDefinitionType.ts`.
+
+Entity list hooks fetch structure once, keep draft/applied filter values, and pass filters on list GET. View wires `filtersPanel={<BaseTableFiltersPanel ... />}`.
 
 ## Naming
 
