@@ -2,6 +2,7 @@ import { apiManager } from '@/shared/api/core/manager/ApiManagerInstance'
 import { GetSprintCall } from '@/shared/api/modules/tsk/calls/GetSprintCall'
 import type { PaginatedDataResponse } from '@/shared/api/core/structures/PaginatedDataResponse'
 import type { RequestGetSprintType } from '@/shared/types/api/modules/tsk/sprint/webServiceGetSprint/structures/RequestGetSprintType'
+import type { ResponseGetSprintFilterStructureType } from '@/shared/types/api/modules/tsk/sprint/webServiceGetSprint/types/ResponseGetSprintFilterStructureType'
 import type { ResponseGetSprintRowType } from '@/shared/types/api/modules/tsk/sprint/webServiceGetSprint/types/ResponseGetSprintRowType'
 
 /**
@@ -25,6 +26,15 @@ export class TskDispatcher {
     request: RequestGetSprintType,
   ): Promise<PaginatedDataResponse<readonly ResponseGetSprintRowType[]>> {
     return this.getSprintCall.execute(request)
+  }
+
+  /**
+   * Returns the dynamic filter structure for the sprint list web service.
+   */
+  public async getSprintFilterStructure(
+    request: Pick<RequestGetSprintType, 'page' | 'recordsPerPage'>,
+  ): Promise<PaginatedDataResponse<ResponseGetSprintFilterStructureType>> {
+    return this.getSprintCall.executeFilterStructure(request)
   }
 }
 

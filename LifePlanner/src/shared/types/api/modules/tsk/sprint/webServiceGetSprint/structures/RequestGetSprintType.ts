@@ -7,4 +7,6 @@
 export type RequestGetSprintType = {
   readonly page: number
   readonly recordsPerPage: number
+  readonly structure?: boolean
+  readonly filters?: Record<string, readonly string[]>
 }
