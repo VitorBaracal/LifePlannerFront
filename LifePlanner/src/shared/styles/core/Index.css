@@ -26,6 +26,7 @@
 @import '../components/shared/table/layout/header/BaseTableHeader.css';
 @import '../components/shared/table/layout/footer/BaseTableFooter.css';
 @import '../components/shared/table/layout/panels/BaseTableSideDrawer.css';
+@import '../components/shared/table/layout/panels/filters/BaseTableFiltersPanel.css';
 
 /**
  * Layouts
