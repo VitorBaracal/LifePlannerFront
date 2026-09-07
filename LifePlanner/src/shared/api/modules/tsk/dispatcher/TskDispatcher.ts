@@ -1,3 +1,4 @@
+import type { ApiCallOptions } from '@/shared/api/core/manager/ApiManager'
 import { apiManager } from '@/shared/api/core/manager/ApiManagerInstance'
 import { GetSprintCall } from '@/shared/api/modules/tsk/calls/GetSprintCall'
 import type { PaginatedDataResponse } from '@/shared/api/core/structures/PaginatedDataResponse'
@@ -24,8 +25,9 @@ export class TskDispatcher {
    */
   public async getSprints(
     request: RequestGetSprintType,
+    options?: ApiCallOptions,
   ): Promise<PaginatedDataResponse<readonly ResponseGetSprintRowType[]>> {
-    return this.getSprintCall.execute(request)
+    return this.getSprintCall.execute(request, options)
   }
 
   /**
@@ -33,8 +35,9 @@ export class TskDispatcher {
    */
   public async getSprintFilterStructure(
     request: Pick<RequestGetSprintType, 'page' | 'recordsPerPage'>,
+    options?: ApiCallOptions,
   ): Promise<PaginatedDataResponse<ResponseGetSprintFilterStructureType>> {
-    return this.getSprintCall.executeFilterStructure(request)
+    return this.getSprintCall.executeFilterStructure(request, options)
   }
 }
 

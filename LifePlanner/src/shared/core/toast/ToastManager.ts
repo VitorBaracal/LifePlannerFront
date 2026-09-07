@@ -20,6 +20,7 @@ import {
 
 const TOAST_STACK_ID = 'lifeplanner-toast-stack'
 const TOAST_AUTO_DISMISS_MS = 5000
+const TOAST_DEDUPE_WINDOW_MS = 2000
 
 const TOAST_MODIFIER: Record<EnumToastRegistryValue, string> = {
   [EnumToastRegistry.Success]: 'success',
@@ -53,6 +54,8 @@ const TOAST_CLOSE_ICON = renderLucideIcon(X, 16, 2.25)
 
 export class ToastManager {
   private stackElement: HTMLElement | null = null
+  private lastToastKey = ''
+  private lastToastShownAt = 0
 
   /**
    * Displays a toast notification in the top-right corner.
@@ -66,6 +69,19 @@ export class ToastManager {
     code: string,
     message: string,
   ): void {
+    const toastKey = `${type}:${code}:${message}`
+    const now = Date.now()
+
+    if (
+      toastKey === this.lastToastKey &&
+      now - this.lastToastShownAt < TOAST_DEDUPE_WINDOW_MS
+    ) {
+      return
+    }
+
+    this.lastToastKey = toastKey
+    this.lastToastShownAt = now
+
     const stack = this.ensureStack()
     const toast = this.createToastElement(type, code, message)
 

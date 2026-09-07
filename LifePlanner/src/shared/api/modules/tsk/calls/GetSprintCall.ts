@@ -1,4 +1,4 @@
-import type { ApiManager } from '@/shared/api/core/manager/ApiManager'
+import type { ApiCallOptions, ApiManager } from '@/shared/api/core/manager/ApiManager'
 import type { BaseResponse } from '@/shared/api/core/structures/BaseResponse'
 import type { PaginatedDataResponse } from '@/shared/api/core/structures/PaginatedDataResponse'
 import { EnumTypeEndpoint } from '@/shared/enums/api/core/EnumTypeEndpoint'
@@ -27,13 +27,14 @@ export class GetSprintCall {
    */
   public async execute(
     request: RequestGetSprintType,
+    options?: ApiCallOptions,
   ): Promise<PaginatedDataResponse<readonly ResponseGetSprintRowType[]>> {
     const query = buildWebServiceListQueryParams(request)
     const endpoint = `${EnumTypeEndpoint.GET_SPRINT}?${query.toString()}` as EnumTypeEndpoint
 
     const response = await this.apiManager.call<
       BaseResponse<readonly ResponseGetSprintRowType[]>
-    >(EnumTypeMethod.GET, endpoint)
+    >(EnumTypeMethod.GET, endpoint, undefined, options)
 
     return this.apiManager.resolvePaginatedResponse(response)
   }
@@ -43,6 +44,7 @@ export class GetSprintCall {
    */
   public async executeFilterStructure(
     request: Pick<RequestGetSprintType, 'page' | 'recordsPerPage'>,
+    options?: ApiCallOptions,
   ): Promise<PaginatedDataResponse<ResponseGetSprintFilterStructureType>> {
     const query = buildWebServiceListQueryParams({
       ...request,
@@ -52,7 +54,7 @@ export class GetSprintCall {
 
     const response = await this.apiManager.call<
       BaseResponse<ResponseGetSprintFilterStructureType>
-    >(EnumTypeMethod.GET, endpoint)
+    >(EnumTypeMethod.GET, endpoint, undefined, options)
 
     return this.apiManager.resolvePaginatedResponse(response)
   }
