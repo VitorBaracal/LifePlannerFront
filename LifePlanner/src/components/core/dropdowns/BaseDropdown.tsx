@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { ChevronDown, Search } from 'lucide-react'
+import { Check, ChevronDown, Search } from 'lucide-react'
 import { BaseTextField } from '@/components/core/inputs/BaseTextField'
 
 /**
@@ -50,6 +50,7 @@ type BaseDropdownCommonProps<TId extends string> = {
   readonly searchPlaceholder?: string
   readonly placeholder?: string
   readonly disabled?: boolean
+  readonly matchTriggerWidth?: boolean
   readonly className?: string
   readonly 'aria-label'?: string
 }
@@ -139,6 +140,7 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
     searchPlaceholder = 'Search',
     placeholder = 'Select',
     disabled = false,
+    matchTriggerWidth = false,
     className,
     'aria-label': ariaLabel,
   } = props
@@ -242,6 +244,10 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
   const triggerLabel = resolveTriggerLabel(props, selectedOptions, placeholder)
   const isIconTrigger = triggerVariant === 'icon'
   const isCheckboxMenu = optionPresentation === 'checkbox'
+  const isPlaceholderLabel =
+    triggerMode !== 'fixed' &&
+    props.selectionMode !== 'multiple' &&
+    selectedOptions.length === 0
   const hasVisibleTriggerLabel =
     triggerMode === 'fixed' ? Boolean(props.trigger?.label) : true
 
@@ -252,6 +258,7 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
         isOpen && 'base-dropdown--open',
         isIconTrigger && 'base-dropdown--icon-trigger',
         isCheckboxMenu && 'base-dropdown--checkbox-menu',
+        matchTriggerWidth && 'base-dropdown--match-trigger-width',
         className,
       )}
       ref={containerRef}
@@ -279,7 +286,14 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
               <span className="base-dropdown__trigger-icon">{triggerIcon}</span>
             ) : null}
             {hasVisibleTriggerLabel ? (
-              <span className="base-dropdown__trigger-label">{triggerLabel}</span>
+              <span
+                className={joinClassNames(
+                  'base-dropdown__trigger-label',
+                  isPlaceholderLabel && 'base-dropdown__trigger-label--placeholder',
+                )}
+              >
+                {triggerLabel}
+              </span>
             ) : null}
             <ChevronDown
               className={joinClassNames(
@@ -380,6 +394,14 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
                       <span className="base-dropdown__option-label">
                         {option.label}
                       </span>
+                      {isOptionSelected ? (
+                        <Check
+                          className="base-dropdown__option-check"
+                          size={16}
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                      ) : null}
                     </button>
                   </li>
                 )
