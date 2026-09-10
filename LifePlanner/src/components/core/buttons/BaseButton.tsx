@@ -17,6 +17,7 @@ export type BaseButtonProps = {
   readonly className?: string
   readonly onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick']
   readonly type?: ButtonHTMLAttributes<HTMLButtonElement>['type']
+  readonly form?: string
   readonly disabled?: boolean
 }
 
@@ -36,11 +37,13 @@ export function BaseButton({
   className,
   onClick,
   type = 'button',
+  form,
   disabled = false,
 }: BaseButtonProps) {
   return (
     <button
       type={type}
+      form={form}
       onClick={onClick}
       disabled={disabled}
       className={joinClassNames(
