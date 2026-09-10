@@ -1,12 +1,11 @@
 import { WebServiceFilterFieldDataType } from '@/shared/types/api/core/structures/WebServiceFilterFieldDefinitionType'
 import type { WebServiceFilterFieldDefinitionType } from '@/shared/types/api/core/structures/WebServiceFilterFieldDefinitionType'
 import type { BaseTableFilterValues } from '@/shared/types/app/components/shared/table/layout/panels/filters/BaseTableFiltersPanelTypes'
+import { BaseDateTimeField } from '@/components/core/inputs/BaseDateTimeField'
 import { BaseTextField } from '@/components/core/inputs/BaseTextField'
 import {
   formatBaseTableFilterFieldLabel,
   parseMultiValueFilterInput,
-  toDateTimeLocalInputValue,
-  toIsoDateTimeFilterValue,
 } from '@/shared/utils/components/shared/table/layout/panels/filters/baseTableFilterValueHelpers'
 
 /**
@@ -93,17 +92,24 @@ function ScalarFilterField({
   const isNumeric =
     definition.type === WebServiceFilterFieldDataType.LONG ||
     definition.type === WebServiceFilterFieldDataType.INTEGER
-  const isTimestamp = definition.type === WebServiceFilterFieldDataType.TIMESTAMP
-  const displayValue = isTimestamp
-    ? toDateTimeLocalInputValue(values[0] ?? '')
-    : values.join(', ')
+  if (definition.type === WebServiceFilterFieldDataType.TIMESTAMP) {
+    return (
+      <BaseDateTimeField
+        className="base-table-filter-field__input"
+        label={formatBaseTableFilterFieldLabel(definition.name)}
+        value={values[0] ?? ''}
+        placeholder={definition.description}
+        onChange={(isoValue) => onChange(isoValue ? [isoValue] : [])}
+      />
+    )
+  }
 
   return (
     <BaseTextField
       className="base-table-filter-field__input"
       label={formatBaseTableFilterFieldLabel(definition.name)}
-      type={isTimestamp ? 'datetime-local' : isNumeric ? 'number' : 'text'}
-      value={displayValue}
+      type={isNumeric ? 'number' : 'text'}
+      value={values.join(', ')}
       placeholder={
         definition.multiValue
           ? 'Comma-separated values'
@@ -111,12 +117,6 @@ function ScalarFilterField({
       }
       onChange={(event) => {
         const nextInput = event.target.value
-
-        if (isTimestamp) {
-          const isoValue = toIsoDateTimeFilterValue(nextInput)
-          onChange(isoValue ? [isoValue] : [])
-          return
-        }
 
         if (definition.multiValue) {
           onChange(parseMultiValueFilterInput(nextInput))
