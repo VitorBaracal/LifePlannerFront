@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react'
+import type { BaseTableDrawerNavigation } from '@/shared/types/app/components/shared/table/layout/panels/settings/BaseTableSettingsPanelTypes'
 
 /**
  * Created at: 01/09/2026
@@ -15,6 +16,8 @@ export type BaseTableShellContextValue = {
   readonly openDrawer: (panel: BaseTableDrawerPanel) => void
   readonly closeDrawer: () => void
   readonly toggleDrawer: (panel: BaseTableDrawerPanel) => void
+  readonly drawerNavigation: BaseTableDrawerNavigation | null
+  readonly setDrawerNavigation: (navigation: BaseTableDrawerNavigation | null) => void
 }
 
 export const BaseTableShellContext =

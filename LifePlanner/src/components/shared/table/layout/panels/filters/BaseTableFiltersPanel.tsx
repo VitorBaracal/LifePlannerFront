@@ -69,7 +69,7 @@ export function BaseTableFiltersPanel({
           Clear
         </BaseButton>
         <BaseButton type="button" disabled={isBusy} onClick={onApply}>
-          Apply filters
+          Apply Filters
         </BaseButton>
       </footer>
     </div>

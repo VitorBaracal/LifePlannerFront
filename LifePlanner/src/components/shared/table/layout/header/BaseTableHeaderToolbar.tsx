@@ -36,7 +36,7 @@ export function BaseTableHeaderToolbar({
         <button
           type="button"
           className="base-table-header-toolbar__icon-tool"
-          aria-label="Apply filters"
+          aria-label="Apply Filters"
           aria-expanded={isDrawerOpen('filters')}
           onClick={() => toggleDrawer('filters')}
         >

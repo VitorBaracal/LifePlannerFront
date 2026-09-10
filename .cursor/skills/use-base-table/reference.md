@@ -18,11 +18,21 @@ components/shared/table/
     │   ├── BaseTableFooter.tsx
     │   ├── BaseTableFooterRegistry.tsx
     │   └── BaseTableFooterPagination.tsx
-    └── panels/BaseTableSideDrawer.tsx
+    └── panels/
+        ├── BaseTableSideDrawer.tsx
+        ├── filters/
+        │   ├── BaseTableFilterField.tsx
+        │   └── BaseTableFiltersPanel.tsx
+        └── settings/
+            ├── BaseTableSettingsPanel.tsx       root Customize Table menu
+            ├── fields/BaseTableFieldsPanel.tsx  column visibility sub-panel
+            └── export/BaseTableExportPanel.tsx  export sub-panel
 
-shared/types/app/components/shared/table/   All *Types.ts
-shared/utils/components/shared/table/       Pure helpers
+shared/types/app/components/shared/table/   All *Types.ts (mirrors components)
+shared/utils/components/shared/table/       Pure helpers (mirrors components)
 shared/styles/components/shared/table/      Mirrored CSS
+shared/enums/app/components/shared/table/layout/panels/settings/
+  EnumBaseTableSettingsMenuRegistry.ts
 shared/enums/app/core/
 ├── EnumBaseTableFieldRegistry.ts       accessorKey → presentation
 └── EnumBaseTableCommonColumnRegistry.ts column defaults
@@ -64,6 +74,9 @@ Registry shape (no React `header` node — string only):
 | `filterRowsByQuickSearch` | Client search on loaded rows |
 | `getBaseTableCellValue` | Resolve cell value for sort/search |
 | `buildVisiblePages` | Pagination page number window |
+| `buildFieldsMenuMeta` | Fields row meta (`"4 shown"`) |
+| `mapColumnsToFieldItems` | Column defs → fields sub-panel checkboxes |
+| `exportTableRowsToCsv` | Client-side CSV export (entity hook) |
 
 ## Hook responsibilities (entity list)
 
@@ -110,11 +123,10 @@ TasksDashboardPage
       → BaseTableShell / Header / Body / Footer
 ```
 
-## Future: dynamic filters drawer
+## Settings sub-panel navigation
 
-Placement when implemented:
+`BaseTableSettingsPanel` owns internal view state (`menu` | `fields` | `export`).
 
-- Generic UI: `components/shared/table/layout/panels/filters/BaseTableFiltersPanel.tsx`
-- Entity schema: `shared/utils/modules/<mod>/<entity>/build<Entity>FilterSchema.ts`
-- Filter state: extend `use<Entity>List` or `use<Entity>ListFilters.ts`
-- Wire: `filtersPanel={<BaseTableFiltersPanel schema={...} ... />}` on shell
+Sub-panels call `setDrawerNavigation` on `useBaseTableShell()` so `BaseTableSideDrawer` shows back button + title override.
+
+Core dependencies for settings rows: `components/core/list/BaseList`, `components/core/switch/BaseSwitch` (direct markup with `.base-list-item*` classes — no `BaseListItem` yet).

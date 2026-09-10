@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
 import { BaseTableSideDrawer } from '@/components/shared/table/layout/panels/BaseTableSideDrawer'
 import {
@@ -7,6 +7,7 @@ import {
   type BaseTableShellContextValue,
 } from '@/components/shared/table/layout/shell/BaseTableShellContext'
 import type { BaseTableShellProps } from '@/shared/types/app/components/shared/table/layout/shell/BaseTableShellTypes'
+import type { BaseTableDrawerNavigation } from '@/shared/types/app/components/shared/table/layout/panels/settings/BaseTableSettingsPanelTypes'
 
 /**
  * Created at: 31/08/2026
@@ -15,9 +16,9 @@ import type { BaseTableShellProps } from '@/shared/types/app/components/shared/t
  * Description: Surface wrapper for data table layout with header, body, and footer slots.
  */
 
-const DEFAULT_FILTERS_PANEL_TITLE = 'Apply filters'
+const DEFAULT_FILTERS_PANEL_TITLE = 'Apply Filters'
 const DEFAULT_GROUPS_PANEL_TITLE = 'Apply groups'
-const DEFAULT_SETTINGS_PANEL_TITLE = 'Customize view'
+const DEFAULT_SETTINGS_PANEL_TITLE = 'Customize Table'
 
 /**
  * Resolves drawer title and body content for the active panel.
@@ -70,17 +71,35 @@ export function BaseTableShell({
   className,
 }: BaseTableShellProps) {
   const [activeDrawer, setActiveDrawer] = useState<BaseTableDrawerPanel | null>(null)
+  const [drawerNavigation, setDrawerNavigation] = useState<BaseTableDrawerNavigation | null>(
+    null,
+  )
+
+  const closeDrawer = useCallback(() => {
+    setActiveDrawer(null)
+    setDrawerNavigation(null)
+  }, [])
 
   const shellContext = useMemo<BaseTableShellContextValue>(
     () => ({
       activeDrawer,
       isDrawerOpen: (panel) => activeDrawer === panel,
       openDrawer: (panel) => setActiveDrawer(panel),
-      closeDrawer: () => setActiveDrawer(null),
+      closeDrawer,
       toggleDrawer: (panel) =>
-        setActiveDrawer((current) => (current === panel ? null : panel)),
+        setActiveDrawer((current) => {
+          if (current === panel) {
+            setDrawerNavigation(null)
+            return null
+          }
+
+          setDrawerNavigation(null)
+          return panel
+        }),
+      drawerNavigation,
+      setDrawerNavigation,
     }),
-    [activeDrawer],
+    [activeDrawer, closeDrawer, drawerNavigation],
   )
 
   const shellStyle = accentColor
@@ -109,7 +128,9 @@ export function BaseTableShell({
         <BaseTableSideDrawer
           isOpen={activeDrawer != null}
           onClose={shellContext.closeDrawer}
-          title={activeDrawerContent?.title ?? ''}
+          title={drawerNavigation?.titleOverride ?? activeDrawerContent?.title ?? ''}
+          showBack={drawerNavigation?.showBack ?? false}
+          onBack={drawerNavigation?.onBack}
         >
           {activeDrawerContent?.content}
         </BaseTableSideDrawer>

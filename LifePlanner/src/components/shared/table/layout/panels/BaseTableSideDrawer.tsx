@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { ArrowLeft, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
 
@@ -13,6 +13,8 @@ export type BaseTableSideDrawerProps = {
   readonly isOpen: boolean
   readonly onClose: () => void
   readonly title?: string
+  readonly showBack?: boolean
+  readonly onBack?: () => void
   readonly children?: ReactNode
   readonly className?: string
 }
@@ -23,7 +25,9 @@ export type BaseTableSideDrawerProps = {
 export function BaseTableSideDrawer({
   isOpen,
   onClose,
-  title = 'Customize view',
+  title = 'Customize Table',
+  showBack = false,
+  onBack,
   children,
   className,
 }: BaseTableSideDrawerProps) {
@@ -38,7 +42,19 @@ export function BaseTableSideDrawer({
       aria-label={title}
     >
       <div className="base-table-side-drawer__header">
-        <h2 className="base-table-side-drawer__title">{title}</h2>
+        <div className="base-table-side-drawer__header-start">
+          {showBack ? (
+            <button
+              type="button"
+              className="base-table-side-drawer__back"
+              aria-label="Back to previous panel"
+              onClick={onBack}
+            >
+              <ArrowLeft size={18} strokeWidth={2} aria-hidden="true" />
+            </button>
+          ) : null}
+          <h2 className="base-table-side-drawer__title">{title}</h2>
+        </div>
         <button
           type="button"
           className="base-table-side-drawer__close"

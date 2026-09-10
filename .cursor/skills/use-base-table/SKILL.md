@@ -114,7 +114,7 @@ Pass through `BaseTableBody` / `BaseTable`:
 - `sort`, `onSortChange` — client-side on current page (MVP)
 - `selectedRowIds`, `onSelectedRowIdsChange` — omit to disable selection column
 
-Use `filterVisibleColumns` + `getDefaultVisibleColumnIds` in the hook for column visibility (settings drawer UI TBD).
+Use `filterVisibleColumns` + `getDefaultVisibleColumnIds` in the hook for column visibility. Wire the settings drawer via `BaseTableSettingsPanel`.
 
 ## Footer & pagination
 
@@ -126,9 +126,9 @@ Defaults: `DEFAULT_BASE_TABLE_PAGE_SIZE` (50), options in `BaseTableFooterTypes`
 
 ## Drawer panels (filters / groups / settings)
 
-Generic drawer shell: `BaseTableSideDrawer` (already in shell).
+Generic drawer shell: `BaseTableSideDrawer` (supports optional back navigation for sub-panels).
 
-Generic panel UI:
+### Filters (API-driven schema)
 
 ```text
 components/shared/table/layout/panels/filters/
@@ -139,6 +139,37 @@ components/shared/table/layout/panels/filters/
 Filter structure types: `shared/types/api/core/structures/WebServiceFilterFieldDefinitionType.ts`.
 
 Entity list hooks fetch structure once, keep draft/applied filter values, and pass filters on list GET. View wires `filtersPanel={<BaseTableFiltersPanel ... />}`.
+
+### Settings / Customize Table (static menu + sub-panels)
+
+File map (components, types, styles, utils mirrored): see [reference.md](reference.md) — `panels/settings/` with `fields/` and `export/` subfolders.
+
+Uses core `BaseList` + `BaseSwitch`; row markup is direct in panel files (`.base-list-item*` classes).
+
+Registry: `EnumBaseTableSettingsMenuRegistry.ts`.
+
+Hook exposes: `visibleColumnIds`, `onVisibleColumnIdsChange`, `showSubtasks`, `isDefaultView`, `onExportCsv`.
+
+View wires:
+
+```tsx
+settingsPanel={
+  <BaseTableSettingsPanel
+    columns={allColumns}
+    visibleColumnIds={visibleColumnIds}
+    onVisibleColumnIdsChange={onVisibleColumnIdsChange}
+    showSubtasks={showSubtasks}
+    onShowSubtasksChange={onShowSubtasksChange}
+    isDefaultView={isDefaultView}
+    onIsDefaultViewChange={onIsDefaultViewChange}
+    onExportCsv={onExportCsv}
+  />
+}
+```
+
+Sub-panel navigation uses `setDrawerNavigation` on `useBaseTableShell()` to drive drawer back button and title override.
+
+**Do not** create separate list components for static menus vs API data — use `BaseList` with mappers and panel-local row markup.
 
 ## Naming
 
@@ -170,6 +201,6 @@ Entity list hooks fetch structure once, keep draft/applied filter values, and pa
 - [ ] `Enum<Entity>TableColumnRegistry` + `get<Entity>TableColumnList()`
 - [ ] `build<Entity>TableColumns.ts`
 - [ ] `use<Entity>List.ts` (fetch, pagination, columns, search/sort state)
-- [ ] `<Entity>ListView.tsx` composes shell/header/body/footer
+- [ ] `<Entity>ListView.tsx` composes shell/header/body/footer + filters/settings panels
 - [ ] Page renders feature view
 - [ ] Module accent on shell
