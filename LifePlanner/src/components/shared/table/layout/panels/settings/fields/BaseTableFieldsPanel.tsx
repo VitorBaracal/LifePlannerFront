@@ -1,3 +1,4 @@
+import { BaseCheckbox } from '@/components/core/checkbox/BaseCheckbox'
 import { BaseList } from '@/components/core/list/BaseList'
 import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
 import type { BaseTableFieldsPanelProps } from '@/shared/types/app/components/shared/table/layout/panels/settings/fields/BaseTableFieldsPanelTypes'
@@ -63,15 +64,13 @@ export function BaseTableFieldsPanel<TRow>({
         <BaseList aria-label="Table Fields">
           {fieldItems.map((item) => (
             <li key={item.id} className="base-list-item">
-              <label className="base-list-item__checkbox">
-                <input
-                  type="checkbox"
-                  checked={item.checked}
-                  disabled={!item.hideable}
-                  onChange={(event) => handleToggleColumn(item.id, event.target.checked)}
-                />
-                <span className="base-list-item__checkbox-label">{item.label}</span>
-              </label>
+              <BaseCheckbox
+                row
+                checked={item.checked}
+                disabled={!item.hideable}
+                label={item.label}
+                onCheckedChange={(checked) => handleToggleColumn(item.id, checked)}
+              />
             </li>
           ))}
         </BaseList>

@@ -1,5 +1,6 @@
 ﻿import { useMemo, type ReactNode } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
+import { BaseCheckbox } from '@/components/core/checkbox/BaseCheckbox'
 import { getBaseTableCellValue } from '@/shared/utils/components/shared/table/core/getBaseTableCellValue'
 import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
 import {
@@ -140,15 +141,11 @@ export function BaseTable<TRow>({
         >
           {selectionEnabled ? (
             <td className="base-table__cell base-table__cell--selection">
-              <label className="base-table__checkbox-wrap">
-                <input
-                  type="checkbox"
-                  className="base-table__checkbox"
-                  checked={isSelected}
-                  onChange={() => handleToggleRow(rowId)}
-                  aria-label={`Select row ${rowId}`}
-                />
-              </label>
+              <BaseCheckbox
+                checked={isSelected}
+                onCheckedChange={() => handleToggleRow(rowId)}
+                aria-label={`Select row ${rowId}`}
+              />
             </td>
           ) : null}
           {columns.map((column) => {
@@ -187,20 +184,12 @@ export function BaseTable<TRow>({
                   scope="col"
                   className="base-table__head-cell base-table__head-cell--selection"
                 >
-                  <label className="base-table__checkbox-wrap">
-                    <input
-                      type="checkbox"
-                      className="base-table__checkbox"
-                      checked={allSelected}
-                      ref={(input) => {
-                        if (input) {
-                          input.indeterminate = someSelected && !allSelected
-                        }
-                      }}
-                      onChange={handleToggleAllRows}
-                      aria-label="Select all rows"
-                    />
-                  </label>
+                  <BaseCheckbox
+                    checked={allSelected}
+                    indeterminate={someSelected && !allSelected}
+                    onCheckedChange={handleToggleAllRows}
+                    aria-label="Select All Rows"
+                  />
                 </th>
               ) : null}
               {columns.map((column) => {
