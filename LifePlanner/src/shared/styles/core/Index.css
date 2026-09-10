@@ -18,6 +18,7 @@
 @import '../components/core/dropdowns/BaseDropdown.css';
 @import '../components/core/icons/BaseIcon.css';
 @import '../components/core/controls/ToggleGroup.css';
+@import '../components/core/switch/BaseSwitch.css';
 @import '../components/core/list/BaseList.css';
 @import '../components/modules/fnt/navigation/topbar/TopBar.css';
 @import '../components/modules/fnt/navigation/profile/ProfileDropdown.css';
