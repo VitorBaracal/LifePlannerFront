@@ -5,16 +5,26 @@
  */
 
 import {
+  addCalendarMonth,
   buildIsoFromDateTimeParts,
+  createDefaultTwelveHourTime,
+  formatCalendarMonthYearLabel,
+  formatDateTimeHourInputValue,
+  formatDateTimeMinuteInputValue,
   formatDateTimeSummaryTime,
-  formatTimeSegment,
   isSameCalendarDay,
+  normalizeMinuteInput,
+  normalizeTwelveHourInput,
+  subtractCalendarMonth,
   toTwentyFourHourTime,
   toTwelveHourTime,
   type CalendarDayCell,
   type DateTimeParts,
+  type Meridiem,
   type TwelveHourTimeParts,
 } from '@/shared/utils/components/core/inputs/dateTimeFieldHelpers'
+
+export { addCalendarMonth, formatCalendarMonthYearLabel, subtractCalendarMonth }
 
 export type DateRangeDayState =
   | 'range-start'
@@ -244,34 +254,6 @@ export function resolveDateRangeDayState(
 }
 
 /**
- * Returns the calendar month immediately after the requested month.
- */
-export function addCalendarMonth(
-  year: number,
-  month: number,
-): Pick<DateTimeParts, 'year' | 'month'> {
-  if (month === 11) {
-    return { year: year + 1, month: 0 }
-  }
-
-  return { year, month: month + 1 }
-}
-
-/**
- * Returns the calendar month immediately before the requested month.
- */
-export function subtractCalendarMonth(
-  year: number,
-  month: number,
-): Pick<DateTimeParts, 'year' | 'month'> {
-  if (month === 0) {
-    return { year: year - 1, month: 11 }
-  }
-
-  return { year, month: month - 1 }
-}
-
-/**
  * Resolves the calendar view month from the current range selection.
  */
 export function resolveDateRangeCalendarView(
@@ -371,34 +353,55 @@ export function formatCalendarMonthLabel(year: number, month: number): string {
 }
 
 /**
- * Formats a calendar month and year label for range details.
- */
-export function formatCalendarMonthYearLabel(year: number, month: number): string {
-  return new Date(year, month, 1).toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric',
-  })
-}
-
-/**
  * Returns the default twelve-hour time used by {@link BaseDateRangeField} endpoints.
  */
 export function createDefaultDateRangeTime(): TwelveHourTimeParts {
-  return toTwelveHourTime(DEFAULT_DATE_RANGE_HOUR, DEFAULT_DATE_RANGE_MINUTE)
+  return createDefaultTwelveHourTime()
 }
 
 /**
  * Formats hour input text for a date range endpoint time field.
  */
 export function formatDateRangeHourInputValue(time: TwelveHourTimeParts): string {
-  return time.hour.toString()
+  return formatDateTimeHourInputValue(time)
 }
 
 /**
  * Formats minute input text for a date range endpoint time field.
  */
 export function formatDateRangeMinuteInputValue(time: TwelveHourTimeParts): string {
-  return formatTimeSegment(time.minute)
+  return formatDateTimeMinuteInputValue(time)
+}
+
+/**
+ * Builds committed twelve-hour time parts from endpoint input state.
+ */
+export function buildDateRangeCommittedTime(
+  hourText: string,
+  minuteText: string,
+  baselineTime: TwelveHourTimeParts,
+  meridiem: Meridiem,
+): TwelveHourTimeParts {
+  return {
+    hour: normalizeTwelveHourInput(hourText, baselineTime.hour),
+    minute: normalizeMinuteInput(minuteText, baselineTime.minute),
+    meridiem,
+  }
+}
+
+/**
+ * Formats committed endpoint time values for controlled input state.
+ */
+export function formatDateRangeCommittedTimeInputs(time: TwelveHourTimeParts): {
+  readonly hourText: string
+  readonly minuteText: string
+  readonly meridiem: Meridiem
+} {
+  return {
+    hourText: formatDateRangeHourInputValue(time),
+    minuteText: formatDateRangeMinuteInputValue(time),
+    meridiem: time.meridiem,
+  }
 }
 
 /**

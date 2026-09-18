@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes } from 'react'
 import { Search } from 'lucide-react'
 import { BaseTextField } from '@/components/core/inputs/BaseTextField'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 /**
  * Created at: 31/08/2026
@@ -15,13 +16,6 @@ export type BaseSearchFieldProps = {
   readonly className?: string
   readonly disabled?: boolean
   readonly onChange?: InputHTMLAttributes<HTMLInputElement>['onChange']
-}
-
-/**
- * Joins CSS class names, skipping empty values.
- */
-function joinClassNames(...classNames: Array<string | undefined>): string {
-  return classNames.filter(Boolean).join(' ')
 }
 
 /**

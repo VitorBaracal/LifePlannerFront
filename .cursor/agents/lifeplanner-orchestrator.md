@@ -86,4 +86,5 @@ Next: Invoke Task subagent_type=lifeplanner-context; then re-run the orchestrato
 - Never claim a specialist exists if it is missing under `.cursor/agents/`.
 - Mixed “explain + build”: clarify domain via context first when placement is ambiguous; otherwise prioritize the build specialist and note docs/placement constraints in Briefing.
 - **BaseTable / entity lists:** never implement without skill **`use-base-table`** (`.cursor/skills/use-base-table/SKILL.md`). Lists = hook + builder + registry + feature view; widget changes stay in `components/shared/table/`.
+- **Components:** route UI work to `lifeplanner-component-creator`; pure logic must land in `shared/utils/components/**/{component}Helpers.ts` (see skill **`create-component`**), not inline in `.tsx`.
 - Respect always-on rules: English in repo artifacts, ask before guessing, no auto-commit.

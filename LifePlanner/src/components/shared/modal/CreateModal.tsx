@@ -1,7 +1,7 @@
 import type { CSSProperties, FormEvent } from 'react'
 import { BaseButton } from '@/components/core/buttons/BaseButton'
 import { BaseModal } from '@/components/core/modal/BaseModal'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { CreateModalProps } from '@/shared/types/app/components/shared/modal/CreateModalTypes'
 
 /**

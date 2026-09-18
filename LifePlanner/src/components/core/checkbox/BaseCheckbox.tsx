@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Check, Minus } from 'lucide-react'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseCheckboxProps } from '@/shared/types/app/components/core/checkbox/BaseCheckboxTypes'
 
 /**

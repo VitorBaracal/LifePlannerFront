@@ -1,21 +1,30 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Calendar, ChevronLeft, ChevronRight, Clock } from 'lucide-react'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
+  addCalendarMonth,
   buildCalendarMonthGrid,
+  buildDateTimePreviewTime,
   buildIsoFromDateTimeParts,
+  commitDateTimeInputDraft,
+  createDefaultTwelveHourTime,
+  formatCalendarMonthYearLabel,
   formatDateTimeFieldDisplay,
+  formatDateTimeHourInputValue,
+  formatDateTimeMinuteInputValue,
   formatDateTimeSummaryDate,
   formatDateTimeSummaryTime,
-  formatTimeSegment,
   isSameCalendarDay,
   isValidMinutePrefix,
   isValidTwelveHourPrefix,
-  normalizeMinuteInput,
-  normalizeTwelveHourInput,
+  normalizeDateTimeHourBlur,
+  normalizeDateTimeMinuteBlur,
   parseIsoToDateTimeParts,
+  parseNumericTimeSegmentInput,
+  resolveDateTimeNextParts,
+  resolveDateTimeOpenBaseline,
+  subtractCalendarMonth,
   toTwentyFourHourTime,
-  toTwelveHourTime,
   type CalendarDayCell,
   type DateTimeParts,
   type TwelveHourTimeParts,
@@ -23,18 +32,6 @@ import {
 import type { BaseDateTimeFieldProps } from '@/shared/types/app/components/core/inputs/BaseDateTimeFieldTypes'
 
 const WEEKDAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] as const
-
-function createDefaultTwelveHourTime(): TwelveHourTimeParts {
-  return toTwelveHourTime(9, 0)
-}
-
-function toHourInputValue(time: TwelveHourTimeParts): string {
-  return time.hour.toString()
-}
-
-function toMinuteInputValue(time: TwelveHourTimeParts): string {
-  return formatTimeSegment(time.minute)
-}
 
 /**
  * Created at: 10/09/2026
@@ -64,32 +61,26 @@ export function BaseDateTimeField({
   )
   const [timeDraft, setTimeDraft] = useState<TwelveHourTimeParts>(createDefaultTwelveHourTime)
   const [timeBaseline, setTimeBaseline] = useState<TwelveHourTimeParts>(createDefaultTwelveHourTime)
-  const [hourText, setHourText] = useState(() => toHourInputValue(createDefaultTwelveHourTime()))
-  const [minuteText, setMinuteText] = useState(() => toMinuteInputValue(createDefaultTwelveHourTime()))
+  const [hourText, setHourText] = useState(() =>
+    formatDateTimeHourInputValue(createDefaultTwelveHourTime()),
+  )
+  const [minuteText, setMinuteText] = useState(() =>
+    formatDateTimeMinuteInputValue(createDefaultTwelveHourTime()),
+  )
 
   const displayValue = formatDateTimeFieldDisplay(value)
   const monthLabel = useMemo(
-    () =>
-      new Date(viewYear, viewMonth, 1).toLocaleDateString('en-US', {
-        month: 'long',
-        year: 'numeric',
-      }),
+    () => formatCalendarMonthYearLabel(viewYear, viewMonth),
     [viewMonth, viewYear],
   )
   const calendarDays = useMemo(
     () => buildCalendarMonthGrid(viewYear, viewMonth),
     [viewMonth, viewYear],
   )
-  const previewTime = useMemo(() => {
-    const hour = normalizeTwelveHourInput(hourText, timeDraft.hour)
-    const minute = normalizeMinuteInput(minuteText, timeDraft.minute)
-
-    return {
-      ...timeDraft,
-      hour,
-      minute,
-    }
-  }, [hourText, minuteText, timeDraft])
+  const previewTime = useMemo(
+    () => buildDateTimePreviewTime(hourText, minuteText, timeDraft),
+    [hourText, minuteText, timeDraft],
+  )
   const summaryDate = useMemo(() => {
     if (selectedParts) {
       return formatDateTimeSummaryDate(selectedParts)
@@ -113,19 +104,12 @@ export function BaseDateTimeField({
       return
     }
 
-    const baselineParts = parseIsoToDateTimeParts(value) ?? {
-      year: new Date().getFullYear(),
-      month: new Date().getMonth(),
-      day: new Date().getDate(),
-      hours: 9,
-      minutes: 0,
-    }
-    const baselineTime = toTwelveHourTime(baselineParts.hours, baselineParts.minutes)
+    const { time: baselineTime } = resolveDateTimeOpenBaseline(value)
 
     setTimeDraft(baselineTime)
     setTimeBaseline(baselineTime)
-    setHourText(toHourInputValue(baselineTime))
-    setMinuteText(toMinuteInputValue(baselineTime))
+    setHourText(formatDateTimeHourInputValue(baselineTime))
+    setMinuteText(formatDateTimeMinuteInputValue(baselineTime))
   }, [isOpen, value])
 
   useEffect(() => {
@@ -172,49 +156,22 @@ export function BaseDateTimeField({
     onChange?.(buildIsoFromDateTimeParts(nextParts))
   }
 
-  function resolveNextParts(
-    patch: Partial<DateTimeParts>,
-    fallbackDay?: CalendarDayCell,
-  ): DateTimeParts {
-    if (selectedParts) {
-      return { ...selectedParts, ...patch }
-    }
-
-    const today = new Date()
-
-    return {
-      year: fallbackDay?.year ?? today.getFullYear(),
-      month: fallbackDay?.month ?? today.getMonth(),
-      day: fallbackDay?.day ?? today.getDate(),
-      hours: 9,
-      minutes: 0,
-      ...patch,
-    }
-  }
-
   function handlePreviousMonth() {
-    if (viewMonth === 0) {
-      setViewMonth(11)
-      setViewYear((currentYear) => currentYear - 1)
-      return
-    }
-
-    setViewMonth((currentMonth) => currentMonth - 1)
+    const previousMonth = subtractCalendarMonth(viewYear, viewMonth)
+    setViewYear(previousMonth.year)
+    setViewMonth(previousMonth.month)
   }
 
   function handleNextMonth() {
-    if (viewMonth === 11) {
-      setViewMonth(0)
-      setViewYear((currentYear) => currentYear + 1)
-      return
-    }
-
-    setViewMonth((currentMonth) => currentMonth + 1)
+    const nextMonth = addCalendarMonth(viewYear, viewMonth)
+    setViewYear(nextMonth.year)
+    setViewMonth(nextMonth.month)
   }
 
   function handleDaySelect(day: CalendarDayCell) {
     emitChange(
-      resolveNextParts(
+      resolveDateTimeNextParts(
+        selectedParts,
         {
           year: day.year,
           month: day.month,
@@ -225,64 +182,60 @@ export function BaseDateTimeField({
     )
   }
 
-  function commitTimeInputsToDraft(): TwelveHourTimeParts {
-    const hour = normalizeTwelveHourInput(hourText, timeDraft.hour)
-    const minute = normalizeMinuteInput(minuteText, timeDraft.minute)
-    const nextDraft = { ...timeDraft, hour, minute }
-
-    setHourText(toHourInputValue(nextDraft))
-    setMinuteText(toMinuteInputValue(nextDraft))
-    setTimeDraft(nextDraft)
-
-    return nextDraft
-  }
-
   function handleHourTextChange(rawValue: string) {
-    const digitsOnly = rawValue.replace(/\D/g, '').slice(0, 2)
+    const nextHourText = parseNumericTimeSegmentInput(
+      rawValue,
+      isValidTwelveHourPrefix,
+    )
 
-    if (!isValidTwelveHourPrefix(digitsOnly)) {
+    if (nextHourText == null) {
       return
     }
 
-    setHourText(digitsOnly)
+    setHourText(nextHourText)
   }
 
   function handleMinuteTextChange(rawValue: string) {
-    const digitsOnly = rawValue.replace(/\D/g, '').slice(0, 2)
+    const nextMinuteText = parseNumericTimeSegmentInput(rawValue, isValidMinutePrefix)
 
-    if (!isValidMinutePrefix(digitsOnly)) {
+    if (nextMinuteText == null) {
       return
     }
 
-    setMinuteText(digitsOnly)
+    setMinuteText(nextMinuteText)
   }
 
   function handleHourBlur() {
-    const hour = normalizeTwelveHourInput(hourText, timeDraft.hour)
+    const nextHour = normalizeDateTimeHourBlur(hourText, timeDraft.hour)
 
-    setHourText(hour.toString())
-    setTimeDraft((current) => ({ ...current, hour }))
+    setHourText(nextHour.hourText)
+    setTimeDraft((current) => ({ ...current, hour: nextHour.hour }))
   }
 
   function handleMinuteBlur() {
-    const minute = normalizeMinuteInput(minuteText, timeDraft.minute)
+    const nextMinute = normalizeDateTimeMinuteBlur(minuteText, timeDraft.minute)
 
-    setMinuteText(formatTimeSegment(minute))
-    setTimeDraft((current) => ({ ...current, minute }))
+    setMinuteText(nextMinute.minuteText)
+    setTimeDraft((current) => ({ ...current, minute: nextMinute.minute }))
   }
 
   function handleApplyTime() {
-    const nextDraft = commitTimeInputsToDraft()
-    const { hours, minutes } = toTwentyFourHourTime(nextDraft)
+    const committedDraft = commitDateTimeInputDraft(hourText, minuteText, timeDraft)
 
-    emitChange(resolveNextParts({ hours, minutes }))
-    setTimeBaseline(nextDraft)
+    setHourText(committedDraft.hourText)
+    setMinuteText(committedDraft.minuteText)
+    setTimeDraft(committedDraft.nextDraft)
+
+    const { hours, minutes } = toTwentyFourHourTime(committedDraft.nextDraft)
+
+    emitChange(resolveDateTimeNextParts(selectedParts, { hours, minutes }))
+    setTimeBaseline(committedDraft.nextDraft)
   }
 
   function handleCancelTime() {
     setTimeDraft(timeBaseline)
-    setHourText(toHourInputValue(timeBaseline))
-    setMinuteText(toMinuteInputValue(timeBaseline))
+    setHourText(formatDateTimeHourInputValue(timeBaseline))
+    setMinuteText(formatDateTimeMinuteInputValue(timeBaseline))
   }
 
   const trigger = (

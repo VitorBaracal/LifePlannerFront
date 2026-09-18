@@ -1,5 +1,5 @@
 import { BaseDropdown } from '@/components/core/dropdowns/BaseDropdown'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   DEFAULT_BASE_TABLE_PAGE_SIZE_OPTIONS,
   type BaseTableFooterRegistryProps,

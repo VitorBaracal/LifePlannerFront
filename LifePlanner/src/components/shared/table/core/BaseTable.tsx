@@ -1,17 +1,22 @@
-ï»¿import { useMemo, type ReactNode } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { BaseCheckbox } from '@/components/core/checkbox/BaseCheckbox'
 import { getBaseTableCellValue } from '@/shared/utils/components/shared/table/core/getBaseTableCellValue'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import {
+  resolveBaseTableToggleAllSelection,
+  resolveBaseTableToggleRowSelection,
+  resolveNextBaseTableSort,
+} from '@/shared/utils/components/shared/table/core/baseTableHelpers'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   type BaseTableProps,
 } from '@/shared/types/app/components/shared/table/core/BaseTableTypes'
 
 /**
  * Created at: 31/08/2026
- * Author: Vitor GuimarÃ£es TI
+ * Author: Vitor Guimarães TI
  * Module: Shared
- * Description: Core data table grid â€” column headers, rows, sort, and row selection.
+ * Description: Core data table grid — column headers, rows, sort, and row selection.
  */
 
 function SortIcon({
@@ -63,17 +68,7 @@ export function BaseTable<TRow>({
       return
     }
 
-    if (!sort || sort.columnId !== columnId) {
-      onSortChange({ columnId, direction: 'asc' })
-      return
-    }
-
-    if (sort.direction === 'asc') {
-      onSortChange({ columnId, direction: 'desc' })
-      return
-    }
-
-    onSortChange(null)
+    onSortChange(resolveNextBaseTableSort(sort, columnId))
   }
 
   function handleToggleAllRows() {
@@ -81,12 +76,9 @@ export function BaseTable<TRow>({
       return
     }
 
-    if (allSelected) {
-      onSelectedRowIdsChange([])
-      return
-    }
-
-    onSelectedRowIdsChange(allRowIds)
+    onSelectedRowIdsChange(
+      resolveBaseTableToggleAllSelection(allSelected, allRowIds),
+    )
   }
 
   function handleToggleRow(rowId: string) {
@@ -94,12 +86,13 @@ export function BaseTable<TRow>({
       return
     }
 
-    if (selectedIds.has(rowId)) {
-      onSelectedRowIdsChange(selectedRowIds.filter((id) => id !== rowId))
-      return
-    }
-
-    onSelectedRowIdsChange([...selectedRowIds, rowId])
+    onSelectedRowIdsChange(
+      resolveBaseTableToggleRowSelection(
+        selectedRowIds,
+        rowId,
+        selectedIds.has(rowId),
+      ),
+    )
   }
 
   let bodyContent: ReactNode
@@ -163,7 +156,7 @@ export function BaseTable<TRow>({
                 {column.cell
                   ? column.cell({ row, value })
                   : value == null || value === ''
-                    ? 'â€”'
+                    ? '—'
                     : String(value)}
               </td>
             )

@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
 import { BaseDivider } from '@/components/core/divider/BaseDivider'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseModalProps } from '@/shared/types/app/components/core/modal/BaseModalTypes'
 
 /**

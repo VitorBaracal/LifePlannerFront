@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { BaseButton } from '@/components/core/buttons/BaseButton'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
 import type { BaseTableFooterPaginationProps } from '@/shared/types/app/components/shared/table/layout/footer/BaseTableFooterTypes'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import { buildVisiblePages } from '@/shared/utils/components/shared/table/layout/footer/buildVisiblePages'
 
 /**

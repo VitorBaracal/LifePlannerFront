@@ -1,6 +1,6 @@
 import { ChevronDown, CircleCheck, Filter, Plus, Settings } from 'lucide-react'
 import { BaseSearchField } from '@/components/core/inputs/BaseSearchField'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseTableHeaderToolbarProps } from '@/shared/types/app/components/shared/table/layout/header/BaseTableHeaderTypes'
 import { useBaseTableShell } from '@/components/shared/table/layout/shell/BaseTableShellContext'
 

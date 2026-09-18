@@ -1,6 +1,6 @@
 import { ArrowLeft, X } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 /**
  * Created at: 01/09/2026

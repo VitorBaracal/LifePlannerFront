@@ -15,7 +15,7 @@ import {
   EnumBaseTableSettingsMenuItem,
   getBaseTableSettingsMenuList,
 } from '@/shared/enums/app/components/shared/table/layout/panels/settings/EnumBaseTableSettingsMenuRegistry'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import { buildFieldsMenuMeta } from '@/shared/utils/components/shared/table/layout/panels/settings/buildFieldsMenuMeta'
 import type {
   BaseTableSettingsPanelProps,

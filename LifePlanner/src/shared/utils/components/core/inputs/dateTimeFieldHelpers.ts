@@ -27,6 +27,9 @@ export type TwelveHourTimeParts = {
   readonly meridiem: Meridiem
 }
 
+const DEFAULT_DATE_TIME_HOUR = 9
+const DEFAULT_DATE_TIME_MINUTE = 0
+
 /**
  * Converts a datetime-local input value to ISO 8601 when valid.
  */
@@ -153,6 +156,202 @@ export function buildCalendarMonthGrid(
 }
 
 /**
+ * Returns the calendar month immediately after the requested month.
+ */
+export function addCalendarMonth(
+  year: number,
+  month: number,
+): Pick<DateTimeParts, 'year' | 'month'> {
+  if (month === 11) {
+    return { year: year + 1, month: 0 }
+  }
+
+  return { year, month: month + 1 }
+}
+
+/**
+ * Returns the calendar month immediately before the requested month.
+ */
+export function subtractCalendarMonth(
+  year: number,
+  month: number,
+): Pick<DateTimeParts, 'year' | 'month'> {
+  if (month === 0) {
+    return { year: year - 1, month: 11 }
+  }
+
+  return { year, month: month - 1 }
+}
+
+/**
+ * Formats a calendar month and year label for picker headers.
+ */
+export function formatCalendarMonthYearLabel(year: number, month: number): string {
+  return new Date(year, month, 1).toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+  })
+}
+
+/**
+ * Returns the default twelve-hour time used by {@link BaseDateTimeField}.
+ */
+export function createDefaultTwelveHourTime(): TwelveHourTimeParts {
+  return toTwelveHourTime(DEFAULT_DATE_TIME_HOUR, DEFAULT_DATE_TIME_MINUTE)
+}
+
+/**
+ * Formats hour input text for a datetime picker time field.
+ */
+export function formatDateTimeHourInputValue(time: TwelveHourTimeParts): string {
+  return time.hour.toString()
+}
+
+/**
+ * Formats minute input text for a datetime picker time field.
+ */
+export function formatDateTimeMinuteInputValue(time: TwelveHourTimeParts): string {
+  return formatTimeSegment(time.minute)
+}
+
+/**
+ * Merges selected datetime parts with a partial patch and optional fallback day.
+ */
+export function resolveDateTimeNextParts(
+  selectedParts: DateTimeParts | null,
+  patch: Partial<DateTimeParts>,
+  fallbackDay?: CalendarDayCell,
+): DateTimeParts {
+  if (selectedParts) {
+    return { ...selectedParts, ...patch }
+  }
+
+  const today = new Date()
+
+  return {
+    year: fallbackDay?.year ?? today.getFullYear(),
+    month: fallbackDay?.month ?? today.getMonth(),
+    day: fallbackDay?.day ?? today.getDate(),
+    hours: DEFAULT_DATE_TIME_HOUR,
+    minutes: DEFAULT_DATE_TIME_MINUTE,
+    ...patch,
+  }
+}
+
+/**
+ * Builds preview twelve-hour time parts from current typed input values.
+ */
+export function buildDateTimePreviewTime(
+  hourText: string,
+  minuteText: string,
+  timeDraft: TwelveHourTimeParts,
+): TwelveHourTimeParts {
+  const hour = normalizeTwelveHourInput(hourText, timeDraft.hour)
+  const minute = normalizeMinuteInput(minuteText, timeDraft.minute)
+
+  return {
+    ...timeDraft,
+    hour,
+    minute,
+  }
+}
+
+/**
+ * Normalizes typed hour and minute input into committed picker draft values.
+ */
+export function commitDateTimeInputDraft(
+  hourText: string,
+  minuteText: string,
+  timeDraft: TwelveHourTimeParts,
+): {
+  readonly nextDraft: TwelveHourTimeParts
+  readonly hourText: string
+  readonly minuteText: string
+} {
+  const hour = normalizeTwelveHourInput(hourText, timeDraft.hour)
+  const minute = normalizeMinuteInput(minuteText, timeDraft.minute)
+  const nextDraft = { ...timeDraft, hour, minute }
+
+  return {
+    nextDraft,
+    hourText: formatDateTimeHourInputValue(nextDraft),
+    minuteText: formatDateTimeMinuteInputValue(nextDraft),
+  }
+}
+
+/**
+ * Parses typed numeric time segment input when the prefix remains valid.
+ */
+export function parseNumericTimeSegmentInput(
+  rawValue: string,
+  isValidPrefix: (text: string) => boolean,
+): string | null {
+  const digitsOnly = rawValue.replace(/\D/g, '').slice(0, 2)
+
+  if (!isValidPrefix(digitsOnly)) {
+    return null
+  }
+
+  return digitsOnly
+}
+
+/**
+ * Normalizes hour input after blur into a valid hour and display text.
+ */
+export function normalizeDateTimeHourBlur(
+  hourText: string,
+  fallbackHour: number,
+): { readonly hour: number; readonly hourText: string } {
+  const hour = normalizeTwelveHourInput(hourText, fallbackHour)
+
+  return {
+    hour,
+    hourText: hour.toString(),
+  }
+}
+
+/**
+ * Normalizes minute input after blur into a valid minute and display text.
+ */
+export function normalizeDateTimeMinuteBlur(
+  minuteText: string,
+  fallbackMinute: number,
+): { readonly minute: number; readonly minuteText: string } {
+  const minute = normalizeMinuteInput(minuteText, fallbackMinute)
+
+  return {
+    minute,
+    minuteText: formatTimeSegment(minute),
+  }
+}
+
+/**
+ * Toggles twelve-hour meridiem between AM and PM.
+ */
+export function toggleMeridiem(meridiem: Meridiem): Meridiem {
+  return meridiem === 'AM' ? 'PM' : 'AM'
+}
+
+/**
+ * Resolves baseline date and time parts when opening the datetime picker panel.
+ */
+export function resolveDateTimeOpenBaseline(isoValue: string): {
+  readonly parts: DateTimeParts
+  readonly time: TwelveHourTimeParts
+} {
+  const parts = parseIsoToDateTimeParts(isoValue) ?? {
+    year: new Date().getFullYear(),
+    month: new Date().getMonth(),
+    day: new Date().getDate(),
+    hours: DEFAULT_DATE_TIME_HOUR,
+    minutes: DEFAULT_DATE_TIME_MINUTE,
+  }
+  const time = toTwelveHourTime(parts.hours, parts.minutes)
+
+  return { parts, time }
+}
+
+/**
  * Returns whether two calendar day cells represent the same local date.
  */
 export function isSameCalendarDay(
@@ -271,9 +470,6 @@ export function normalizeTwelveHourInput(text: string, fallback: number): number
   return fallback
 }
 
-/**
- * Normalizes typed minute input into a valid minute value.
- */
 /**
  * Formats a selected calendar day for the datetime picker summary row.
  */

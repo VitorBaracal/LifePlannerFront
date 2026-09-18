@@ -1,5 +1,5 @@
 import { BaseButton } from '@/components/core/buttons/BaseButton'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseTableFiltersPanelProps } from '@/shared/types/app/components/shared/table/layout/panels/filters/BaseTableFiltersPanelTypes'
 import { BaseTableFilterFieldList } from '@/components/shared/table/layout/panels/filters/BaseTableFilterField'
 

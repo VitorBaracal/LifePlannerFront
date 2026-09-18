@@ -1,4 +1,4 @@
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseListProps } from '@/shared/types/app/components/core/list/BaseListTypes'
 
 /**

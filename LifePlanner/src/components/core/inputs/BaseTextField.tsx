@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from 'react'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 /**
  * Created at: 09/07/2026
@@ -22,13 +23,6 @@ export type BaseTextFieldProps = {
   readonly disabled?: boolean
   readonly error?: string
   readonly onChange?: InputHTMLAttributes<HTMLInputElement>['onChange']
-}
-
-/**
- * Joins CSS class names, skipping empty values.
- */
-function joinClassNames(...classNames: Array<string | undefined>): string {
-  return classNames.filter(Boolean).join(' ')
 }
 
 /**

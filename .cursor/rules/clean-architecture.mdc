@@ -24,6 +24,20 @@ alwaysApply: true
 - Prefer named exports matching the file name.
 - Match existing peers (e.g. Finance sidebar pack) instead of new architecture for the same problem.
 - Keep diffs scoped to the request; no unrelated refactors.
+- **Component helpers:** pure logic (format, parse, validate, resolve next selection/sort/filter state) lives in `shared/utils/components/{core|shared|modules/...}/**/{component}Helpers.ts`, not inline in `.tsx`. Components keep UI + hooks + thin handlers only. See skill `create-component`.
+
+## Utils
+
+| Kind | Path |
+| --- | --- |
+| Generic util (e.g. `joinClassNames`) | `shared/utils/core/` |
+| Component helper (`{component}Helpers.ts`) | `shared/utils/components/{core\|shared\|modules}/...` mirroring the component |
+
+| Component path | Helpers path |
+| --- | --- |
+| `components/core/...` | `shared/utils/components/core/...` |
+| `components/shared/...` | `shared/utils/components/shared/...` |
+| `components/modules/...` | `shared/utils/components/modules/...` |
 
 ## Styles
 

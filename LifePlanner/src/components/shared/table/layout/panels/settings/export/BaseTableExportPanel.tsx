@@ -1,6 +1,6 @@
 import { Download } from 'lucide-react'
 import { BaseList } from '@/components/core/list/BaseList'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseTableExportPanelProps } from '@/shared/types/app/components/shared/table/layout/panels/settings/export/BaseTableExportPanelTypes'
 
 /**

@@ -8,6 +8,14 @@ import {
 } from 'react'
 import { Check, ChevronDown, Search } from 'lucide-react'
 import { BaseTextField } from '@/components/core/inputs/BaseTextField'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
+import {
+  filterBaseDropdownOptions,
+  getBaseDropdownSelectedIds,
+  resolveBaseDropdownMultipleSelection,
+  resolveBaseDropdownTriggerIcon,
+  resolveBaseDropdownTriggerLabel,
+} from '@/shared/utils/components/core/dropdowns/baseDropdownHelpers'
 
 /**
  * Created at: 21/07/2026
@@ -72,56 +80,6 @@ export type BaseDropdownProps<TId extends string = string> =
   | BaseDropdownMultipleProps<TId>
 
 /**
- * Joins CSS class names, skipping empty values.
- */
-function joinClassNames(...classNames: Array<string | undefined | false>): string {
-  return classNames.filter(Boolean).join(' ')
-}
-
-function getSelectedIds<TId extends string>(
-  props: BaseDropdownProps<TId>,
-): ReadonlySet<TId> {
-  if (props.selectionMode === 'multiple') {
-    return new Set(props.value)
-  }
-
-  return props.value == null ? new Set() : new Set([props.value])
-}
-
-function resolveTriggerLabel<TId extends string>(
-  props: BaseDropdownProps<TId>,
-  selectedOptions: readonly BaseDropdownOption<TId>[],
-  placeholder: string,
-): string {
-  if (props.triggerMode === 'fixed') {
-    return props.trigger?.label ?? placeholder
-  }
-
-  if (props.selectionMode === 'multiple') {
-    return selectedOptions.length > 0
-      ? selectedOptions.map((option) => option.label).join(', ')
-      : placeholder
-  }
-
-  return selectedOptions[0]?.label ?? placeholder
-}
-
-function resolveTriggerIcon<TId extends string>(
-  props: BaseDropdownProps<TId>,
-  selectedOptions: readonly BaseDropdownOption<TId>[],
-): ReactNode | undefined {
-  if (props.trigger?.icon) {
-    return props.trigger.icon
-  }
-
-  if (props.showTriggerIcon === false) {
-    return undefined
-  }
-
-  return selectedOptions[0]?.icon
-}
-
-/**
  * Shared dropdown abstraction for single and multiple selection menus.
  */
 export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) {
@@ -150,24 +108,20 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
   const [isOpen, setIsOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
 
-  const selectedIds = useMemo(() => getSelectedIds(props), [props])
+  const selectedIds = useMemo(
+    () => getBaseDropdownSelectedIds(props.selectionMode, props.value),
+    [props.selectionMode, props.value],
+  )
 
   const selectedOptions = useMemo(
     () => options.filter((option) => selectedIds.has(option.id)),
     [options, selectedIds],
   )
 
-  const filteredOptions = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase()
-
-    if (!query) {
-      return options
-    }
-
-    return options.filter((option) =>
-      option.label.toLowerCase().includes(query),
-    )
-  }, [options, searchQuery])
+  const filteredOptions = useMemo(
+    () => filterBaseDropdownOptions(options, searchQuery),
+    [options, searchQuery],
+  )
 
   useEffect(() => {
     if (!isOpen) {
@@ -218,15 +172,15 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
 
   function handleSelect(optionId: TId) {
     if (props.selectionMode === 'multiple') {
-      const isSelected = props.value.includes(optionId)
+      const next = resolveBaseDropdownMultipleSelection(
+        props.value,
+        optionId,
+        minSelection,
+      )
 
-      if (isSelected && props.value.length <= minSelection) {
+      if (next == null) {
         return
       }
-
-      const next = isSelected
-        ? props.value.filter((id) => id !== optionId)
-        : [...props.value, optionId]
 
       props.onChange(next)
       return
@@ -237,11 +191,18 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
     setSearchQuery('')
   }
 
-  const triggerIcon = resolveTriggerIcon(
-    { ...props, showTriggerIcon },
+  const triggerIcon = resolveBaseDropdownTriggerIcon(
     selectedOptions,
+    props.trigger,
+    showTriggerIcon,
   )
-  const triggerLabel = resolveTriggerLabel(props, selectedOptions, placeholder)
+  const triggerLabel = resolveBaseDropdownTriggerLabel(
+    triggerMode,
+    props.selectionMode,
+    selectedOptions,
+    placeholder,
+    props.trigger,
+  )
   const isIconTrigger = triggerVariant === 'icon'
   const isCheckboxMenu = optionPresentation === 'checkbox'
   const isPlaceholderLabel =

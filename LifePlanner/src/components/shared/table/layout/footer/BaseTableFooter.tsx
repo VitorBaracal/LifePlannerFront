@@ -1,4 +1,4 @@
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import { BaseTableFooterPagination } from '@/components/shared/table/layout/footer/BaseTableFooterPagination'
 import { BaseTableFooterRegistry } from '@/components/shared/table/layout/footer/BaseTableFooterRegistry'
 import {

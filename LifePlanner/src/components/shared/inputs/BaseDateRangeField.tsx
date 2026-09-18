@@ -1,29 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   buildCalendarMonthGrid,
-  formatTimeSegment,
   isValidMinutePrefix,
   isValidTwelveHourPrefix,
-  normalizeMinuteInput,
-  normalizeTwelveHourInput,
   parseIsoToDateTimeParts,
+  parseNumericTimeSegmentInput,
   toTwelveHourTime,
+  toggleMeridiem,
   type CalendarDayCell,
   type DateTimeParts,
-  type Meridiem,
   type TwelveHourTimeParts,
 } from '@/shared/utils/components/core/inputs/dateTimeFieldHelpers'
 import {
   addCalendarMonth,
   buildCalendarYearRange,
+  buildDateRangeCommittedTime,
   buildDateRangeEndpointTimeIso,
   buildDateRangeSelectionSummary,
   canNavigateToPreviousMonth,
   createDefaultDateRangeTime,
   formatCalendarMonthLabel,
+  formatDateRangeCommittedTimeInputs,
   formatDateRangeHourInputValue,
   formatDateRangeMinuteInputValue,
   getTodayCalendarDay,
@@ -491,55 +491,50 @@ function DateRangeEndpointPanel({
     setMeridiem(nextTime.meridiem)
   }, [parts])
 
-  function buildCommittedTime(
-    nextMeridiem: Meridiem = meridiem,
-  ): TwelveHourTimeParts {
-    const hour = normalizeTwelveHourInput(hourText, baselineTime.hour)
-    const minute = normalizeMinuteInput(minuteText, baselineTime.minute)
-
-    return {
-      hour,
-      minute,
-      meridiem: nextMeridiem,
-    }
-  }
-
-  function commitTime(nextMeridiem: Meridiem = meridiem) {
+  function commitTime(nextMeridiem = meridiem) {
     if (!parts) {
       return
     }
 
-    const nextTime = buildCommittedTime(nextMeridiem)
+    const nextTime = buildDateRangeCommittedTime(
+      hourText,
+      minuteText,
+      baselineTime,
+      nextMeridiem,
+    )
+    const nextInputs = formatDateRangeCommittedTimeInputs(nextTime)
 
-    setHourText(nextTime.hour.toString())
-    setMinuteText(formatTimeSegment(nextTime.minute))
-    setMeridiem(nextTime.meridiem)
+    setHourText(nextInputs.hourText)
+    setMinuteText(nextInputs.minuteText)
+    setMeridiem(nextInputs.meridiem)
     onTimeChange(nextTime)
   }
 
   function handleHourTextChange(rawValue: string) {
-    const digitsOnly = rawValue.replace(/\D/g, '').slice(0, 2)
+    const nextHourText = parseNumericTimeSegmentInput(
+      rawValue,
+      isValidTwelveHourPrefix,
+    )
 
-    if (!isValidTwelveHourPrefix(digitsOnly)) {
+    if (nextHourText == null) {
       return
     }
 
-    setHourText(digitsOnly)
+    setHourText(nextHourText)
   }
 
   function handleMinuteTextChange(rawValue: string) {
-    const digitsOnly = rawValue.replace(/\D/g, '').slice(0, 2)
+    const nextMinuteText = parseNumericTimeSegmentInput(rawValue, isValidMinutePrefix)
 
-    if (!isValidMinutePrefix(digitsOnly)) {
+    if (nextMinuteText == null) {
       return
     }
 
-    setMinuteText(digitsOnly)
+    setMinuteText(nextMinuteText)
   }
 
   function handleMeridiemToggle() {
-    const nextMeridiem: Meridiem = meridiem === 'AM' ? 'PM' : 'AM'
-    commitTime(nextMeridiem)
+    commitTime(toggleMeridiem(meridiem))
   }
 
   return (

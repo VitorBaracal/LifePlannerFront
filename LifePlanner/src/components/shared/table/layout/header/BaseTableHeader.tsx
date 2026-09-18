@@ -1,4 +1,4 @@
-import { joinClassNames } from '@/shared/utils/components/core/joinClassNames'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import { BaseTableHeaderToolbar } from '@/components/shared/table/layout/header/BaseTableHeaderToolbar'
 import type { BaseTableHeaderProps } from '@/shared/types/app/components/shared/table/layout/header/BaseTableHeaderTypes'
 
