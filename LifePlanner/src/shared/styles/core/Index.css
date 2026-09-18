@@ -26,6 +26,7 @@
 @import '../components/core/list/BaseList.css';
 @import '../components/core/modal/BaseModal.css';
 @import '../components/shared/modal/CreateModal.css';
+@import '../components/shared/inputs/BaseDateRangeField.css';
 @import '../components/modules/fnt/navigation/topbar/TopBar.css';
 @import '../components/modules/fnt/navigation/profile/ProfileDropdown.css';
 @import '../components/modules/fnt/navigation/sidebar/SideBar.css';
