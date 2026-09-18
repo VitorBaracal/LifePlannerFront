@@ -25,6 +25,65 @@ Follow always-on rules: `lifeplanner-core`, `module-placement`, `documentation-s
 3. Add CSS next to the mirrored styles tree; import in `Index.css` if peers are there.
 4. TSDoc header with Module line when applicable.
 5. Prefer existing peers (`BaseButton`, `FinanceSideBar`, fnt topbar pieces) over new patterns.
+6. **Extract pure logic into component helpers** (see below) — never leave formatting, parsing, selection math, or state-resolution functions inline in the `.tsx`.
+
+## Component helpers (required pattern)
+
+**Rule:** The `.tsx` file is for **UI, hooks, and wiring** (`setState`, callbacks, effects). Any **pure function** belongs in a sibling helpers module under `shared/utils/components/`.
+
+### Placement
+
+| Component layer | Helpers path |
+| --- | --- |
+| `components/core/<category>/` | `shared/utils/components/core/<category>/` |
+| `components/shared/<category>/` | `shared/utils/components/shared/<category>/` |
+| `components/modules/fnt/...` | `shared/utils/components/modules/fnt/...` |
+| `components/modules/<mod>/...` | `shared/utils/components/modules/<mod>/...` |
+
+Mirror the same relative folder structure as the component when the helper is category-specific (e.g. `core/inputs/`, `shared/table/core/`).
+
+### Naming
+
+- File: **`{camelCaseComponent}Helpers.ts`** (exported functions, not classes).
+- Drop the `Base` prefix when peers already do (e.g. `BaseDateTimeField` → `dateTimeFieldHelpers.ts`).
+- One helpers file per component when logic grows beyond trivial JSX; split by sub-area only when a single file becomes unwieldy.
+
+### What goes in helpers
+
+- Formatting and parsing (dates, times, labels, display text)
+- Selection / sort / filter state **resolution** (returns next value; no React)
+- Calendar grids, range math, validation, option filtering
+- Trigger label/icon resolution, drawer content resolution, etc.
+
+### What stays in the component
+
+- JSX and layout
+- `useState` / `useMemo` / `useEffect` / refs
+- Handlers that **only** guard + call a helper + apply result via `setState` / `onChange`
+- Small **presentational sub-components** in the same file (`SortIcon`, endpoint panel shell) when they are UI-only
+
+### Shared utilities vs component helpers
+
+| Kind | Path | Example |
+| --- | --- | --- |
+| Generic cross-cutting util | `shared/utils/core/` | `joinClassNames.ts` |
+| Component-specific helper | `shared/utils/components/{core\|shared\|modules}/...` | `dateTimeFieldHelpers.ts` |
+
+- Do **not** copy `joinClassNames` into components — import `@/shared/utils/core/joinClassNames`.
+- Do **not** put generic utils under `shared/utils/components/`; that tree is only for `{component}Helpers` tied to a component.
+- Reuse existing helpers before adding new ones (e.g. datetime helpers for time inputs shared by `BaseDateTimeField` and `BaseDateRangeField`).
+
+### Examples (repo peers)
+
+| Component | Helpers file |
+| --- | --- |
+| `BaseDateTimeField` | `shared/utils/components/core/inputs/dateTimeFieldHelpers.ts` |
+| `BaseDateRangeField` | `shared/utils/components/shared/inputs/dateRangeFieldHelpers.ts` |
+| `BaseDropdown` | `shared/utils/components/core/dropdowns/baseDropdownHelpers.ts` |
+| `BaseTable` | `shared/utils/components/shared/table/core/baseTableHelpers.ts` |
+| `BaseTableShell` | `shared/utils/components/shared/table/layout/shell/baseTableShellHelpers.ts` |
+
+Each helpers file must include the standard export TSDoc header (`Created at`, `Author`, `Description`, optional `Module`).
 
 ## Done checklist
 
@@ -33,3 +92,5 @@ Follow always-on rules: `lifeplanner-core`, `module-placement`, `documentation-s
 - [ ] TSDoc present
 - [ ] Reuses Base*/icons when applicable
 - [ ] No axios / magic endpoints in UI
+- [ ] Pure logic lives in `{component}Helpers.ts` under `shared/utils/components/` (not inline in `.tsx`)
+- [ ] Component handlers are thin wiring only; no duplicated `joinClassNames`

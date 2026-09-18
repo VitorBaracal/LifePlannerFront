@@ -1,5 +1,4 @@
-import { Search } from 'lucide-react'
-import { BaseTextField } from '@/components/core/inputs/BaseTextField'
+import { BaseSearchField } from '@/components/core/inputs/BaseSearchField'
 
 /**
  * Created at: 07/07/2026
@@ -9,19 +8,10 @@ import { BaseTextField } from '@/components/core/inputs/BaseTextField'
  */
 export function TopBarSearch() {
   return (
-    <div className="top-bar__search">
-      <Search
-        className="top-bar__search-icon"
-        size={18}
-        strokeWidth={2}
-        aria-hidden="true"
-      />
-      <BaseTextField
-        variant="plain"
-        type="search"
-        placeholder="Search tasks, projects, notes..."
-        ariaLabel="Global search"
-      />
-    </div>
+    <BaseSearchField
+      className="top-bar__search"
+      placeholder="Search tasks, projects, notes..."
+      ariaLabel="Global search"
+    />
   )
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 /**
  * Created at: 21/07/2026
@@ -20,13 +21,6 @@ export type ToggleGroupProps<TId extends string = string> = {
   readonly onChange: (value: TId) => void
   readonly className?: string
   readonly 'aria-label'?: string
-}
-
-/**
- * Joins CSS class names, skipping empty values.
- */
-function joinClassNames(...classNames: Array<string | undefined | false>): string {
-  return classNames.filter(Boolean).join(' ')
 }
 
 /**

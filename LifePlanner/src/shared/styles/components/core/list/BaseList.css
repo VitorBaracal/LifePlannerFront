@@ -1,0 +1,99 @@
+/**
+ * Core list layout primitives.
+ */
+
+.base-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.base-list-item {
+  margin: 0;
+}
+
+.base-list-item__button,
+.base-list-item__static {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.base-list-item__button {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.base-list-item__button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+}
+
+.base-list-item__button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.base-list-item--disabled {
+  opacity: 0.55;
+}
+
+.base-list-item__leading {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--color-text-muted);
+}
+
+.base-list-item__leading svg {
+  width: 100%;
+  height: 100%;
+}
+
+.base-list-item__content {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.base-list-item__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.base-list-item__meta {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.base-list-item__trailing {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--color-text-muted);
+}
+
+.base-list-item__trailing svg {
+  width: 1rem;
+  height: 1rem;
+}

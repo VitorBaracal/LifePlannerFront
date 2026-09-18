@@ -1,0 +1,515 @@
+/**
+ * Inline date range picker with dual calendars, endpoint times, and selection summary.
+ */
+
+.base-date-range-field {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.base-date-range-field--disabled {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.base-date-range-field__calendars-section {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.875rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.base-date-range-field__calendars-toolbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.base-date-range-field__year-dropdown {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.base-date-range-field__year-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3125rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.base-date-range-field__year-trigger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-text) 3%, var(--color-surface));
+}
+
+.base-date-range-field__year-trigger--open {
+  border-color: color-mix(
+    in srgb,
+    var(--module-accent, var(--color-primary)) 35%,
+    var(--color-border)
+  );
+  box-shadow: var(--field-focus-shadow);
+}
+
+.base-date-range-field__year-trigger:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.base-date-range-field__year-popover {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 0;
+  z-index: 12;
+  display: grid;
+  gap: 0.5rem;
+  width: min(100vw - 2rem, 13.5rem);
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow:
+    0 0.625rem 1.5rem color-mix(in srgb, var(--color-text) 12%, transparent),
+    0 0.125rem 0.375rem color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+.base-date-range-field__year-popover-toolbar {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr 1.75rem;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.base-date-range-field__year-popover-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.base-date-range-field__year-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.375rem 0.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.base-date-range-field__year-option:hover:not(:disabled):not(.base-date-range-field__year-option--selected) {
+  background: color-mix(in srgb, var(--color-text) 5%, var(--color-surface));
+}
+
+.base-date-range-field__year-option--selected {
+  background: var(--module-accent, var(--color-primary));
+  color: #fff;
+  font-weight: 600;
+}
+
+.base-date-range-field__year-option--past,
+.base-date-range-field__year-option:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.base-date-range-field__months-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.base-date-range-field__month-labels {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.base-date-range-field__month-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.base-date-range-field__calendars-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+  width: 100%;
+}
+
+.base-date-range-field__calendar-month {
+  position: relative;
+  min-width: 0;
+}
+
+.base-date-range-field__calendar-month::before {
+  content: '';
+  display: block;
+  width: 100%;
+  padding-top: calc((100% * 6 / 7) + 1.75rem);
+}
+
+.base-date-range-field__calendar-month:first-child::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -0.4375rem;
+  width: 1px;
+  height: 100%;
+  background: var(--color-border);
+}
+
+.base-date-range-field__calendar-view {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.625rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.base-date-range-field__year-picker-range {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.base-date-range-field__calendar-nav {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.base-date-range-field__calendar-nav:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-text-muted) 40%, var(--color-border));
+}
+
+.base-date-range-field__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.125rem;
+  padding: 0.375rem 0.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+
+.base-date-range-field__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: 0.125rem;
+  min-height: 0;
+}
+
+.base-date-range-field__weekday {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.base-date-range-field__day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.base-date-range-field__day:hover:not(:disabled):not(.base-date-range-field__day--outside):not(.base-date-range-field__day--range-start):not(.base-date-range-field__day--range-end):not(.base-date-range-field__day--range-single):not(.base-date-range-field__day--in-range) {
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+}
+
+.base-date-range-field__day--outside {
+  color: var(--color-text-muted);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.base-date-range-field__day--outside:hover {
+  background: transparent;
+}
+
+.base-date-range-field__day--past,
+.base-date-range-field__day:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.base-date-range-field__day--in-range {
+  border-radius: 0;
+  background: color-mix(
+    in srgb,
+    var(--module-accent, var(--color-primary)) 12%,
+    var(--color-surface)
+  );
+  color: var(--color-text);
+}
+
+.base-date-range-field__day--range-start,
+.base-date-range-field__day--range-end,
+.base-date-range-field__day--range-single {
+  background: var(--module-accent, var(--color-primary));
+  color: #fff;
+  font-weight: 600;
+}
+
+.base-date-range-field__day--range-start:not(.base-date-range-field__day--range-single) {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.base-date-range-field__day--range-end:not(.base-date-range-field__day--range-single) {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.base-date-range-field__times-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0.875rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.base-date-range-field__endpoint {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.base-date-range-field__endpoint-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.base-date-range-field__endpoint-empty {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.base-date-range-field__endpoint-time-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.base-date-range-field__endpoint-time-field {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2.375rem;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+
+.base-date-range-field__endpoint-time-core {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1875rem;
+  padding: 0.25rem 0.3125rem;
+}
+
+.base-date-range-field__endpoint-time-segment-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.75rem;
+  border: none;
+  border-radius: calc(var(--radius-sm) - 0.0625rem);
+  background: transparent;
+}
+
+.base-date-range-field__endpoint-time-segment-box:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--field-focus-border-color);
+}
+
+.base-date-range-field__endpoint-time-segment {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--color-text);
+  outline: none;
+}
+
+.base-date-range-field__endpoint-time-separator {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+
+.base-date-range-field__endpoint-meridiem-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  padding: 0 0.4375rem;
+  border: none;
+  border-left: 1px solid color-mix(in srgb, var(--color-text) 10%, var(--color-bg));
+  background: transparent;
+  color: var(--module-accent, var(--color-primary));
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.base-date-range-field__endpoint-meridiem-toggle:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-bg));
+}
+
+.base-date-range-field__endpoint-meridiem-toggle:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.base-date-range-field__endpoint-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.base-date-range-field__endpoint-clear:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+  color: var(--color-text);
+}
+
+.base-date-range-field__summary {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0.875rem;
+  background: color-mix(in srgb, var(--color-text) 2%, var(--color-surface));
+}
+
+.base-date-range-field__summary--complete {
+  background: color-mix(
+    in srgb,
+    var(--module-accent, var(--color-primary)) 6%,
+    var(--color-surface)
+  );
+}
+
+.base-date-range-field__summary-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.base-date-range-field__summary-text {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.base-date-range-field__summary--complete .base-date-range-field__summary-text {
+  color: var(--module-accent, var(--color-primary));
+}
+
+@media (max-width: 720px) {
+  .base-date-range-field__calendars-body {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .base-date-range-field__calendar-month:first-child::after {
+    display: none;
+  }
+
+  .base-date-range-field__calendars-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .base-date-range-field__months-nav {
+    justify-content: space-between;
+  }
+
+  .base-date-range-field__month-labels {
+    gap: 0.75rem;
+  }
+
+  .base-date-range-field__times-row {
+    grid-template-columns: 1fr;
+  }
+}

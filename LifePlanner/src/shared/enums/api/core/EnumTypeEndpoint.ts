@@ -13,6 +13,11 @@ export const EnumTypeEndpoint = {
    */
   AUTH: `${ENDPOINT_PREFIX}auth`,
 
+  /**
+   * Tasks WebServices
+   */
+  GET_SPRINT: `${ENDPOINT_PREFIX}getSprint`,
+
 } as const
 
 export type EnumTypeEndpoint =  (typeof EnumTypeEndpoint)[keyof typeof EnumTypeEndpoint]

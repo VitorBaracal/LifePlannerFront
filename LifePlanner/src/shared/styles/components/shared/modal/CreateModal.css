@@ -1,0 +1,19 @@
+/**
+ * Shared create-flow modal wrapper styles.
+ */
+
+.create-modal__form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.create-modal .base-modal__footer {
+  padding: 0.75rem 1.5rem 1rem;
+}
+
+.create-modal .base-modal__footer .base-button {
+  min-height: 2.125rem;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}

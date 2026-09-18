@@ -1,0 +1,19 @@
+/**
+ * Created at: 07/09/2026
+ * Author: Vitor Guimarães TI
+ * Description: Customize-view settings panel styles for the shared data table.
+ */
+
+.base-table-settings-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.base-table-settings-panel__content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.75rem 0.5rem;
+  overflow-y: auto;
+}

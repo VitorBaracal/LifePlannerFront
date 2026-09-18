@@ -1,0 +1,68 @@
+/**
+ * Single-select pill chips control.
+ */
+
+.base-choice-chips {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.base-choice-chips__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.base-choice-chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.base-choice-chips__chip {
+  padding: 0.4375rem 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.base-choice-chips__chip:hover:not(.base-choice-chips__chip--selected) {
+  border-color: color-mix(in srgb, var(--color-text-muted) 55%, var(--color-border));
+  color: var(--color-text);
+}
+
+.base-choice-chips__chip--tone-low {
+  --choice-chip-accent: #16a34a;
+}
+
+.base-choice-chips__chip--tone-medium {
+  --choice-chip-accent: #ca8a04;
+}
+
+.base-choice-chips__chip--tone-high {
+  --choice-chip-accent: #ea580c;
+}
+
+.base-choice-chips__chip--tone-critical {
+  --choice-chip-accent: #dc2626;
+}
+
+.base-choice-chips__chip--selected {
+  border-color: var(--choice-chip-accent, var(--color-primary));
+  background: color-mix(
+    in srgb,
+    var(--choice-chip-accent, var(--color-primary)) 12%,
+    var(--color-surface)
+  );
+  color: var(--choice-chip-accent, var(--color-primary));
+}

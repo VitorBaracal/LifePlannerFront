@@ -25,6 +25,19 @@
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-icon: 0.75rem;
+
+  --field-border-width: 2px;
+  --field-border-color: #e2e8f0;
+  --field-border-radius: var(--radius-md);
+  --field-padding-block: 0.5625rem;
+  --field-padding-inline: 0.875rem;
+  --field-min-height: 2.375rem;
+  --field-focus-border-color: var(--module-accent, var(--color-primary));
+  --field-background: color-mix(in srgb, var(--color-text) 2%, var(--color-surface));
+  --field-hover-background: color-mix(in srgb, var(--color-text) 3.5%, var(--color-surface));
+  --field-focus-shadow:
+    0 0 0 2px color-mix(in srgb, var(--field-focus-border-color) 16%, transparent),
+    0 0 5px color-mix(in srgb, var(--field-focus-border-color) 10%, transparent);
 }
 
 [data-theme='dark'] {
@@ -44,4 +57,17 @@
   --color-error-bg: #450a0a;
   --color-error-text: #fca5a5;
   --shadow-surface: 0 10px 30px rgb(0 0 0 / 35%);
+
+  --field-border-width: 2px;
+  --field-border-color: #475569;
+  --field-border-radius: var(--radius-md);
+  --field-padding-block: 0.5625rem;
+  --field-padding-inline: 0.875rem;
+  --field-min-height: 2.375rem;
+  --field-focus-border-color: var(--module-accent, var(--color-primary));
+  --field-background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  --field-hover-background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+  --field-focus-shadow:
+    0 0 0 2px color-mix(in srgb, var(--field-focus-border-color) 22%, transparent),
+    0 0 6px color-mix(in srgb, var(--field-focus-border-color) 12%, transparent);
 }

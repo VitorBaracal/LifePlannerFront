@@ -1,6 +1,7 @@
-import axios, { isAxiosError, type AxiosRequestConfig } from 'axios'
+import axios, { isAxiosError, isCancel, type AxiosRequestConfig } from 'axios'
 import { ApiRequestError } from '@/shared/api/core/manager/ApiRequestError'
 import type { BaseResponse } from '@/shared/api/core/structures/BaseResponse'
+import type { PaginatedDataResponse } from '@/shared/api/core/structures/PaginatedDataResponse'
 import type { ErrorResponse } from '@/shared/api/core/structures/ErrorResponse'
 import type { EnumTypeEndpoint } from '@/shared/enums/api/core/EnumTypeEndpoint'
 import {
@@ -13,6 +14,13 @@ import {
   type EnumTypeMethod as EnumTypeMethodValue,
 } from '@/shared/enums/api/core/EnumTypeMethod'
 import { toastManager } from '@/shared/core/toast/ToastManagerInstance'
+
+/**
+ * Optional settings for {@link ApiManager.call} and {@link ApiManager.callPublic}.
+ */
+export type ApiCallOptions = {
+  readonly signal?: AbortSignal
+}
 
 /**
  * Created at: 04/06/2026
@@ -64,8 +72,9 @@ export class ApiManager {
     method: EnumTypeMethodValue,
     endpoint: EnumTypeEndpoint,
     body?: unknown,
+    options?: ApiCallOptions,
   ): Promise<TResponse> {
-    return this.executeRequest<TResponse>(method, endpoint, body, true)
+    return this.executeRequest<TResponse>(method, endpoint, body, true, options)
   }
 
   /**
@@ -80,8 +89,9 @@ export class ApiManager {
     method: EnumTypeMethodValue,
     endpoint: EnumTypeEndpoint,
     body?: unknown,
+    options?: ApiCallOptions,
   ): Promise<TResponse> {
-    return this.executeRequest<TResponse>(method, endpoint, body, false)
+    return this.executeRequest<TResponse>(method, endpoint, body, false, options)
   }
 
   /**
@@ -103,6 +113,30 @@ export class ApiManager {
   }
 
   /**
+   * Validates a paginated {@link BaseResponse} and returns {@code data} plus {@code pagination}.
+   */
+  public resolvePaginatedResponse<TData>(
+    response: BaseResponse<TData>,
+  ): PaginatedDataResponse<TData> {
+    if (response.errors) {
+      this.failApiError(response.errors.code, response.errors.message)
+    }
+
+    if (response.data === null || response.data === undefined) {
+      throw new Error(formatFrontException(EnumFrontException.FNT00003))
+    }
+
+    if (response.pagination === null || response.pagination === undefined) {
+      throw new Error(formatFrontException(EnumFrontException.FNT00003))
+    }
+
+    return {
+      data: response.data,
+      pagination: response.pagination,
+    }
+  }
+
+  /**
    * Internal HTTP executor shared by {@link call} and {@link callPublic}.
    */
   private async executeRequest<TResponse>(
@@ -110,16 +144,21 @@ export class ApiManager {
     endpoint: EnumTypeEndpoint,
     body: unknown | undefined,
     authenticated: boolean,
+    options?: ApiCallOptions,
   ): Promise<TResponse> {
     try {
       const url = `${this.baseUrl}${endpoint}`
       const headers = this.buildHeaders(authenticated)
       const hasBody = body !== undefined && body !== null
+      const requestConfig: AxiosRequestConfig = {
+        headers,
+        signal: options?.signal,
+      }
 
       switch (method) {
         case EnumTypeMethod.GET: {
           const config: AxiosRequestConfig = {
-            headers,
+            ...requestConfig,
             ...(hasBody ? { data: body } : {}),
           }
           const response = await axios.get<TResponse>(url, config)
@@ -128,22 +167,22 @@ export class ApiManager {
 
         case EnumTypeMethod.POST: {
           const response = hasBody
-            ? await axios.post<TResponse>(url, body, { headers })
-            : await axios.post<TResponse>(url, undefined, { headers })
+            ? await axios.post<TResponse>(url, body, requestConfig)
+            : await axios.post<TResponse>(url, undefined, requestConfig)
           return response.data
         }
 
         case EnumTypeMethod.PUT: {
           const response = hasBody
-            ? await axios.put<TResponse>(url, body, { headers })
-            : await axios.put<TResponse>(url, undefined, { headers })
+            ? await axios.put<TResponse>(url, body, requestConfig)
+            : await axios.put<TResponse>(url, undefined, requestConfig)
           return response.data
         }
 
         case EnumTypeMethod.DELETE: {
           const response = hasBody
-            ? await axios.delete<TResponse>(url, { headers, data: body })
-            : await axios.delete<TResponse>(url, { headers })
+            ? await axios.delete<TResponse>(url, { ...requestConfig, data: body })
+            : await axios.delete<TResponse>(url, requestConfig)
           return response.data
         }
 
@@ -170,6 +209,10 @@ export class ApiManager {
    * Handles axios and transport failures. Shows a toast when an API error envelope is present.
    */
   private handleRequestError(error: unknown): never {
+    if (isCancel(error)) {
+      throw error
+    }
+
     if (isAxiosError(error)) {
       const apiError = this.extractErrorResponse(error.response?.data)
 

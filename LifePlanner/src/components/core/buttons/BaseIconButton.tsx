@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 /**
  * Created at: 09/07/2026
@@ -13,13 +14,6 @@ export type BaseIconButtonProps = {
   readonly onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick']
   readonly type?: ButtonHTMLAttributes<HTMLButtonElement>['type']
   readonly disabled?: boolean
-}
-
-/**
- * Joins CSS class names, skipping empty values.
- */
-function joinClassNames(...classNames: Array<string | undefined>): string {
-  return classNames.filter(Boolean).join(' ')
 }
 
 /**

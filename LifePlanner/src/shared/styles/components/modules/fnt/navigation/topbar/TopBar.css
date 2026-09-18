@@ -13,27 +13,9 @@
 }
 
 .top-bar__search {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
   flex: 1;
-  min-width: 0;
   max-width: 36rem;
   margin: 0 auto;
-  padding: 0.5rem 0.875rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-bg);
-}
-
-.top-bar__search-icon {
-  flex-shrink: 0;
-  color: var(--color-text-muted);
-}
-
-.top-bar__search .base-text-field {
-  flex: 1;
-  min-width: 0;
 }
 
 .top-bar__actions {
