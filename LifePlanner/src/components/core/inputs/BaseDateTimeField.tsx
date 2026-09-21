@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Calendar, ChevronLeft, ChevronRight, Clock } from 'lucide-react'
+import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   addCalendarMonth,
@@ -269,25 +270,29 @@ export function BaseDateTimeField({
     >
       <div className="base-datetime-field__calendar">
         <div className="base-datetime-field__calendar-header">
-          <button
-            type="button"
-            className="base-datetime-field__nav-button"
-            aria-label="Previous month"
-            onClick={handlePreviousMonth}
+          <BaseIconButton
+            ariaLabel="Previous month"
+            className="base-datetime-field__calendar-nav"
+            onClick={(event) => {
+              event.stopPropagation()
+              handlePreviousMonth()
+            }}
           >
             <ChevronLeft size={16} aria-hidden="true" />
-          </button>
+          </BaseIconButton>
 
           <span className="base-datetime-field__month-label">{monthLabel}</span>
 
-          <button
-            type="button"
-            className="base-datetime-field__nav-button"
-            aria-label="Next month"
-            onClick={handleNextMonth}
+          <BaseIconButton
+            ariaLabel="Next month"
+            className="base-datetime-field__calendar-nav"
+            onClick={(event) => {
+              event.stopPropagation()
+              handleNextMonth()
+            }}
           >
             <ChevronRight size={16} aria-hidden="true" />
-          </button>
+          </BaseIconButton>
         </div>
 
         <div className="base-datetime-field__weekdays" aria-hidden="true">
