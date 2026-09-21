@@ -75,10 +75,9 @@
 }
 
 .base-data-view-body--list .base-table {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   width: 100%;
   min-height: 0;
-  max-height: 100%;
 }
 
 .base-data-view-body__placeholder {

@@ -71,10 +71,6 @@
   border-right: 0;
 }
 
-.base-table__body .base-table__row:last-child .base-table__cell {
-  border-bottom: 0;
-}
-
 .base-table__head-cell {
   position: sticky;
   top: 0;
