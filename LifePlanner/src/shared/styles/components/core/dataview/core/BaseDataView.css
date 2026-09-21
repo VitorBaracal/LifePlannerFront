@@ -1,0 +1,73 @@
+/**
+ * BaseDataView shell wrapper styles and theme tokens.
+ */
+
+.base-data-view {
+  --dv-accent: var(--module-accent, var(--color-primary));
+  --dv-accent-text: var(--color-primary-text);
+  --dv-border: var(--color-border);
+  --dv-header-bg: color-mix(in srgb, var(--color-text) 3%, var(--color-surface));
+  --dv-text: var(--color-text);
+  --dv-text-muted: var(--color-text-muted);
+  --dv-row-hover: color-mix(in srgb, var(--dv-accent) 8%, var(--color-surface));
+  --dv-row-selected: color-mix(in srgb, var(--dv-accent) 12%, var(--color-surface));
+  --dv-row-selected-hover: color-mix(in srgb, var(--dv-accent) 16%, var(--color-surface));
+
+  /* Temporary aliases while table presentation styles migrate from BaseTable. */
+  --dt-accent: var(--dv-accent);
+  --dt-accent-text: var(--dv-accent-text);
+  --dt-border: var(--dv-border);
+  --dt-header-bg: var(--dv-header-bg);
+  --dt-text: var(--dv-text);
+  --dt-text-muted: var(--dv-text-muted);
+  --dt-row-hover: var(--dv-row-hover);
+  --dt-row-selected: var(--dv-row-selected);
+  --dt-row-selected-hover: var(--dv-row-selected-hover);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--dv-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.base-data-view__header {
+  flex: 0 0 auto;
+  min-width: 0;
+  overflow: visible;
+}
+
+.base-data-view__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.base-data-view__footer {
+  flex: 0 0 auto;
+}
+
+.base-data-view-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.base-data-view-body__placeholder {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  padding: 2rem;
+  color: var(--dv-text-muted);
+  font-size: 0.9375rem;
+}

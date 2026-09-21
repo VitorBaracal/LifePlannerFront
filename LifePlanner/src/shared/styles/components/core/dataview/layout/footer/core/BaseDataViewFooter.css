@@ -1,0 +1,16 @@
+/**
+ * BaseDataView footer layout styles.
+ */
+
+.base-data-view-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem 1.25rem;
+  overflow: visible;
+  border-top: 1px solid var(--dv-border);
+}

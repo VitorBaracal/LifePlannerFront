@@ -1,21 +1,8 @@
 /**
  * Created at: 01/09/2026
  * Author: Vitor Guimarães TI
- * Description: Data table footer layout and left/right section styles.
+ * Description: Shared footer control styles for page-size registry and pagination.
  */
-
-.base-table-footer {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.5rem 1.25rem;
-  overflow: visible;
-  border-top: 1px solid var(--dt-border);
-}
 
 .base-table-footer-registry {
   display: flex;
