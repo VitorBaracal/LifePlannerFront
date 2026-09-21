@@ -10,19 +10,18 @@ import { getBaseDataViewPresentationComingSoonLabel } from '@/shared/utils/compo
  */
 export function BaseDataViewPresentationRenderer<TRow>({
   presentation,
-  table,
+  list,
 }: BaseDataViewPresentationRendererProps<TRow>) {
   switch (presentation) {
-    case 'table': {
-      if (!table) {
+    case 'list': {
+      if (!list) {
         throw new Error(
-          'BaseDataViewPresentationRenderer requires table props when presentation is "table".',
+          'BaseDataViewPresentationRenderer requires list props when presentation is "list".',
         )
       }
 
-      return <BaseTable {...table} />
+      return <BaseTable {...list} />
     }
-    case 'list':
     case 'cards':
     case 'kanban':
     case 'calendar':

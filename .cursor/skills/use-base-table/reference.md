@@ -8,7 +8,7 @@ components/core/dataview/
 │   ├── BaseDataView.tsx                    Shell (header + body + footer + drawer)
 │   ├── BaseDataViewContext.ts
 │   ├── useDataViewShellDrawer.ts
-│   └── BaseDataViewPresentationRenderer.tsx  Resolves active presentation (table → BaseTable)
+│   └── BaseDataViewPresentationRenderer.tsx  Resolves active presentation (list → BaseTable)
 ├── layout/
 │   ├── header/
 │   │   ├── core/BaseDataViewHeader.tsx
@@ -82,8 +82,8 @@ Registry shape (no React `header` node — string only):
 
 ### BaseDataViewPresentationRendererProps&lt;TRow&gt;
 
-- `presentation` — active view id (`list` | `table` | `cards` | `kanban` | `calendar`)
-- `table?` — `BaseTableProps<TRow>`; required when `presentation === 'table'`
+- `presentation` — active view id (`list` | `cards` | `kanban` | `calendar`)
+- `list?` — `BaseTableProps<TRow>`; required when `presentation === 'list'`
 
 ## Utils
 

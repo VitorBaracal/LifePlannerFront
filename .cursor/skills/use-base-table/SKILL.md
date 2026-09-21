@@ -20,7 +20,7 @@ Cross-module **data table widget** (not a page). It provides:
 - Grid with sort, row selection, loading/empty states (`BaseTable`)
 - Layout shell: header + body + footer + right side drawer (`BaseDataView` in `components/core/dataview/`)
 - Toolbar: quick search, presentation switcher, filter/groups/settings drawers, primary action (`BaseDataViewHeader`)
-- Table presentation: `BaseDataViewPresentationRenderer` → `BaseTable` grid
+- List presentation: `BaseDataViewPresentationRenderer` → `BaseTable` grid
 - Server-side pagination footer (`BaseDataViewFooter`)
 - Shared cell renderers for common API fields (`BaseTableFieldCells`)
 - Column builders from module registries (`buildTableColumnsFromDefinitions`)
@@ -50,7 +50,7 @@ Cross-module **data table widget** (not a page). It provides:
 ```text
 BaseDataView (accentColor, drawer slots)
 ├── header → BaseDataViewHeader (title + BaseDataViewHeaderToolbar)
-├── body   → BaseDataViewBody → BaseDataViewPresentationRenderer (table → BaseTable grid)
+├── body   → BaseDataViewBody → BaseDataViewPresentationRenderer (list → BaseTable grid)
 ├── footer → BaseDataViewFooter (pagination + page-size registry)
 └── BaseDataViewSideDrawer (filters | groups | settings content)
 ```
@@ -102,7 +102,7 @@ Override in registry with `presentation` or build a custom `BaseTableColumnDef` 
 | `accentColor` | `BaseDataView` | Sets `--dv-accent` (use `MODULE_REGISTRY[module].accentColor`) |
 | `title` | `BaseDataViewHeader` | Left title |
 | `search` | `BaseDataViewHeader` | Quick search field (`value`, `onChange`, `placeholder`) |
-| `presentation` / `onPresentationChange` | `BaseDataViewHeader` | View switcher (list, table, cards, kanban, calendar) |
+| `presentation` / `onPresentationChange` | `BaseDataViewHeader` | View switcher (list, cards, kanban, calendar) |
 | `primaryActionLabel` / `onPrimaryActionClick` | `BaseDataViewHeader` | Split CTA (e.g. "+ Sprint") |
 | `filtersPanel`, `groupsPanel`, `settingsPanel` | `BaseDataView` | Drawer body (generic panels — future dynamic schema) |
 | `*PanelTitle` | `BaseDataView` | Drawer title override |

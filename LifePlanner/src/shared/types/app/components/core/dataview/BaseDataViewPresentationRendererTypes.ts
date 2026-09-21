@@ -10,6 +10,6 @@ import type { BaseTableProps } from '@/shared/types/app/components/shared/table/
 
 export type BaseDataViewPresentationRendererProps<TRow> = {
   readonly presentation: BaseDataViewPresentation
-  /** Props for the table grid when `presentation` is `table`. */
-  readonly table?: BaseTableProps<TRow>
+  /** Props for the list grid when `presentation` is `list`. */
+  readonly list?: BaseTableProps<TRow>
 }
