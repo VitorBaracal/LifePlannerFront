@@ -81,7 +81,8 @@ Mirror the same relative folder structure as the component when the helper is ca
 | `BaseDateRangeField` | `shared/utils/components/shared/inputs/dateRangeFieldHelpers.ts` |
 | `BaseDropdown` | `shared/utils/components/core/dropdowns/baseDropdownHelpers.ts` |
 | `BaseTable` | `shared/utils/components/shared/table/core/baseTableHelpers.ts` |
-| `BaseTableShell` | `shared/utils/components/shared/table/layout/shell/baseTableShellHelpers.ts` |
+| `BaseDataView` | `shared/utils/components/core/dataview/baseDataViewShellHelpers.ts` |
+| `BaseDataViewPresentationRenderer` | `shared/utils/components/core/dataview/baseDataViewPresentationHelpers.ts` |
 
 Each helpers file must include the standard export TSDoc header (`Created at`, `Author`, `Description`, optional `Module`).
 

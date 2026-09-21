@@ -4,7 +4,7 @@ description: >-
   LifePlannerFront BaseTable shared data table widget — architecture, layering,
   column registries, hooks, views, drawers, pagination, and customization.
   Use when adding or changing entity list screens, table columns, filters drawer,
-  BaseTable shell/header/body/footer, or sprint-style list integrations.
+  BaseDataView shell, table presentation, filters/settings drawers, or sprint-style list integrations.
 ---
 
 # Use BaseTable
@@ -18,9 +18,10 @@ Deep API and file map: [reference.md](reference.md). Sprint example paths: [exam
 Cross-module **data table widget** (not a page). It provides:
 
 - Grid with sort, row selection, loading/empty states (`BaseTable`)
-- Layout shell: header + body + footer + right side drawer (`BaseTableShell`)
-- Toolbar: quick search, filter/groups/settings drawers, primary action (`BaseTableHeader`)
-- Server-side pagination footer (`BaseTableFooter`)
+- Layout shell: header + body + footer + right side drawer (`BaseDataView` in `components/core/dataview/`)
+- Toolbar: quick search, presentation switcher, filter/groups/settings drawers, primary action (`BaseDataViewHeader`)
+- Table presentation: `BaseDataViewPresentationRenderer` → `BaseTable` grid
+- Server-side pagination footer (`BaseDataViewFooter`)
 - Shared cell renderers for common API fields (`BaseTableFieldCells`)
 - Column builders from module registries (`buildTableColumnsFromDefinitions`)
 
@@ -30,9 +31,11 @@ Cross-module **data table widget** (not a page). It provides:
 
 | Concern | Path |
 | --- | --- |
-| Shared widget (UI) | `components/shared/table/` |
-| Widget types | `shared/types/app/components/shared/table/` |
-| Widget utils | `shared/utils/components/shared/table/` |
+| DataView shell + presentations | `components/core/dataview/` |
+| DataView types / utils | `shared/types/app/components/core/dataview/`, `shared/utils/components/core/dataview/` |
+| Shared table widget (grid + panels) | `components/shared/table/` |
+| Table widget types | `shared/types/app/components/shared/table/` |
+| Table widget utils | `shared/utils/components/shared/table/` |
 | Common column + field registries | `shared/enums/app/core/EnumBaseTable*` |
 | Entity column registry | `shared/enums/app/modules/<mod>/Enum<Entity>TableColumnRegistry.ts` |
 | Entity column builder (`.ts`) | `shared/utils/modules/<mod>/<entity>/build<Entity>TableColumns.ts` |
@@ -45,14 +48,14 @@ Cross-module **data table widget** (not a page). It provides:
 ## Component tree
 
 ```text
-BaseTableShell (accentColor, drawer slots)
-├── header → BaseTableHeader (title + BaseTableHeaderToolbar)
-├── body   → BaseTableBody → BaseTable (grid)
-├── footer → BaseTableFooter (pagination)
-└── BaseTableSideDrawer (filters | groups | settings content)
+BaseDataView (accentColor, drawer slots)
+├── header → BaseDataViewHeader (title + BaseDataViewHeaderToolbar)
+├── body   → BaseDataViewBody → BaseDataViewPresentationRenderer (table → BaseTable grid)
+├── footer → BaseDataViewFooter (pagination + page-size registry)
+└── BaseDataViewSideDrawer (filters | groups | settings content)
 ```
 
-Toolbar buttons call `useBaseTableShell().toggleDrawer(...)`. Drawer content is passed via shell props: `filtersPanel`, `groupsPanel`, `settingsPanel`.
+Toolbar buttons call `useBaseDataView().toggleDrawer(...)`. Drawer content is passed via shell props: `filtersPanel`, `groupsPanel`, `settingsPanel`. Shared panels (`BaseTableFiltersPanel`, `BaseTableSettingsPanel`) use `useDataViewShellDrawer()`.
 
 ## Quick start — new entity list
 
@@ -60,7 +63,7 @@ Toolbar buttons call `useBaseTableShell().toggleDrawer(...)`. Drawer content is 
 2. **Column registry** — `Enum<Entity>TableColumnRegistry.ts` under `shared/enums/app/modules/<mod>/`.
 3. **Builder** — `build<Entity>TableColumns.ts` calling `buildTableColumnsFromDefinitions`.
 4. **Hook** — `use<Entity>List.ts`: fetch, pagination state, optional client quick search/sort on loaded page.
-5. **View** — `<Entity>ListView.tsx` in `features/`: compose `BaseTableShell` slots only.
+5. **View** — `<Entity>ListView.tsx` in `features/`: compose `BaseDataView` slots only.
 6. **Page** — import and render the feature view.
 
 ## Column customization
@@ -96,18 +99,19 @@ Override in registry with `presentation` or build a custom `BaseTableColumnDef` 
 
 | Prop | Where | Purpose |
 | --- | --- | --- |
-| `accentColor` | `BaseTableShell` | Sets `--dt-accent` (use `MODULE_REGISTRY[module].accentColor`) |
-| `title` | `BaseTableHeader` | Left title |
-| `search` | `BaseTableHeader` | Quick search field (`value`, `onChange`, `placeholder`) |
-| `primaryActionLabel` / `onPrimaryActionClick` | `BaseTableHeader` | Split CTA (e.g. "+ Sprint") |
-| `filtersPanel`, `groupsPanel`, `settingsPanel` | `BaseTableShell` | Drawer body (generic panels — future dynamic schema) |
-| `*PanelTitle` | `BaseTableShell` | Drawer title override |
+| `accentColor` | `BaseDataView` | Sets `--dv-accent` (use `MODULE_REGISTRY[module].accentColor`) |
+| `title` | `BaseDataViewHeader` | Left title |
+| `search` | `BaseDataViewHeader` | Quick search field (`value`, `onChange`, `placeholder`) |
+| `presentation` / `onPresentationChange` | `BaseDataViewHeader` | View switcher (table, cards, kanban, calendar) |
+| `primaryActionLabel` / `onPrimaryActionClick` | `BaseDataViewHeader` | Split CTA (e.g. "+ Sprint") |
+| `filtersPanel`, `groupsPanel`, `settingsPanel` | `BaseDataView` | Drawer body (generic panels — future dynamic schema) |
+| `*PanelTitle` | `BaseDataView` | Drawer title override |
 
 Omit `search` to hide quick search. Omit footer when no pagination.
 
 ## Body & grid customization
 
-Pass through `BaseTableBody` / `BaseTable`:
+Pass through `BaseDataViewPresentationRenderer` / `BaseTable`:
 
 - `columns`, `data`, `getRowId` (required)
 - `loading`, `emptyMessage`
@@ -118,7 +122,7 @@ Use `filterVisibleColumns` + `getDefaultVisibleColumnIds` in the hook for column
 
 ## Footer & pagination
 
-**Server-side pagination** — hook calls API with `page` + `recordsPerPage`; pass `pagination` from API to `BaseTableFooter`.
+**Server-side pagination** — hook calls API with `page` + `recordsPerPage`; pass `pagination` from API to `BaseDataViewFooter`.
 
 Defaults: `DEFAULT_BASE_TABLE_PAGE_SIZE` (50), options in `BaseTableFooterTypes`.
 
@@ -126,7 +130,7 @@ Defaults: `DEFAULT_BASE_TABLE_PAGE_SIZE` (50), options in `BaseTableFooterTypes`
 
 ## Drawer panels (filters / groups / settings)
 
-Generic drawer shell: `BaseTableSideDrawer` (supports optional back navigation for sub-panels).
+Generic drawer shell: `BaseDataViewSideDrawer` (supports optional back navigation for sub-panels).
 
 ### Filters (API-driven schema)
 
@@ -167,7 +171,7 @@ settingsPanel={
 }
 ```
 
-Sub-panel navigation uses `setDrawerNavigation` on `useBaseTableShell()` to drive drawer back button and title override.
+Sub-panel navigation uses `setDrawerNavigation` on `useDataViewShellDrawer()` to drive drawer back button and title override.
 
 **Do not** create separate list components for static menus vs API data — use `BaseList` with mappers and panel-local row markup.
 
@@ -201,6 +205,6 @@ Sub-panel navigation uses `setDrawerNavigation` on `useBaseTableShell()` to driv
 - [ ] `Enum<Entity>TableColumnRegistry` + `get<Entity>TableColumnList()`
 - [ ] `build<Entity>TableColumns.ts`
 - [ ] `use<Entity>List.ts` (fetch, pagination, columns, search/sort state)
-- [ ] `<Entity>ListView.tsx` composes shell/header/body/footer + filters/settings panels
+- [ ] `<Entity>ListView.tsx` composes `BaseDataView` slots + `BaseDataViewPresentationRenderer` + filters/settings panels
 - [ ] Page renders feature view
 - [ ] Module accent on shell
