@@ -92,8 +92,10 @@
 }
 
 .base-datetime-field__calendar-header {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: 2rem 1fr 2rem;
+  grid-template-columns: 2.25rem 1fr 2.25rem;
   align-items: center;
   gap: 0.5rem;
 }
@@ -103,27 +105,6 @@
   font-weight: 600;
   color: var(--color-text);
   text-align: center;
-}
-
-.base-datetime-field__nav-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.base-datetime-field__nav-button:hover {
-  background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
-  color: var(--color-text);
 }
 
 .base-datetime-field__weekdays,

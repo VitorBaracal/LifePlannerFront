@@ -3,23 +3,40 @@
 ## File map
 
 ```text
+components/core/dataview/
+├── core/
+│   ├── BaseDataView.tsx                    Shell (header + body + footer + drawer)
+│   ├── BaseDataViewContext.ts
+│   ├── useDataViewShellDrawer.ts
+│   └── BaseDataViewPresentationRenderer.tsx  Resolves active presentation (table → BaseTable)
+├── layout/
+│   ├── header/
+│   │   ├── core/BaseDataViewHeader.tsx
+│   │   └── components/                     Toolbar, switcher, drawer tools, CTA
+│   ├── body/core/BaseDataViewBody.tsx
+│   └── footer/
+│       ├── core/BaseDataViewFooter.tsx
+│       └── components/                     Pagination + registry wrappers
+└── panels/BaseDataViewSideDrawer.tsx
+
+shared/types/app/components/core/dataview/
+├── BaseDataViewTypes.ts
+├── BaseDataViewPresentationRendererTypes.ts
+└── layout/BaseDataViewHeaderTypes.ts
+
+shared/utils/components/core/dataview/
+├── baseDataViewShellHelpers.ts
+├── baseDataViewPresentationHelpers.ts
+└── layout/header/baseDataViewPresentationSwitcherHelpers.ts
+
 components/shared/table/
 ├── core/BaseTable.tsx              Grid only
 ├── cells/BaseTableFieldCells.tsx   status/priority/datetime/text cells
 └── layout/
-    ├── shell/
-    │   ├── BaseTableShell.tsx
-    │   └── BaseTableShellContext.ts   toggleDrawer, isDrawerOpen
-    ├── header/
-    │   ├── BaseTableHeader.tsx
-    │   └── BaseTableHeaderToolbar.tsx
-    ├── body/BaseTableBody.tsx        thin wrapper → BaseTable
     ├── footer/
-    │   ├── BaseTableFooter.tsx
     │   ├── BaseTableFooterRegistry.tsx
     │   └── BaseTableFooterPagination.tsx
     └── panels/
-        ├── BaseTableSideDrawer.tsx
         ├── filters/
         │   ├── BaseTableFilterField.tsx
         │   └── BaseTableFiltersPanel.tsx
@@ -53,15 +70,20 @@ Registry shape (no React `header` node — string only):
 
 - `id`, `accessorKey`, optional `header`, flags, `presentation` override
 
-### BaseTableShellProps
+### BaseDataViewProps
 
 - `header`, `body`, `footer?`
 - `filtersPanel?`, `groupsPanel?`, `settingsPanel?` + optional titles
 - `accentColor?`, `className?`
 
-### BaseTableHeaderProps
+### BaseDataViewHeaderProps
 
-- `title`, `search?`, `primaryActionLabel?`, `onPrimaryActionClick?`
+- `title`, `search?`, `presentation?`, `onPresentationChange?`, `primaryActionLabel?`, `onPrimaryActionClick?`
+
+### BaseDataViewPresentationRendererProps&lt;TRow&gt;
+
+- `presentation` — active view id (`list` | `table` | `cards` | `kanban` | `calendar`)
+- `table?` — `BaseTableProps<TRow>`; required when `presentation === 'table'`
 
 ## Utils
 
@@ -105,8 +127,9 @@ No API calls or column registry logic in the view.
 
 ## CSS variables
 
-- `--dt-accent` — module accent (shell `accentColor`)
-- `--dt-accent-text` — contrast text on accent buttons
+- `--dv-accent` — module accent on `BaseDataView` (`accentColor` prop)
+- `--dv-accent-text` — contrast text on DataView accent controls
+- `--dt-*` — temporary aliases on `.base-data-view` so legacy `BaseTable` styles work inside the shell
 
 Used by: toolbar CTA, pagination active page, row selection, status badge accent.
 
@@ -120,13 +143,13 @@ TasksDashboardPage
           → buildSprintTableColumns()
               → getSprintTableColumnList()
               → buildTableColumnsFromDefinitions(..., { extendBaseColumns: false })
-      → BaseTableShell / Header / Body / Footer
+      → BaseDataView / Header / Body / BaseDataViewPresentationRenderer / Footer
 ```
 
 ## Settings sub-panel navigation
 
 `BaseTableSettingsPanel` owns internal view state (`menu` | `fields` | `export`).
 
-Sub-panels call `setDrawerNavigation` on `useBaseTableShell()` so `BaseTableSideDrawer` shows back button + title override.
+Sub-panels call `setDrawerNavigation` on `useDataViewShellDrawer()` so `BaseDataViewSideDrawer` shows back button + title override.
 
 Core dependencies for settings rows: `components/core/list/BaseList`, `components/core/switch/BaseSwitch` (direct markup with `.base-list-item*` classes — no `BaseListItem` yet).

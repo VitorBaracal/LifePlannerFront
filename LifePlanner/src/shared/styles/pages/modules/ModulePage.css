@@ -1,5 +1,20 @@
-.module-page {
+﻿.module-page {
   padding: 1.5rem 2rem;
+}
+
+.module-page--dashboard {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  padding: 1.5rem;
+  background: var(--color-bg);
+}
+
+.module-page--dashboard > .base-data-view {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .module-page__title {

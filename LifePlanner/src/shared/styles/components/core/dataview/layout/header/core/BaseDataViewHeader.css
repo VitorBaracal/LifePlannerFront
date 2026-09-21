@@ -1,0 +1,33 @@
+/**
+ * BaseDataView header shell styles.
+ */
+
+.base-data-view-header {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--dv-border);
+}
+
+.base-data-view-header__title {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 12rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--dv-text);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .base-data-view-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

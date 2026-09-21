@@ -1,4 +1,4 @@
-# BaseTable examples
+# BaseTable / BaseDataView examples
 
 ## Sprint list (reference implementation)
 
@@ -13,7 +13,14 @@
 ## Minimal view composition
 
 ```tsx
+import { BaseDataView } from '@/components/core/dataview/core/BaseDataView'
+import { BaseDataViewPresentationRenderer } from '@/components/core/dataview/core/BaseDataViewPresentationRenderer'
+import { BaseDataViewBody } from '@/components/core/dataview/layout/body/core/BaseDataViewBody'
+import { BaseDataViewFooter } from '@/components/core/dataview/layout/footer/core/BaseDataViewFooter'
+import { BaseDataViewHeader } from '@/components/core/dataview/layout/header/core/BaseDataViewHeader'
+
 export function SprintListView() {
+  const [presentation, setPresentation] = useState<BaseDataViewPresentation>('table')
   const {
     visibleColumns,
     rows,
@@ -31,36 +38,43 @@ export function SprintListView() {
   } = useSprintList()
 
   return (
-    <BaseTableShell
+    <BaseDataView
       accentColor={MODULE_REGISTRY[EnumModuleSystem.TASKS].accentColor}
       header={
-        <BaseTableHeader
+        <BaseDataViewHeader
           title="Sprint List"
           search={{
             value: searchQuery,
             onChange: onSearchChange,
             placeholder: 'Search this page',
           }}
+          presentation={presentation}
+          onPresentationChange={setPresentation}
           primaryActionLabel="Sprint"
         />
       }
       body={
-        <BaseTableBody
-          columns={visibleColumns}
-          data={rows}
-          getRowId={(row) => String(row.id)}
-          loading={loading}
-          emptyMessage="No sprints found."
-          sort={sort}
-          onSortChange={onSortChange}
-          selectedRowIds={selectedRowIds}
-          onSelectedRowIdsChange={onSelectedRowIdsChange}
-          aria-label="Sprint list"
-        />
+        <BaseDataViewBody presentation={presentation}>
+          <BaseDataViewPresentationRenderer
+            presentation={presentation}
+            table={{
+              columns: visibleColumns,
+              data: rows,
+              getRowId: (row) => String(row.id),
+              loading,
+              emptyMessage: 'No sprints found.',
+              sort,
+              onSortChange,
+              selectedRowIds,
+              onSelectedRowIdsChange,
+              'aria-label': 'Sprint list',
+            }}
+          />
+        </BaseDataViewBody>
       }
       footer={
         pagination ? (
-          <BaseTableFooter
+          <BaseDataViewFooter
             pagination={pagination}
             pageSize={pageSize}
             onPageChange={onPageChange}
@@ -106,10 +120,10 @@ export function buildSprintTableColumns(): readonly BaseTableColumnDef<ResponseG
 },
 ```
 
-## Shell with settings drawer (when panel exists)
+## Shell with settings drawer
 
 ```tsx
-<BaseTableShell
+<BaseDataView
   accentColor={accentColor}
   settingsPanel={
     <BaseTableSettingsPanel
@@ -121,5 +135,3 @@ export function buildSprintTableColumns(): readonly BaseTableColumnDef<ResponseG
   /* header, body, footer */
 />
 ```
-
-(`BaseTableSettingsPanel` — to be implemented as generic drawer content.)

@@ -34,7 +34,7 @@ is_background: false
 
 - Import `joinClassNames` from `@/shared/utils/core/joinClassNames` — never redefine it in a component.
 - Reuse peer helpers (e.g. `dateTimeFieldHelpers`) before duplicating datetime/time logic.
-- Peers: `dateTimeFieldHelpers`, `dateRangeFieldHelpers`, `baseDropdownHelpers`, `baseTableHelpers`, `baseTableShellHelpers`.
+- Peers: `dateTimeFieldHelpers`, `dateRangeFieldHelpers`, `baseDropdownHelpers`, `baseTableHelpers`, `baseDataViewShellHelpers`.
 
 Full detail: skill section **Component helpers (required pattern)** in `.cursor/skills/create-component/SKILL.md`.
 
