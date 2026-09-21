@@ -22,6 +22,7 @@ export function BaseDataViewPresentationRenderer<TRow>({
 
       return <BaseTable {...table} />
     }
+    case 'list':
     case 'cards':
     case 'kanban':
     case 'calendar':

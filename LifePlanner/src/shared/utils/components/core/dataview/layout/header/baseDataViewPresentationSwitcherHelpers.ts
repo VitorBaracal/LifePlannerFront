@@ -13,6 +13,7 @@ export type BaseDataViewPresentationOption = {
 }
 
 export const BASE_DATA_VIEW_PRESENTATION_OPTIONS: readonly BaseDataViewPresentationOption[] = [
+  { id: 'list', label: 'List' },
   { id: 'table', label: 'Table' },
   { id: 'cards', label: 'Cards' },
   { id: 'kanban', label: 'Kanban' },
