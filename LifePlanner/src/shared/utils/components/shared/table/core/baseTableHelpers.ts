@@ -1,9 +1,49 @@
+import type {
+  BaseTableAlign,
+  BaseTableColumnAlignInput,
+} from '@/shared/types/app/components/shared/table/core/BaseTableTypes'
+
 /**
  * Created at: 18/09/2026
  * Author: Vitor Guimarães TI
  * Module: Shared
- * Description: Helpers for {@link BaseTable} sort and row selection state transitions.
+ * Description: Helpers for {@link BaseTable} sort, selection, and column alignment.
  */
+
+/**
+ * Normalizes column alignment input. Defaults to `start` (left in LTR layouts).
+ */
+export function normalizeBaseTableColumnAlign(
+  align?: BaseTableColumnAlignInput,
+): BaseTableAlign {
+  if (!align || align === 'start' || align === 'left') {
+    return 'start'
+  }
+
+  if (align === 'center') {
+    return 'center'
+  }
+
+  return 'end'
+}
+
+/**
+ * Returns the BEM modifier class for a table head cell alignment.
+ */
+export function getBaseTableHeadCellAlignClass(
+  align?: BaseTableColumnAlignInput,
+): string {
+  return `base-table__head-cell--align-${normalizeBaseTableColumnAlign(align)}`
+}
+
+/**
+ * Returns the BEM modifier class for a table body cell alignment.
+ */
+export function getBaseTableCellAlignClass(
+  align?: BaseTableColumnAlignInput,
+): string {
+  return `base-table__cell--align-${normalizeBaseTableColumnAlign(align)}`
+}
 
 export type BaseTableSortState = {
   readonly columnId: string

@@ -1,4 +1,4 @@
-import type { BaseTableAlign } from '@/shared/types/app/components/shared/table/core/BaseTableTypes'
+import type { BaseTableColumnAlignInput } from '@/shared/types/app/components/shared/table/core/BaseTableTypes'
 import type { BaseTableFieldPresentation } from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
 
 /**
@@ -15,7 +15,7 @@ export type BaseTableColumnDefinition = {
   readonly sortable?: boolean
   readonly hideable?: boolean
   readonly defaultVisible?: boolean
-  readonly align?: BaseTableAlign
+  readonly align?: BaseTableColumnAlignInput
   /** Overrides automatic presentation resolved from {@link EnumBaseTableFieldRegistry}. */
   readonly presentation?: BaseTableFieldPresentation
 }

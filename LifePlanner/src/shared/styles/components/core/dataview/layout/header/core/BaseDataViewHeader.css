@@ -11,7 +11,7 @@
   min-width: 0;
   overflow: hidden;
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid var(--dv-border);
+  border-bottom: var(--dv-grid-border-width, 2px) solid var(--dv-grid-border, var(--dv-border));
 }
 
 .base-data-view-header__title {

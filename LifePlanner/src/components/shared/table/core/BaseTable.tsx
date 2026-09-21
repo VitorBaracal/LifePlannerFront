@@ -1,8 +1,10 @@
 import { useMemo, type ReactNode } from 'react'
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 import { BaseCheckbox } from '@/components/core/checkbox/BaseCheckbox'
 import { getBaseTableCellValue } from '@/shared/utils/components/shared/table/core/getBaseTableCellValue'
 import {
+  getBaseTableCellAlignClass,
+  getBaseTableHeadCellAlignClass,
   resolveBaseTableToggleAllSelection,
   resolveBaseTableToggleRowSelection,
   resolveNextBaseTableSort,
@@ -12,11 +14,13 @@ import {
   type BaseTableProps,
 } from '@/shared/types/app/components/shared/table/core/BaseTableTypes'
 
+const EMPTY_CELL_PLACEHOLDER = '-'
+
 /**
  * Created at: 31/08/2026
- * Author: Vitor Guimarães TI
+ * Author: Vitor Guimaraes TI
  * Module: Shared
- * Description: Core data table grid — column headers, rows, sort, and row selection.
+ * Description: Core data table grid with column headers, rows, sort, and row selection.
  */
 
 function SortIcon({
@@ -26,15 +30,30 @@ function SortIcon({
   readonly columnId: string
   readonly sort: BaseTableProps<unknown>['sort']
 }) {
-  if (!sort || sort.columnId !== columnId) {
-    return <ArrowUpDown size={12} strokeWidth={2} aria-hidden="true" />
-  }
+  const isActive = sort?.columnId === columnId
 
-  if (sort.direction === 'asc') {
-    return <ArrowUp size={12} strokeWidth={2} aria-hidden="true" />
-  }
-
-  return <ArrowDown size={12} strokeWidth={2} aria-hidden="true" />
+  return (
+    <span
+      className={joinClassNames(
+        'base-table__sort-icon',
+        isActive && 'base-table__sort-icon--active',
+        isActive && sort.direction === 'asc' && 'base-table__sort-icon--asc',
+        isActive && sort.direction === 'desc' && 'base-table__sort-icon--desc',
+      )}
+      aria-hidden="true"
+    >
+      <ChevronUp
+        size={11}
+        strokeWidth={2.25}
+        className="base-table__sort-icon-chevron base-table__sort-icon-chevron--up"
+      />
+      <ChevronDown
+        size={11}
+        strokeWidth={2.25}
+        className="base-table__sort-icon-chevron base-table__sort-icon-chevron--down"
+      />
+    </span>
+  )
 }
 
 /**
@@ -55,6 +74,7 @@ export function BaseTable<TRow>({
 }: BaseTableProps<TRow>) {
   const selectedIds = useMemo(() => new Set(selectedRowIds), [selectedRowIds])
   const selectionEnabled = onSelectedRowIdsChange != null
+  const primaryColumnId = columns[0]?.id
   const allRowIds = useMemo(() => data.map((row) => getRowId(row)), [data, getRowId])
   const allSelected =
     selectionEnabled &&
@@ -149,14 +169,15 @@ export function BaseTable<TRow>({
                 key={column.id}
                 className={joinClassNames(
                   'base-table__cell',
-                  column.align && `base-table__cell--align-${column.align}`,
+                  column.id === primaryColumnId && 'base-table__cell--primary',
+                  getBaseTableCellAlignClass(column.align),
                   column.className,
                 )}
               >
                 {column.cell
                   ? column.cell({ row, value })
                   : value == null || value === ''
-                    ? '—'
+                    ? EMPTY_CELL_PLACEHOLDER
                     : String(value)}
               </td>
             )
@@ -203,7 +224,7 @@ export function BaseTable<TRow>({
                     aria-sort={ariaSort}
                     className={joinClassNames(
                       'base-table__head-cell',
-                      column.align && `base-table__head-cell--align-${column.align}`,
+                      getBaseTableHeadCellAlignClass(column.align),
                       column.sortable && 'base-table__head-cell--sortable',
                     )}
                   >

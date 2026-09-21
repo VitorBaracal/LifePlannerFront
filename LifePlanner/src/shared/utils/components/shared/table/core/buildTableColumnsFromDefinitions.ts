@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { BaseTableColumnDef } from '@/shared/types/app/components/shared/table/core/BaseTableTypes'
+import { normalizeBaseTableColumnAlign } from '@/shared/utils/components/shared/table/core/baseTableHelpers'
 import { renderBaseTableFieldCell } from '@/components/shared/table/cells/BaseTableFieldCells'
 import {
   BASE_TABLE_COMMON_COLUMN_ORDER,
@@ -117,7 +118,7 @@ export function buildTableColumnsFromDefinitions<TRow>(
     sortable: definition.sortable,
     hideable: definition.hideable,
     defaultVisible: definition.defaultVisible,
-    align: definition.align,
+    align: normalizeBaseTableColumnAlign(definition.align),
     cell: ({ value }): ReactNode => {
       const presentation = resolveColumnPresentation(definition)
       return renderBaseTableFieldCell(presentation, value)

@@ -21,20 +21,14 @@ export function BaseTableTextCell({ value }: { readonly value: unknown }) {
 }
 
 /**
- * Renders a status badge for table cells.
+ * Renders plain status text for table cells.
  */
 export function BaseTableStatusCell({ value }: { readonly value: unknown }) {
-  if (value == null || value === '') {
-    return '—'
-  }
-
-  return (
-    <span className="base-table-badge base-table-badge--status">{String(value)}</span>
-  )
+  return <BaseTableTextCell value={value} />
 }
 
 /**
- * Renders a priority badge for table cells.
+ * Renders a priority pill for table cells.
  */
 export function BaseTablePriorityCell({ value }: { readonly value: unknown }) {
   if (value == null || value === '') {
@@ -42,12 +36,13 @@ export function BaseTablePriorityCell({ value }: { readonly value: unknown }) {
   }
 
   const normalizedPriority = String(value).toLowerCase()
+  const label = normalizedPriority.charAt(0).toUpperCase() + normalizedPriority.slice(1)
 
   return (
     <span
       className={`base-table-badge base-table-badge--priority base-table-badge--priority-${normalizedPriority}`}
     >
-      {String(value)}
+      {label}
     </span>
   )
 }
@@ -56,7 +51,11 @@ export function BaseTablePriorityCell({ value }: { readonly value: unknown }) {
  * Renders a formatted date-time for table cells.
  */
 export function BaseTableDateTimeCell({ value }: { readonly value: unknown }) {
-  return formatDateTime(typeof value === 'string' ? value : null)
+  return (
+    <span className="base-table__cell--muted">
+      {formatDateTime(typeof value === 'string' ? value : null)}
+    </span>
+  )
 }
 
 /**

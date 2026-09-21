@@ -7,7 +7,11 @@ import type { ReactNode } from 'react'
  * Description: Core type definitions for the data table grid and column registry helpers.
  */
 
+/** Logical column alignment used by {@link BaseTable}. Defaults to `start` (left in LTR). */
 export type BaseTableAlign = 'start' | 'center' | 'end'
+
+/** Column alignment input accepted by registries and column definitions. */
+export type BaseTableColumnAlignInput = BaseTableAlign | 'left' | 'right'
 
 export type BaseTableSortDirection = 'asc' | 'desc'
 
@@ -28,7 +32,8 @@ export type BaseTableColumnDef<TRow> = {
   readonly accessorFn?: (row: TRow) => unknown
   readonly cell?: (context: BaseTableCellContext<TRow>) => ReactNode
   readonly sortable?: boolean
-  readonly align?: BaseTableAlign
+  /** Horizontal cell alignment. Defaults to `start` (left). */
+  readonly align?: BaseTableColumnAlignInput
   readonly hideable?: boolean
   readonly defaultVisible?: boolean
   readonly className?: string
