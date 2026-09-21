@@ -5,6 +5,8 @@ export type {
   BaseTableActionsConfig,
   BaseTableRowAction,
   BaseTableRowActionContext,
+  BaseTableRowMutations,
+  BuildBaseTableCrudActionsOptions,
 } from '@/shared/types/app/components/shared/table/actions/BaseTableRowActionsTypes'
 export { BASE_TABLE_ACTIONS_COLUMN_ID } from '@/shared/types/app/components/shared/table/actions/BaseTableRowActionsTypes'
 
