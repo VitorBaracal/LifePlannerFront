@@ -102,7 +102,7 @@ Override in registry with `presentation` or build a custom `BaseTableColumnDef` 
 | `accentColor` | `BaseDataView` | Sets `--dv-accent` (use `MODULE_REGISTRY[module].accentColor`) |
 | `title` | `BaseDataViewHeader` | Left title |
 | `search` | `BaseDataViewHeader` | Quick search field (`value`, `onChange`, `placeholder`) |
-| `presentation` / `onPresentationChange` | `BaseDataViewHeader` | View switcher (table, cards, kanban, calendar) |
+| `presentation` / `onPresentationChange` | `BaseDataViewHeader` | View switcher (list, table, cards, kanban, calendar) |
 | `primaryActionLabel` / `onPrimaryActionClick` | `BaseDataViewHeader` | Split CTA (e.g. "+ Sprint") |
 | `filtersPanel`, `groupsPanel`, `settingsPanel` | `BaseDataView` | Drawer body (generic panels — future dynamic schema) |
 | `*PanelTitle` | `BaseDataView` | Drawer title override |

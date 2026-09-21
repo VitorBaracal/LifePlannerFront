@@ -82,7 +82,7 @@ Registry shape (no React `header` node — string only):
 
 ### BaseDataViewPresentationRendererProps&lt;TRow&gt;
 
-- `presentation` — active view id (`table` | `cards` | `kanban` | `calendar`)
+- `presentation` — active view id (`list` | `table` | `cards` | `kanban` | `calendar`)
 - `table?` — `BaseTableProps<TRow>`; required when `presentation === 'table'`
 
 ## Utils
