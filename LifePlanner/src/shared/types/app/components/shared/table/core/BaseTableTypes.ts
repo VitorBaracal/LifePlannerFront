@@ -1,4 +1,12 @@
 import type { ReactNode } from 'react'
+import type { BaseTableActionsConfig } from '@/shared/types/app/components/shared/table/actions/BaseTableRowActionsTypes'
+
+export type {
+  BaseTableActionsConfig,
+  BaseTableRowAction,
+  BaseTableRowActionContext,
+} from '@/shared/types/app/components/shared/table/actions/BaseTableRowActionsTypes'
+export { BASE_TABLE_ACTIONS_COLUMN_ID } from '@/shared/types/app/components/shared/table/actions/BaseTableRowActionsTypes'
 
 /**
  * Created at: 31/08/2026
@@ -51,4 +59,6 @@ export type BaseTableProps<TRow> = {
   readonly onSelectedRowIdsChange?: (ids: readonly string[]) => void
   readonly className?: string
   readonly 'aria-label'?: string
+  /** When set, appends a fixed trailing Action column with a row menu trigger. */
+  readonly actions?: BaseTableActionsConfig<TRow>
 }

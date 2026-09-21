@@ -1,7 +1,9 @@
-import { useMemo, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { BaseCheckbox } from '@/components/core/checkbox/BaseCheckbox'
+import { BaseTableRowActionsMenu } from '@/components/shared/table/actions/BaseTableRowActionsMenu'
 import { getBaseTableCellValue } from '@/shared/utils/components/shared/table/core/getBaseTableCellValue'
+import { resolveBaseTableRowActions } from '@/shared/utils/components/shared/table/actions/baseTableRowActionsHelpers'
 import {
   getBaseTableCellAlignClass,
   getBaseTableHeadCellAlignClass,
@@ -71,10 +73,15 @@ export function BaseTable<TRow>({
   onSelectedRowIdsChange,
   className,
   'aria-label': ariaLabel = 'Data table',
+  actions,
 }: BaseTableProps<TRow>) {
+  const [openActionsRowId, setOpenActionsRowId] = useState<string | null>(null)
   const selectedIds = useMemo(() => new Set(selectedRowIds), [selectedRowIds])
   const selectionEnabled = onSelectedRowIdsChange != null
+  const actionsEnabled = actions != null
   const primaryColumnId = columns[0]?.id
+  const columnCount =
+    columns.length + (selectionEnabled ? 1 : 0) + (actionsEnabled ? 1 : 0)
   const allRowIds = useMemo(() => data.map((row) => getRowId(row)), [data, getRowId])
   const allSelected =
     selectionEnabled &&
@@ -122,7 +129,7 @@ export function BaseTable<TRow>({
       <tr>
         <td
           className="base-table__state-cell"
-          colSpan={columns.length + (selectionEnabled ? 1 : 0)}
+          colSpan={columnCount}
         >
           Loading...
         </td>
@@ -133,7 +140,7 @@ export function BaseTable<TRow>({
       <tr>
         <td
           className="base-table__state-cell"
-          colSpan={columns.length + (selectionEnabled ? 1 : 0)}
+          colSpan={columnCount}
         >
           {emptyMessage}
         </td>
@@ -182,6 +189,25 @@ export function BaseTable<TRow>({
               </td>
             )
           })}
+          {actionsEnabled && actions ? (
+            <td
+              className={joinClassNames(
+                'base-table__cell',
+                'base-table__cell--actions',
+                getBaseTableCellAlignClass(actions.align ?? 'center'),
+              )}
+            >
+              <BaseTableRowActionsMenu
+                row={row}
+                rowId={rowId}
+                items={resolveBaseTableRowActions(actions, { row, rowId })}
+                isOpen={openActionsRowId === rowId}
+                onOpenChange={(open) =>
+                  setOpenActionsRowId(open ? rowId : null)
+                }
+              />
+            </td>
+          ) : null}
         </tr>
       )
     })
@@ -243,6 +269,18 @@ export function BaseTable<TRow>({
                   </th>
                 )
               })}
+              {actionsEnabled && actions ? (
+                <th
+                  scope="col"
+                  className={joinClassNames(
+                    'base-table__head-cell',
+                    'base-table__head-cell--actions',
+                    getBaseTableHeadCellAlignClass(actions.align ?? 'center'),
+                  )}
+                >
+                  {actions.header ?? 'Actions'}
+                </th>
+              ) : null}
             </tr>
           </thead>
           <tbody className="base-table__body">{bodyContent}</tbody>
