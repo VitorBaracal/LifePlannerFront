@@ -1,0 +1,97 @@
+/**
+ * Created at: 22/09/2026
+ * Author: Vitor Guimarães TI
+ * Description: Generic surface card primitive styles.
+ */
+
+.base-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--base-card-border-width, 1px) solid var(--base-card-border-color, var(--color-grid-border));
+  border-radius: var(--radius-md);
+  background: var(--base-card-background, var(--color-surface));
+  color: var(--color-text);
+  text-align: left;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+button.base-card {
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.base-card--full-width {
+  width: 100%;
+}
+
+.base-card--tone-surface {
+  --base-card-background: var(--color-surface);
+}
+
+.base-card--tone-muted {
+  --base-card-background: color-mix(in srgb, var(--color-text) 3%, var(--color-surface));
+}
+
+.base-card--padding-none {
+  padding: 0;
+}
+
+.base-card--padding-sm {
+  padding: 0.75rem;
+}
+
+.base-card--padding-md {
+  padding: 1rem;
+}
+
+.base-card--padding-lg {
+  padding: 1.25rem;
+}
+
+.base-card--default {
+  box-shadow: none;
+}
+
+.base-card--outlined {
+  --base-card-border-width: 1px;
+  --base-card-border-color: var(--color-border);
+  box-shadow: none;
+}
+
+.base-card--elevated {
+  border-color: transparent;
+  box-shadow: var(--shadow-surface);
+}
+
+.base-card--interactive:hover {
+  background: color-mix(in srgb, var(--color-text) 3.5%, var(--base-card-background));
+}
+
+.base-card--interactive:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.base-card--selected {
+  --base-card-border-color: var(--module-accent, var(--color-primary));
+  --base-card-border-width: 2px;
+  background: color-mix(
+    in srgb,
+    var(--module-accent, var(--color-primary)) 6%,
+    var(--base-card-background)
+  );
+}
+
+.base-card--selected.base-card--interactive:hover {
+  background: color-mix(
+    in srgb,
+    var(--module-accent, var(--color-primary)) 9%,
+    var(--base-card-background)
+  );
+}

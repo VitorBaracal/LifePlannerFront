@@ -81,6 +81,18 @@
   min-height: 0;
 }
 
+.base-data-view-body--cards {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.base-data-view-body--cards .base-data-view-card-grid {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+}
+
 .base-data-view-body__placeholder {
   display: grid;
   flex: 1 1 auto;

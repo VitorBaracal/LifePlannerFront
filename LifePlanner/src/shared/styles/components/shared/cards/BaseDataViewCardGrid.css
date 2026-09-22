@@ -1,0 +1,52 @@
+/**
+ * Created at: 22/09/2026
+ * Author: Vitor Guimarães TI
+ * Description: Responsive card grid layout for BaseDataView card presentations.
+ */
+
+.base-data-view-card-grid {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr));
+  gap: 1rem;
+  width: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  align-content: start;
+  align-items: start;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-grid-border) transparent;
+}
+
+.base-data-view-card-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.base-data-view-card-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.base-data-view-card-grid::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--color-grid-border);
+}
+
+.base-data-view-card-grid__item {
+  display: flex;
+  min-width: 0;
+}
+
+.base-data-view-card-grid__item > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.base-data-view-card-grid__state {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 2.5rem 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
