@@ -13,6 +13,7 @@
  */
 @import '../components/core/buttons/BaseButton.css';
 @import '../components/core/buttons/BaseIconButton.css';
+@import '../components/core/cards/BaseCard.css';
 @import '../components/core/inputs/BaseTextField.css';
 @import '../components/core/inputs/BaseDateTimeField.css';
 @import '../components/core/inputs/BaseSearchField.css';
