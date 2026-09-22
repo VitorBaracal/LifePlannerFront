@@ -11,6 +11,10 @@ import {
   resolveBaseTableToggleRowSelection,
   resolveNextBaseTableSort,
 } from '@/shared/utils/components/shared/table/core/baseTableHelpers'
+import {
+  getBaseTableColumnWidthStyle,
+  resolveBaseTableColumnWidthPercents,
+} from '@/shared/utils/components/shared/table/core/baseTableColumnWidthHelpers'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   type BaseTableProps,
@@ -89,6 +93,10 @@ export function BaseTable<TRow>({
     allRowIds.every((rowId) => selectedIds.has(rowId))
   const someSelected =
     selectionEnabled && allRowIds.some((rowId) => selectedIds.has(rowId))
+  const columnWidthPercents = useMemo(
+    () => resolveBaseTableColumnWidthPercents(columns),
+    [columns],
+  )
 
   function handleHeaderSort(columnId: string, sortable?: boolean) {
     if (!sortable || !onSortChange) {
@@ -170,6 +178,11 @@ export function BaseTable<TRow>({
           ) : null}
           {columns.map((column) => {
             const value = getBaseTableCellValue(row, column)
+            const cellContent = column.cell
+              ? column.cell({ row, value })
+              : value == null || value === ''
+                ? EMPTY_CELL_PLACEHOLDER
+                : String(value)
 
             return (
               <td
@@ -181,11 +194,18 @@ export function BaseTable<TRow>({
                   column.className,
                 )}
               >
-                {column.cell
-                  ? column.cell({ row, value })
-                  : value == null || value === ''
-                    ? EMPTY_CELL_PLACEHOLDER
-                    : String(value)}
+                <div
+                  className="base-table__cell-content"
+                  title={
+                    typeof value === 'string' && value
+                      ? value
+                      : typeof cellContent === 'string'
+                        ? cellContent
+                        : undefined
+                  }
+                >
+                  {cellContent}
+                </div>
               </td>
             )
           })}
@@ -217,6 +237,21 @@ export function BaseTable<TRow>({
     <div className={joinClassNames('base-table', className)}>
       <div className="base-table__scroll">
         <table className="base-table__grid" aria-label={ariaLabel}>
+          <colgroup>
+            {selectionEnabled ? (
+              <col className="base-table__col base-table__col--selection" />
+            ) : null}
+            {columns.map((column, index) => (
+              <col
+                key={column.id}
+                className="base-table__col"
+                style={getBaseTableColumnWidthStyle(columnWidthPercents[index] ?? 0)}
+              />
+            ))}
+            {actionsEnabled ? (
+              <col className="base-table__col base-table__col--actions" />
+            ) : null}
+          </colgroup>
           <thead className="base-table__head">
             <tr className="base-table__head-row">
               {selectionEnabled ? (
@@ -260,11 +295,11 @@ export function BaseTable<TRow>({
                         className="base-table__sort-button"
                         onClick={() => handleHeaderSort(column.id, column.sortable)}
                       >
-                        <span>{column.header}</span>
+                        <span className="base-table__head-label">{column.header}</span>
                         <SortIcon columnId={column.id} sort={sort} />
                       </button>
                     ) : (
-                      column.header
+                      <span className="base-table__head-label">{column.header}</span>
                     )}
                   </th>
                 )

@@ -32,6 +32,10 @@ shared/utils/components/core/dataview/
 components/shared/table/
 ├── core/BaseTable.tsx              Grid only
 ├── cells/BaseTableFieldCells.tsx   status/priority/datetime/text cells
+├── grouping/
+│   ├── BaseTableGroupedView.tsx    stacked grouped list presentation
+│   ├── BaseTableGroupFieldBadge.tsx  pipe + tint badge (group headers)
+│   └── BaseTableGroupValueBadge.tsx
 └── layout/
     ├── footer/
     │   ├── BaseTableFooterRegistry.tsx
@@ -40,6 +44,8 @@ components/shared/table/
         ├── filters/
         │   ├── BaseTableFilterField.tsx
         │   └── BaseTableFiltersPanel.tsx
+        ├── groups/
+        │   └── BaseTableGroupsPanel.tsx
         └── settings/
             ├── BaseTableSettingsPanel.tsx       root Customize Table menu
             ├── fields/BaseTableFieldsPanel.tsx  column visibility sub-panel
@@ -51,8 +57,9 @@ shared/styles/components/shared/table/      Mirrored CSS
 shared/enums/app/components/shared/table/layout/panels/settings/
   EnumBaseTableSettingsMenuRegistry.ts
 shared/enums/app/core/
-├── EnumBaseTableFieldRegistry.ts       accessorKey → presentation
-└── EnumBaseTableCommonColumnRegistry.ts column defaults
+├── EnumBaseTableFieldRegistry.ts              accessorKey → presentation
+├── EnumBaseTableCommonColumnRegistry.ts       column defaults (+ widthPercent)
+└── EnumBaseTableGroupablePresentationRegistry.ts  groupable field presentations
 ```
 
 ## Types overview
@@ -62,13 +69,19 @@ shared/enums/app/core/
 Runtime column passed to the grid:
 
 - `id`, `header`, `accessorKey` | `accessorFn`, `cell`
-- `sortable`, `hideable`, `defaultVisible`, `align`, `className`
+- `sortable`, `hideable`, `defaultVisible`, `align`, `className`, `widthPercent?`
 
 ### BaseTableColumnDefinition
 
 Registry shape (no React `header` node — string only):
 
-- `id`, `accessorKey`, optional `header`, flags, `presentation` override
+- `id`, `accessorKey`, optional `header`, flags, `presentation` override, `groupable?`, `widthPercent?`
+
+### BaseTable grouped list props (on `BaseTableProps`)
+
+- `groupByColumnId?` — active group column; when set, renderer uses `BaseTableGroupedView`
+- `groupColumnDefinitions?` — registry defs used to resolve group header badge presentation
+- `groupSortOrder?` — normalized value keys defining section order (entity-specific; optional)
 
 ### BaseDataViewProps
 
@@ -90,6 +103,9 @@ Registry shape (no React `header` node — string only):
 | Function | Role |
 | --- | --- |
 | `buildTableColumnsFromDefinitions` | Registry → `BaseTableColumnDef[]` with cell renderers |
+| `resolveBaseTableColumnWidthPercents` | Normalize visible column `widthPercent` values to sum 100 |
+| `groupTableRowsByColumn` | Bucket rows by column value; sort with optional `groupSortOrder` |
+| `resolvePrimaryGroupColumnId` | Pick first selected groupable column from drawer selection |
 | `filterVisibleColumns` | Filter columns by visible id list |
 | `getDefaultVisibleColumnIds` | Initial visible columns from `defaultVisible` |
 | `getSortableColumnOptions` | Sort dropdown options from columns |

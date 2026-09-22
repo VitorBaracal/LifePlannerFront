@@ -18,4 +18,8 @@ export type BaseTableColumnDefinition = {
   readonly align?: BaseTableColumnAlignInput
   /** Overrides automatic presentation resolved from {@link EnumBaseTableFieldRegistry}. */
   readonly presentation?: BaseTableFieldPresentation
+  /** When set, overrides automatic groupable detection for the groups drawer. */
+  readonly groupable?: boolean
+  /** Share of the total table width (0–100). Visible columns are normalized to sum to 100. */
+  readonly widthPercent?: number
 }

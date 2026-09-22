@@ -1,4 +1,4 @@
-import { CircleCheck, Filter, Settings } from 'lucide-react'
+import { Filter, Layers, Settings } from 'lucide-react'
 import { useBaseDataView } from '@/components/core/dataview/core/BaseDataViewContext'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseDataViewHeaderDrawerToolsProps } from '@/shared/types/app/components/core/dataview/layout/BaseDataViewHeaderTypes'
@@ -9,8 +9,13 @@ import type { BaseDataViewHeaderDrawerToolsProps } from '@/shared/types/app/comp
  * Module: Core
  * Description: Drawer trigger buttons for BaseDataView header toolbar — filters, groups, and settings.
  */
-export function BaseDataViewHeaderDrawerTools({ className }: BaseDataViewHeaderDrawerToolsProps) {
+export function BaseDataViewHeaderDrawerTools({
+  presentation = 'list',
+  hasActiveGroups = false,
+  className,
+}: BaseDataViewHeaderDrawerToolsProps) {
   const { isDrawerOpen, toggleDrawer } = useBaseDataView()
+  const showGroupsTool = presentation === 'list'
 
   return (
     <div className={joinClassNames('base-data-view-header-toolbar__drawer-tools', className)}>
@@ -24,15 +29,21 @@ export function BaseDataViewHeaderDrawerTools({ className }: BaseDataViewHeaderD
         <Filter size={18} strokeWidth={2} aria-hidden="true" />
       </button>
 
-      <button
-        type="button"
-        className="base-data-view-header-toolbar__icon-tool"
-        aria-label="Apply groups"
-        aria-expanded={isDrawerOpen('groups')}
-        onClick={() => toggleDrawer('groups')}
-      >
-        <CircleCheck size={18} strokeWidth={2} aria-hidden="true" />
-      </button>
+      {showGroupsTool ? (
+        <button
+          type="button"
+          className={joinClassNames(
+            'base-data-view-header-toolbar__icon-tool',
+            hasActiveGroups && 'base-data-view-header-toolbar__icon-tool--active',
+          )}
+          aria-label="Group by field"
+          aria-expanded={isDrawerOpen('groups')}
+          aria-pressed={hasActiveGroups}
+          onClick={() => toggleDrawer('groups')}
+        >
+          <Layers size={18} strokeWidth={2} aria-hidden="true" />
+        </button>
+      ) : null}
 
       <button
         type="button"

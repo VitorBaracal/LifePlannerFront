@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { BaseTableActionsConfig } from '@/shared/types/app/components/shared/table/actions/BaseTableRowActionsTypes'
+import type { BaseTableColumnDefinition } from '@/shared/types/app/components/shared/table/core/BaseTableColumnDefinition'
 
 export type {
   BaseTableActionsConfig,
@@ -47,6 +48,8 @@ export type BaseTableColumnDef<TRow> = {
   readonly hideable?: boolean
   readonly defaultVisible?: boolean
   readonly className?: string
+  /** Share of the total table width (0–100). Visible columns are normalized to sum to 100. */
+  readonly widthPercent?: number
 }
 
 export type BaseTableProps<TRow> = {
@@ -63,4 +66,10 @@ export type BaseTableProps<TRow> = {
   readonly 'aria-label'?: string
   /** When set, appends a fixed trailing Action column with a row menu trigger. */
   readonly actions?: BaseTableActionsConfig<TRow>
+  /** Active group column id resolved from the groups drawer selection. */
+  readonly groupByColumnId?: string | null
+  /** Column definitions used to resolve group badge presentation. */
+  readonly groupColumnDefinitions?: readonly BaseTableColumnDefinition[]
+  /** Optional normalized keys defining grouped section order. */
+  readonly groupSortOrder?: readonly string[]
 }

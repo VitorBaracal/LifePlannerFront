@@ -13,6 +13,7 @@ export function BaseDataViewHeader({
   search,
   presentation,
   onPresentationChange,
+  hasActiveGroups = false,
   primaryActionLabel = 'New item',
   onPrimaryActionClick,
   className,
@@ -25,6 +26,7 @@ export function BaseDataViewHeader({
         search={search}
         presentation={presentation}
         onPresentationChange={onPresentationChange}
+        hasActiveGroups={hasActiveGroups}
         primaryActionLabel={primaryActionLabel}
         onPrimaryActionClick={onPrimaryActionClick}
       />

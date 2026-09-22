@@ -1,4 +1,4 @@
-import { BaseTable } from '@/components/shared/table/core/BaseTable'
+import { BaseTableGroupedView } from '@/components/shared/table/grouping/BaseTableGroupedView'
 import type { BaseDataViewPresentationRendererProps } from '@/shared/types/app/components/core/dataview/BaseDataViewPresentationRendererTypes'
 import { getBaseDataViewPresentationComingSoonLabel } from '@/shared/utils/components/core/dataview/baseDataViewPresentationHelpers'
 
@@ -20,7 +20,7 @@ export function BaseDataViewPresentationRenderer<TRow>({
         )
       }
 
-      return <BaseTable {...list} />
+      return <BaseTableGroupedView {...list} />
     }
     case 'cards':
     case 'kanban':

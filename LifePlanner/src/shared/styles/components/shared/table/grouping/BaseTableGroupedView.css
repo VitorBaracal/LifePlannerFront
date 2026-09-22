@@ -1,0 +1,182 @@
+/**
+ * Created at: 21/09/2026
+ * Author: Vitor Guimarães TI
+ * Description: Stacked grouped list sections with colored badges and nested tables.
+ */
+
+.base-table-grouped {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dt-grid-border, #f2f2f2) transparent;
+}
+
+.base-table-grouped::-webkit-scrollbar {
+  width: 6px;
+}
+
+.base-table-grouped::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.base-table-grouped::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--dt-grid-border, #f2f2f2);
+}
+
+.base-table-grouped__section {
+  overflow: hidden;
+  border: 2px solid #f2f2f2;
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.base-table-grouped__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid #f2f2f2;
+  background: #fff;
+}
+
+.base-table-grouped__count,
+.base-table-grouped__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.5rem;
+  border: var(--dt-grid-border-width, 2px) solid var(--dt-grid-border, #f2f2f2);
+  border-radius: 0.3125rem;
+  background: #fff;
+  line-height: 1;
+}
+
+.base-table-grouped__count {
+  min-width: 1.5rem;
+  padding: 0 0.3125rem;
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.base-table-grouped__toggle {
+  flex-shrink: 0;
+  width: 1.5rem;
+  padding: 0;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.base-table-grouped__toggle:hover {
+  color: #6b7280;
+}
+
+.base-table-badge.base-table-badge--group-header {
+  --badge-accent: #374151;
+  --badge-bg: #f9fafb;
+
+  justify-content: flex-start;
+  gap: 0.4375rem;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.4375rem;
+  border-radius: 0.375rem;
+  background: var(--badge-bg);
+  color: var(--badge-accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.base-table-badge--group-header .base-table-badge__pipe {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 0.1875rem;
+  min-height: 0.9375rem;
+  border-radius: 999px;
+  background: var(--badge-accent);
+}
+
+.base-table-badge--group-header .base-table-badge__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.base-table-badge--group-header.base-table-badge--status {
+  --badge-accent: #374151;
+  --badge-bg: #f9fafb;
+}
+
+.base-table-badge--group-header.base-table-badge--status-launched {
+  --badge-accent: #0f766e;
+  --badge-bg: #f0fdfa;
+}
+
+.base-table-badge--group-header.base-table-badge--status-in-progress {
+  --badge-accent: #ea580c;
+  --badge-bg: #fff7ed;
+}
+
+.base-table-badge--group-header.base-table-badge--status-suspended {
+  --badge-accent: #b45309;
+  --badge-bg: #fffbeb;
+}
+
+.base-table-badge--group-header.base-table-badge--status-finished {
+  --badge-accent: #6b7280;
+  --badge-bg: #f9fafb;
+}
+
+.base-table-badge--group-header.base-table-badge--priority-low {
+  --badge-accent: #7c3aed;
+  --badge-bg: #f5f3ff;
+}
+
+.base-table-badge--group-header.base-table-badge--priority-medium {
+  --badge-accent: #0f766e;
+  --badge-bg: #f0fdfa;
+}
+
+.base-table-badge--group-header.base-table-badge--priority-high {
+  --badge-accent: #e11d48;
+  --badge-bg: #fff1f2;
+}
+
+.base-table-badge--group-header.base-table-badge--priority-critical {
+  --badge-accent: #be123c;
+  --badge-bg: #fff1f2;
+}
+
+.base-table-grouped__value-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.base-table.base-table--grouped-section {
+  --dt-cell-padding-block: 0.625rem;
+  --dt-head-padding-block: 0.5625rem;
+
+  flex: 0 0 auto;
+  min-height: unset;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+}
+
+.base-table.base-table--grouped-section .base-table__scroll {
+  overflow-y: visible;
+}

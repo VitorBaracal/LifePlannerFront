@@ -1,6 +1,12 @@
 import { formatDateTime } from '@/shared/utils/format/formatDateTime'
 import type { BaseTableFieldPresentation } from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
 import { EnumBaseTableFieldPresentation } from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
+import {
+  formatBaseTableFieldLabel,
+  getBaseTablePriorityBadgeClassName,
+  getBaseTableStatusBadgeClassName,
+} from '@/shared/utils/components/shared/table/core/baseTableFieldBadgeHelpers'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 /**
  * Created at: 01/09/2026
@@ -21,10 +27,18 @@ export function BaseTableTextCell({ value }: { readonly value: unknown }) {
 }
 
 /**
- * Renders plain status text for table cells.
+ * Renders a status pill for table cells.
  */
 export function BaseTableStatusCell({ value }: { readonly value: unknown }) {
-  return <BaseTableTextCell value={value} />
+  if (value == null || value === '') {
+    return '—'
+  }
+
+  return (
+    <span className={joinClassNames('base-table-badge', getBaseTableStatusBadgeClassName(value))}>
+      {formatBaseTableFieldLabel(value)}
+    </span>
+  )
 }
 
 /**
@@ -35,14 +49,9 @@ export function BaseTablePriorityCell({ value }: { readonly value: unknown }) {
     return '—'
   }
 
-  const normalizedPriority = String(value).toLowerCase()
-  const label = normalizedPriority.charAt(0).toUpperCase() + normalizedPriority.slice(1)
-
   return (
-    <span
-      className={`base-table-badge base-table-badge--priority base-table-badge--priority-${normalizedPriority}`}
-    >
-      {label}
+    <span className={joinClassNames('base-table-badge', getBaseTablePriorityBadgeClassName(value))}>
+      {formatBaseTableFieldLabel(value)}
     </span>
   )
 }

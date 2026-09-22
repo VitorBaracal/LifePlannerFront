@@ -33,6 +33,7 @@ type ModuleTableColumnInput = {
   readonly defaultVisible?: boolean
   readonly align?: BaseTableColumnDefinition['align']
   readonly presentation?: BaseTableColumnDefinition['presentation']
+  readonly widthPercent?: number
 }
 
 /**
@@ -56,6 +57,7 @@ function mergeWithBaseColumnDefinition(
       defaultVisible: moduleColumn.defaultVisible,
       align: moduleColumn.align,
       presentation: moduleColumn.presentation,
+      widthPercent: moduleColumn.widthPercent,
     }
   }
 
@@ -119,6 +121,7 @@ export function buildTableColumnsFromDefinitions<TRow>(
     hideable: definition.hideable,
     defaultVisible: definition.defaultVisible,
     align: normalizeBaseTableColumnAlign(definition.align),
+    widthPercent: definition.widthPercent,
     cell: ({ value }): ReactNode => {
       const presentation = resolveColumnPresentation(definition)
       return renderBaseTableFieldCell(presentation, value)
