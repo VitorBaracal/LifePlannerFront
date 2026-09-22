@@ -5,6 +5,9 @@
  */
 
 .base-table-grouped {
+  --dt-grid-border: var(--color-border-subtle);
+  --dt-grid-border-width: 2px;
+
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -14,7 +17,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--dt-grid-border, #f2f2f2) transparent;
+  scrollbar-color: var(--dt-grid-border) transparent;
 }
 
 .base-table-grouped::-webkit-scrollbar {
@@ -27,14 +30,14 @@
 
 .base-table-grouped::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: var(--dt-grid-border, #f2f2f2);
+  background: var(--dt-grid-border);
 }
 
 .base-table-grouped__section {
   overflow: hidden;
-  border: 2px solid #f2f2f2;
+  border: var(--dt-grid-border-width) solid var(--dt-grid-border);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .base-table-grouped__header {
@@ -42,8 +45,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  border-bottom: 2px solid #f2f2f2;
-  background: #fff;
+  border-bottom: var(--dt-grid-border-width) solid var(--dt-grid-border);
+  background: var(--color-surface);
 }
 
 .base-table-grouped__count,
@@ -52,16 +55,16 @@
   align-items: center;
   justify-content: center;
   height: 1.5rem;
-  border: var(--dt-grid-border-width, 2px) solid var(--dt-grid-border, #f2f2f2);
+  border: var(--dt-grid-border-width) solid var(--dt-grid-border);
   border-radius: 0.3125rem;
-  background: #fff;
+  background: var(--color-surface);
   line-height: 1;
 }
 
 .base-table-grouped__count {
   min-width: 1.5rem;
   padding: 0 0.3125rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 0.75rem;
   font-weight: 500;
 }
@@ -70,17 +73,17 @@
   flex-shrink: 0;
   width: 1.5rem;
   padding: 0;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 
 .base-table-grouped__toggle:hover {
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }
 
 .base-table-badge.base-table-badge--group-header {
-  --badge-accent: #374151;
-  --badge-bg: #f9fafb;
+  --badge-accent: var(--badge-status-default-text);
+  --badge-bg: var(--badge-status-default-bg);
 
   justify-content: flex-start;
   gap: 0.4375rem;
@@ -109,48 +112,48 @@
 }
 
 .base-table-badge--group-header.base-table-badge--status {
-  --badge-accent: #374151;
-  --badge-bg: #f9fafb;
+  --badge-accent: var(--badge-status-default-text);
+  --badge-bg: var(--badge-status-default-bg);
 }
 
 .base-table-badge--group-header.base-table-badge--status-launched {
-  --badge-accent: #0f766e;
-  --badge-bg: #f0fdfa;
+  --badge-accent: var(--badge-status-launched-text);
+  --badge-bg: var(--badge-status-launched-bg);
 }
 
 .base-table-badge--group-header.base-table-badge--status-in-progress {
-  --badge-accent: #ea580c;
-  --badge-bg: #fff7ed;
+  --badge-accent: var(--badge-status-in-progress-text);
+  --badge-bg: var(--badge-status-in-progress-bg);
 }
 
 .base-table-badge--group-header.base-table-badge--status-suspended {
-  --badge-accent: #b45309;
-  --badge-bg: #fffbeb;
+  --badge-accent: var(--badge-status-suspended-text);
+  --badge-bg: var(--badge-status-suspended-bg);
 }
 
 .base-table-badge--group-header.base-table-badge--status-finished {
-  --badge-accent: #6b7280;
-  --badge-bg: #f9fafb;
+  --badge-accent: var(--badge-status-finished-text);
+  --badge-bg: var(--badge-status-finished-bg);
 }
 
 .base-table-badge--group-header.base-table-badge--priority-low {
-  --badge-accent: #7c3aed;
-  --badge-bg: #f5f3ff;
+  --badge-accent: var(--badge-priority-low-text);
+  --badge-bg: var(--badge-priority-low-bg);
 }
 
 .base-table-badge--group-header.base-table-badge--priority-medium {
-  --badge-accent: #0f766e;
-  --badge-bg: #f0fdfa;
+  --badge-accent: var(--badge-priority-medium-text);
+  --badge-bg: var(--badge-priority-medium-bg);
 }
 
 .base-table-badge--group-header.base-table-badge--priority-high {
-  --badge-accent: #e11d48;
-  --badge-bg: #fff1f2;
+  --badge-accent: var(--badge-priority-high-text);
+  --badge-bg: var(--badge-priority-high-bg);
 }
 
 .base-table-badge--group-header.base-table-badge--priority-critical {
-  --badge-accent: #be123c;
-  --badge-bg: #fff1f2;
+  --badge-accent: var(--badge-priority-critical-text);
+  --badge-bg: var(--badge-priority-critical-bg);
 }
 
 .base-table-grouped__value-label {
@@ -159,8 +162,8 @@
   min-height: 1.5rem;
   padding: 0.125rem 0.625rem;
   border-radius: 999px;
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--badge-status-default-bg);
+  color: var(--badge-status-default-text);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.2;

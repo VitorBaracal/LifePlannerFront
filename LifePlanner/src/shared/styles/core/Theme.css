@@ -23,6 +23,25 @@
   --color-error-text: #b91c1c;
   --shadow-surface: 0 10px 30px rgb(15 23 42 / 8%);
 
+  --badge-status-default-bg: #f3f4f6;
+  --badge-status-default-text: #374151;
+  --badge-status-launched-bg: #ecfdf5;
+  --badge-status-launched-text: #0f766e;
+  --badge-status-in-progress-bg: #ffedd5;
+  --badge-status-in-progress-text: #c2410c;
+  --badge-status-suspended-bg: #fffbeb;
+  --badge-status-suspended-text: #b45309;
+  --badge-status-finished-bg: #e5e7eb;
+  --badge-status-finished-text: #4b5563;
+  --badge-priority-low-bg: #ede9fe;
+  --badge-priority-low-text: #6d28d9;
+  --badge-priority-medium-bg: #ccfbf1;
+  --badge-priority-medium-text: #0f766e;
+  --badge-priority-high-bg: #ffe4e6;
+  --badge-priority-high-text: #e11d48;
+  --badge-priority-critical-bg: #ffe4e6;
+  --badge-priority-critical-text: #be123c;
+
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-icon: 0.75rem;
@@ -59,6 +78,25 @@
   --color-error-bg: #450a0a;
   --color-error-text: #fca5a5;
   --shadow-surface: 0 10px 30px rgb(0 0 0 / 35%);
+
+  --badge-status-default-bg: #334155;
+  --badge-status-default-text: #e2e8f0;
+  --badge-status-launched-bg: #134e4a;
+  --badge-status-launched-text: #5eead4;
+  --badge-status-in-progress-bg: #7c2d12;
+  --badge-status-in-progress-text: #fdba74;
+  --badge-status-suspended-bg: #78350f;
+  --badge-status-suspended-text: #fcd34d;
+  --badge-status-finished-bg: #374151;
+  --badge-status-finished-text: #d1d5db;
+  --badge-priority-low-bg: #4c1d95;
+  --badge-priority-low-text: #c4b5fd;
+  --badge-priority-medium-bg: #134e4a;
+  --badge-priority-medium-text: #5eead4;
+  --badge-priority-high-bg: #881337;
+  --badge-priority-high-text: #fda4af;
+  --badge-priority-critical-bg: #881337;
+  --badge-priority-critical-text: #fecdd3;
 
   --field-border-width: 2px;
   --field-border-color: #475569;

@@ -8,14 +8,14 @@
   --dt-cell-padding-block: 0.875rem;
   --dt-cell-padding-inline: 1rem;
   --dt-head-padding-block: 0.625rem;
-  --dt-header-bg: #fafafa;
-  --dt-grid-border: #f2f2f2;
+  --dt-header-bg: color-mix(in srgb, var(--color-text) 2%, var(--color-surface));
+  --dt-grid-border: var(--color-border-subtle);
   --dt-grid-border-width: 2px;
-  --dt-sort-icon: #9ca3af;
+  --dt-sort-icon: var(--color-text-muted);
   --dt-accent: var(--module-accent, var(--color-primary));
-  --dt-row-hover: #fafafa;
-  --dt-row-selected: #f3f4f6;
-  --dt-row-selected-hover: #eef2f7;
+  --dt-row-hover: color-mix(in srgb, var(--color-text) 2%, var(--color-surface));
+  --dt-row-selected: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+  --dt-row-selected-hover: color-mix(in srgb, var(--color-text) 8%, var(--color-surface));
 
   display: flex;
   flex: 1 1 auto;
@@ -246,14 +246,14 @@
 .base-table .base-checkbox__control {
   width: 1.125rem;
   height: 1.125rem;
-  border-color: #d1d5db;
+  border-color: var(--color-border-subtle);
 }
 
 .base-table__state-cell {
   padding: 2.5rem 1rem;
   border: 0;
   border-bottom: var(--dt-grid-border-width) solid var(--dt-grid-border);
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 0.875rem;
   text-align: center;
 }
@@ -271,46 +271,46 @@
 }
 
 .base-table-badge--status {
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--badge-status-default-bg);
+  color: var(--badge-status-default-text);
 }
 
 .base-table-badge--status-launched {
-  background: #ecfdf5;
-  color: #0f766e;
+  background: var(--badge-status-launched-bg);
+  color: var(--badge-status-launched-text);
 }
 
 .base-table-badge--status-in-progress {
-  background: #ffedd5;
-  color: #c2410c;
+  background: var(--badge-status-in-progress-bg);
+  color: var(--badge-status-in-progress-text);
 }
 
 .base-table-badge--status-suspended {
-  background: #fffbeb;
-  color: #b45309;
+  background: var(--badge-status-suspended-bg);
+  color: var(--badge-status-suspended-text);
 }
 
 .base-table-badge--status-finished {
-  background: #e5e7eb;
-  color: #4b5563;
+  background: var(--badge-status-finished-bg);
+  color: var(--badge-status-finished-text);
 }
 
 .base-table-badge--priority-low {
-  background: #ede9fe;
-  color: #6d28d9;
+  background: var(--badge-priority-low-bg);
+  color: var(--badge-priority-low-text);
 }
 
 .base-table-badge--priority-medium {
-  background: #ccfbf1;
-  color: #0f766e;
+  background: var(--badge-priority-medium-bg);
+  color: var(--badge-priority-medium-text);
 }
 
 .base-table-badge--priority-high {
-  background: #ffe4e6;
-  color: #e11d48;
+  background: var(--badge-priority-high-bg);
+  color: var(--badge-priority-high-text);
 }
 
 .base-table-badge--priority-critical {
-  background: #ffe4e6;
-  color: #be123c;
+  background: var(--badge-priority-critical-bg);
+  color: var(--badge-priority-critical-text);
 }
