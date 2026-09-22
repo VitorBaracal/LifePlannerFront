@@ -32,6 +32,7 @@
 @import '../components/core/dataview/layout/footer/core/BaseDataViewFooter.css';
 @import '../components/core/dataview/panels/BaseDataViewSideDrawer.css';
 @import '../components/shared/modal/CreateModal.css';
+@import '../components/shared/cards/BaseDataViewCardGrid.css';
 @import '../components/shared/inputs/BaseDateRangeField.css';
 @import '../components/modules/fnt/navigation/topbar/TopBar.css';
 @import '../components/modules/fnt/navigation/profile/ProfileDropdown.css';

@@ -8,7 +8,7 @@ import { BASE_DATA_VIEW_PRESENTATION_OPTIONS } from '@/shared/utils/components/c
  * Description: Helpers for BaseDataView presentation labels and availability checks.
  */
 
-const IMPLEMENTED_PRESENTATIONS = new Set<BaseDataViewPresentation>(['list'])
+const IMPLEMENTED_PRESENTATIONS = new Set<BaseDataViewPresentation>(['list', 'cards'])
 
 /**
  * Returns whether a presentation mode is implemented in {@link BaseDataViewPresentationRenderer}.

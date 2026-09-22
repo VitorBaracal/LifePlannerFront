@@ -1,3 +1,4 @@
+import { BaseDataViewCardGrid } from '@/components/shared/cards/BaseDataViewCardGrid'
 import { BaseTableGroupedView } from '@/components/shared/table/grouping/BaseTableGroupedView'
 import type { BaseDataViewPresentationRendererProps } from '@/shared/types/app/components/core/dataview/BaseDataViewPresentationRendererTypes'
 import { getBaseDataViewPresentationComingSoonLabel } from '@/shared/utils/components/core/dataview/baseDataViewPresentationHelpers'
@@ -11,6 +12,7 @@ import { getBaseDataViewPresentationComingSoonLabel } from '@/shared/utils/compo
 export function BaseDataViewPresentationRenderer<TRow>({
   presentation,
   list,
+  cards,
 }: BaseDataViewPresentationRendererProps<TRow>) {
   switch (presentation) {
     case 'list': {
@@ -22,7 +24,15 @@ export function BaseDataViewPresentationRenderer<TRow>({
 
       return <BaseTableGroupedView {...list} />
     }
-    case 'cards':
+    case 'cards': {
+      if (!cards) {
+        throw new Error(
+          'BaseDataViewPresentationRenderer requires cards props when presentation is "cards".',
+        )
+      }
+
+      return <BaseDataViewCardGrid {...cards} />
+    }
     case 'kanban':
     case 'calendar':
     default:
