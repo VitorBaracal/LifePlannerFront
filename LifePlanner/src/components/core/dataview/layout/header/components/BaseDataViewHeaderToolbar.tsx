@@ -13,8 +13,9 @@ import type { BaseDataViewHeaderToolbarProps } from '@/shared/types/app/componen
  */
 export function BaseDataViewHeaderToolbar({
   search,
-  presentation = 'table',
+  presentation = 'list',
   onPresentationChange,
+  hasActiveGroups = false,
   primaryActionLabel = 'New item',
   onPrimaryActionClick,
   className,
@@ -43,7 +44,10 @@ export function BaseDataViewHeaderToolbar({
           />
         ) : null}
 
-        <BaseDataViewHeaderDrawerTools />
+        <BaseDataViewHeaderDrawerTools
+          presentation={presentation}
+          hasActiveGroups={hasActiveGroups}
+        />
         <BaseDataViewHeaderPrimaryAction
           label={primaryActionLabel}
           onClick={onPrimaryActionClick}

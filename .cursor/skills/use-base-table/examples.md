@@ -20,7 +20,7 @@ import { BaseDataViewFooter } from '@/components/core/dataview/layout/footer/cor
 import { BaseDataViewHeader } from '@/components/core/dataview/layout/header/core/BaseDataViewHeader'
 
 export function SprintListView() {
-  const [presentation, setPresentation] = useState<BaseDataViewPresentation>('table')
+  const [presentation, setPresentation] = useState<BaseDataViewPresentation>('list')
   const {
     visibleColumns,
     rows,
@@ -57,7 +57,7 @@ export function SprintListView() {
         <BaseDataViewBody presentation={presentation}>
           <BaseDataViewPresentationRenderer
             presentation={presentation}
-            table={{
+            list={{
               columns: visibleColumns,
               data: rows,
               getRowId: (row) => String(row.id),

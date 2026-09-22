@@ -1,4 +1,4 @@
-import type { BaseTableAlign } from '@/shared/types/app/components/shared/table/core/BaseTableTypes'
+import type { BaseTableColumnAlignInput } from '@/shared/types/app/components/shared/table/core/BaseTableTypes'
 import type { BaseTableFieldPresentation } from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
 
 /**
@@ -15,7 +15,11 @@ export type BaseTableColumnDefinition = {
   readonly sortable?: boolean
   readonly hideable?: boolean
   readonly defaultVisible?: boolean
-  readonly align?: BaseTableAlign
+  readonly align?: BaseTableColumnAlignInput
   /** Overrides automatic presentation resolved from {@link EnumBaseTableFieldRegistry}. */
   readonly presentation?: BaseTableFieldPresentation
+  /** When set, overrides automatic groupable detection for the groups drawer. */
+  readonly groupable?: boolean
+  /** Share of the total table width (0–100). Visible columns are normalized to sum to 100. */
+  readonly widthPercent?: number
 }

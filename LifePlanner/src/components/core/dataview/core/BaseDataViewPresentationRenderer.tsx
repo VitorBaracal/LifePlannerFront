@@ -1,4 +1,4 @@
-import { BaseTable } from '@/components/shared/table/core/BaseTable'
+import { BaseTableGroupedView } from '@/components/shared/table/grouping/BaseTableGroupedView'
 import type { BaseDataViewPresentationRendererProps } from '@/shared/types/app/components/core/dataview/BaseDataViewPresentationRendererTypes'
 import { getBaseDataViewPresentationComingSoonLabel } from '@/shared/utils/components/core/dataview/baseDataViewPresentationHelpers'
 
@@ -10,19 +10,18 @@ import { getBaseDataViewPresentationComingSoonLabel } from '@/shared/utils/compo
  */
 export function BaseDataViewPresentationRenderer<TRow>({
   presentation,
-  table,
+  list,
 }: BaseDataViewPresentationRendererProps<TRow>) {
   switch (presentation) {
-    case 'table': {
-      if (!table) {
+    case 'list': {
+      if (!list) {
         throw new Error(
-          'BaseDataViewPresentationRenderer requires table props when presentation is "table".',
+          'BaseDataViewPresentationRenderer requires list props when presentation is "list".',
         )
       }
 
-      return <BaseTable {...table} />
+      return <BaseTableGroupedView {...list} />
     }
-    case 'list':
     case 'cards':
     case 'kanban':
     case 'calendar':

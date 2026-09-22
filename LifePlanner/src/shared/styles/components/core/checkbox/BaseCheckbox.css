@@ -55,7 +55,7 @@
   justify-content: center;
   width: 1.25rem;
   height: 1.25rem;
-  border: 1.5px solid var(--color-border);
+  border: 1.75px solid var(--color-border-subtle);
   border-radius: calc(var(--radius-sm) * 0.75);
   background: var(--color-surface);
   color: var(--color-primary-text);
@@ -66,7 +66,7 @@
 }
 
 .base-checkbox:hover:not(.base-checkbox--disabled) .base-checkbox__control {
-  border-color: color-mix(in srgb, var(--color-text-muted) 70%, var(--color-border));
+  border-color: color-mix(in srgb, var(--color-text-muted) 70%, var(--color-border-subtle));
 }
 
 .base-checkbox--checked .base-checkbox__control,

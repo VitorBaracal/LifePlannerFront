@@ -10,7 +10,7 @@ import type { ReactNode } from 'react'
 export type BaseDataViewDrawerPanel = 'filters' | 'groups' | 'settings'
 
 const DEFAULT_FILTERS_PANEL_TITLE = 'Apply Filters'
-const DEFAULT_GROUPS_PANEL_TITLE = 'Apply groups'
+const DEFAULT_GROUPS_PANEL_TITLE = 'Groups'
 const DEFAULT_SETTINGS_PANEL_TITLE = 'Customize Table'
 
 export type BaseDataViewDrawerPanels = {

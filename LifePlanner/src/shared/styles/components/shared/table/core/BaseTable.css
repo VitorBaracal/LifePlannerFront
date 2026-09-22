@@ -1,14 +1,21 @@
 /**
  * Created at: 01/09/2026
  * Author: Vitor Guimarães TI
- * Description: Core data table grid styles (rows, column headers, badges).
+ * Description: Core data table grid styles — clean rows, stacked sort chevrons, priority pills.
  */
 
 .base-table {
+  --dt-cell-padding-block: 0.875rem;
+  --dt-cell-padding-inline: 1rem;
+  --dt-head-padding-block: 0.625rem;
+  --dt-header-bg: color-mix(in srgb, var(--color-text) 2%, var(--color-surface));
+  --dt-grid-border: var(--color-grid-border);
+  --dt-grid-border-width: 2px;
+  --dt-sort-icon: var(--color-text-muted);
   --dt-accent: var(--module-accent, var(--color-primary));
-  --dt-row-hover: color-mix(in srgb, var(--dt-accent) 8%, var(--color-surface));
-  --dt-row-selected: color-mix(in srgb, var(--dt-accent) 12%, var(--color-surface));
-  --dt-row-selected-hover: color-mix(in srgb, var(--dt-accent) 16%, var(--color-surface));
+  --dt-row-hover: color-mix(in srgb, var(--color-text) 2%, var(--color-surface));
+  --dt-row-selected: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+  --dt-row-selected-hover: color-mix(in srgb, var(--color-text) 8%, var(--color-surface));
 
   display: flex;
   flex: 1 1 auto;
@@ -16,42 +23,88 @@
   width: 100%;
   min-height: 0;
   overflow: hidden;
+  box-sizing: border-box;
+  border: var(--dt-grid-border-width) solid var(--dt-grid-border);
+  border-radius: var(--radius-sm);
 }
 
 .base-table__scroll {
   flex: 1 1 auto;
   min-height: 0;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dt-grid-border) transparent;
+}
+
+.base-table__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.base-table__scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.base-table__scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--dt-grid-border);
 }
 
 .base-table__grid {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.base-table__col--selection {
+  width: 2.75rem;
+}
+
+.base-table__col--actions {
+  width: 5rem;
 }
 
 .base-table__head-cell,
 .base-table__cell {
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--dt-border);
+  padding: var(--dt-cell-padding-block) var(--dt-cell-padding-inline);
+  border: 0;
+  border-right: var(--dt-grid-border-width) solid var(--dt-grid-border);
+  border-bottom: var(--dt-grid-border-width) solid var(--dt-grid-border);
   text-align: left;
   vertical-align: middle;
+}
+
+.base-table__head-cell:last-child,
+.base-table__cell:last-child {
+  border-right: 0;
 }
 
 .base-table__head-cell {
   position: sticky;
   top: 0;
   z-index: 1;
+  padding-block: var(--dt-head-padding-block);
   background: var(--dt-header-bg);
-  color: var(--dt-text-muted);
+  color: var(--color-text-muted);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 
 .base-table__head-cell--selection,
 .base-table__cell--selection {
-  width: 3.25rem;
-  padding-inline: 1rem;
+  width: 2.75rem;
+  max-width: 2.75rem;
+  padding-inline: 0.625rem;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 0;
+}
+
+.base-table__head-cell--align-start,
+.base-table__cell--align-start {
+  text-align: left;
 }
 
 .base-table__head-cell--align-center,
@@ -64,13 +117,27 @@
   text-align: right;
 }
 
+.base-table__head-cell--align-center .base-table__sort-button,
+.base-table__head-cell--align-end .base-table__sort-button {
+  width: 100%;
+}
+
+.base-table__head-cell--align-center .base-table__sort-button {
+  justify-content: center;
+}
+
+.base-table__head-cell--align-end .base-table__sort-button {
+  justify-content: flex-end;
+}
+
 .base-table__sort-button {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
+  width: 100%;
+  min-width: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -78,8 +145,47 @@
   cursor: pointer;
 }
 
-.base-table__sort-button svg {
-  color: var(--color-text-muted);
+.base-table__head-label {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.base-table__sort-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--dt-sort-icon);
+  line-height: 0;
+}
+
+.base-table__sort-icon-chevron--up {
+  margin-bottom: -0.1875rem;
+}
+
+.base-table__sort-icon-chevron--down {
+  margin-top: -0.1875rem;
+}
+
+.base-table__sort-icon--asc .base-table__sort-icon-chevron--up {
+  color: var(--color-text-secondary);
+}
+
+.base-table__sort-icon--asc .base-table__sort-icon-chevron--down {
+  color: var(--dt-sort-icon);
+  opacity: 0.45;
+}
+
+.base-table__sort-icon--desc .base-table__sort-icon-chevron--down {
+  color: var(--color-text-secondary);
+}
+
+.base-table__sort-icon--desc .base-table__sort-icon-chevron--up {
+  color: var(--dt-sort-icon);
+  opacity: 0.45;
 }
 
 .base-table__row {
@@ -99,16 +205,56 @@
   background: var(--dt-row-selected-hover);
 }
 
+.base-table__head-cell:not(.base-table__head-cell--selection):not(.base-table__head-cell--actions),
+.base-table__cell:not(.base-table__cell--selection):not(.base-table__cell--actions) {
+  max-width: 0;
+}
+
 .base-table__cell {
-  color: var(--dt-text);
-  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.base-table__cell-content {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.base-table__cell--primary {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.base-table__cell--muted,
+.base-table__cell .base-table__cell--muted {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.base-table .base-checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.base-table .base-checkbox__control {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-color: var(--color-border-subtle);
+}
+
 .base-table__state-cell {
-  padding: 3rem 1rem;
-  color: var(--dt-text-muted);
-  font-size: 0.9375rem;
+  padding: 2.5rem 1rem;
+  border: 0;
+  border-bottom: var(--dt-grid-border-width) solid var(--dt-grid-border);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
   text-align: center;
 }
 
@@ -116,36 +262,55 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 1.625rem;
+  min-height: 1.5rem;
   padding: 0.125rem 0.625rem;
-  border-radius: var(--radius-sm);
+  border-radius: 0.375rem;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
 }
 
 .base-table-badge--status {
-  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
-  color: var(--color-primary);
+  background: var(--badge-status-default-bg);
+  color: var(--badge-status-default-text);
 }
 
-.base-table-badge--priority {
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
+.base-table-badge--status-launched {
+  background: var(--badge-status-launched-bg);
+  color: var(--badge-status-launched-text);
+}
+
+.base-table-badge--status-in-progress {
+  background: var(--badge-status-in-progress-bg);
+  color: var(--badge-status-in-progress-text);
+}
+
+.base-table-badge--status-suspended {
+  background: var(--badge-status-suspended-bg);
+  color: var(--badge-status-suspended-text);
+}
+
+.base-table-badge--status-finished {
+  background: var(--badge-status-finished-bg);
+  color: var(--badge-status-finished-text);
 }
 
 .base-table-badge--priority-low {
-  border-color: var(--color-border);
-  color: var(--color-text-muted);
+  background: var(--badge-priority-low-bg);
+  color: var(--badge-priority-low-text);
 }
 
 .base-table-badge--priority-medium {
-  border-color: #fcd34d;
-  color: #b45309;
+  background: var(--badge-priority-medium-bg);
+  color: var(--badge-priority-medium-text);
 }
 
 .base-table-badge--priority-high {
-  border-color: #fca5a5;
-  color: var(--color-error-text);
+  background: var(--badge-priority-high-bg);
+  color: var(--badge-priority-high-text);
+}
+
+.base-table-badge--priority-critical {
+  background: var(--badge-priority-critical-bg);
+  color: var(--badge-priority-critical-text);
 }

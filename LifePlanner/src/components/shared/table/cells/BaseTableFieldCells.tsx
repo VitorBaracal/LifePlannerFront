@@ -1,6 +1,12 @@
 import { formatDateTime } from '@/shared/utils/format/formatDateTime'
 import type { BaseTableFieldPresentation } from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
 import { EnumBaseTableFieldPresentation } from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
+import {
+  formatBaseTableFieldLabel,
+  getBaseTablePriorityBadgeClassName,
+  getBaseTableStatusBadgeClassName,
+} from '@/shared/utils/components/shared/table/core/baseTableFieldBadgeHelpers'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 /**
  * Created at: 01/09/2026
@@ -21,7 +27,7 @@ export function BaseTableTextCell({ value }: { readonly value: unknown }) {
 }
 
 /**
- * Renders a status badge for table cells.
+ * Renders a status pill for table cells.
  */
 export function BaseTableStatusCell({ value }: { readonly value: unknown }) {
   if (value == null || value === '') {
@@ -29,25 +35,23 @@ export function BaseTableStatusCell({ value }: { readonly value: unknown }) {
   }
 
   return (
-    <span className="base-table-badge base-table-badge--status">{String(value)}</span>
+    <span className={joinClassNames('base-table-badge', getBaseTableStatusBadgeClassName(value))}>
+      {formatBaseTableFieldLabel(value)}
+    </span>
   )
 }
 
 /**
- * Renders a priority badge for table cells.
+ * Renders a priority pill for table cells.
  */
 export function BaseTablePriorityCell({ value }: { readonly value: unknown }) {
   if (value == null || value === '') {
     return '—'
   }
 
-  const normalizedPriority = String(value).toLowerCase()
-
   return (
-    <span
-      className={`base-table-badge base-table-badge--priority base-table-badge--priority-${normalizedPriority}`}
-    >
-      {String(value)}
+    <span className={joinClassNames('base-table-badge', getBaseTablePriorityBadgeClassName(value))}>
+      {formatBaseTableFieldLabel(value)}
     </span>
   )
 }
@@ -56,7 +60,11 @@ export function BaseTablePriorityCell({ value }: { readonly value: unknown }) {
  * Renders a formatted date-time for table cells.
  */
 export function BaseTableDateTimeCell({ value }: { readonly value: unknown }) {
-  return formatDateTime(typeof value === 'string' ? value : null)
+  return (
+    <span className="base-table__cell--muted">
+      {formatDateTime(typeof value === 'string' ? value : null)}
+    </span>
+  )
 }
 
 /**

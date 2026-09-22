@@ -33,6 +33,7 @@ export const EnumBaseTableCommonColumnRegistry: Record<
     sortable: true,
     hideable: true,
     defaultVisible: true,
+    widthPercent: 12,
   },
   [EnumBaseTableCommonColumn.PRIORITY]: {
     id: EnumBaseTableCommonColumn.PRIORITY,
@@ -41,6 +42,7 @@ export const EnumBaseTableCommonColumnRegistry: Record<
     sortable: true,
     hideable: true,
     defaultVisible: true,
+    widthPercent: 12,
   },
   [EnumBaseTableCommonColumn.START_DATE]: {
     id: EnumBaseTableCommonColumn.START_DATE,
@@ -49,6 +51,7 @@ export const EnumBaseTableCommonColumnRegistry: Record<
     sortable: true,
     hideable: true,
     defaultVisible: false,
+    widthPercent: 10,
   },
   [EnumBaseTableCommonColumn.DUE_DATE]: {
     id: EnumBaseTableCommonColumn.DUE_DATE,
@@ -57,6 +60,7 @@ export const EnumBaseTableCommonColumnRegistry: Record<
     sortable: true,
     hideable: true,
     defaultVisible: false,
+    widthPercent: 10,
   },
   [EnumBaseTableCommonColumn.CREATED_AT]: {
     id: EnumBaseTableCommonColumn.CREATED_AT,
@@ -65,6 +69,7 @@ export const EnumBaseTableCommonColumnRegistry: Record<
     sortable: true,
     hideable: true,
     defaultVisible: true,
+    widthPercent: 14,
   },
   [EnumBaseTableCommonColumn.UPDATED_AT]: {
     id: EnumBaseTableCommonColumn.UPDATED_AT,
@@ -73,6 +78,7 @@ export const EnumBaseTableCommonColumnRegistry: Record<
     sortable: true,
     hideable: true,
     defaultVisible: false,
+    widthPercent: 14,
   },
 }
 

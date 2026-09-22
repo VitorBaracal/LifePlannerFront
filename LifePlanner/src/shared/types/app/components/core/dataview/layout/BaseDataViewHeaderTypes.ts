@@ -19,6 +19,8 @@ export type BaseDataViewHeaderProps = {
   readonly search?: BaseDataViewHeaderSearchProps
   readonly presentation?: BaseDataViewPresentation
   readonly onPresentationChange?: (presentation: BaseDataViewPresentation) => void
+  /** When true, highlights the groups drawer trigger with the module accent. */
+  readonly hasActiveGroups?: boolean
   readonly primaryActionLabel?: string
   readonly onPrimaryActionClick?: () => void
   readonly className?: string
@@ -28,6 +30,7 @@ export type BaseDataViewHeaderToolbarProps = {
   readonly search?: BaseDataViewHeaderSearchProps
   readonly presentation?: BaseDataViewPresentation
   readonly onPresentationChange?: (presentation: BaseDataViewPresentation) => void
+  readonly hasActiveGroups?: boolean
   readonly primaryActionLabel?: string
   readonly onPrimaryActionClick?: () => void
   readonly className?: string
@@ -40,6 +43,8 @@ export type BaseDataViewPresentationSwitcherProps = {
 }
 
 export type BaseDataViewHeaderDrawerToolsProps = {
+  readonly presentation?: BaseDataViewPresentation
+  readonly hasActiveGroups?: boolean
   readonly className?: string
 }
 

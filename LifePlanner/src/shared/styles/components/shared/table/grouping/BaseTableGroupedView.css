@@ -1,0 +1,185 @@
+/**
+ * Created at: 21/09/2026
+ * Author: Vitor Guimarães TI
+ * Description: Stacked grouped list sections with colored badges and nested tables.
+ */
+
+.base-table-grouped {
+  --dt-grid-border: var(--color-grid-border);
+  --dt-grid-border-width: 2px;
+
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dt-grid-border) transparent;
+}
+
+.base-table-grouped::-webkit-scrollbar {
+  width: 6px;
+}
+
+.base-table-grouped::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.base-table-grouped::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--dt-grid-border);
+}
+
+.base-table-grouped__section {
+  overflow: hidden;
+  border: var(--dt-grid-border-width) solid var(--dt-grid-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.base-table-grouped__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: var(--dt-grid-border-width) solid var(--dt-grid-border);
+  background: var(--color-surface);
+}
+
+.base-table-grouped__count,
+.base-table-grouped__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.5rem;
+  border: var(--dt-grid-border-width) solid var(--dt-grid-border);
+  border-radius: 0.3125rem;
+  background: var(--color-surface);
+  line-height: 1;
+}
+
+.base-table-grouped__count {
+  min-width: 1.5rem;
+  padding: 0 0.3125rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.base-table-grouped__toggle {
+  flex-shrink: 0;
+  width: 1.5rem;
+  padding: 0;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.base-table-grouped__toggle:hover {
+  color: var(--color-text-secondary);
+}
+
+.base-table-badge.base-table-badge--group-header {
+  --badge-accent: var(--badge-status-default-text);
+  --badge-bg: var(--badge-status-default-bg);
+
+  justify-content: flex-start;
+  gap: 0.4375rem;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.4375rem;
+  border-radius: 0.375rem;
+  background: var(--badge-bg);
+  color: var(--badge-accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.base-table-badge--group-header .base-table-badge__pipe {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 0.1875rem;
+  min-height: 0.9375rem;
+  border-radius: 999px;
+  background: var(--badge-accent);
+}
+
+.base-table-badge--group-header .base-table-badge__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.base-table-badge--group-header.base-table-badge--status {
+  --badge-accent: var(--badge-status-default-text);
+  --badge-bg: var(--badge-status-default-bg);
+}
+
+.base-table-badge--group-header.base-table-badge--status-launched {
+  --badge-accent: var(--badge-status-launched-text);
+  --badge-bg: var(--badge-status-launched-bg);
+}
+
+.base-table-badge--group-header.base-table-badge--status-in-progress {
+  --badge-accent: var(--badge-status-in-progress-text);
+  --badge-bg: var(--badge-status-in-progress-bg);
+}
+
+.base-table-badge--group-header.base-table-badge--status-suspended {
+  --badge-accent: var(--badge-status-suspended-text);
+  --badge-bg: var(--badge-status-suspended-bg);
+}
+
+.base-table-badge--group-header.base-table-badge--status-finished {
+  --badge-accent: var(--badge-status-finished-text);
+  --badge-bg: var(--badge-status-finished-bg);
+}
+
+.base-table-badge--group-header.base-table-badge--priority-low {
+  --badge-accent: var(--badge-priority-low-text);
+  --badge-bg: var(--badge-priority-low-bg);
+}
+
+.base-table-badge--group-header.base-table-badge--priority-medium {
+  --badge-accent: var(--badge-priority-medium-text);
+  --badge-bg: var(--badge-priority-medium-bg);
+}
+
+.base-table-badge--group-header.base-table-badge--priority-high {
+  --badge-accent: var(--badge-priority-high-text);
+  --badge-bg: var(--badge-priority-high-bg);
+}
+
+.base-table-badge--group-header.base-table-badge--priority-critical {
+  --badge-accent: var(--badge-priority-critical-text);
+  --badge-bg: var(--badge-priority-critical-bg);
+}
+
+.base-table-grouped__value-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--badge-status-default-bg);
+  color: var(--badge-status-default-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.base-table.base-table--grouped-section {
+  --dt-cell-padding-block: 0.625rem;
+  --dt-head-padding-block: 0.5625rem;
+
+  flex: 0 0 auto;
+  min-height: unset;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+}
+
+.base-table.base-table--grouped-section .base-table__scroll {
+  overflow-y: visible;
+}

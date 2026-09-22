@@ -20,7 +20,7 @@ Cross-module **data table widget** (not a page). It provides:
 - Grid with sort, row selection, loading/empty states (`BaseTable`)
 - Layout shell: header + body + footer + right side drawer (`BaseDataView` in `components/core/dataview/`)
 - Toolbar: quick search, presentation switcher, filter/groups/settings drawers, primary action (`BaseDataViewHeader`)
-- Table presentation: `BaseDataViewPresentationRenderer` → `BaseTable` grid
+- List presentation: `BaseDataViewPresentationRenderer` → `BaseTable` grid
 - Server-side pagination footer (`BaseDataViewFooter`)
 - Shared cell renderers for common API fields (`BaseTableFieldCells`)
 - Column builders from module registries (`buildTableColumnsFromDefinitions`)
@@ -50,7 +50,7 @@ Cross-module **data table widget** (not a page). It provides:
 ```text
 BaseDataView (accentColor, drawer slots)
 ├── header → BaseDataViewHeader (title + BaseDataViewHeaderToolbar)
-├── body   → BaseDataViewBody → BaseDataViewPresentationRenderer (table → BaseTable grid)
+├── body   → BaseDataViewBody → BaseDataViewPresentationRenderer (list → BaseTable grid)
 ├── footer → BaseDataViewFooter (pagination + page-size registry)
 └── BaseDataViewSideDrawer (filters | groups | settings content)
 ```
@@ -95,6 +95,29 @@ buildTableColumnsFromDefinitions<TRow>(columns, { extendBaseColumns: false })
 
 Override in registry with `presentation` or build a custom `BaseTableColumnDef` with `cell: ({ row, value }) => ...` after the builder (avoid unless necessary).
 
+### Column width (`widthPercent`)
+
+Each registry column may declare `widthPercent` (0–100). Percentages describe the column share of the **total table width**.
+
+- Declared on `BaseTableColumnDefinition` in module or `EnumBaseTableCommonColumnRegistry`.
+- Flows through `buildTableColumnsFromDefinitions` into `BaseTableColumnDef.widthPercent`.
+- `BaseTable` renders a `<colgroup>` with `table-layout: fixed` and normalizes visible columns to sum to 100%.
+- Long text truncates with ellipsis inside `.base-table__cell-content`; full value is exposed via `title`.
+- Selection and Actions columns keep fixed widths (`2.75rem` / `5rem`) outside the percentage budget.
+
+Example:
+
+```typescript
+[EnumSprintTableColumn.NAME]: {
+  id: EnumSprintTableColumn.NAME,
+  accessorKey: 'name',
+  header: 'Name',
+  widthPercent: 22,
+},
+```
+
+Helpers: `resolveBaseTableColumnWidthPercents`, `getBaseTableColumnWidthStyle` in `baseTableColumnWidthHelpers.ts`.
+
 ## Shell & header customization
 
 | Prop | Where | Purpose |
@@ -102,9 +125,10 @@ Override in registry with `presentation` or build a custom `BaseTableColumnDef` 
 | `accentColor` | `BaseDataView` | Sets `--dv-accent` (use `MODULE_REGISTRY[module].accentColor`) |
 | `title` | `BaseDataViewHeader` | Left title |
 | `search` | `BaseDataViewHeader` | Quick search field (`value`, `onChange`, `placeholder`) |
-| `presentation` / `onPresentationChange` | `BaseDataViewHeader` | View switcher (list, table, cards, kanban, calendar) |
+| `presentation` / `onPresentationChange` | `BaseDataViewHeader` | View switcher (list, cards, kanban, calendar) |
 | `primaryActionLabel` / `onPrimaryActionClick` | `BaseDataViewHeader` | Split CTA (e.g. "+ Sprint") |
 | `filtersPanel`, `groupsPanel`, `settingsPanel` | `BaseDataView` | Drawer body (generic panels — future dynamic schema) |
+| `hasActiveGroups` | `BaseDataViewHeader` | Highlights the Layers toolbar button when grouping is active |
 | `*PanelTitle` | `BaseDataView` | Drawer title override |
 
 Omit `search` to hide quick search. Omit footer when no pagination.
@@ -117,8 +141,18 @@ Pass through `BaseDataViewPresentationRenderer` / `BaseTable`:
 - `loading`, `emptyMessage`
 - `sort`, `onSortChange` — client-side on current page (MVP)
 - `selectedRowIds`, `onSelectedRowIdsChange` — omit to disable selection column
+- `groupByColumnId?`, `groupColumnDefinitions?`, `groupSortOrder?` — when set, list presentation renders `BaseTableGroupedView` instead of a flat grid
 
 Use `filterVisibleColumns` + `getDefaultVisibleColumnIds` in the hook for column visibility. Wire the settings drawer via `BaseTableSettingsPanel`.
+
+### Grouped list presentation
+
+When `groupByColumnId` is set, `BaseDataViewPresentationRenderer` renders stacked sections via `BaseTableGroupedView`:
+
+- Each section: collapse toggle, colored group label badge (pipe + tint), count box, nested `BaseTable`.
+- Groupable fields: discrete presentations registered in `EnumBaseTableGroupablePresentationRegistry` (`status`, `priority`) or `groupable: true` on the column definition.
+- Group sort order is **module-specific** — pass `groupSortOrder` from entity utils (e.g. sprint status/priority enums); shared helper `groupTableRowsByColumn` only buckets and sorts by the provided order.
+- Drawer: `BaseTableGroupsPanel` + `groupsPanel` shell prop. Toolbar Layers icon appears only when `presentation === 'list'`.
 
 ## Footer & pagination
 
@@ -143,6 +177,21 @@ components/shared/table/layout/panels/filters/
 Filter structure types: `shared/types/api/core/structures/WebServiceFilterFieldDefinitionType.ts`.
 
 Entity list hooks fetch structure once, keep draft/applied filter values, and pass filters on list GET. View wires `filtersPanel={<BaseTableFiltersPanel ... />}`.
+
+### Groups (enum-like columns)
+
+```text
+components/shared/table/layout/panels/groups/
+  BaseTableGroupsPanel.tsx
+shared/utils/.../groups/baseTableGroupsPanelHelpers.ts
+shared/enums/app/core/EnumBaseTableGroupablePresentationRegistry.ts
+components/shared/table/grouping/
+  BaseTableGroupedView.tsx
+  BaseTableGroupFieldBadge.tsx
+  BaseTableGroupValueBadge.tsx
+```
+
+View wires `groupsPanel={<BaseTableGroupsPanel columns={...} selectedGroupColumnIds={...} onSelectedGroupColumnIdsChange={...} />}` and passes `groupByColumnId`, `groupColumnDefinitions`, and optional `groupSortOrder` on list props. Set `hasActiveGroups={selectedGroupColumnIds.length > 0}` on the header.
 
 ### Settings / Customize Table (static menu + sub-panels)
 

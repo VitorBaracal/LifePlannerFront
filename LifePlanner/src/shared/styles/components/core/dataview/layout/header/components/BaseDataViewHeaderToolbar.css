@@ -71,6 +71,18 @@
   color: var(--color-text);
 }
 
+.base-data-view-header-toolbar__icon-tool--active {
+  border-color: var(--dv-accent);
+  background: color-mix(in srgb, var(--dv-accent) 12%, var(--color-surface));
+  color: var(--dv-accent);
+}
+
+.base-data-view-header-toolbar__icon-tool--active:hover:not(:disabled) {
+  border-color: var(--dv-accent);
+  background: color-mix(in srgb, var(--dv-accent) 16%, var(--color-surface));
+  color: var(--dv-accent);
+}
+
 .base-data-view-header-toolbar__search {
   flex: 1 1 0;
   width: auto;
