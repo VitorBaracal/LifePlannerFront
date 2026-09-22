@@ -5,9 +5,9 @@
 .base-data-view {
   --dv-accent: var(--module-accent, var(--color-primary));
   --dv-accent-text: var(--color-primary-text);
-  --dv-border: #f2f2f2;
-  --dv-header-bg: #fafafa;
-  --dv-grid-border: #f2f2f2;
+  --dv-border: var(--color-grid-border);
+  --dv-header-bg: color-mix(in srgb, var(--color-text) 2%, var(--color-surface));
+  --dv-grid-border: var(--color-grid-border);
   --dv-grid-border-width: 2px;
   --dv-body-padding: 1rem;
   --dv-text: var(--color-text);

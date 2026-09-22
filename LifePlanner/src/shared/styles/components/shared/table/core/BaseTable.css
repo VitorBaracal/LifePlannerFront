@@ -9,7 +9,7 @@
   --dt-cell-padding-inline: 1rem;
   --dt-head-padding-block: 0.625rem;
   --dt-header-bg: color-mix(in srgb, var(--color-text) 2%, var(--color-surface));
-  --dt-grid-border: var(--color-border-subtle);
+  --dt-grid-border: var(--color-grid-border);
   --dt-grid-border-width: 2px;
   --dt-sort-icon: var(--color-text-muted);
   --dt-accent: var(--module-accent, var(--color-primary));
@@ -86,7 +86,7 @@
   z-index: 1;
   padding-block: var(--dt-head-padding-block);
   background: var(--dt-header-bg);
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 0.8125rem;
   font-weight: 500;
   white-space: nowrap;
@@ -171,7 +171,7 @@
 }
 
 .base-table__sort-icon--asc .base-table__sort-icon-chevron--up {
-  color: #374151;
+  color: var(--color-text-secondary);
 }
 
 .base-table__sort-icon--asc .base-table__sort-icon-chevron--down {
@@ -180,7 +180,7 @@
 }
 
 .base-table__sort-icon--desc .base-table__sort-icon-chevron--down {
-  color: #374151;
+  color: var(--color-text-secondary);
 }
 
 .base-table__sort-icon--desc .base-table__sort-icon-chevron--up {
@@ -211,7 +211,7 @@
 }
 
 .base-table__cell {
-  color: #374151;
+  color: var(--color-text-secondary);
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.4;
@@ -225,13 +225,13 @@
 }
 
 .base-table__cell--primary {
-  color: #111827;
+  color: var(--color-text);
   font-weight: 500;
 }
 
 .base-table__cell--muted,
 .base-table__cell .base-table__cell--muted {
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-weight: 400;
 }
 

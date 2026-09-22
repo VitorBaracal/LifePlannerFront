@@ -1,6 +1,11 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { MoreHorizontal } from 'lucide-react'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
+import {
+  resolveBaseTableRowActionsMenuPosition,
+  type BaseTableRowActionsMenuPosition,
+} from '@/shared/utils/components/shared/table/actions/baseTableRowActionsMenuHelpers'
 import type { BaseTableRowAction } from '@/shared/types/app/components/shared/table/actions/BaseTableRowActionsTypes'
 
 /**
@@ -31,7 +36,48 @@ export function BaseTableRowActionsMenu<TRow>({
   className,
 }: BaseTableRowActionsMenuProps<TRow>) {
   const menuId = useId()
-  const containerRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const [menuPosition, setMenuPosition] = useState<BaseTableRowActionsMenuPosition | null>(
+    null,
+  )
+  const [isMenuPositioned, setIsMenuPositioned] = useState(false)
+
+  useLayoutEffect(() => {
+    if (!isOpen) {
+      setMenuPosition(null)
+      setIsMenuPositioned(false)
+      return
+    }
+
+    function updateMenuPosition() {
+      const trigger = triggerRef.current
+      const menu = menuRef.current
+
+      if (!trigger || !menu) {
+        return
+      }
+
+      const nextPosition = resolveBaseTableRowActionsMenuPosition(
+        trigger.getBoundingClientRect(),
+        menu.offsetHeight,
+        menu.offsetWidth,
+      )
+
+      setMenuPosition(nextPosition)
+      setIsMenuPositioned(true)
+    }
+
+    updateMenuPosition()
+
+    window.addEventListener('resize', updateMenuPosition)
+    window.addEventListener('scroll', updateMenuPosition, true)
+
+    return () => {
+      window.removeEventListener('resize', updateMenuPosition)
+      window.removeEventListener('scroll', updateMenuPosition, true)
+    }
+  }, [isOpen, items])
 
   useEffect(() => {
     if (!isOpen) {
@@ -39,12 +85,13 @@ export function BaseTableRowActionsMenu<TRow>({
     }
 
     function handlePointerDown(event: MouseEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        onOpenChange(false)
+      const target = event.target as Node
+
+      if (triggerRef.current?.contains(target) || menuRef.current?.contains(target)) {
+        return
       }
+
+      onOpenChange(false)
     }
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -71,60 +118,85 @@ export function BaseTableRowActionsMenu<TRow>({
     onOpenChange(false)
   }
 
-  return (
-    <div
-      ref={containerRef}
-      className={joinClassNames(
-        'base-table-row-actions',
-        isOpen && 'base-table-row-actions--open',
-        className,
-      )}
-    >
-      <button
-        type="button"
-        className={joinClassNames(
-          'base-icon-button',
-          'base-table-row-actions__trigger',
-        )}
-        aria-label="Row actions"
-        aria-haspopup="menu"
-        aria-expanded={isOpen}
-        aria-controls={menuId}
-        onClick={handleToggleMenu}
-      >
-        <MoreHorizontal size={18} strokeWidth={2} aria-hidden="true" />
-      </button>
-
-      {isOpen ? (
-        <div
-          id={menuId}
-          className="base-table-row-actions__menu"
-          role="menu"
-          aria-label="Row actions"
-        >
-          <ul className="base-table-row-actions__list">
-            {items.map((action) => (
-              <li key={action.id} className="base-table-row-actions__item">
-                <button
-                  type="button"
-                  className="base-table-row-actions__option"
-                  role="menuitem"
-                  onClick={() => handleActionClick(action)}
-                >
-                  {action.icon ? (
-                    <span className="base-table-row-actions__option-icon" aria-hidden="true">
-                      {action.icon}
+  const menuNode =
+    isOpen && typeof document !== 'undefined'
+      ? createPortal(
+          <div
+            id={menuId}
+            ref={menuRef}
+            className={joinClassNames(
+              'base-table-row-actions__menu',
+              menuPosition
+                ? `base-table-row-actions__menu--placement-${menuPosition.placement}`
+                : undefined,
+              isMenuPositioned && 'base-table-row-actions__menu--positioned',
+            )}
+            style={
+              menuPosition
+                ? {
+                    top: `${menuPosition.top}px`,
+                    left: `${menuPosition.left}px`,
+                  }
+                : undefined
+            }
+            role="menu"
+            aria-label="Row actions"
+          >
+            <ul className="base-table-row-actions__list">
+              {items.map((action) => (
+                <li key={action.id} className="base-table-row-actions__item">
+                  <button
+                    type="button"
+                    className="base-table-row-actions__option"
+                    role="menuitem"
+                    onClick={() => handleActionClick(action)}
+                  >
+                    {action.icon ? (
+                      <span
+                        className="base-table-row-actions__option-icon"
+                        aria-hidden="true"
+                      >
+                        {action.icon}
+                      </span>
+                    ) : null}
+                    <span className="base-table-row-actions__option-label">
+                      {action.label}
                     </span>
-                  ) : null}
-                  <span className="base-table-row-actions__option-label">
-                    {action.label}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-    </div>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>,
+          document.body,
+        )
+      : null
+
+  return (
+    <>
+      <div
+        className={joinClassNames(
+          'base-table-row-actions',
+          isOpen && 'base-table-row-actions--open',
+          className,
+        )}
+      >
+        <button
+          ref={triggerRef}
+          type="button"
+          className={joinClassNames(
+            'base-icon-button',
+            'base-table-row-actions__trigger',
+          )}
+          aria-label="Row actions"
+          aria-haspopup="menu"
+          aria-expanded={isOpen}
+          aria-controls={menuId}
+          onClick={handleToggleMenu}
+        >
+          <MoreHorizontal size={18} strokeWidth={2} aria-hidden="true" />
+        </button>
+      </div>
+      {menuNode}
+    </>
   )
 }

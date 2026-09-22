@@ -3,7 +3,6 @@
  */
 
 .base-table-row-actions {
-  position: relative;
   display: inline-flex;
   justify-content: center;
   width: 100%;
@@ -12,35 +11,40 @@
 .base-table-row-actions__trigger.base-icon-button {
   width: 2rem;
   height: 2rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-grid-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .base-table-row-actions__trigger.base-icon-button:hover {
-  background: #f9fafb;
-  color: #374151;
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  color: var(--color-text-secondary);
 }
 
 .base-table-row-actions--open .base-table-row-actions__trigger.base-icon-button {
-  background: #f3f4f6;
-  color: #374151;
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+  color: var(--color-text);
 }
 
 .base-table-row-actions__menu {
-  position: absolute;
-  top: calc(100% + 0.375rem);
-  right: 0;
-  z-index: 4;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
   min-width: 11.5rem;
   padding: 0.375rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
-  box-shadow:
-    0 4px 6px rgb(15 23 42 / 4%),
-    0 10px 24px rgb(15 23 42 / 8%);
+  box-shadow: var(--shadow-surface);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.base-table-row-actions__menu--positioned {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .base-table-row-actions__list {
@@ -65,7 +69,7 @@
   border: 0;
   border-radius: calc(var(--radius-md) - 0.125rem);
   background: transparent;
-  color: #374151;
+  color: var(--color-text-secondary);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 400;
@@ -76,7 +80,7 @@
 }
 
 .base-table-row-actions__option:hover {
-  background: #f3f4f6;
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
 }
 
 .base-table-row-actions__option-icon {
@@ -86,7 +90,7 @@
   justify-content: center;
   width: 1rem;
   height: 1rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .base-table-row-actions__option-label {

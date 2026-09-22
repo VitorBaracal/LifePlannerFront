@@ -5,7 +5,7 @@
  */
 
 .base-table-grouped {
-  --dt-grid-border: var(--color-border-subtle);
+  --dt-grid-border: var(--color-grid-border);
   --dt-grid-border-width: 2px;
 
   display: flex;

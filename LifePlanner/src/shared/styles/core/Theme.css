@@ -16,6 +16,7 @@
   --color-text-secondary: #475569;
   --color-border: #cbd5e1;
   --color-border-subtle: #f2f2f2;
+  --color-grid-border: #f2f2f2;
   --color-primary: #2563eb;
   --color-primary-text: #ffffff;
   --color-focus: #3b82f6;
@@ -72,6 +73,7 @@
   --color-text-secondary: #cbd5e1;
   --color-border: #334155;
   --color-border-subtle: #334155;
+  --color-grid-border: color-mix(in srgb, var(--color-text) 7%, transparent);
   --color-primary: #3b82f6;
   --color-primary-text: #ffffff;
   --color-focus: #60a5fa;
