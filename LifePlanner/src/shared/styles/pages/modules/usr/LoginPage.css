@@ -1,5 +1,5 @@
 /**
- * Login page — split layout (branded visual panel + auth form).
+ * Login page — split layout (auth form left, branded orbit panel right).
  * Palette/typography tokens are scoped to `.login-page` only; not part of the
  * app-wide theme yet (see design spec open items).
  */
@@ -11,18 +11,44 @@
   --auth-navy-light: #4a6e96;
   --auth-teal: #22c7c4;
   --auth-teal-dark: #0e9b98;
+  /* Text-safe teal: teal-dark only reaches 2.93:1 on --auth-panel; this hits 4.82:1. */
+  --auth-teal-deep: #0a7472;
   --auth-paper: #f5f8fa;
+  --auth-panel: #e6eff9;
+  --auth-panel-deep: #d3e3f4;
   --auth-ink: #0e2740;
   --auth-ink-muted: rgb(14 39 64 / 65%);
   --auth-border: #dce6ed;
+  /* Raised fills: form inputs and the orbit's satellite nodes. */
+  --auth-surface: #fff;
+  --auth-placeholder: #9fb2c2;
+  /**
+   * Split on purpose: hairlines invert with the theme (dark ink on light,
+   * light ink on dark) but drop shadows must stay dark in both, so they cannot
+   * share one token.
+   */
+  --auth-line-rgb: 14 39 64;
+  --auth-shadow-rgb: 14 39 64;
+  --auth-node-ring: transparent;
+  --auth-panel-sheen: rgb(255 255 255 / 88%);
+  --auth-panel-tint: rgb(34 199 196 / 15%);
+  --auth-focus-ring: rgb(14 53 92 / 14%);
+  --auth-badge-gradient: linear-gradient(155deg, #3d76bd 0%, #24558f 52%, #1a3b64 100%);
   --auth-radius-sm: 12px;
   --auth-radius-md: 16px;
   --auth-font-display: 'Fraunces', Georgia, serif;
   --auth-font-body: 'Inter', system-ui, sans-serif;
   --auth-font-label: 'Space Grotesk', system-ui, sans-serif;
 
+  /* Notch / home-indicator insets, consumed by both columns. */
+  --auth-inset-top: env(safe-area-inset-top, 0px);
+  --auth-inset-right: env(safe-area-inset-right, 0px);
+  --auth-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --auth-inset-left: env(safe-area-inset-left, 0px);
+
+  position: relative;
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: 1fr;
   height: 100%;
   overflow-y: auto;
   font-family: var(--auth-font-body);
@@ -30,22 +56,130 @@
   background: var(--auth-paper);
 }
 
+/**
+ * Two rows rather than a centred flex column: row 1 pins the wordmark to the
+ * top-left, row 2 takes the remaining space and centres the form inside it.
+ * Absolute-positioning the wordmark instead would let it overlap the form on
+ * short viewports.
+ */
 .login-page__form-side {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
   align-items: center;
-  padding: 2.5rem 1.5rem;
+  padding:
+    calc(clamp(1rem, 4vh, 2.5rem) + var(--auth-inset-top))
+    calc(1.5rem + var(--auth-inset-right))
+    calc(clamp(1rem, 4vh, 2.5rem) + var(--auth-inset-bottom))
+    calc(1.5rem + var(--auth-inset-left));
 }
 
-@media (min-width: 768px) {
+/**
+ * Compound breakpoint: between 768px and 1100px wide the split also needs
+ * vertical room, otherwise a landscape phone (e.g. 780x380) takes the split
+ * layout and crushes both columns. From 1100px up the window is a desktop
+ * regardless of height, so the height condition is dropped — requiring it
+ * everywhere collapsed real desktop windows shorter than 600px.
+ */
+.login-page__brand {
+  justify-self: start;
+  align-self: start;
+  width: auto;
+  height: 1.75rem;
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+  user-select: none;
+}
+
+@media (min-width: 768px) and (min-height: 600px), (min-width: 1100px) {
+  .login-page {
+    grid-template-columns: 1fr 1.3fr;
+  }
+
+  .login-page__brand {
+    height: 2rem;
+  }
+
   .login-page__form-side {
-    padding: 3rem 2.5rem;
+    padding:
+      calc(clamp(1rem, 4vh, 3rem) + var(--auth-inset-top))
+      2.5rem
+      calc(clamp(1rem, 4vh, 3rem) + var(--auth-inset-bottom))
+      calc(2.5rem + var(--auth-inset-left));
   }
 }
 
-@media (max-width: 767px) {
-  .login-page {
-    grid-template-columns: 1fr;
+/**
+ * Dark palette. Scoped to `.login-page` like the light one — these tokens are
+ * not part of the app-wide theme yet, they just follow the same `data-theme`
+ * switch the ThemeProvider writes onto <html>.
+ * Every pairing below was checked against WCAG AA: body text lands at 15.97:1,
+ * muted text 7.82:1, links 7.81:1, the teal accent 8.63:1.
+ */
+[data-theme='dark'] .login-page {
+  --auth-navy: #78aee6;
+  --auth-teal-dark: #1aa8a5;
+  --auth-teal-deep: #46d6d3;
+  --auth-paper: #0b1622;
+  --auth-panel: #14263b;
+  --auth-panel-deep: #0e1c2c;
+  --auth-ink: #e8f1fa;
+  --auth-ink-muted: rgb(232 241 250 / 68%);
+  --auth-border: #2b4157;
+  --auth-surface: #1d3148;
+  --auth-placeholder: #7b93aa;
+  --auth-line-rgb: 190 215 240;
+  /* Black, not navy: a tinted shadow reads as a halo against a dark ground. */
+  --auth-shadow-rgb: 0 0 0;
+  /* Shadows do not separate on a dark ground, so the nodes get a hairline. */
+  --auth-node-ring: rgb(190 215 240 / 16%);
+  --auth-panel-sheen: rgb(120 170 230 / 12%);
+  --auth-panel-tint: rgb(34 199 196 / 10%);
+  --auth-focus-ring: rgb(120 174 230 / 24%);
+  /**
+   * Lifted into the one window where the chip still separates from the dark
+   * paper (>=3:1 at its darkest stop) while the white glyph on top stays
+   * >=3:1 at its lightest stop.
+   */
+  --auth-badge-gradient: linear-gradient(155deg, #5189cd 0%, #4a80c4 52%, #356ea9 100%);
+}
+
+/* Theme toggle ----------------------------------------------------------- */
+
+.auth-theme-toggle.base-icon-button {
+  position: absolute;
+  z-index: 2;
+  top: calc(2rem + var(--auth-inset-top));
+  right: calc(2rem + var(--auth-inset-right));
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--auth-border);
+  border-radius: 999px;
+  background: var(--auth-surface);
+  color: var(--auth-ink-muted);
+  box-shadow: 0 2px 8px rgb(var(--auth-shadow-rgb) / 14%);
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.auth-theme-toggle.base-icon-button:hover {
+  background: var(--auth-surface);
+  color: var(--auth-ink);
+  transform: translateY(-1px);
+}
+
+.auth-theme-toggle.base-icon-button:focus-visible {
+  outline: 2px solid var(--auth-navy);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-theme-toggle.base-icon-button {
+    transition: none;
+  }
+
+  .auth-theme-toggle.base-icon-button:hover {
+    transform: none;
   }
 }

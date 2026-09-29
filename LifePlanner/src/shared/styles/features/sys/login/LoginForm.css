@@ -3,42 +3,74 @@
   max-width: 360px;
 }
 
-.login-form__brand {
+/* Login badge — grid-backed icon tile ------------------------------------ */
+
+.login-form__badge {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
+  justify-content: center;
+  /* vh terms let the whole header shrink on short viewports instead of
+     pushing the submit button past the fold. */
+  height: clamp(56px, 11vh, 122px);
+  margin-bottom: clamp(0.5rem, 1.5vh, 1.25rem);
 }
 
-.login-form__mark {
-  width: auto;
-  height: 2.25rem;
-  flex-shrink: 0;
+/**
+ * Decorative graph-paper backdrop. The radial mask fades the lines out before
+ * they reach the edges, so the grid reads as a vignette and not as a panel.
+ */
+.login-form__badge-grid {
+  position: absolute;
+  inset: -0.5rem -1.5rem;
+  background-image:
+    linear-gradient(to right, rgb(var(--auth-line-rgb) / 13%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--auth-line-rgb) / 13%) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 52% 58% at 50% 50%, #000 12%, transparent 76%);
+  mask-image: radial-gradient(ellipse 52% 58% at 50% 50%, #000 12%, transparent 76%);
+  pointer-events: none;
 }
 
-.login-form__wordmark {
-  font-family: var(--auth-font-display);
-  font-weight: 600;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
-  color: var(--auth-ink);
+.login-form__badge-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  /* Picks up the brand mark's own blues so badge and logo read as one family. */
+  background: var(--auth-badge-gradient);
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 1px var(--auth-node-ring),
+    inset 0 1px 0 rgb(255 255 255 / 35%),
+    /* Paper-coloured ring punches the grid out from behind the tile. */
+    0 0 0 5px var(--auth-paper),
+    0 10px 22px rgb(var(--auth-shadow-rgb) / 26%),
+    0 0 34px rgb(61 118 189 / 34%);
 }
 
-.login-form__wordmark-accent {
-  color: var(--auth-teal-dark);
+.login-form__badge-icon {
+  /* The glyph's doorway sits left of its box; nudge it back to optical centre. */
+  margin-left: 2px;
 }
 
 .login-form__title {
   margin: 0 0 0.625rem;
+  text-align: center;
   font-family: var(--auth-font-display);
   font-weight: 600;
-  font-size: 2rem;
+  font-size: clamp(1.375rem, 3.2vh, 2rem);
   letter-spacing: -0.01em;
   color: var(--auth-ink);
 }
 
 .login-form__subtitle {
-  margin: 0 0 2rem;
+  margin: 0 0 clamp(0.875rem, 3vh, 2rem);
+  text-align: center;
   font-size: 0.90625rem;
   line-height: 1.6;
   color: var(--auth-ink-muted);
@@ -54,7 +86,7 @@
 }
 
 .login-form__field {
-  margin-bottom: 1.125rem;
+  margin-bottom: clamp(0.625rem, 1.8vh, 1.125rem);
 }
 
 /* Restyle the shared BaseTextField to match the auth visual language. */
@@ -77,19 +109,19 @@
   padding: 0.75rem 0.875rem;
   border: 1.5px solid var(--auth-border);
   border-radius: var(--auth-radius-sm);
-  background: #fff;
+  background: var(--auth-surface);
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease;
 }
 
 .login-form .base-text-field__input--default::placeholder {
-  color: #9fb2c2;
+  color: var(--auth-placeholder);
 }
 
 .login-form .base-text-field__input--default:focus {
   border-color: var(--auth-navy);
-  box-shadow: 0 0 0 3px rgb(14 53 92 / 14%);
+  box-shadow: 0 0 0 3px var(--auth-focus-ring);
   outline: none;
 }
 
@@ -97,7 +129,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.625rem;
+  margin-bottom: clamp(0.75rem, 2.6vh, 1.625rem);
 }
 
 .login-form__remember {
@@ -150,7 +182,7 @@
 }
 
 .login-form__footer {
-  margin: 1.5rem 0 0;
+  margin: clamp(0.75rem, 2.4vh, 1.5rem) 0 0;
   text-align: center;
   font-size: 0.84375rem;
   color: var(--auth-ink-muted);
@@ -164,4 +196,15 @@
 
 .login-form__footer a:hover {
   text-decoration: underline;
+}
+
+/**
+ * iOS Safari zooms whenever a focused input renders below 16px. This mirrors the
+ * rule in BaseTextField.css, restated at `.login-form` specificity so it beats
+ * the 0.90625rem override above.
+ */
+@media (pointer: coarse) {
+  .login-form .base-text-field__input {
+    font-size: 1rem;
+  }
 }
