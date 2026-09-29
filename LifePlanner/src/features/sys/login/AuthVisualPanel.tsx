@@ -1,55 +1,36 @@
-import { FloatingCard } from '@/features/sys/login/FloatingCard'
-import lpMark1x from '@/shared/styles/images/lp-mark-1x.png'
-import lpMark2x from '@/shared/styles/images/lp-mark-2x.png'
-import lpMark3x from '@/shared/styles/images/lp-mark-3x.png'
-import lpWatermark from '@/shared/styles/images/lp-watermark.png'
+import { OrbitGraphic } from '@/features/sys/login/OrbitGraphic'
 
 /**
  * Created at: 25/08/2026
  * Author: Cauã Tobias
  * Module: Sys
- * Description: Branded visual panel shown alongside the login form — wordmark, ambient module cards and tagline.
+ * Description: Branded visual panel shown alongside the login form — a rounded card carrying
+ * the headline, the module orbit graphic and a supporting caption.
  */
 export function AuthVisualPanel() {
   return (
-    <div className="auth-visual-panel">
-      <img
-        className="auth-visual-panel__watermark"
-        src={lpWatermark}
-        alt=""
-        aria-hidden="true"
-        draggable={false}
-        loading="lazy"
-        decoding="async"
-      />
+    <aside className="auth-visual-panel">
+      <div className="auth-visual-panel__card">
+        <h2 className="auth-visual-panel__headline">
+          Sua vida organizada{' '}
+          <span className="auth-visual-panel__headline-accent">com LifePlanner</span>
+        </h2>
 
-      <div className="auth-visual-panel__brand">
-        <img
-          className="auth-visual-panel__mark"
-          src={lpMark2x}
-          srcSet={`${lpMark1x} 1x, ${lpMark2x} 2x, ${lpMark3x} 3x`}
-          width={55}
-          height={36}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-        />
-        <span className="auth-visual-panel__wordmark">
-          <span className="auth-visual-panel__wordmark-accent">Life</span>Planner
+        <div className="auth-visual-panel__orbit">
+          <OrbitGraphic />
+        </div>
+
+        <p className="auth-visual-panel__caption">
+          <strong>Tarefas, finanças e viagens</strong> num só lugar.
+        </p>
+
+        {/* Decorative — the panel shows a single composition and does not cycle slides. */}
+        <span className="auth-visual-panel__dots" aria-hidden="true">
+          <span className="auth-visual-panel__dot auth-visual-panel__dot--active" />
+          <span className="auth-visual-panel__dot" />
+          <span className="auth-visual-panel__dot" />
         </span>
       </div>
-
-      <div className="auth-visual-panel__cards">
-        <FloatingCard variant="finance" />
-        <FloatingCard variant="tasks" />
-        <FloatingCard variant="travel" />
-      </div>
-
-      <div className="auth-visual-panel__tagline">
-        <p className="auth-visual-panel__eyebrow">Tarefas · Finanças · Viagens</p>
-        <p className="auth-visual-panel__headline">Sua vida organizada em uma conversa.</p>
-        <p className="auth-visual-panel__footer">LifePlanner</p>
-      </div>
-    </div>
+    </aside>
   )
 }

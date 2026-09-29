@@ -1,13 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { LogIn } from 'lucide-react'
 import { useAuth } from '@/app/providers/UseAuth'
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
 import { BaseButton } from '@/components/core/buttons/BaseButton'
 import { BaseTextField } from '@/components/core/inputs/BaseTextField'
 import { PasswordField } from '@/features/sys/login/PasswordField'
-import lpMark1x from '@/shared/styles/images/lp-mark-1x.png'
-import lpMark2x from '@/shared/styles/images/lp-mark-2x.png'
-import lpMark3x from '@/shared/styles/images/lp-mark-3x.png'
 
 /**
  * Created at: 04/06/2026
@@ -45,10 +43,16 @@ export function LoginForm() {
   return (
     <form className="login-form" onSubmit={handleSubmit}>
 
+      <div className="login-form__badge" aria-hidden="true">
+        <span className="login-form__badge-grid" />
+        <span className="login-form__badge-tile">
+          <LogIn className="login-form__badge-icon" size={26} strokeWidth={2.25} />
+        </span>
+      </div>
 
-      <h1 className="login-form__title">Bem-vindo ao LifePlanner</h1>
+      <h1 className="login-form__title">Acesse sua conta!</h1>
       <p className="login-form__subtitle">
-        Continue organizando tarefas, finanças e viagens direto pela conversa no WhatsApp.
+        Continue organizando tarefas, finanças e viagens direto com a LifePlanner.
       </p>
 
       {errorMessage && (
@@ -64,6 +68,11 @@ export function LoginForm() {
         name="email"
         placeholder="voce@email.com"
         autoComplete="email"
+        inputMode="email"
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+        enterKeyHint="next"
         required
         value={email}
         onChange={(event) => setEmail(event.target.value)}
@@ -74,6 +83,7 @@ export function LoginForm() {
         label="Senha"
         name="password"
         placeholder="Sua senha"
+        enterKeyHint="go"
         required
         value={password}
         onChange={(event) => setPassword(event.target.value)}

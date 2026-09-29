@@ -3,7 +3,7 @@ import { EyeIcon, EyeOffIcon } from '@/features/sys/login/LoginIcons'
 
 /**
  * Created at: 25/08/2026
- * Author: Bird Tech Solutions
+ * Author: Cauã Tobias
  * Module: Sys
  * Description: Password input styled to match {@link BaseTextField}, with a show/hide toggle.
  */
@@ -13,6 +13,7 @@ export type PasswordFieldProps = {
   readonly value?: string
   readonly placeholder?: string
   readonly autoComplete?: InputHTMLAttributes<HTMLInputElement>['autoComplete']
+  readonly enterKeyHint?: InputHTMLAttributes<HTMLInputElement>['enterKeyHint']
   readonly required?: boolean
   readonly className?: string
   readonly onChange?: InputHTMLAttributes<HTMLInputElement>['onChange']
@@ -24,6 +25,7 @@ export function PasswordField({
   value,
   placeholder,
   autoComplete = 'current-password',
+  enterKeyHint,
   required = false,
   className,
   onChange,
@@ -41,6 +43,10 @@ export function PasswordField({
             value={value}
             placeholder={placeholder}
             autoComplete={autoComplete}
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint={enterKeyHint}
             required={required}
             onChange={onChange}
             className="base-text-field__input base-text-field__input--default"

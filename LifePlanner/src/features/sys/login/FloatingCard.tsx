@@ -3,7 +3,7 @@ import { ChecklistIcon, CheckIcon, PinIcon, WalletIcon } from '@/features/sys/lo
 
 /**
  * Created at: 25/08/2026
- * Author: Bird Tech Solutions
+ * Author: Cauã Tobias 
  * Module: Sys
  * Description: Ambient proof card rendered on the login visual panel, showcasing one product module.
  */
