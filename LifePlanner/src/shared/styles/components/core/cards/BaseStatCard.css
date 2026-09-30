@@ -1,0 +1,51 @@
+/**
+ * Created at: 29/09/2026
+ * Author: Vitor Guimarães TI
+ * Description: KPI metric card layout styles for {@link BaseStatCard}.
+ */
+
+.base-stat-card {
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.base-stat-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--module-accent, var(--color-primary)) 12%, var(--color-surface));
+  color: var(--module-accent, var(--color-primary));
+}
+
+.base-stat-card__icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.base-stat-card__title {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.base-stat-card__value {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.base-stat-card__caption {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
