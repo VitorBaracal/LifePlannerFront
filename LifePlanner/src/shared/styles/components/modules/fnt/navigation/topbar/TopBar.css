@@ -26,6 +26,14 @@
   flex-shrink: 0;
 }
 
+.top-bar__actions-divider {
+  flex-shrink: 0;
+  width: var(--primary-border-width);
+  height: 1.75rem;
+  margin: 0 0.75rem;
+  background: var(--primary-border-color);
+}
+
 /**
  * Module switcher — layout shell around {@link BaseDropdown}.
  */

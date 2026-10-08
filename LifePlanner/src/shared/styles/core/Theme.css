@@ -20,6 +20,7 @@
   --primary-border-width: 1.5px;
   --top-bar-height: 3.75rem;
   --shell-content-radius: 0.75rem;
+  --top-bar-profile-name-color: #1b4332;
   --color-border-subtle: #f2f2f2;
   --color-grid-border: #f2f2f2;
   --color-primary: #2563eb;
@@ -91,6 +92,7 @@
   --primary-border-width: 1.5px;
   --top-bar-height: 3.75rem;
   --shell-content-radius: 0.75rem;
+  --top-bar-profile-name-color: #bbf7d0;
   --color-border-subtle: #334155;
   --color-grid-border: color-mix(in srgb, var(--color-text) 7%, transparent);
   --color-primary: #3b82f6;

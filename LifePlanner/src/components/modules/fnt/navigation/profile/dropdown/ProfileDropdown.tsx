@@ -1,22 +1,16 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { LogOut, Moon, Sun } from 'lucide-react'
+import { ChevronDown, LogOut, Moon, Sun } from 'lucide-react'
 import { useAuth } from '@/app/providers/UseAuth'
 import { useTheme } from '@/app/providers/UseTheme'
 import { ToggleGroup } from '@/components/core/controls/ToggleGroup'
 import { ProfileDropdownItem } from '@/components/modules/fnt/navigation/profile/dropdown/children/ProfileDropdownItem'
 import { getProfileDropdownNavList } from '@/shared/enums/app/modules/fnt/EnumProfileDropdownRegistry'
 import type { ResponsePostAuthUserType } from '@/shared/types/api/modules/sys/auth/webServicePostAuth/types/ResponsePostAuthUserType'
+import { getProfileAvatarInitial } from '@/shared/utils/components/modules/fnt/navigation/profile/profileDropdownHelpers'
 
 type ProfileDropdownProps = {
   readonly user: ResponsePostAuthUserType
-}
-
-/**
- * Returns the first initial from a full name.
- */
-function getInitial(name: string): string {
-  return name.trim().charAt(0).toUpperCase() || '?'
 }
 
 const THEME_OPTIONS = [
@@ -45,7 +39,7 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [isOpen, setIsOpen] = useState(false)
   const navItems = useMemo(() => getProfileDropdownNavList(), [])
-  const initial = getInitial(user.name)
+  const avatarInitial = getProfileAvatarInitial(user.name)
 
   const selectedTheme: 'light' | 'dark' =
     themeMode === 'system' ? resolvedTheme : themeMode
@@ -99,8 +93,17 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
         onClick={() => setIsOpen((open) => !open)}
       >
         <span className="profile-dropdown__avatar" aria-hidden="true">
-          {initial}
+          {avatarInitial}
         </span>
+        <span className="profile-dropdown__name profile-dropdown__name--trigger">
+          {user.name}
+        </span>
+        <ChevronDown
+          className="profile-dropdown__chevron"
+          aria-hidden="true"
+          size={16}
+          strokeWidth={1.75}
+        />
       </button>
 
       {isOpen ? (
@@ -112,7 +115,7 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
         >
           <div className="profile-dropdown__header">
             <span className="profile-dropdown__avatar" aria-hidden="true">
-              {initial}
+              {avatarInitial}
             </span>
             <div className="profile-dropdown__identity">
               <span className="profile-dropdown__name">{user.name}</span>

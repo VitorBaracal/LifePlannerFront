@@ -13,7 +13,7 @@ type TopBarActionsProps = {
  * Created at: 07/07/2026
  * Author: Vitor Guimarães TI
  * Module: Navigation
- * Description: Right-side top bar actions — module switcher, notifications, and user menu.
+ * Description: Right-side top bar actions — module switcher, notifications, and profile menu.
  */
 export function TopBarActions({ activeModuleId }: TopBarActionsProps) {
   const { session } = useAuth()
@@ -30,7 +30,12 @@ export function TopBarActions({ activeModuleId }: TopBarActionsProps) {
         <Bell aria-hidden="true" />
       </BaseIconButton>
 
-      {session && <ProfileDropdown user={session.user} />}
+      {session ? (
+        <>
+          <div className="top-bar__actions-divider" role="presentation" />
+          <ProfileDropdown user={session.user} />
+        </>
+      ) : null}
     </div>
   )
 }
