@@ -43,6 +43,16 @@
   --badge-priority-critical-bg: #ffe4e6;
   --badge-priority-critical-text: #be123c;
 
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #7c3aed;
+  --chart-4: #ea580c;
+  --chart-5: #db2777;
+  --base-chart-grid-stroke: color-mix(in srgb, var(--color-text) 12%, transparent);
+  --base-chart-axis-tick: var(--color-text-muted);
+  --base-chart-axis-line: var(--color-border-subtle);
+  --base-chart-cursor-stroke: color-mix(in srgb, var(--color-text) 20%, transparent);
+
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-icon: 0.75rem;
@@ -99,6 +109,16 @@
   --badge-priority-high-text: #fda4af;
   --badge-priority-critical-bg: #881337;
   --badge-priority-critical-text: #fecdd3;
+
+  --chart-1: #60a5fa;
+  --chart-2: #2dd4bf;
+  --chart-3: #a78bfa;
+  --chart-4: #fb923c;
+  --chart-5: #f472b6;
+  --base-chart-grid-stroke: color-mix(in srgb, var(--color-text) 14%, transparent);
+  --base-chart-axis-tick: var(--color-text-muted);
+  --base-chart-axis-line: var(--color-border-subtle);
+  --base-chart-cursor-stroke: color-mix(in srgb, var(--color-text) 24%, transparent);
 
   --field-border-width: 2px;
   --field-border-color: #475569;
