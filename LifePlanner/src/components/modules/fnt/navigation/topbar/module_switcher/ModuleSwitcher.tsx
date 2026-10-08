@@ -45,7 +45,7 @@ export function ModuleSwitcher({ activeModuleId }: ModuleSwitcherProps) {
       value={activeModuleId}
       options={options}
       triggerVariant="icon"
-      triggerContent={<LayoutGrid size={20} strokeWidth={2} aria-hidden="true" />}
+      triggerContent={<LayoutGrid aria-hidden="true" />}
       menuAlign="end"
       showOptionIcons
       searchable

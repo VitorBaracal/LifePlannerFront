@@ -4,7 +4,7 @@ import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 /**
  * Created at: 09/07/2026
  * Author: Vitor Guimarães TI
- * Description: Reusable icon-only button abstraction for compact toolbar and action controls.
+ * Description: Outlined icon-only button for toolbars and compact actions (primary border chrome).
  */
 
 export type BaseIconButtonProps = {
