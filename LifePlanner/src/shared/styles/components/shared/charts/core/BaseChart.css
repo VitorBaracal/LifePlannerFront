@@ -1,0 +1,48 @@
+/**
+ * Created at: 06/10/2026
+ * Author: Vitor Guimarães TI
+ * Description: Shared BaseChart shell, states, and Recharts theme hooks.
+ */
+
+.base-chart {
+  --base-chart-height: 280px;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: var(--base-chart-height);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.base-chart__viewport {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: var(--base-chart-height);
+  padding: 0.75rem 0.5rem 0.5rem;
+}
+
+.base-chart--state {
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+
+.base-chart__state {
+  margin: 0;
+  padding: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.base-chart .recharts-legend-item-text {
+  color: var(--color-text-secondary) !important;
+  font-size: 0.75rem !important;
+}
+
+.base-chart .recharts-default-legend {
+  padding-top: 0.25rem !important;
+}
