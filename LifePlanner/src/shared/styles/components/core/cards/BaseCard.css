@@ -60,7 +60,7 @@ button.base-card {
 
 .base-card--outlined {
   --base-card-border-width: 1px;
-  --base-card-border-color: var(--color-border);
+  --base-card-border-color: var(--primary-border-color);
   box-shadow: none;
 }
 

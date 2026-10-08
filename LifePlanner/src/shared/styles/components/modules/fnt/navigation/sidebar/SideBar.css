@@ -9,6 +9,7 @@
     var(--side-bar-padding-x) * 2 + var(--side-bar-icon-rail)
   );
 
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -18,7 +19,7 @@
   min-height: 0;
   padding: 0.875rem var(--side-bar-padding-x);
   background: var(--color-surface);
-  border-right: 1.5px solid var(--color-border);
+  border-right: none;
   overflow: hidden;
   transition: width 0.2s ease;
 }
@@ -43,7 +44,7 @@
   gap: 0.75rem;
   margin-top: 1.25rem;
   padding-top: 0.75rem;
-  border-top: 1.5px solid var(--color-border);
+  border-top: var(--primary-border-width) solid var(--primary-border-color);
 }
 
 .side-bar__header {
