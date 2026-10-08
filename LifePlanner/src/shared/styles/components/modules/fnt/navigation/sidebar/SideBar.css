@@ -9,7 +9,6 @@
     var(--side-bar-padding-x) * 2 + var(--side-bar-icon-rail)
   );
 
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -19,7 +18,7 @@
   min-height: 0;
   padding: 0.875rem var(--side-bar-padding-x);
   background: var(--color-surface);
-  border-right: none;
+  border-right: var(--primary-border-width) solid var(--primary-border-color);
   overflow: hidden;
   transition: width 0.2s ease;
 }

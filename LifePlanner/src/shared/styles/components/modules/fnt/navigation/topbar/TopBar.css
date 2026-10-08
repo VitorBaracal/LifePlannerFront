@@ -9,7 +9,7 @@
   height: var(--top-bar-height);
   padding: 0 1rem 0 0.75rem;
   background: var(--color-surface);
-  border-bottom: none;
+  border-bottom: var(--primary-border-width) solid var(--primary-border-color);
   border-left: none;
 }
 

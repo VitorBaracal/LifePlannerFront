@@ -23,27 +23,18 @@
 }
 
 .app-shell__main {
-  position: relative;
   display: flex;
   flex-direction: column;
   flex: 1;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  /* Matches top bar / sidebar so rounded content corners do not show page bg in the cutout. */
-  background: var(--color-surface);
 }
 
 .app-shell__content {
-  position: relative;
-  z-index: 0;
   flex: 1;
   min-width: 0;
   min-height: 0;
   overflow: auto;
-  border-top: var(--primary-border-width) solid var(--primary-border-color);
-  border-left: var(--primary-border-width) solid var(--primary-border-color);
-  border-top-left-radius: var(--shell-content-radius);
   background: var(--color-bg);
-  background-clip: padding-box;
 }
