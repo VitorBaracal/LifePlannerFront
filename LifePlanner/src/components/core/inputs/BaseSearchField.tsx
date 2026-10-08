@@ -34,7 +34,7 @@ export function BaseSearchField({
       <Search
         className="base-search-field__icon"
         size={18}
-        strokeWidth={2}
+        strokeWidth={1.75}
         aria-hidden="true"
       />
       <BaseTextField
