@@ -1,36 +1,291 @@
 .login-form {
-  width: min(100%, 24rem);
-  padding: 2rem;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-surface);
+  width: 100%;
+  max-width: 360px;
+}
+
+/* Login badge — grid-backed icon tile ------------------------------------ */
+
+.login-form__badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* vh terms let the whole header shrink on short viewports instead of
+     pushing the submit button past the fold. */
+  height: clamp(56px, 11vh, 122px);
+  margin-bottom: clamp(0.5rem, 1.5vh, 1.25rem);
+}
+
+/**
+ * Decorative graph-paper backdrop. The radial mask fades the lines out before
+ * they reach the edges, so the grid reads as a vignette and not as a panel.
+ */
+.login-form__badge-grid {
+  position: absolute;
+  inset: -0.5rem -1.5rem;
+  background-image:
+    linear-gradient(to right, rgb(var(--auth-line-rgb) / 13%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--auth-line-rgb) / 13%) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 52% 58% at 50% 50%, #000 12%, transparent 76%);
+  mask-image: radial-gradient(ellipse 52% 58% at 50% 50%, #000 12%, transparent 76%);
+  pointer-events: none;
+}
+
+.login-form__badge-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  /* Picks up the brand mark's own blues so badge and logo read as one family. */
+  background: var(--auth-badge-gradient);
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 1px var(--auth-node-ring),
+    inset 0 1px 0 rgb(255 255 255 / 35%),
+    /* Paper-coloured ring punches the grid out from behind the tile. */
+    0 0 0 5px var(--auth-paper),
+    0 10px 22px rgb(var(--auth-shadow-rgb) / 26%),
+    0 0 34px rgb(61 118 189 / 34%);
+}
+
+.login-form__badge-icon {
+  /* The glyph's doorway sits left of its box; nudge it back to optical centre. */
+  margin-left: 2px;
 }
 
 .login-form__title {
-  margin: 0;
-  font-size: 1.75rem;
-  color: var(--color-text);
+  margin: 0 0 0.625rem;
+  text-align: center;
+  font-family: var(--auth-font-display);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 3.2vh, 2rem);
+  letter-spacing: -0.01em;
+  color: var(--auth-ink);
 }
 
 .login-form__subtitle {
-  margin: 0.5rem 0 1.5rem;
-  color: var(--color-text-muted);
+  margin: 0 0 clamp(0.875rem, 3vh, 2rem);
+  text-align: center;
+  font-size: 0.90625rem;
+  line-height: 1.6;
+  color: var(--auth-ink-muted);
 }
 
 .login-form__error {
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
   padding: 0.75rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--auth-radius-sm);
   background: var(--color-error-bg);
   color: var(--color-error-text);
   font-size: 0.875rem;
 }
 
 .login-form__field {
-  margin-bottom: 1rem;
+  margin-bottom: clamp(0.625rem, 1.8vh, 1.125rem);
 }
 
-.login-form__submit {
+/* Restyle the shared BaseTextField to match the auth visual language. */
+.login-form .base-text-field__label-text {
+  font-family: var(--auth-font-label);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--auth-ink-muted);
+}
+
+.login-form .base-text-field__input {
   width: 100%;
-  margin-top: 0.5rem;
+  font-size: 0.90625rem;
+  color: var(--auth-ink);
+}
+
+/**
+ * Slimmer, fully-rounded pill with an animated gradient focus ring.
+ *
+ * The border is painted as a gradient via background-clip: a solid fill clipped
+ * to padding-box sits over a gradient clipped to border-box, so the 1.5px
+ * border shows the gradient. This runs directly on the <input> — no wrapper or
+ * ::before is needed (inputs don't render pseudo-elements) — and the conic
+ * stop angle animates through the registered --lp-angle property on focus.
+ */
+@property --lp-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.login-form .base-text-field__input--default {
+  height: 42px;
+  padding: 0 1.125rem;
+  border: 1.5px solid transparent;
+  border-radius: 9999px;
+  background:
+    linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
+    var(--auth-border) border-box;
+  transition:
+    box-shadow 0.25s ease,
+    background 0.2s ease;
+}
+
+.login-form .base-text-field__input--default::placeholder {
+  color: var(--auth-placeholder);
+}
+
+/* Hover (desktop only): nudge the border a touch brighter. */
+@media (hover: hover) {
+  .login-form .base-text-field__input--default:hover {
+    background:
+      linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
+      var(--auth-navy-light) border-box;
+  }
+}
+
+/**
+ * Focus / typing: rotating teal→blue ring + soft glow. The password field keeps
+ * the ring while its show/hide button is focused via :focus-within on the
+ * control wrapper, so clicking the eye doesn't drop the effect mid-typing.
+ */
+.login-form .base-text-field__input--default:focus,
+.login-form .password-field__control:focus-within .base-text-field__input--default {
+  outline: none;
+  background:
+    linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
+    conic-gradient(
+      from var(--lp-angle),
+      var(--auth-focus-grad-a),
+      var(--auth-focus-grad-b),
+      var(--auth-focus-grad-a)
+    ) border-box;
+  box-shadow: 0 0 0 4px var(--auth-focus-glow);
+  animation: lp-spin 4s linear infinite;
+}
+
+@keyframes lp-spin {
+  to {
+    --lp-angle: 360deg;
+  }
+}
+
+/* Error: solid red ring, no rotation (BaseTextField sets aria-invalid). */
+.login-form .base-text-field__input--default[aria-invalid='true'] {
+  background:
+    linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
+    #f87171 border-box;
+  animation: none;
+}
+
+.login-form .base-text-field__input--default[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 4px rgb(248 113 113 / 25%);
+}
+
+.login-form .base-text-field__input--default:disabled {
+  opacity: 0.6;
+  box-shadow: none;
+  animation: none;
+}
+
+/* Reduced motion: keep the ring, drop the rotation. */
+@media (prefers-reduced-motion: reduce) {
+  .login-form .base-text-field__input--default:focus,
+  .login-form .password-field__control:focus-within .base-text-field__input--default {
+    animation: none;
+    background:
+      linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
+      linear-gradient(90deg, var(--auth-focus-grad-a), var(--auth-focus-grad-b)) border-box;
+  }
+}
+
+.login-form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(0.75rem, 2.6vh, 1.625rem);
+}
+
+.login-form__remember {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.84375rem;
+  color: var(--auth-ink-muted);
+}
+
+.login-form__remember input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--auth-navy);
+}
+
+.login-form__link {
+  font-size: 0.84375rem;
+  font-weight: 600;
+  color: var(--auth-navy);
+  text-decoration: none;
+}
+
+.login-form__link:hover {
+  text-decoration: underline;
+}
+
+.login-form .login-form__submit.base-button--primary {
+  width: 100%;
+  padding: 0.8125rem;
+  border-radius: var(--auth-radius-sm);
+  background: var(--auth-teal);
+  color: var(--auth-navy-deep);
+  font-family: var(--auth-font-body);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.login-form .login-form__submit.base-button--primary:hover:not(:disabled) {
+  background: var(--auth-teal-dark);
+  transform: translateY(-2px);
+}
+
+.login-form .login-form__submit.base-button--primary:focus-visible {
+  outline: 2px solid var(--auth-navy);
+  outline-offset: 2px;
+}
+
+.login-form__footer {
+  margin: clamp(0.75rem, 2.4vh, 1.5rem) 0 0;
+  text-align: center;
+  font-size: 0.84375rem;
+  color: var(--auth-ink-muted);
+}
+
+.login-form__footer a {
+  color: var(--auth-navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-form__footer a:hover {
+  text-decoration: underline;
+}
+
+/**
+ * iOS Safari zooms whenever a focused input renders below 16px. This mirrors the
+ * rule in BaseTextField.css, restated at `.login-form` specificity so it beats
+ * the 0.90625rem override above.
+ */
+@media (pointer: coarse) {
+  .login-form .base-text-field__input {
+    font-size: 1rem;
+  }
+
+  /* Meet the 44px tap-target guidance on touch devices. */
+  .login-form .base-text-field__input--default {
+    height: 44px;
+  }
 }

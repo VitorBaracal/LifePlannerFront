@@ -19,6 +19,11 @@ export type BaseTextFieldProps = {
   readonly value?: string
   readonly placeholder?: string
   readonly autoComplete?: string
+  readonly inputMode?: InputHTMLAttributes<HTMLInputElement>['inputMode']
+  readonly autoCapitalize?: string
+  readonly autoCorrect?: string
+  readonly spellCheck?: boolean
+  readonly enterKeyHint?: InputHTMLAttributes<HTMLInputElement>['enterKeyHint']
   readonly required?: boolean
   readonly disabled?: boolean
   readonly error?: string
@@ -38,6 +43,11 @@ export function BaseTextField({
   value,
   placeholder,
   autoComplete,
+  inputMode,
+  autoCapitalize,
+  autoCorrect,
+  spellCheck,
+  enterKeyHint,
   required = false,
   disabled = false,
   error,
@@ -55,6 +65,11 @@ export function BaseTextField({
       value={value}
       placeholder={placeholder}
       autoComplete={autoComplete}
+      inputMode={inputMode}
+      autoCapitalize={autoCapitalize}
+      autoCorrect={autoCorrect}
+      spellCheck={spellCheck}
+      enterKeyHint={enterKeyHint}
       required={required}
       disabled={disabled}
       onChange={onChange}
