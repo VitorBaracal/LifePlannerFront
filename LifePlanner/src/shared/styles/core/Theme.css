@@ -7,6 +7,9 @@
 [data-theme='light'] {
   color-scheme: light;
 
+  --font-family-sans:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
   --color-bg: #fafafa;
   --color-bg-gradient-start: #fafafa;
   --color-bg-gradient-end: #fafafa;

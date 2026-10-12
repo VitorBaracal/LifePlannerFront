@@ -27,14 +27,14 @@ export const EnumSideBarTasksQuickActionsRegistry: Record<
 > = {
   [EnumSideBarTasksQuickAction.NEW_TASK]: {
     id: EnumSideBarTasksQuickAction.NEW_TASK,
-    name: '+ Nova tarefa',
+    name: 'Nova tarefa',
     icon: 'list',
     navigate: '/tasks/new',
     navigable: false,
   },
   [EnumSideBarTasksQuickAction.NEW_PROJECT]: {
     id: EnumSideBarTasksQuickAction.NEW_PROJECT,
-    name: '+ Novo projeto',
+    name: 'Novo projeto',
     icon: 'folder',
     navigate: '/tasks/projects/new',
     navigable: false,
