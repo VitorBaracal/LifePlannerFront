@@ -105,24 +105,100 @@
   color: var(--auth-ink);
 }
 
+/**
+ * Slimmer, fully-rounded pill with an animated gradient focus ring.
+ *
+ * The border is painted as a gradient via background-clip: a solid fill clipped
+ * to padding-box sits over a gradient clipped to border-box, so the 1.5px
+ * border shows the gradient. This runs directly on the <input> — no wrapper or
+ * ::before is needed (inputs don't render pseudo-elements) — and the conic
+ * stop angle animates through the registered --lp-angle property on focus.
+ */
+@property --lp-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .login-form .base-text-field__input--default {
-  padding: 0.75rem 0.875rem;
-  border: 1.5px solid var(--auth-border);
-  border-radius: var(--auth-radius-sm);
-  background: var(--auth-surface);
+  height: 42px;
+  padding: 0 1.125rem;
+  border: 1.5px solid transparent;
+  border-radius: 9999px;
+  background:
+    linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
+    var(--auth-border) border-box;
   transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    box-shadow 0.25s ease,
+    background 0.2s ease;
 }
 
 .login-form .base-text-field__input--default::placeholder {
   color: var(--auth-placeholder);
 }
 
-.login-form .base-text-field__input--default:focus {
-  border-color: var(--auth-navy);
-  box-shadow: 0 0 0 3px var(--auth-focus-ring);
+/* Hover (desktop only): nudge the border a touch brighter. */
+@media (hover: hover) {
+  .login-form .base-text-field__input--default:hover {
+    background:
+      linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
+      var(--auth-navy-light) border-box;
+  }
+}
+
+/**
+ * Focus / typing: rotating teal→blue ring + soft glow. The password field keeps
+ * the ring while its show/hide button is focused via :focus-within on the
+ * control wrapper, so clicking the eye doesn't drop the effect mid-typing.
+ */
+.login-form .base-text-field__input--default:focus,
+.login-form .password-field__control:focus-within .base-text-field__input--default {
   outline: none;
+  background:
+    linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
+    conic-gradient(
+      from var(--lp-angle),
+      var(--auth-focus-grad-a),
+      var(--auth-focus-grad-b),
+      var(--auth-focus-grad-a)
+    ) border-box;
+  box-shadow: 0 0 0 4px var(--auth-focus-glow);
+  animation: lp-spin 4s linear infinite;
+}
+
+@keyframes lp-spin {
+  to {
+    --lp-angle: 360deg;
+  }
+}
+
+/* Error: solid red ring, no rotation (BaseTextField sets aria-invalid). */
+.login-form .base-text-field__input--default[aria-invalid='true'] {
+  background:
+    linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
+    #f87171 border-box;
+  animation: none;
+}
+
+.login-form .base-text-field__input--default[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 4px rgb(248 113 113 / 25%);
+}
+
+.login-form .base-text-field__input--default:disabled {
+  opacity: 0.6;
+  box-shadow: none;
+  animation: none;
+}
+
+/* Reduced motion: keep the ring, drop the rotation. */
+@media (prefers-reduced-motion: reduce) {
+  .login-form .base-text-field__input--default:focus,
+  .login-form .password-field__control:focus-within .base-text-field__input--default {
+    animation: none;
+    background:
+      linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
+      linear-gradient(90deg, var(--auth-focus-grad-a), var(--auth-focus-grad-b)) border-box;
+  }
 }
 
 .login-form__row {
@@ -206,5 +282,10 @@
 @media (pointer: coarse) {
   .login-form .base-text-field__input {
     font-size: 1rem;
+  }
+
+  /* Meet the 44px tap-target guidance on touch devices. */
+  .login-form .base-text-field__input--default {
+    height: 44px;
   }
 }

@@ -33,6 +33,10 @@
   --auth-panel-sheen: rgb(255 255 255 / 88%);
   --auth-panel-tint: rgb(34 199 196 / 15%);
   --auth-focus-ring: rgb(14 53 92 / 14%);
+  /* Two stops of the animated field focus ring; edit these to retune its look. */
+  --auth-focus-grad-a: var(--auth-teal);
+  --auth-focus-grad-b: #2f6bd8;
+  --auth-focus-glow: rgb(34 199 196 / 28%);
   --auth-badge-gradient: linear-gradient(155deg, #3d76bd 0%, #24558f 52%, #1a3b64 100%);
   --auth-radius-sm: 12px;
   --auth-radius-md: 16px;
@@ -135,6 +139,8 @@
   --auth-panel-sheen: rgb(120 170 230 / 12%);
   --auth-panel-tint: rgb(34 199 196 / 10%);
   --auth-focus-ring: rgb(120 174 230 / 24%);
+  --auth-focus-grad-b: #4f8bff;
+  --auth-focus-glow: rgb(34 199 196 / 35%);
   /**
    * Lifted into the one window where the chip still separates from the dark
    * paper (>=3:1 at its darkest stop) while the white glyph on top stays
