@@ -44,7 +44,7 @@ const ORBIT_NODES: readonly OrbitNode[] = [
 export function OrbitGraphic() {
   const { resolvedTheme } = useTheme()
 
-  /* Same reason as the wordmark: navy artwork needs a lightened variant here. */
+  /* Navy artwork needs the lightened variant on the dark paper. */
   const isDark = resolvedTheme === 'dark'
   const mark1x = isDark ? lpBrandMarkDark1x : lpBrandMark1x
   const mark2x = isDark ? lpBrandMarkDark2x : lpBrandMark2x

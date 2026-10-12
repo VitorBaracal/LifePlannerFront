@@ -89,7 +89,7 @@
   justify-self: start;
   align-self: start;
   width: auto;
-  height: 1.75rem;
+  height: 2.5rem;
   margin-bottom: clamp(1rem, 3vh, 2rem);
   user-select: none;
 }
@@ -100,7 +100,7 @@
   }
 
   .login-page__brand {
-    height: 2rem;
+    height: 2.875rem;
   }
 
   .login-page__form-side {

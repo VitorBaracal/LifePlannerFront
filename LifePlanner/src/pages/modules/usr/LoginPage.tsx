@@ -18,10 +18,7 @@ import lpWordmarkDark3x from '@/shared/styles/images/lp-wordmark-on-dark-3x.png'
 export function LoginPage() {
   const { resolvedTheme } = useTheme()
 
-  /**
-   * The wordmark is dark navy artwork — on the dark paper it would sit at
-   * 1.61:1, so a lightened variant is swapped in rather than filtered.
-   */
+  /* Navy wordmark needs the lightened variant on the dark paper. */
   const isDark = resolvedTheme === 'dark'
   const wordmark1x = isDark ? lpWordmarkDark1x : lpWordmark1x
   const wordmark2x = isDark ? lpWordmarkDark2x : lpWordmark2x
