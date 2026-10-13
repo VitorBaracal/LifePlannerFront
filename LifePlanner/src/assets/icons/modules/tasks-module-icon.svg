@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Ícone azul de tarefas com caderno</title>
+  <desc id="desc">Caderno de tarefas visto de frente, com espiral, marcações de conclusão e linhas azuis. Desenho plano em 2D sem perspectiva, sobre fundo azul-escuro arredondado.</desc>
+  <defs>
+    <filter id="shadow" x="-25%" y="-20%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#123C91" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#102B68"/>
+  <g filter="url(#shadow)">
+    <rect x="65" y="45" width="132" height="170" rx="14" fill="#2354D9"/>
+    <rect x="65" y="41" width="126" height="170" rx="12" fill="#D9EBFF"/>
+    <path d="M77 41H87V211H77C70.373 211 65 205.627 65 199V53C65 46.373 70.373 41 77 41Z" fill="#4385EF"/>
+  </g>
+  <g stroke="#B4D5FA" stroke-width="7" stroke-linecap="round">
+    <path d="M59 65H76"/>
+    <path d="M59 96H76"/>
+    <path d="M59 127H76"/>
+    <path d="M59 158H76"/>
+    <path d="M59 189H76"/>
+  </g>
+  <g stroke="#2463DE" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 79L111 86L122 72" stroke-width="5"/>
+    <path d="M104 118L111 125L122 111" stroke-width="5"/>
+    <rect x="103" y="151" width="19" height="19" rx="4" stroke-width="3.5"/>
+    <path d="M136 80H171M136 119H171M136 160H171" stroke-width="5"/>
+  </g>
+</svg>

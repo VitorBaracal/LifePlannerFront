@@ -23,7 +23,7 @@ export function SideBarHeader({ header }: SideBarHeaderProps) {
         title={isCollapsed ? header.title : undefined}
       >
         <span className="side-bar__header-icon">
-          <ModuleIcon icon={header.icon} size="md" />
+          <ModuleIcon icon={header.icon} size="lg" />
         </span>
         <span className="side-bar__header-title">{header.title}</span>
       </div>

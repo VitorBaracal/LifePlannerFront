@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Ícone de aplicativo de finanças verde</title>
+  <desc id="desc">Gráfico de barras crescente e moeda verde-clara, com sombras suaves sobre fundo verde-escuro arredondado. Desenho em 2D, opaco e sem efeito de vidro.</desc>
+  <defs>
+    <filter id="barShadow" x="-40%" y="-25%" width="190%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#062A1C" flood-opacity=".28"/>
+    </filter>
+    <filter id="coinShadow" x="-35%" y="-35%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#062A1C" flood-opacity=".32"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#0C4933"/>
+  <g filter="url(#barShadow)">
+    <rect x="54" y="133" width="34" height="62" rx="9" fill="#D9FBE8"/>
+    <rect x="101" y="104" width="34" height="91" rx="9" fill="#43C98A"/>
+    <rect x="148" y="71" width="34" height="124" rx="9" fill="#19965B"/>
+  </g>
+  <path d="M59 108L103 76L126 86L157 55" stroke="#A7EBC6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M139 55H157V73" stroke="#A7EBC6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <g filter="url(#coinShadow)">
+    <circle cx="172" cy="170" r="35" fill="#D9FBE8"/>
+    <circle cx="172" cy="170" r="28" stroke="#A7EBC6" stroke-width="2"/>
+    <path d="M182 156H168C162 156 160 159 160 163C160 167 164 170 170 170H174C180 170 184 173 184 177C184 181 181 184 175 184H161M172 150V190" stroke="#138650" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
