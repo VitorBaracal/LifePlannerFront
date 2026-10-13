@@ -27,14 +27,14 @@ export const EnumSideBarFinanceQuickActionsRegistry: Record<
 > = {
   [EnumSideBarFinanceQuickAction.NEW_TRANSACTION]: {
     id: EnumSideBarFinanceQuickAction.NEW_TRANSACTION,
-    name: '+ Nova transação',
+    name: 'Nova transação',
     icon: 'transfer',
     navigate: '/finance/transactions/new',
     navigable: false,
   },
   [EnumSideBarFinanceQuickAction.NEW_ACCOUNT]: {
     id: EnumSideBarFinanceQuickAction.NEW_ACCOUNT,
-    name: '+ Nova conta',
+    name: 'Nova conta',
     icon: 'wallet',
     navigate: '/finance/accounts/new',
     navigable: false,

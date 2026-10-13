@@ -27,14 +27,14 @@ export const EnumSideBarTravelQuickActionsRegistry: Record<
 > = {
   [EnumSideBarTravelQuickAction.NEW_TRIP]: {
     id: EnumSideBarTravelQuickAction.NEW_TRIP,
-    name: '+ Nova viagem',
+    name: 'Nova viagem',
     icon: 'plane',
     navigate: '/travel/trips/new',
     navigable: false,
   },
   [EnumSideBarTravelQuickAction.NEW_RESERVATION]: {
     id: EnumSideBarTravelQuickAction.NEW_RESERVATION,
-    name: '+ Nova reserva',
+    name: 'Nova reserva',
     icon: 'booking',
     navigate: '/travel/reservations/new',
     navigable: false,

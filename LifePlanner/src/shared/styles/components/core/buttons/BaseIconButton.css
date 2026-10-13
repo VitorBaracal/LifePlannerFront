@@ -1,20 +1,36 @@
 .base-icon-button {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
+  border: var(--primary-border-width) solid var(--primary-border-color);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
   color: var(--color-text-secondary);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 5%);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
-.base-icon-button:hover {
+.base-icon-button svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 1.75;
+}
+
+.base-icon-button:hover:not(:disabled) {
   background: var(--color-bg);
   color: var(--color-text);
+  border-color: var(--primary-border-color);
+}
+
+.base-icon-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .base-icon-button:disabled {

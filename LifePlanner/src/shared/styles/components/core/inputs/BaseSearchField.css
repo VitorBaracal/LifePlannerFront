@@ -1,26 +1,56 @@
 /**
  * Created at: 31/08/2026
  * Author: Vitor Guimarães TI
- * Description: Bordered search field with leading icon.
+ * Description: Search field aligned with outlined icon control chrome (no shortcut badge).
  */
 
 .base-search-field {
   display: flex;
   align-items: center;
   gap: 0.625rem;
+  box-sizing: border-box;
   min-width: 0;
-  padding: 0.5rem 0.875rem;
-  border: 1.5px solid var(--color-border);
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border: var(--primary-border-width) solid var(--primary-border-color);
   border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 5%);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.base-search-field:focus-within {
   background: var(--color-bg);
+  border-color: var(--primary-border-color);
 }
 
 .base-search-field__icon {
+  display: inline-flex;
   flex-shrink: 0;
-  color: var(--color-text-muted);
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--color-text-secondary);
+}
+
+.base-search-field__icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 1.75;
 }
 
 .base-search-field__input.base-text-field {
   flex: 1;
   min-width: 0;
+}
+
+.base-search-field__input .base-text-field__input--plain {
+  font-size: 0.875rem;
+}
+
+.base-search-field__input .base-text-field__input--plain::placeholder {
+  color: var(--color-text-muted);
 }

@@ -1,4 +1,4 @@
-import { Bell } from 'lucide-react'
+import { Bell, Info } from 'lucide-react'
 import { useAuth } from '@/app/providers/UseAuth'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
 import { ProfileDropdown } from '@/components/modules/fnt/navigation/profile/dropdown/ProfileDropdown'
@@ -13,20 +13,29 @@ type TopBarActionsProps = {
  * Created at: 07/07/2026
  * Author: Vitor Guimarães TI
  * Module: Navigation
- * Description: Right-side top bar actions — module switcher, notifications, and user menu.
+ * Description: Right-side top bar actions — module switcher, notifications, and profile menu.
  */
 export function TopBarActions({ activeModuleId }: TopBarActionsProps) {
   const { session } = useAuth()
 
   return (
     <div className="top-bar__actions">
+      <BaseIconButton ariaLabel="Information">
+        <Info aria-hidden="true" />
+      </BaseIconButton>
+
       <ModuleSwitcher activeModuleId={activeModuleId} />
 
       <BaseIconButton ariaLabel="Notifications">
-        <Bell size={20} strokeWidth={2} aria-hidden="true" />
+        <Bell aria-hidden="true" />
       </BaseIconButton>
 
-      {session && <ProfileDropdown user={session.user} />}
+      {session ? (
+        <>
+          <div className="top-bar__actions-divider" role="presentation" />
+          <ProfileDropdown user={session.user} />
+        </>
+      ) : null}
     </div>
   )
 }

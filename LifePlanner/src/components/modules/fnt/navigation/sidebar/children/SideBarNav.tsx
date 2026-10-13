@@ -1,10 +1,13 @@
 import { NavLink } from 'react-router-dom'
 import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
+import { SideBarCollapseControl } from '@/components/modules/fnt/navigation/sidebar/children/SideBarCollapseControl'
 import type { SideBarNavItem } from '@/shared/types/app/core/SideBarTypes'
 
 type SideBarNavProps = {
   readonly items: readonly SideBarNavItem[]
   readonly ariaLabel?: string
+  /** Appends the shared collapse/expand control as the last row (footer management nav). */
+  readonly includeCollapseToggle?: boolean
 }
 
 /**
@@ -16,6 +19,7 @@ type SideBarNavProps = {
 export function SideBarNav({
   items,
   ariaLabel = 'Module navigation',
+  includeCollapseToggle = false,
 }: SideBarNavProps) {
   const { isCollapsed } = useSideBarCollapse()
 
@@ -70,6 +74,11 @@ export function SideBarNav({
             </li>
           )
         })}
+        {includeCollapseToggle ? (
+          <li key="sidebar-collapse-toggle">
+            <SideBarCollapseControl placement="footer" />
+          </li>
+        ) : null}
       </ul>
     </nav>
   )

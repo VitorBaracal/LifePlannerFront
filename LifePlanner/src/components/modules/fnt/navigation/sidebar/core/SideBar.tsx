@@ -32,7 +32,10 @@ export function SideBar({
       aria-expanded={!isCollapsed}
     >
       <div className="side-bar__top">
-        <SideBarHeader header={header} />
+        <div className="side-bar__brand">
+          <SideBarHeader header={header} />
+          <div className="side-bar__header-divider" role="presentation" />
+        </div>
         <SideBarNav items={navItems} />
         {context && context.items.length > 0 ? (
           <SideBarContext context={context} />
@@ -41,6 +44,7 @@ export function SideBar({
       </div>
 
       <div className="side-bar__bottom">
+        <div className="side-bar__region-divider" role="presentation" />
         <SideBarFooter />
       </div>
     </aside>
