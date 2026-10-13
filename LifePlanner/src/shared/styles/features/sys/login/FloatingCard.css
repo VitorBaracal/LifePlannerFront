@@ -1,0 +1,187 @@
+@keyframes floating-card-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--card-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(var(--card-rotate, 0deg));
+  }
+}
+
+.floating-card {
+  position: absolute;
+  width: 216px;
+  padding: 1rem;
+  border: 1px solid rgb(14 53 92 / 10%);
+  border-radius: var(--auth-radius-md);
+  background: var(--auth-paper);
+  color: var(--auth-ink);
+  animation: floating-card-float 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-card {
+    animation: none;
+  }
+}
+
+.floating-card--finance {
+  top: 2%;
+  left: 4%;
+  --card-rotate: -4deg;
+}
+
+.floating-card--tasks {
+  top: 40%;
+  left: 30%;
+  --card-rotate: 3deg;
+  animation-delay: 1.1s;
+  animation-duration: 7.5s;
+}
+
+.floating-card--travel {
+  top: 8%;
+  left: 56%;
+  --card-rotate: -2deg;
+  animation-delay: 0.5s;
+  animation-duration: 5.8s;
+}
+
+.floating-card__label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--auth-font-label);
+  font-size: 0.65625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--auth-ink-muted);
+}
+
+.floating-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 7px;
+}
+
+.floating-card__badge .login-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.floating-card__badge--finance {
+  background: rgb(34 199 196 / 15%);
+  color: var(--auth-teal-dark);
+}
+
+.floating-card__badge--tasks {
+  background: rgb(14 53 92 / 10%);
+  color: var(--auth-navy);
+}
+
+.floating-card__badge--travel {
+  background: rgb(74 110 150 / 20%);
+  color: var(--auth-navy-light);
+}
+
+.floating-card__amount {
+  font-family: var(--auth-font-label);
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.floating-card__progress-track {
+  height: 6px;
+  margin-top: 0.625rem;
+  border-radius: 4px;
+  background: #e4eef2;
+  overflow: hidden;
+}
+
+.floating-card__progress-fill {
+  width: 82%;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--auth-teal);
+}
+
+.floating-card__caption {
+  margin: 0.375rem 0 0;
+  font-size: 0.71875rem;
+  color: var(--auth-ink-muted);
+}
+
+.floating-card__task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.floating-card__task {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78125rem;
+}
+
+.floating-card__task-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--auth-border);
+  border-radius: 5px;
+}
+
+.floating-card__task-check--done {
+  border-color: transparent;
+  background: var(--auth-navy);
+  color: #fff;
+}
+
+.floating-card__task-check .login-icon--check {
+  width: 10px;
+  height: 10px;
+}
+
+.floating-card__task-label--done {
+  color: var(--auth-ink-muted);
+  text-decoration: line-through;
+}
+
+.floating-card__route {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+
+.floating-card__dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--auth-navy-light);
+}
+
+.floating-card__dot--active {
+  width: 9px;
+  height: 9px;
+  background: var(--auth-navy);
+}
+
+.floating-card__dash {
+  flex: 1;
+  height: 1.5px;
+  background-image: repeating-linear-gradient(90deg, var(--auth-border) 0 4px, transparent 4px 8px);
+}

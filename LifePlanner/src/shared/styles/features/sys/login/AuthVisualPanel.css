@@ -1,0 +1,99 @@
+/**
+ * Login visual panel — rounded branded card carrying the orbit graphic.
+ * Mirrors the reference composition: headline on top, orbit in the middle,
+ * caption and pagination dots at the foot.
+ */
+
+.auth-visual-panel {
+  display: none;
+}
+
+.auth-visual-panel__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3.5vh, 2.5rem) 2rem;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 78% 10%, var(--auth-panel-sheen), transparent 48%),
+    radial-gradient(circle at 14% 88%, var(--auth-panel-tint), transparent 56%),
+    linear-gradient(160deg, var(--auth-panel), var(--auth-panel-deep) 78%);
+  color: var(--auth-ink);
+  text-align: center;
+}
+
+.auth-visual-panel__headline {
+  margin: 0;
+  max-width: 24ch;
+  /* Avoids a one-word last line; ignored by browsers that lack it. */
+  text-wrap: balance;
+  font-family: var(--auth-font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+  line-height: 1.25;
+  color: var(--auth-ink);
+}
+
+.auth-visual-panel__headline-accent {
+  color: var(--auth-teal-deep);
+}
+
+.auth-visual-panel__orbit {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  margin: clamp(0.75rem, 2.5vh, 1.5rem) 0;
+}
+
+.auth-visual-panel__caption {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--auth-ink-muted);
+}
+
+.auth-visual-panel__caption strong {
+  font-weight: 600;
+  color: var(--auth-ink);
+}
+
+.auth-visual-panel__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: clamp(0.75rem, 2vh, 1.25rem);
+}
+
+.auth-visual-panel__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(var(--auth-line-rgb) / 20%);
+}
+
+.auth-visual-panel__dot--active {
+  width: 20px;
+  background: var(--auth-teal-deep);
+}
+
+/**
+ * The panel only earns its space in the two-column split; below that the form
+ * stands alone rather than pushing a decorative card off-screen.
+ */
+@media (min-width: 768px) and (min-height: 600px), (min-width: 1100px) {
+  .auth-visual-panel {
+    display: block;
+    padding:
+      calc(1.25rem + var(--auth-inset-top))
+      calc(1.25rem + var(--auth-inset-right))
+      calc(1.25rem + var(--auth-inset-bottom))
+      0;
+  }
+}

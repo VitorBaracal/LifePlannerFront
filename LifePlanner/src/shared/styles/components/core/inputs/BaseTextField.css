@@ -68,3 +68,13 @@
   font-size: 0.875rem;
   color: var(--color-error-text);
 }
+
+/**
+ * iOS Safari zooms the viewport whenever a focused input renders below 16px.
+ * Touch pointers get the full 16px; pointer-precise devices keep 14px.
+ */
+@media (pointer: coarse) {
+  .base-text-field__input {
+    font-size: 1rem;
+  }
+}
