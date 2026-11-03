@@ -4,6 +4,8 @@
  * Description: Converts between ISO 8601 values and compact datetime picker state.
  */
 
+import type { BaseDateTimeFieldSize } from '@/shared/types/app/components/core/inputs/BaseDateTimeFieldTypes'
+
 export type DateTimeParts = {
   readonly year: number
   readonly month: number
@@ -506,4 +508,86 @@ export function normalizeMinuteInput(text: string, fallback: number): number {
   }
 
   return fallback
+}
+
+const BASE_DATE_TIME_FIELD_SIZE_CLASS: Record<BaseDateTimeFieldSize, string> = {
+  sm: 'base-datetime-field--sm',
+  md: 'base-datetime-field--md',
+  lg: 'base-datetime-field--lg',
+}
+
+const BASE_DATE_TIME_FIELD_ICON_SIZE: Record<BaseDateTimeFieldSize, number> = {
+  sm: 14,
+  md: 16,
+  lg: 18,
+}
+
+/**
+ * Resolves the root size modifier class for {@link BaseDateTimeField}.
+ */
+export function resolveDateTimeFieldSizeClass(size: BaseDateTimeFieldSize): string {
+  return BASE_DATE_TIME_FIELD_SIZE_CLASS[size]
+}
+
+/**
+ * Resolves the calendar trigger icon size for a field size token.
+ */
+export function resolveDateTimeFieldIconSize(size: BaseDateTimeFieldSize): number {
+  return BASE_DATE_TIME_FIELD_ICON_SIZE[size]
+}
+
+/**
+ * Builds the stable hint element id from a field `useId` base.
+ */
+export function buildDateTimeFieldHintId(fieldId: string): string {
+  return `${fieldId}-hint`
+}
+
+/**
+ * Builds the stable error element id from a field `useId` base.
+ */
+export function buildDateTimeFieldErrorId(fieldId: string): string {
+  return `${fieldId}-error`
+}
+
+export type ResolveDateTimeFieldDescribedByOptions = {
+  readonly errorId: string
+  readonly hintId: string
+  readonly hasError: boolean
+  readonly hasHint: boolean
+}
+
+/**
+ * Resolves `aria-describedby` for the trigger: error replaces hint when present.
+ */
+export function resolveDateTimeFieldDescribedBy({
+  errorId,
+  hintId,
+  hasError,
+  hasHint,
+}: ResolveDateTimeFieldDescribedByOptions): string | undefined {
+  if (hasError) {
+    return errorId
+  }
+
+  if (hasHint) {
+    return hintId
+  }
+
+  return undefined
+}
+
+/**
+ * Returns whether a calendar day cell is local today.
+ */
+export function isCalendarDayToday(
+  day: Pick<CalendarDayCell, 'year' | 'month' | 'day'>,
+): boolean {
+  const today = new Date()
+
+  return isSameCalendarDay(day, {
+    year: today.getFullYear(),
+    month: today.getMonth(),
+    day: today.getDate(),
+  })
 }
