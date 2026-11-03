@@ -1,23 +1,34 @@
 /**
  * Created at: 22/09/2026
  * Author: Vitor Guimarães TI
- * Description: Generic surface card primitive styles.
+ * Description: Generic surface card shell styles aligned with LifePlanner.html card patterns.
+ * Tokens: --color-surface / --color-border / --color-border-subtle / --shadow-surface /
+ * --module-accent / --color-primary / --radius-md / --color-focus.
  */
 
 .base-card {
+  --base-card-border-width: 1px;
+  --base-card-border-color: var(--color-border);
+  --base-card-background: var(--color-surface);
+  --base-card-padding: 1rem;
+  --base-card-shadow: none;
+
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  position: relative;
   min-width: 0;
-  border: var(--base-card-border-width, 1px) solid var(--base-card-border-color, var(--color-grid-border));
+  padding: var(--base-card-padding);
+  border: var(--base-card-border-width) solid var(--base-card-border-color);
   border-radius: var(--radius-md);
-  background: var(--base-card-background, var(--color-surface));
+  background: var(--base-card-background);
   color: var(--color-text);
   text-align: left;
+  box-shadow: var(--base-card-shadow);
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 button.base-card {
@@ -39,38 +50,40 @@ button.base-card {
 }
 
 .base-card--padding-none {
-  padding: 0;
+  --base-card-padding: 0;
 }
 
 .base-card--padding-sm {
-  padding: 0.75rem;
+  --base-card-padding: 0.75rem;
 }
 
 .base-card--padding-md {
-  padding: 1rem;
+  --base-card-padding: 1rem;
 }
 
 .base-card--padding-lg {
-  padding: 1.25rem;
+  --base-card-padding: 1.25rem;
 }
 
+/* Resting cards: border only (HTML flush/light preference). */
 .base-card--default {
-  box-shadow: none;
+  --base-card-shadow: none;
 }
 
 .base-card--outlined {
   --base-card-border-width: 1px;
-  --base-card-border-color: var(--primary-border-color);
-  box-shadow: none;
+  --base-card-border-color: var(--color-border);
+  --base-card-shadow: none;
 }
 
 .base-card--elevated {
-  border-color: transparent;
-  box-shadow: var(--shadow-surface);
+  --base-card-border-color: color-mix(in srgb, var(--color-border) 55%, transparent);
+  --base-card-shadow: 0 1px 3px color-mix(in srgb, var(--color-text) 10%, transparent);
 }
 
 .base-card--interactive:hover {
-  background: color-mix(in srgb, var(--color-text) 3.5%, var(--base-card-background));
+  --base-card-border-color: color-mix(in srgb, var(--color-text) 28%, var(--color-border));
+  --base-card-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 8%, transparent);
 }
 
 .base-card--interactive:focus-visible {
@@ -81,17 +94,56 @@ button.base-card {
 .base-card--selected {
   --base-card-border-color: var(--module-accent, var(--color-primary));
   --base-card-border-width: 2px;
-  background: color-mix(
+  --base-card-background: color-mix(
     in srgb,
-    var(--module-accent, var(--color-primary)) 6%,
-    var(--base-card-background)
+    var(--module-accent, var(--color-primary)) 8%,
+    var(--color-surface)
   );
 }
 
 .base-card--selected.base-card--interactive:hover {
-  background: color-mix(
+  --base-card-border-color: var(--module-accent, var(--color-primary));
+  --base-card-shadow: 0 1px 2px color-mix(in srgb, var(--module-accent, var(--color-primary)) 18%, transparent);
+  --base-card-background: color-mix(
     in srgb,
-    var(--module-accent, var(--color-primary)) 9%,
-    var(--base-card-background)
+    var(--module-accent, var(--color-primary)) 12%,
+    var(--color-surface)
   );
+}
+
+.base-card--with-slots {
+  gap: 0;
+}
+
+.base-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  min-width: 0;
+}
+
+.base-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.base-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 1rem calc(var(--base-card-padding) * -1) calc(var(--base-card-padding) * -1);
+  padding: 0.75rem var(--base-card-padding);
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 0.875rem;
+  min-width: 0;
+}
+
+.base-card--padding-none .base-card__footer {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0 0;
 }
