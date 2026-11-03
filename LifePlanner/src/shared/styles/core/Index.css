@@ -18,6 +18,7 @@
 @import '../components/core/inputs/BaseTextField.css';
 @import '../components/core/inputs/BaseDateTimeField.css';
 @import '../components/core/inputs/BaseSearchField.css';
+@import '../components/core/inputs/BaseSelect.css';
 @import '../components/core/dropdowns/BaseDropdown.css';
 @import '../components/core/icons/BaseIcon.css';
 @import '../components/core/controls/ToggleGroup.css';
