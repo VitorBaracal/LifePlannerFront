@@ -13,6 +13,7 @@ import {
   filterBaseDropdownOptions,
   getBaseDropdownSelectedIds,
   resolveBaseDropdownMultipleSelection,
+  resolveBaseDropdownSizeClass,
   resolveBaseDropdownTriggerIcon,
   resolveBaseDropdownTriggerLabel,
 } from '@/shared/utils/components/core/dropdowns/baseDropdownHelpers'
@@ -20,7 +21,7 @@ import {
 /**
  * Created at: 21/07/2026
  * Author: Vitor Guimarães TI
- * Description: Reusable dropdown with configurable trigger, single or multiple selection, and optional search.
+ * Description: Reusable dropdown with field-styled trigger, single or multiple selection, and optional search.
  */
 
 export type BaseDropdownSelectionMode = 'single' | 'multiple'
@@ -28,6 +29,11 @@ export type BaseDropdownSelectionMode = 'single' | 'multiple'
 export type BaseDropdownTriggerMode = 'select' | 'fixed'
 
 export type BaseDropdownOptionPresentation = 'button' | 'checkbox'
+
+/**
+ * Control sizes for the default (non-icon) trigger (~32 / 36 / 40px height).
+ */
+export type BaseDropdownSize = 'sm' | 'md' | 'lg'
 
 export type BaseDropdownTrigger = {
   readonly label?: string
@@ -58,6 +64,13 @@ type BaseDropdownCommonProps<TId extends string> = {
   readonly searchPlaceholder?: string
   readonly placeholder?: string
   readonly disabled?: boolean
+  /**
+   * Marks the default trigger as invalid (error border / `aria-invalid`).
+   * Ignored visually for `triggerVariant="icon"`.
+   */
+  readonly invalid?: boolean
+  /** Control height for the default trigger; ignored by icon triggers. */
+  readonly size?: BaseDropdownSize
   readonly matchTriggerWidth?: boolean
   readonly className?: string
   readonly 'aria-label'?: string
@@ -98,6 +111,8 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
     searchPlaceholder = 'Search',
     placeholder = 'Select',
     disabled = false,
+    invalid = false,
+    size = 'md',
     matchTriggerWidth = false,
     className,
     'aria-label': ariaLabel,
@@ -216,10 +231,13 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
     <div
       className={joinClassNames(
         'base-dropdown',
+        resolveBaseDropdownSizeClass(size),
         isOpen && 'base-dropdown--open',
         isIconTrigger && 'base-dropdown--icon-trigger',
         isCheckboxMenu && 'base-dropdown--checkbox-menu',
         matchTriggerWidth && 'base-dropdown--match-trigger-width',
+        invalid && 'base-dropdown--invalid',
+        disabled && 'base-dropdown--disabled',
         className,
       )}
       ref={containerRef}
@@ -235,6 +253,7 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-controls={listId}
+        aria-invalid={invalid ? true : undefined}
         aria-label={
           isIconTrigger || !hasVisibleTriggerLabel ? ariaLabel : undefined
         }

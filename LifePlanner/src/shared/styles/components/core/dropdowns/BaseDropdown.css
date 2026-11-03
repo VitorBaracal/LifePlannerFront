@@ -1,5 +1,6 @@
 /**
- * Base dropdown — clean single/multiple selection menu.
+ * Base dropdown — field-styled trigger with listbox / menu popover.
+ * Tokens: --field-* / --color-* / --module-accent / --color-focus / --shadow-surface.
  */
 
 .base-dropdown {
@@ -8,41 +9,92 @@
   align-items: center;
 }
 
+/* Default trigger — control/field chrome (HTML .control + menu-button) */
 .base-dropdown__trigger {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  box-sizing: border-box;
   max-width: 100%;
-  padding: 0.3125rem 0.5rem 0.3125rem 0.3125rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
-  background: var(--color-bg);
+  min-height: var(--field-min-height);
+  padding: var(--field-padding-block) var(--field-padding-inline);
+  border: var(--field-border-width) solid var(--field-border-color);
+  border-radius: var(--field-border-radius);
+  background: var(--field-background);
   color: var(--color-text);
   font: inherit;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 400;
   cursor: pointer;
+  box-shadow: none;
   transition:
+    border-color 0.15s ease,
     background-color 0.15s ease,
-    border-color 0.15s ease;
+    box-shadow 0.15s ease,
+    color 0.15s ease;
 }
 
-.base-dropdown__trigger:hover:not(:disabled),
-.base-dropdown--open .base-dropdown__trigger {
-  background: color-mix(in srgb, var(--color-text) 4%, var(--color-bg));
-  border-color: color-mix(in srgb, var(--color-text) 18%, var(--color-border));
+.base-dropdown__trigger:hover:not(:disabled):not([aria-expanded='true']) {
+  background: var(--field-hover-background);
+}
+
+.base-dropdown__trigger:focus-visible {
+  outline: none;
+  border-color: var(--field-focus-border-color);
+  box-shadow: var(--field-focus-shadow);
+}
+
+.base-dropdown--open .base-dropdown__trigger:not(.base-dropdown__trigger--icon) {
+  border-color: var(--field-focus-border-color);
+  background: var(--field-background);
+  box-shadow: var(--field-focus-shadow);
 }
 
 .base-dropdown__trigger:disabled {
-  opacity: 0.6;
+  color: var(--color-text-muted);
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--field-border-color) 70%, transparent);
+  box-shadow: none;
   cursor: not-allowed;
 }
 
+/* Invalid — same error border treatment as BaseTextField */
+.base-dropdown--invalid .base-dropdown__trigger:not(.base-dropdown__trigger--icon) {
+  border-color: var(--color-error-text);
+}
+
+.base-dropdown--invalid
+  .base-dropdown__trigger:not(.base-dropdown__trigger--icon):focus-visible,
+.base-dropdown--invalid.base-dropdown--open
+  .base-dropdown__trigger:not(.base-dropdown__trigger--icon) {
+  border-color: var(--color-error-text);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--color-error-text) 16%, transparent),
+    0 0 5px color-mix(in srgb, var(--color-error-text) 10%, transparent);
+}
+
+/* Sizes (~32 / token md / 40px) — default (non-icon) trigger only */
+.base-dropdown--sm .base-dropdown__trigger:not(.base-dropdown__trigger--icon) {
+  min-height: 2rem;
+  padding-block: 0.25rem;
+}
+
+.base-dropdown--md .base-dropdown__trigger:not(.base-dropdown__trigger--icon) {
+  min-height: var(--field-min-height);
+}
+
+.base-dropdown--lg .base-dropdown__trigger:not(.base-dropdown__trigger--icon) {
+  min-height: 2.5rem;
+  padding-block: 0.5rem;
+}
+
+/* Icon trigger — compact chrome (module switcher); not a text field */
 .base-dropdown__trigger--icon {
   display: grid;
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
+  min-height: 0;
   padding: 0;
   border: var(--primary-border-width) solid var(--primary-border-color);
   border-radius: var(--radius-md);
@@ -52,7 +104,8 @@
   transition:
     background-color 0.15s ease,
     color 0.15s ease,
-    border-color 0.15s ease;
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .base-dropdown__trigger--icon svg {
@@ -66,11 +119,21 @@
   background: var(--color-bg);
   color: var(--color-text);
   border-color: var(--primary-border-color);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 5%);
 }
 
 .base-dropdown__trigger--icon:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+  border-color: var(--primary-border-color);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 5%);
+}
+
+.base-dropdown__trigger--icon:disabled {
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  color: var(--color-text-muted);
+  border-color: color-mix(in srgb, var(--primary-border-color) 70%, transparent);
+  box-shadow: none;
 }
 
 .base-dropdown__trigger-icon,
@@ -109,12 +172,13 @@
   transform: rotate(180deg);
 }
 
+/* Listbox / menu popover */
 .base-dropdown__menu {
   position: absolute;
   z-index: 100;
   width: max(100%, 11rem);
-  max-width: 12rem;
-  padding: 0.375rem;
+  max-width: 13rem;
+  padding: 0.25rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
@@ -129,28 +193,6 @@
 .base-dropdown--match-trigger-width .base-dropdown__trigger {
   justify-content: space-between;
   width: 100%;
-  min-height: var(--field-min-height);
-  padding: var(--field-padding-block) var(--field-padding-inline);
-  border-width: var(--field-border-width);
-  border-color: var(--field-border-color);
-  border-radius: var(--field-border-radius);
-  background: var(--field-background);
-  font-weight: 400;
-  box-shadow: none;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.base-dropdown--match-trigger-width .base-dropdown__trigger:hover:not(:disabled):not([aria-expanded='true']) {
-  background: var(--field-hover-background);
-}
-
-.base-dropdown--match-trigger-width.base-dropdown--open .base-dropdown__trigger {
-  border-color: var(--field-focus-border-color);
-  background: var(--field-background);
-  box-shadow: var(--field-focus-shadow);
 }
 
 .base-dropdown--match-trigger-width .base-dropdown__menu {
@@ -159,21 +201,12 @@
   max-width: none;
 }
 
-.base-dropdown--match-trigger-width .base-dropdown__option {
-  padding: 0.625rem 0.75rem;
-}
-
-.base-dropdown--match-trigger-width .base-dropdown__option--selected {
-  background: color-mix(in srgb, var(--color-focus) 12%, var(--color-surface));
-  color: var(--color-primary);
-}
-
 .base-dropdown__menu--placement-bottom {
-  top: calc(100% + 0.375rem);
+  top: calc(100% + 0.25rem);
 }
 
 .base-dropdown__menu--placement-top {
-  bottom: calc(100% + 0.375rem);
+  bottom: calc(100% + 0.25rem);
 }
 
 .base-dropdown__menu--align-center.base-dropdown__menu--placement-bottom {
@@ -198,11 +231,11 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.375rem;
+  margin-bottom: 0.25rem;
   padding: 0.1875rem 0.5rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
-  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-text) 3%, var(--color-surface));
 }
 
 .base-dropdown__search-icon {
@@ -225,11 +258,13 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  max-height: 16rem;
+  max-height: 15rem;
   overflow: auto;
 }
 
 .base-dropdown__empty {
+  display: flex;
+  justify-content: center;
   padding: 0.75rem 0.5rem;
   font-size: 0.875rem;
   color: var(--color-text-muted);
@@ -240,30 +275,47 @@
   align-items: center;
   gap: 0.625rem;
   width: 100%;
-  padding: 0.5rem 0.5rem;
+  min-height: 2.125rem;
+  padding: 0.375rem 0.5rem;
   border: 0;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-text);
   font: inherit;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 400;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.base-dropdown__option:hover {
+.base-dropdown__option:hover,
+.base-dropdown__option:focus-visible {
   background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+  outline: none;
+}
+
+.base-dropdown__option:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-focus);
 }
 
 .base-dropdown__option--selected {
   background: color-mix(
     in srgb,
-    var(--module-accent, var(--color-primary)) 14%,
+    var(--module-accent, var(--color-primary)) 12%,
     var(--color-surface)
   );
   color: var(--module-accent, var(--color-primary));
+  font-weight: 500;
+}
+
+.base-dropdown__option--selected:hover,
+.base-dropdown__option--selected:focus-visible {
+  background: color-mix(
+    in srgb,
+    var(--module-accent, var(--color-primary)) 18%,
+    var(--color-surface)
+  );
 }
 
 .base-dropdown__option-label {
@@ -293,6 +345,6 @@
   margin: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  accent-color: var(--color-primary);
+  accent-color: var(--module-accent, var(--color-primary));
   cursor: pointer;
 }

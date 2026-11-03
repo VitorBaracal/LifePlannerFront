@@ -1,10 +1,11 @@
 /**
  * Created at: 18/09/2026
  * Author: Vitor Guimarães TI
- * Description: Helpers for {@link BaseDropdown} trigger labels, selection state, and search filtering.
+ * Description: Helpers for {@link BaseDropdown} trigger labels, selection state, size classes, and search filtering.
  */
 
 import type { ReactNode } from 'react'
+import type { BaseDropdownSize } from '@/components/core/dropdowns/BaseDropdown'
 
 export type BaseDropdownSelectionMode = 'single' | 'multiple'
 
@@ -19,6 +20,19 @@ export type BaseDropdownOptionLike<TId extends string = string> = {
 export type BaseDropdownTriggerLike = {
   readonly label?: string
   readonly icon?: ReactNode
+}
+
+const BASE_DROPDOWN_SIZE_CLASS: Record<BaseDropdownSize, string> = {
+  sm: 'base-dropdown--sm',
+  md: 'base-dropdown--md',
+  lg: 'base-dropdown--lg',
+}
+
+/**
+ * Resolves the root size modifier class for {@link BaseDropdown}.
+ */
+export function resolveBaseDropdownSizeClass(size: BaseDropdownSize): string {
+  return BASE_DROPDOWN_SIZE_CLASS[size]
 }
 
 /**
