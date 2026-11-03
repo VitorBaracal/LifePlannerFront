@@ -1,51 +1,115 @@
 /**
  * Created at: 29/09/2026
  * Author: Vitor Guimarães TI
- * Description: KPI metric card layout styles for {@link BaseStatCard}.
+ * Description: KPI metric card styles aligned with LifePlanner.html `.kpi` / `.delta`.
+ * Tokens (CURRENT Theme only): --color-text / --color-text-secondary / --color-text-muted /
+ * --color-error-text (danger) / --chart-2 (success proxy) / --radius-sm.
  */
 
 .base-stat-card {
-  gap: 0.625rem;
   min-width: 0;
 }
 
-.base-stat-card__icon {
-  display: inline-flex;
+.base-stat-card__kpi {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.base-stat-card__label {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--module-accent, var(--color-primary)) 12%, var(--color-surface));
-  color: var(--module-accent, var(--color-primary));
-}
-
-.base-stat-card__icon svg {
-  width: 1.125rem;
-  height: 1.125rem;
-}
-
-.base-stat-card__title {
-  margin: 0;
+  gap: 0.5rem;
+  min-width: 0;
   color: var(--color-text-secondary);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.35;
 }
 
+.base-stat-card__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+
+.base-stat-card__icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.base-stat-card__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .base-stat-card__value {
   margin: 0;
   color: var(--color-text);
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.2667;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
-.base-stat-card__caption {
-  margin: 0;
+.base-stat-card__value small {
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+
+.base-stat-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
   color: var(--color-text-muted);
   font-size: 0.75rem;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.35;
+}
+
+.base-stat-card__caption {
+  min-width: 0;
+}
+
+.base-stat-card__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.base-stat-card__delta-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+}
+
+/* Semantic tones via existing Theme tokens (no Phase 0 success/danger vars yet). */
+.base-stat-card__delta--up {
+  color: var(--chart-2);
+}
+
+.base-stat-card__delta--down {
+  color: var(--color-error-text);
+}
+
+.base-stat-card__delta--flat {
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 520px) {
+  .base-stat-card__value {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
 }
