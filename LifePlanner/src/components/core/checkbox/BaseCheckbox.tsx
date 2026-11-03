@@ -1,12 +1,16 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { Check, Minus } from 'lucide-react'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
+import {
+  resolveBaseCheckboxAriaChecked,
+  resolveBaseCheckboxIsBare,
+} from '@/shared/utils/components/core/checkbox/baseCheckboxHelpers'
 import type { BaseCheckboxProps } from '@/shared/types/app/components/core/checkbox/BaseCheckboxTypes'
 
 /**
  * Created at: 10/09/2026
  * Author: Vitor Guimarães TI
- * Description: Accessible checkbox control with optional row layout for settings lists and table selection.
+ * Description: Accessible checkbox with label, optional description, indeterminate, and row/bare layouts.
  */
 export function BaseCheckbox({
   checked,
@@ -17,9 +21,15 @@ export function BaseCheckbox({
   id,
   'aria-label': ariaLabel,
   label,
+  description,
   row = false,
+  bare,
 }: BaseCheckboxProps) {
   const inputRef = useRef<HTMLInputElement>(null)
+  const descriptionId = useId()
+  const isBare = resolveBaseCheckboxIsBare(bare, label, description)
+  const ariaChecked = resolveBaseCheckboxAriaChecked(checked, indeterminate)
+  const hasText = label != null || description != null
 
   useEffect(() => {
     if (inputRef.current) {
@@ -32,6 +42,7 @@ export function BaseCheckbox({
       className={joinClassNames(
         'base-checkbox',
         row && 'base-checkbox--row',
+        isBare && 'base-checkbox--bare',
         checked && 'base-checkbox--checked',
         indeterminate && 'base-checkbox--indeterminate',
         disabled && 'base-checkbox--disabled',
@@ -45,17 +56,30 @@ export function BaseCheckbox({
         className="base-checkbox__input"
         checked={checked}
         disabled={disabled}
+        aria-checked={ariaChecked}
         aria-label={label == null ? ariaLabel : undefined}
+        aria-describedby={description != null ? descriptionId : undefined}
         onChange={(event) => onCheckedChange(event.target.checked)}
       />
       <span className="base-checkbox__control" aria-hidden="true">
         {indeterminate ? (
-          <Minus size={14} strokeWidth={2.5} />
+          <Minus size={12} strokeWidth={3.2} />
         ) : checked ? (
-          <Check size={14} strokeWidth={2.5} />
+          <Check size={12} strokeWidth={3.2} />
         ) : null}
       </span>
-      {label != null ? <span className="base-checkbox__label">{label}</span> : null}
+      {hasText ? (
+        <span className="base-checkbox__text">
+          {label != null ? (
+            <span className="base-checkbox__label">{label}</span>
+          ) : null}
+          {description != null ? (
+            <small id={descriptionId} className="base-checkbox__description">
+              {description}
+            </small>
+          ) : null}
+        </span>
+      ) : null}
     </label>
   )
 }
