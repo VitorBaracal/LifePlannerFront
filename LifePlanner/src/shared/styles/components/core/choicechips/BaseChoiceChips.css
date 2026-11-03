@@ -1,5 +1,6 @@
 /**
- * Single-select pill chips control.
+ * Single-select pill chips aligned with LifePlanner.html `.chip.chip--toggle`.
+ * Current Theme tokens only: soft module/primary fill when selected; muted idle/hover.
  */
 
 .base-choice-chips {
@@ -17,10 +18,17 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  align-items: center;
 }
 
 .base-choice-chips__chip {
-  padding: 0.4375rem 0.875rem;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 1.75rem; /* 28px — matches .chip */
+  padding: 0 0.75rem; /* 12px — .chip--toggle */
   border: 1px solid var(--color-border);
   border-radius: 999px;
   background: var(--color-surface);
@@ -28,7 +36,8 @@
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 0.15s ease,
@@ -37,8 +46,13 @@
 }
 
 .base-choice-chips__chip:hover:not(.base-choice-chips__chip--selected) {
-  border-color: color-mix(in srgb, var(--color-text-muted) 55%, var(--color-border));
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
   color: var(--color-text);
+}
+
+.base-choice-chips__chip:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .base-choice-chips__chip--tone-low {
@@ -58,11 +72,18 @@
 }
 
 .base-choice-chips__chip--selected {
-  border-color: var(--choice-chip-accent, var(--color-primary));
-  background: color-mix(
-    in srgb,
-    var(--choice-chip-accent, var(--color-primary)) 12%,
-    var(--color-surface)
-  );
-  color: var(--choice-chip-accent, var(--color-primary));
+  --choice-chip-fill: var(--choice-chip-accent, var(--module-accent, var(--color-primary)));
+  border-color: color-mix(in srgb, var(--choice-chip-fill) 40%, var(--color-border));
+  background: color-mix(in srgb, var(--choice-chip-fill) 12%, var(--color-surface));
+  color: var(--choice-chip-fill);
+}
+
+[data-theme='dark'] .base-choice-chips__chip--selected {
+  border-color: color-mix(in srgb, var(--choice-chip-fill) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base-choice-chips__chip {
+    transition: none;
+  }
 }
