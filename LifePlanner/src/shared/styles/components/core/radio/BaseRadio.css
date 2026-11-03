@@ -1,0 +1,141 @@
+/**
+ * Radio control aligned with LifePlanner.html `.check` radio patterns.
+ * Uses Theme tokens: --color-primary, --module-accent, --color-focus, muted text.
+ */
+
+.base-radio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+  padding: 0.125rem 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.base-radio--bare {
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  margin: -0.25rem;
+}
+
+.base-radio--row {
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  transition: background-color 0.15s ease;
+}
+
+.base-radio--row:hover:not(.base-radio--disabled) {
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+}
+
+.base-radio--disabled {
+  cursor: not-allowed;
+}
+
+.base-radio--disabled .base-radio__label,
+.base-radio--disabled .base-radio__description {
+  color: var(--color-text-muted);
+}
+
+.base-radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.base-radio__input:focus-visible + .base-radio__control {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.base-radio__control {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.125rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    border-width 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.base-radio--bare .base-radio__control,
+.base-radio--row .base-radio__control {
+  margin-top: 0;
+}
+
+.base-radio:hover:not(.base-radio--disabled) .base-radio__control {
+  border-color: color-mix(in srgb, var(--color-text-muted) 70%, var(--color-border));
+}
+
+.base-radio--checked .base-radio__control {
+  border-width: 5px;
+  border-color: var(--module-accent, var(--color-primary));
+  background: var(--color-surface);
+}
+
+.base-radio--disabled .base-radio__control {
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  border-color: var(--color-border);
+}
+
+.base-radio--disabled.base-radio--checked .base-radio__control {
+  border-color: color-mix(
+    in srgb,
+    var(--module-accent, var(--color-primary)) 45%,
+    var(--color-border)
+  );
+  background: var(--color-surface);
+}
+
+.base-radio__text {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.base-radio--row .base-radio__text {
+  flex: 1 1 auto;
+}
+
+.base-radio__label {
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.base-radio__description {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base-radio--row,
+  .base-radio__control {
+    transition: none;
+  }
+}

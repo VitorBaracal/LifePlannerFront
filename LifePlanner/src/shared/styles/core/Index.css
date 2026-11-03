@@ -23,6 +23,8 @@
 @import '../components/core/controls/ToggleGroup.css';
 @import '../components/core/switch/BaseSwitch.css';
 @import '../components/core/checkbox/BaseCheckbox.css';
+@import '../components/core/radio/BaseRadio.css';
+@import '../components/core/radio/BaseRadioGroup.css';
 @import '../components/core/choicechips/BaseChoiceChips.css';
 @import '../components/core/divider/BaseDivider.css';
 @import '../components/core/spinner/BaseSpinner.css';
