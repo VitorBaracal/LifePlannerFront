@@ -1,5 +1,6 @@
 /**
- * Horizontal divider line.
+ * Divider rule aligned with LifePlanner.html `.divider` / `.divider--label` / `.divider--v`.
+ * Uses Theme tokens: --color-border, --color-text-muted.
  */
 
 .base-divider {
@@ -8,5 +9,36 @@
   height: 1px;
   margin: 0;
   border: 0;
+  flex-shrink: 0;
+  background: var(--color-border);
+}
+
+.base-divider--labeled {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  height: auto;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.base-divider--labeled::before,
+.base-divider--labeled::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.base-divider--vertical {
+  display: inline-block;
+  align-self: center;
+  width: 1px;
+  height: 1.25rem;
+  margin: 0 0.25rem;
   background: var(--color-border);
 }
