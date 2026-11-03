@@ -25,6 +25,7 @@
 @import '../components/core/checkbox/BaseCheckbox.css';
 @import '../components/core/choicechips/BaseChoiceChips.css';
 @import '../components/core/divider/BaseDivider.css';
+@import '../components/core/spinner/BaseSpinner.css';
 @import '../components/core/list/BaseList.css';
 @import '../components/core/modal/BaseModal.css';
 @import '../components/core/dataview/core/BaseDataView.css';
