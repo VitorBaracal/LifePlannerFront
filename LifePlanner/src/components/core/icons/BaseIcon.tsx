@@ -1,3 +1,11 @@
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
+import { resolveBaseIconSizeClass } from '@/shared/utils/components/core/icons/baseIconHelpers'
+
+/**
+ * Named tile sizes for {@link BaseIcon} (colored rounded square container).
+ * Deliberately limited to `sm` | `md` | `lg` — HTML stroke `.ic` scales (xs–2xl)
+ * do not apply to this brand tile; line icons use Lucide or a future BaseLineIcon.
+ */
 export type BaseIconSize = 'sm' | 'md' | 'lg'
 
 export type BaseIconProps = {
@@ -9,17 +17,12 @@ export type BaseIconProps = {
   readonly className?: string
 }
 
-const SIZE_CLASS: Record<BaseIconSize, string> = {
-  sm: 'base-icon--sm',
-  md: 'base-icon--md',
-  lg: 'base-icon--lg',
-}
-
 /**
  * Created at: 08/07/2026
  * Author: Vitor Guimarães TI
  * Module: Icons
- * Description: Renders an icon glyph inside a colored rounded square container.
+ * Description: Colored rounded-square tile that hosts a filled SVG glyph (module-style brand icon).
+ * Stroke / line icons belong on Lucide or a future BaseLineIcon — keep {@link BaseIcon} as the brand tile.
  */
 export function BaseIcon({
   paths,
@@ -29,7 +32,7 @@ export function BaseIcon({
   size = 'md',
   className,
 }: BaseIconProps) {
-  const sizeClass = typeof size === 'string' ? SIZE_CLASS[size] : undefined
+  const sizeClass = resolveBaseIconSizeClass(size)
   const sizeStyle =
     typeof size === 'number'
       ? { width: size, height: size, backgroundColor }
@@ -37,7 +40,7 @@ export function BaseIcon({
 
   return (
     <span
-      className={['base-icon', sizeClass, className].filter(Boolean).join(' ')}
+      className={joinClassNames('base-icon', sizeClass, className)}
       style={sizeStyle}
       aria-hidden="true"
     >

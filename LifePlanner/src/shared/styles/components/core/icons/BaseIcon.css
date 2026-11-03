@@ -14,7 +14,7 @@
 
 .base-icon--module-brand {
   box-sizing: border-box;
-  border-radius: 0.625rem;
+  border-radius: var(--radius-icon);
   background: transparent;
   line-height: 0;
 }

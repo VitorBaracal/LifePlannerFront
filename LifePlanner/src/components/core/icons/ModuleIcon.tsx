@@ -6,6 +6,7 @@ import {
   type ModuleSystemId,
 } from '@/shared/enums/app/core/EnumModuleRegistry'
 import type { ModuleSystemIcon } from '@/shared/types/app/core/ModuleSystemDefinition'
+import { resolveBaseIconSizeClass } from '@/shared/utils/components/core/icons/baseIconHelpers'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 type ModuleIconProps = {
@@ -14,22 +15,17 @@ type ModuleIconProps = {
   readonly className?: string
 }
 
-const SIZE_CLASS: Record<BaseIconSize, string> = {
-  sm: 'base-icon--sm',
-  md: 'base-icon--md',
-  lg: 'base-icon--lg',
-}
-
 /**
  * Created at: 08/07/2026
  * Author: Vitor Guimarães TI
  * Module: Icons
- * Description: Renders a system module icon from a custom SVG asset or Lucide fallback.
+ * Description: Renders a system module icon from a custom SVG asset or Lucide fallback on the {@link BaseIcon} tile scale.
  */
 export function ModuleIcon({ icon, size = 'md', className }: ModuleIconProps) {
   const moduleId = icon as ModuleSystemId
   const module = getModuleDefinition(moduleId)
   const CustomIcon = getModuleCustomIcon(moduleId)
+  const sizeClass = resolveBaseIconSizeClass(size)
 
   if (CustomIcon) {
     return (
@@ -37,7 +33,7 @@ export function ModuleIcon({ icon, size = 'md', className }: ModuleIconProps) {
         className={joinClassNames(
           'base-icon',
           'base-icon--module-brand',
-          SIZE_CLASS[size],
+          sizeClass,
           className,
         )}
         style={{
@@ -54,7 +50,7 @@ export function ModuleIcon({ icon, size = 'md', className }: ModuleIconProps) {
 
   return (
     <span
-      className={joinClassNames('base-icon', SIZE_CLASS[size], className)}
+      className={joinClassNames('base-icon', sizeClass, className)}
       style={{ backgroundColor: module.accentColor }}
       aria-hidden="true"
     >
