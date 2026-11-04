@@ -1,0 +1,202 @@
+.base-number-stepper {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.base-number-stepper__label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.base-number-stepper__label-text {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.base-number-stepper__required {
+  color: var(--color-error-text);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.base-number-stepper__stepper {
+  display: flex;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.base-number-stepper__button {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  min-width: 2.25rem;
+  border-width: var(--field-border-width);
+  border-color: var(--field-border-color);
+  border-radius: 0;
+  background: var(--field-background);
+  color: var(--color-text-secondary);
+}
+
+.base-number-stepper__button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--field-border-color) 70%, var(--color-text));
+  background: var(--field-hover-background);
+  color: var(--color-text);
+}
+
+.base-number-stepper__button:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.base-number-stepper__button--decrement {
+  border-radius: var(--field-border-radius) 0 0 var(--field-border-radius);
+  margin-right: calc(-1 * var(--field-border-width));
+}
+
+.base-number-stepper__button--increment {
+  border-radius: 0 var(--field-border-radius) var(--field-border-radius) 0;
+  margin-left: calc(-1 * var(--field-border-width));
+}
+
+.base-number-stepper__button:disabled {
+  color: var(--color-text-muted);
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--field-border-color) 70%, transparent);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.base-number-stepper__input {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 4.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: var(--field-padding-block) 0.5rem;
+  border: var(--field-border-width) solid var(--field-border-color);
+  border-radius: 0;
+  background: var(--field-background);
+  box-shadow: none;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--color-text);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    color 0.15s ease;
+}
+
+.base-number-stepper__input:hover:not(:focus):not(:disabled) {
+  background: var(--field-hover-background);
+}
+
+.base-number-stepper__input:focus {
+  z-index: 2;
+  outline: none;
+  border-color: var(--field-focus-border-color);
+  box-shadow: var(--field-focus-shadow);
+}
+
+.base-number-stepper__input[aria-invalid='true'] {
+  border-color: var(--color-error-text);
+}
+
+.base-number-stepper__input[aria-invalid='true']:focus {
+  border-color: var(--color-error-text);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--color-error-text) 16%, transparent),
+    0 0 5px color-mix(in srgb, var(--color-error-text) 10%, transparent);
+}
+
+.base-number-stepper__input:disabled {
+  color: var(--color-text-muted);
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--field-border-color) 70%, transparent);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.base-number-stepper__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Sizes (~32 / token md / 40px) */
+.base-number-stepper--sm .base-number-stepper__input {
+  min-height: 2rem;
+  padding-block: 0.25rem;
+}
+
+.base-number-stepper--sm .base-number-stepper__button {
+  min-width: 2rem;
+}
+
+.base-number-stepper--md .base-number-stepper__input {
+  min-height: var(--field-min-height);
+}
+
+.base-number-stepper--md .base-number-stepper__button {
+  min-width: 2.25rem;
+}
+
+.base-number-stepper--lg .base-number-stepper__input {
+  min-height: 2.5rem;
+  padding-block: 0.5rem;
+}
+
+.base-number-stepper--lg .base-number-stepper__button {
+  min-width: 2.5rem;
+}
+
+.base-number-stepper__footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.base-number-stepper__hint,
+.base-number-stepper__error {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.base-number-stepper__hint {
+  color: var(--color-text-muted);
+}
+
+.base-number-stepper__error {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  color: var(--color-error-text);
+}
+
+.base-number-stepper__error-icon {
+  flex-shrink: 0;
+  margin-top: 0.1em;
+}
+
+.base-number-stepper--disabled .base-number-stepper__label-text,
+.base-number-stepper--disabled .base-number-stepper__hint {
+  color: var(--color-text-muted);
+}
+
+/**
+ * iOS Safari zooms the viewport whenever a focused input renders below 16px.
+ * Touch pointers get the full 16px; pointer-precise devices keep 14px.
+ */
+@media (pointer: coarse) {
+  .base-number-stepper__input {
+    font-size: 1rem;
+  }
+}

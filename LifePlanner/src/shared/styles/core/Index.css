@@ -17,6 +17,7 @@
 @import '../components/core/cards/BaseStatCard.css';
 @import '../components/core/inputs/BaseTextField.css';
 @import '../components/core/inputs/BaseTextArea.css';
+@import '../components/core/inputs/BaseNumberStepper.css';
 @import '../components/core/inputs/BaseDateTimeField.css';
 @import '../components/core/inputs/BaseSearchField.css';
 @import '../components/core/inputs/BaseSelect.css';
