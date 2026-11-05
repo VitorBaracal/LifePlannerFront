@@ -25,11 +25,26 @@ export const EnumBaseChartTypeRegistry: Record<BaseChartType, BaseChartTypeRegis
       id: EnumBaseChartType.BAR,
       label: 'Bar',
     },
+    [EnumBaseChartType.BAR_HORIZONTAL]: {
+      id: EnumBaseChartType.BAR_HORIZONTAL,
+      label: 'Horizontal bar',
+    },
+    [EnumBaseChartType.BAR_STACKED]: {
+      id: EnumBaseChartType.BAR_STACKED,
+      label: 'Stacked bar',
+    },
+    [EnumBaseChartType.AREA]: {
+      id: EnumBaseChartType.AREA,
+      label: 'Area',
+    },
   }
 
 const IMPLEMENTED_BASE_CHART_TYPES = new Set<BaseChartType>([
   EnumBaseChartType.LINE,
   EnumBaseChartType.BAR,
+  EnumBaseChartType.BAR_HORIZONTAL,
+  EnumBaseChartType.BAR_STACKED,
+  EnumBaseChartType.AREA,
 ])
 
 /**

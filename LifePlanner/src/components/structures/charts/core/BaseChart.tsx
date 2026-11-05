@@ -1,4 +1,7 @@
 import { BaseChartContainer } from '@/components/structures/charts/core/BaseChartContainer'
+import { BaseChartAreaView } from '@/components/structures/charts/types/BaseChartAreaView'
+import { BaseChartBarHorizontalView } from '@/components/structures/charts/types/BaseChartBarHorizontalView'
+import { BaseChartBarStackedView } from '@/components/structures/charts/types/BaseChartBarStackedView'
 import { BaseChartBarView } from '@/components/structures/charts/types/BaseChartBarView'
 import { BaseChartLineView } from '@/components/structures/charts/types/BaseChartLineView'
 import { EnumBaseChartType } from '@/shared/enums/app/core/EnumBaseChartType'
@@ -16,7 +19,7 @@ import {
  * Created at: 06/10/2026
  * Author: Vitor Guimarães TI
  * Module: Shared
- * Description: Chart structure; dispatches by {@link EnumBaseChartType} (line and bar).
+ * Description: Chart structure; dispatches by {@link EnumBaseChartType}.
  */
 
 /**
@@ -91,6 +94,36 @@ export function BaseChart({
       ) : null}
       {chartType === EnumBaseChartType.BAR ? (
         <BaseChartBarView
+          data={data}
+          xKey={xKey}
+          series={series}
+          config={mergedConfig}
+          showGrid={showGrid}
+          showLegend={showLegend}
+        />
+      ) : null}
+      {chartType === EnumBaseChartType.BAR_HORIZONTAL ? (
+        <BaseChartBarHorizontalView
+          data={data}
+          xKey={xKey}
+          series={series}
+          config={mergedConfig}
+          showGrid={showGrid}
+          showLegend={showLegend}
+        />
+      ) : null}
+      {chartType === EnumBaseChartType.BAR_STACKED ? (
+        <BaseChartBarStackedView
+          data={data}
+          xKey={xKey}
+          series={series}
+          config={mergedConfig}
+          showGrid={showGrid}
+          showLegend={showLegend}
+        />
+      ) : null}
+      {chartType === EnumBaseChartType.AREA ? (
+        <BaseChartAreaView
           data={data}
           xKey={xKey}
           series={series}

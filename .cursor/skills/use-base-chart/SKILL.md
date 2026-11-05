@@ -21,7 +21,7 @@ description: >-
 
 `chartType`, `data`, `xKey`, `series`, optional `config`, `height`, `showGrid`, `showLegend`, `loading`, `emptyMessage`.
 
-Implemented types: `line` and `bar`. Other registry ids stay on the coming-soon state until a view exists. Mark a type implemented only in `IMPLEMENTED_BASE_CHART_TYPES` after the view is wired in `BaseChart`.
+Implemented types: `line`, `bar` (grouped when several series are passed), `bar-horizontal`, `bar-stacked` (100%), and `area`. Progress, calendar heatmap, and donut are not views yet. Mark a type implemented only in `IMPLEMENTED_BASE_CHART_TYPES` after the view is wired in `BaseChart`.
 
 ## Usage
 
