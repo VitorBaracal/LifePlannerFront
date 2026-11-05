@@ -22,6 +22,7 @@
 @import '../components/core/inputs/BaseSearchField.css';
 @import '../components/core/inputs/BaseSelect.css';
 @import '../components/core/dropdowns/BaseDropdown.css';
+@import '../components/core/menu/BaseMenu.css';
 @import '../components/core/icons/BaseIcon.css';
 @import '../components/core/controls/ToggleGroup.css';
 @import '../components/core/switch/BaseSwitch.css';
