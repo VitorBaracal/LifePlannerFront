@@ -9,6 +9,30 @@
   min-width: 0;
 }
 
+/**
+ * Shell/search chrome: lighter fill and border than default form fields
+ * (matches pre–Phase 0 TopBar search look).
+ */
+.base-search-field .base-text-field__control--chrome {
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--search-field-background);
+  box-shadow: 0 1px 3px rgb(17 28 43 / 5%);
+}
+
+.base-search-field
+  .base-text-field__control--chrome:hover:not(:focus-within):not(
+    .base-text-field__control--disabled
+  ) {
+  background: var(--search-field-background);
+}
+
+.base-search-field .base-text-field__control--chrome:focus-within {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: 0 1px 3px rgb(17 28 43 / 5%);
+}
+
 .base-search-field__icon {
   display: inline-flex;
   flex-shrink: 0;

@@ -106,13 +106,14 @@
 }
 
 /**
- * Slimmer, fully-rounded pill with an animated gradient focus ring.
+ * Auth field shell with an animated gradient focus ring.
  *
  * The border is painted as a gradient via background-clip: a solid fill clipped
  * to padding-box sits over a gradient clipped to border-box, so the 1.5px
  * border shows the gradient. This runs directly on the <input> — no wrapper or
  * ::before is needed (inputs don't render pseudo-elements) — and the conic
  * stop angle animates through the registered --lp-angle property on focus.
+ * Radius matches the submit button (`--auth-radius-sm`), not a full pill.
  */
 @property --lp-angle {
   syntax: '<angle>';
@@ -124,7 +125,7 @@
   height: 42px;
   padding: 0 1.125rem;
   border: 1.5px solid transparent;
-  border-radius: 9999px;
+  border-radius: var(--auth-radius-sm);
   background:
     linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
     var(--auth-border) border-box;
@@ -137,9 +138,15 @@
   color: var(--auth-placeholder);
 }
 
-/* Hover (desktop only): nudge the border a touch brighter. */
+/**
+ * Hover (desktop only): nudge the border a touch brighter.
+ * Match BaseTextField's :hover:not(...) chain so we beat its solid
+ * `--field-hover-background` fill (that gray flash before the auth hover).
+ */
 @media (hover: hover) {
-  .login-form .base-text-field__input--default:hover {
+  .login-form .base-text-field__input--default:hover:not(:focus):not(:disabled):not(
+      [readonly]
+    ) {
     background:
       linear-gradient(var(--auth-surface), var(--auth-surface)) padding-box,
       var(--auth-navy-light) border-box;
