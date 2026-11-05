@@ -1,0 +1,141 @@
+/**
+ * Compact label aligned with LifePlanner.html `.badge` / `.badge--*`.
+ * Soft fills use CURRENT Theme tokens; success/warning follow Toast local
+ * palettes (no dedicated Theme success/warning tokens yet). Entity table
+ * status vars (--badge-status-*) are intentionally not used here.
+ */
+
+.base-badge {
+  --base-badge-bg: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+  --base-badge-fg: var(--color-text-secondary);
+  --base-badge-border: transparent;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem; /* 4px — .badge */
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid var(--base-badge-border);
+  border-radius: var(--radius-sm);
+  background: var(--base-badge-bg);
+  color: var(--base-badge-fg);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.base-badge--md {
+  height: 1.375rem; /* 22px — .badge */
+  padding: 0 0.5rem; /* 0 8px — .badge */
+  font-size: 0.75rem; /* 12px — --text-xs */
+  line-height: 1rem; /* 16px — --lh-xs */
+}
+
+.base-badge--sm {
+  height: 1.125rem; /* 18px */
+  padding: 0 0.375rem; /* 0 6px */
+  font-size: 0.6875rem; /* 11px */
+  line-height: 1rem;
+}
+
+.base-badge--neutral {
+  --base-badge-bg: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+  --base-badge-fg: var(--color-text-secondary);
+}
+
+.base-badge--primary {
+  --base-badge-bg: color-mix(in srgb, var(--module-accent, var(--color-primary)) 14%, var(--color-surface));
+  --base-badge-fg: var(--module-accent, var(--color-primary));
+}
+
+.base-badge--success {
+  /* Toast.css .toast--success local palette (no Theme success token). */
+  --base-badge-bg: #ecfdf5;
+  --base-badge-fg: #166534;
+}
+
+.base-badge--warning {
+  /* Toast.css .toast--warning local palette (no Theme warning token). */
+  --base-badge-bg: #fffbeb;
+  --base-badge-fg: #92400e;
+}
+
+.base-badge--danger {
+  --base-badge-bg: var(--color-error-bg);
+  --base-badge-fg: var(--color-error-text);
+}
+
+.base-badge--info {
+  /* Toast.css .toast--information local palette. */
+  --base-badge-bg: #eff6ff;
+  --base-badge-fg: #1d4ed8;
+}
+
+.base-badge--outline {
+  --base-badge-bg: transparent;
+  --base-badge-fg: var(--color-text-secondary);
+  --base-badge-border: var(--color-border);
+}
+
+[data-theme='dark'] .base-badge--success {
+  --base-badge-bg: color-mix(in srgb, #4cc38a 12%, var(--color-surface));
+  --base-badge-fg: #7edbaa;
+}
+
+[data-theme='dark'] .base-badge--warning {
+  --base-badge-bg: color-mix(in srgb, #f5b544 12%, var(--color-surface));
+  --base-badge-fg: #f8cb7a;
+}
+
+[data-theme='dark'] .base-badge--info {
+  --base-badge-bg: color-mix(in srgb, var(--color-primary) 16%, var(--color-surface));
+  --base-badge-fg: #93c5fd;
+}
+
+.base-badge--count {
+  justify-content: center;
+  min-width: 1.125rem; /* 18px — .badge--count */
+  height: 1.125rem;
+  padding: 0 0.3125rem; /* 0 5px — .badge--count */
+  border-radius: 999px;
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.base-badge--dot {
+  flex: none;
+  width: 0.5rem; /* 8px */
+  height: 0.5rem;
+  min-width: 0.5rem;
+  padding: 0;
+  gap: 0;
+  border-radius: 999px;
+  border-color: transparent;
+}
+
+.base-badge__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  line-height: 0;
+  color: inherit;
+}
+
+.base-badge__icon svg {
+  width: 0.75rem; /* 12px — .badge .ic */
+  height: 0.75rem;
+}
+
+.base-badge--sm .base-badge__icon svg {
+  width: 0.625rem; /* 10px */
+  height: 0.625rem;
+}
+
+.base-badge__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
