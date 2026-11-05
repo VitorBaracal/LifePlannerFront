@@ -51,7 +51,7 @@
 @import '../components/structures/dataview/layout/footer/core/BaseDataViewFooter.css';
 @import '../components/structures/dataview/layout/panels/BaseDataViewSideDrawer.css';
 @import '../components/shared/modal/CreateModal.css';
-@import '../components/shared/cards/BaseDataViewCardGrid.css';
+@import '../components/structures/cards/BaseDataViewCardGrid.css';
 @import '../components/shared/charts/core/BaseChart.css';
 @import '../components/shared/charts/cartesian/tooltip/BaseChartTooltipContent.css';
 @import '../components/shared/inputs/BaseDateRangeField.css';

@@ -1,5 +1,5 @@
 import type { BaseDataViewPresentation } from '@/shared/types/app/components/structures/dataview/BaseDataViewTypes'
-import type { BaseDataViewCardGridProps } from '@/shared/types/app/components/shared/cards/BaseDataViewCardGridTypes'
+import type { BaseDataViewCardGridProps } from '@/shared/types/app/components/structures/cards/BaseDataViewCardGridTypes'
 import type { BaseTableProps } from '@/shared/types/app/components/structures/table/core/BaseTableTypes'
 
 /**

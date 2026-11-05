@@ -1,5 +1,5 @@
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
-import type { BaseDataViewCardGridProps } from '@/shared/types/app/components/shared/cards/BaseDataViewCardGridTypes'
+import type { BaseDataViewCardGridProps } from '@/shared/types/app/components/structures/cards/BaseDataViewCardGridTypes'
 
 /**
  * Created at: 22/09/2026
