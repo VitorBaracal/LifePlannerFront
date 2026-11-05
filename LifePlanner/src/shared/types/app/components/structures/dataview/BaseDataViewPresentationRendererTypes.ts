@@ -1,5 +1,6 @@
 import type { BaseDataViewPresentation } from '@/shared/types/app/components/structures/dataview/BaseDataViewTypes'
 import type { BaseDataViewCardGridProps } from '@/shared/types/app/components/structures/cards/BaseDataViewCardGridTypes'
+import type { BaseKanbanProps } from '@/shared/types/app/components/structures/kanban/BaseKanbanTypes'
 import type { BaseRecordListProps } from '@/shared/types/app/components/structures/list/BaseRecordListTypes'
 import type { BaseTableProps } from '@/shared/types/app/components/structures/table/core/BaseTableTypes'
 
@@ -18,4 +19,6 @@ export type BaseDataViewPresentationRendererProps<TRow> = {
   readonly list?: BaseRecordListProps<TRow>
   /** Props for the card grid when `presentation` is `cards`. */
   readonly cards?: BaseDataViewCardGridProps<TRow>
+  /** Props for the board when `presentation` is `kanban`. */
+  readonly kanban?: BaseKanbanProps<TRow>
 }

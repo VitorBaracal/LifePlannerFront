@@ -1,4 +1,5 @@
 import { BaseDataViewCardGrid } from '@/components/structures/cards/BaseDataViewCardGrid'
+import { BaseKanban } from '@/components/structures/kanban/core/BaseKanban'
 import { BaseRecordList } from '@/components/structures/list/core/BaseRecordList'
 import { BaseTableGroupedView } from '@/components/structures/table/grouping/BaseTableGroupedView'
 import type { BaseDataViewPresentationRendererProps } from '@/shared/types/app/components/structures/dataview/BaseDataViewPresentationRendererTypes'
@@ -15,6 +16,7 @@ export function BaseDataViewPresentationRenderer<TRow>({
   table,
   list,
   cards,
+  kanban,
 }: BaseDataViewPresentationRendererProps<TRow>) {
   switch (presentation) {
     case 'table': {
@@ -44,7 +46,15 @@ export function BaseDataViewPresentationRenderer<TRow>({
 
       return <BaseDataViewCardGrid {...cards} />
     }
-    case 'kanban':
+    case 'kanban': {
+      if (!kanban) {
+        throw new Error(
+          'BaseDataViewPresentationRenderer requires kanban props when presentation is "kanban".',
+        )
+      }
+
+      return <BaseKanban {...kanban} />
+    }
     case 'calendar':
     default:
       return (

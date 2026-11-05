@@ -53,6 +53,7 @@
 @import '../components/shared/modal/CreateModal.css';
 @import '../components/structures/cards/BaseDataViewCardGrid.css';
 @import '../components/structures/list/core/BaseRecordList.css';
+@import '../components/structures/kanban/core/BaseKanban.css';
 @import '../components/structures/charts/core/BaseChart.css';
 @import '../components/structures/charts/cartesian/tooltip/BaseChartTooltipContent.css';
 @import '../components/shared/inputs/BaseDateRangeField.css';

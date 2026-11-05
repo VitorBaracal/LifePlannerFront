@@ -60,7 +60,8 @@ Paging a board or a calendar cuts the reading. `shouldRenderBaseDataViewFooter` 
 - `table` → `BaseTableGroupedView` (`table` prop)
 - `list` → `BaseRecordList` (`list` prop)
 - `cards` → `BaseDataViewCardGrid`
-- `kanban`, `calendar` → coming-soon placeholder until those packages exist
+- `kanban` → `BaseKanban`
+- `calendar` → coming-soon placeholder until that package exists
 
 Do not import sibling Structures from header, footer, or drawer code. Only the renderer chooses the child.
 
