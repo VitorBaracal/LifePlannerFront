@@ -18,4 +18,5 @@ export const BASE_DATA_VIEW_PRESENTATION_OPTIONS: readonly BaseDataViewPresentat
   { id: 'cards', label: 'Cards' },
   { id: 'kanban', label: 'Kanban' },
   { id: 'calendar', label: 'Calendar' },
+  { id: 'timeline', label: 'Timeline' },
 ]

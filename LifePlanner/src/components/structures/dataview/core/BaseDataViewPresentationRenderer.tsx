@@ -1,5 +1,6 @@
 import { BaseDataViewCardGrid } from '@/components/structures/cards/BaseDataViewCardGrid'
 import { BaseCalendar } from '@/components/structures/calendar/core/BaseCalendar'
+import { BaseTimeline } from '@/components/structures/timeline/core/BaseTimeline'
 import { BaseKanban } from '@/components/structures/kanban/core/BaseKanban'
 import { BaseRecordList } from '@/components/structures/list/core/BaseRecordList'
 import { BaseTableGroupedView } from '@/components/structures/table/grouping/BaseTableGroupedView'
@@ -19,6 +20,7 @@ export function BaseDataViewPresentationRenderer<TRow>({
   cards,
   kanban,
   calendar,
+  timeline,
 }: BaseDataViewPresentationRendererProps<TRow>) {
   switch (presentation) {
     case 'table': {
@@ -65,6 +67,15 @@ export function BaseDataViewPresentationRenderer<TRow>({
       }
 
       return <BaseCalendar {...calendar} />
+    }
+    case 'timeline': {
+      if (!timeline) {
+        throw new Error(
+          'BaseDataViewPresentationRenderer requires timeline props when presentation is "timeline".',
+        )
+      }
+
+      return <BaseTimeline {...timeline} />
     }
     default:
       return (

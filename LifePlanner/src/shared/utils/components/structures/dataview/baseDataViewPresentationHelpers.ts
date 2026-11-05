@@ -14,6 +14,7 @@ const IMPLEMENTED_PRESENTATIONS = new Set<BaseDataViewPresentation>([
   'cards',
   'kanban',
   'calendar',
+  'timeline',
 ])
 
 /**

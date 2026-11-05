@@ -1,6 +1,7 @@
 import type { BaseDataViewPresentation } from '@/shared/types/app/components/structures/dataview/BaseDataViewTypes'
 import type { BaseDataViewCardGridProps } from '@/shared/types/app/components/structures/cards/BaseDataViewCardGridTypes'
 import type { BaseCalendarProps } from '@/shared/types/app/components/structures/calendar/BaseCalendarTypes'
+import type { BaseTimelineProps } from '@/shared/types/app/components/structures/timeline/BaseTimelineTypes'
 import type { BaseKanbanProps } from '@/shared/types/app/components/structures/kanban/BaseKanbanTypes'
 import type { BaseRecordListProps } from '@/shared/types/app/components/structures/list/BaseRecordListTypes'
 import type { BaseTableProps } from '@/shared/types/app/components/structures/table/core/BaseTableTypes'
@@ -24,4 +25,6 @@ export type BaseDataViewPresentationRendererProps<TRow> = {
   readonly kanban?: BaseKanbanProps<TRow>
   /** Props for the grid when `presentation` is `calendar`. */
   readonly calendar?: BaseCalendarProps<TRow>
+  /** Props for the sequence when `presentation` is `timeline`. */
+  readonly timeline?: BaseTimelineProps<TRow>
 }

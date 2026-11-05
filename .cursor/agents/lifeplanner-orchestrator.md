@@ -41,6 +41,7 @@ You:
 | Change the record-list structure | `lifeplanner-list-structure` + skill **`use-base-list`** |
 | Change the kanban structure | `lifeplanner-kanban-structure` + skill **`use-base-kanban`** |
 | Change the collection calendar | `lifeplanner-calendar-structure` + skill **`use-base-calendar`** |
+| Change the timeline structure | `lifeplanner-timeline-structure` + skill **`use-base-timeline`** |
 | Structure package work (normalize / composition / new form under `components/structures/`) | `lifeplanner-component-creator` + **`create-component`** + relevant `use-base-*` when present |
 | New UI component (Base*, shared widget, module/fnt piece) | `lifeplanner-component-creator` |
 | Enum / Registry catalog (ids, Record, ordered list under shared/enums) | `lifeplanner-enum-creator` |
@@ -51,7 +52,7 @@ You:
 
 ### Structures classification
 
-Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. Disk home: `components/structures/<form>/` (not Core). One public export + params; standalone and DataView body; no cross-imports between forms. DataView shell routes to `lifeplanner-dataview-structure`. Other forms use the rows above until their agents exist.
+Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. Disk home: `components/structures/<form>/` (not Core). One public export + params; standalone and DataView body; no cross-imports between forms. Route each form to the specialist in the table above.
 
 ### Available specialists
 
@@ -65,6 +66,7 @@ Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. D
 - `lifeplanner-list-structure`
 - `lifeplanner-kanban-structure`
 - `lifeplanner-calendar-structure`
+- `lifeplanner-timeline-structure`
 - `lifeplanner-enum-creator`
 - `lifeplanner-api-call-creator`
 - `lifeplanner-module-pack-creator`

@@ -12,6 +12,7 @@ import type { BaseDataViewPresentation } from '@/shared/types/app/components/str
 const PRESENTATIONS_WITHOUT_FOOTER = new Set<BaseDataViewPresentation>([
   'kanban',
   'calendar',
+  'timeline',
 ])
 
 /**
