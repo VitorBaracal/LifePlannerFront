@@ -8,10 +8,12 @@ alwaysApply: false
 
 Before editing entity lists, the DataView shell, or the shared table widget, read **`.cursor/skills/use-base-table/SKILL.md`**.
 
+DataView and Table are **Structures** (classification): one public component each, usable alone or inside DataView. Homes stay under `core/dataview` and `shared/table` — **not** `components/structures/`.
+
 ## Non-negotiables
 
 - **DataView shell** lives in `components/core/dataview/` (`core/`, `layout/`, `panels/`).
-- **Shared table widget** (grid + filter/settings panels) stays in `components/shared/table/` — no module/entity imports.
+- **Shared table widget** (grid) stays in `components/shared/table/` — no module/entity imports. Filter/groups/settings panels are Shared companions, not Structures.
 - **Feature views** (`*ListView.tsx`) compose `BaseDataView` slots + `BaseDataViewPresentationRenderer`; no API or registry logic.
 - **Entity hook** → `shared/hooks/modules/<mod>/<entity>/use<Entity>List.ts`
 - **Column builder** → `shared/utils/modules/<mod>/<entity>/build<Entity>TableColumns.ts`

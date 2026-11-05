@@ -34,13 +34,18 @@ You:
 | Domain / vision / pillars / “where does this go?” / module folders | `lifeplanner-context` |
 | New screen / page / route / wire sidebar item to a page | `lifeplanner-screen-creator` |
 | Entity list screen / BaseTable integration / list view / table columns / filters drawer on a list | `lifeplanner-screen-creator` + skill **`use-base-table`** |
-| Change BaseDataView shell / presentation renderer / shared BaseTable grid or table panels (not one entity list) | `lifeplanner-component-creator` + skill **`use-base-table`** |
+| Change BaseDataView shell / presentation renderer / shared BaseTable grid or table panels (not one entity list) | `lifeplanner-component-creator` + skill **`use-base-table`** (until dedicated `lifeplanner-*-structure` agents exist) |
+| Structure package work (normalize / composition / new form under shared list\|cards\|timeline\|charts\|kanban\|calendar) | `lifeplanner-component-creator` + **`create-component`** + relevant `use-base-*` when present; never invent `components/structures/` |
 | New UI component (Base*, shared widget, module/fnt piece) | `lifeplanner-component-creator` |
 | Enum / Registry catalog (ids, Record, ordered list under shared/enums) | `lifeplanner-enum-creator` |
 | API call / endpoint / types / Call / Dispatcher | `lifeplanner-api-call-creator` |
 | New switchable product module pack | `lifeplanner-module-pack-creator` |
 | Commit message only (draft text, no commit unless user asked elsewhere) | `lifeplanner-commit-messages` |
 | Branch name suggestion (purpose → Action/Target options) | `lifeplanner-branch-names` |
+
+### Structures classification
+
+Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. Classification only — disk homes in `module-placement` (`core/dataview`, `shared/{table,list,cards,timeline,charts,kanban,calendar}`). One public export + params; standalone and DataView body; no cross-imports between forms. Dedicated `lifeplanner-*-structure` agents land in later plan waves — until then use the rows above.
 
 ### Available specialists
 
@@ -85,6 +90,7 @@ Next: Invoke Task subagent_type=lifeplanner-context; then re-run the orchestrato
 - Prefer **one** primary route. Do not invent agent names outside the map.
 - Never claim a specialist exists if it is missing under `.cursor/agents/`.
 - Mixed “explain + build”: clarify domain via context first when placement is ambiguous; otherwise prioritize the build specialist and note docs/placement constraints in Briefing.
-- **Entity lists / DataView:** never implement without skill **`use-base-table`** (`.cursor/skills/use-base-table/SKILL.md`). Lists = hook + builder + registry + feature view composing `BaseDataView`; shell/presentation in `components/core/dataview/`; grid + drawer panels in `components/shared/table/`.
+- **Entity lists / DataView:** never implement without skill **`use-base-table`** (`.cursor/skills/use-base-table/SKILL.md`). Lists = hook + builder + registry + feature view composing `BaseDataView`; shell/presentation in `components/core/dataview/`; grid in `components/shared/table/`; drawer panels are Shared companions.
+- **Structures:** never create `components/structures/`; follow closed list and homes in `module-placement`.
 - **Components:** route UI work to `lifeplanner-component-creator`; pure logic must land in `shared/utils/components/**/{component}Helpers.ts` (see skill **`create-component`**), not inline in `.tsx`.
 - Respect always-on rules: English in repo artifacts, ask before guessing, no auto-commit.

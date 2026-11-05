@@ -17,10 +17,21 @@ Follow always-on rules: `lifeplanner-core`, `module-placement`, `documentation-s
 3. Category folder (e.g. `buttons`, `navigation/topbar/children`)
 4. Props / variants / behavior
 5. Whether new CSS is needed (mirror under `shared/styles/components/...`)
+6. If it is a **Structure** (DataView, table, list, cards, timeline, charts, kanban, calendar): confirm home from `module-placement` — **never** `components/structures/`
+
+## Structures packages
+
+When building or extending a Structure form:
+
+- **One public export** composed of internal classes under a macro skeleton: `core/`, `layout/`, `views/` or `types/` as needed.
+- Params are the personalization API; support **standalone** and **DataView body** usage.
+- Do not import another Structure package; meet only in DataView.
+- Filter/groups/settings panels stay Shared (not Structure packages).
+- Dedicated structure agents/skills (when present) override generic placement for that form.
 
 ## Steps
 
-1. Place file under the correct `components/` path (never mix Base* into modules).
+1. Place file under the correct `components/` path (never mix Base* into modules; never invent `components/structures/`).
 2. Named export; `readonly` props; extend Base* when possible.
 3. Add CSS next to the mirrored styles tree; import in `Index.css` if peers are there.
 4. TSDoc header with Module line when applicable.

@@ -20,6 +20,27 @@ alwaysApply: true
 - Front shell (topbar, sidebar shell, profile) → `LifePlanner/src/components/modules/fnt/`
 - Product UI → `LifePlanner/src/components/modules/<tsk|fin|trv|usr|sys>/`
 
+## Structures (classification — not a folder)
+
+Structures present organized data: **one public component per form**, each with its own params. Closed list: DataView, table, list, cards, timeline, charts, kanban, calendar.
+
+- **Do not** create `components/structures/`. Structures is a classification, not a disk folder.
+- A structure does **not** import another; they only meet in the DataView body.
+- Every structure must work **standalone** and **inside DataView**.
+
+| Form | Home |
+| --- | --- |
+| DataView (shell) | `components/core/dataview/` |
+| Table | `components/shared/table/` |
+| List (record rows; ≠ Core `BaseList`) | `components/shared/list/` |
+| Cards (grid; ≠ Core `BaseCard` / Shared record cards) | `components/shared/cards/` |
+| Timeline | `components/shared/timeline/` |
+| Charts | `components/shared/charts/` |
+| Kanban | `components/shared/kanban/` |
+| Calendar (collection grid; ≠ date pickers) | `components/shared/calendar/` |
+
+Macro package skeleton (repeat per form): `core/` (public export), `layout/`, `views/` or `types/` as needed; mirror under `shared/styles|types|utils/components/...`. Filter/groups/settings panels stay Shared — they are not Structures.
+
 ## Enums
 
 - Module system registry → `shared/enums/app/core/`
