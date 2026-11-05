@@ -36,6 +36,7 @@
 @import '../components/core/modal/BaseModal.css';
 @import '../components/core/tooltip/BaseTooltip.css';
 @import '../components/core/alert/BaseAlert.css';
+@import '../components/core/avatar/BaseAvatar.css';
 @import '../components/core/badge/BaseBadge.css';
 @import '../components/core/tag/BaseTag.css';
 @import '../components/core/emptystate/BaseEmptyState.css';
