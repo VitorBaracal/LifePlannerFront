@@ -1,4 +1,5 @@
 import { BaseDataViewCardGrid } from '@/components/structures/cards/BaseDataViewCardGrid'
+import { BaseCalendar } from '@/components/structures/calendar/core/BaseCalendar'
 import { BaseKanban } from '@/components/structures/kanban/core/BaseKanban'
 import { BaseRecordList } from '@/components/structures/list/core/BaseRecordList'
 import { BaseTableGroupedView } from '@/components/structures/table/grouping/BaseTableGroupedView'
@@ -17,6 +18,7 @@ export function BaseDataViewPresentationRenderer<TRow>({
   list,
   cards,
   kanban,
+  calendar,
 }: BaseDataViewPresentationRendererProps<TRow>) {
   switch (presentation) {
     case 'table': {
@@ -55,7 +57,15 @@ export function BaseDataViewPresentationRenderer<TRow>({
 
       return <BaseKanban {...kanban} />
     }
-    case 'calendar':
+    case 'calendar': {
+      if (!calendar) {
+        throw new Error(
+          'BaseDataViewPresentationRenderer requires calendar props when presentation is "calendar".',
+        )
+      }
+
+      return <BaseCalendar {...calendar} />
+    }
     default:
       return (
         <div className="base-data-view-body__placeholder">
