@@ -1,0 +1,63 @@
+/**
+ * Shimmer loading placeholder aligned with LifePlanner.html `.skel`.
+ * Surface tones use CURRENT Theme color-mix stand-ins for
+ * `--surface-sunken` / `--surface-muted` until Phase 0 tokens land.
+ */
+
+.base-skeleton {
+  --base-skeleton-sunken: color-mix(
+    in srgb,
+    var(--color-text) 6%,
+    var(--color-surface)
+  ); /* --surface-sunken stand-in */
+  --base-skeleton-muted: color-mix(
+    in srgb,
+    var(--color-text) 2%,
+    var(--color-surface)
+  ); /* --surface-muted stand-in */
+
+  box-sizing: border-box;
+  display: block;
+  flex: none;
+  min-height: 0.75rem; /* 12px — .skel */
+  border-radius: 0.375rem; /* 6px — --r-sm stand-in until Phase 0 */
+  background: linear-gradient(
+      90deg,
+      var(--base-skeleton-sunken) 0%,
+      var(--base-skeleton-muted) 50%,
+      var(--base-skeleton-sunken) 100%
+    )
+    0 0 / 200% 100%;
+  animation: base-skeleton-shimmer 1.4s linear infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+.base-skeleton--rectangular {
+  width: 100%;
+}
+
+.base-skeleton--text {
+  width: 100%;
+  height: 0.75rem; /* 12px — text-line demo */
+}
+
+.base-skeleton--circular {
+  width: 1.25rem; /* 20px — avatar demo */
+  height: 1.25rem;
+  min-height: 0;
+  border-radius: 50%;
+}
+
+@keyframes base-skeleton-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base-skeleton {
+    animation: none;
+    background: var(--base-skeleton-sunken);
+  }
+}
