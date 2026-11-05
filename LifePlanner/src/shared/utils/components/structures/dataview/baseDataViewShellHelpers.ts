@@ -13,6 +13,7 @@ const PRESENTATIONS_WITHOUT_FOOTER = new Set<BaseDataViewPresentation>([
   'kanban',
   'calendar',
   'timeline',
+  'chart',
 ])
 
 /**

@@ -1,5 +1,6 @@
 import { BaseDataViewCardGrid } from '@/components/structures/cards/BaseDataViewCardGrid'
 import { BaseCalendar } from '@/components/structures/calendar/core/BaseCalendar'
+import { BaseChart } from '@/components/structures/charts/core/BaseChart'
 import { BaseTimeline } from '@/components/structures/timeline/core/BaseTimeline'
 import { BaseKanban } from '@/components/structures/kanban/core/BaseKanban'
 import { BaseRecordList } from '@/components/structures/list/core/BaseRecordList'
@@ -21,6 +22,7 @@ export function BaseDataViewPresentationRenderer<TRow>({
   kanban,
   calendar,
   timeline,
+  chart,
 }: BaseDataViewPresentationRendererProps<TRow>) {
   switch (presentation) {
     case 'table': {
@@ -76,6 +78,15 @@ export function BaseDataViewPresentationRenderer<TRow>({
       }
 
       return <BaseTimeline {...timeline} />
+    }
+    case 'chart': {
+      if (!chart) {
+        throw new Error(
+          'BaseDataViewPresentationRenderer requires chart props when presentation is "chart".',
+        )
+      }
+
+      return <BaseChart {...chart} />
     }
     default:
       return (

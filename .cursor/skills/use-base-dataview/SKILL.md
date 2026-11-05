@@ -63,6 +63,7 @@ Paging a board or a calendar cuts the reading. `shouldRenderBaseDataViewFooter` 
 - `kanban` → `BaseKanban`
 - `calendar` → `BaseCalendar`
 - `timeline` → `BaseTimeline`
+- `chart` → `BaseChart`
 
 Do not import sibling Structures from header, footer, or drawer code. Only the renderer chooses the child.
 

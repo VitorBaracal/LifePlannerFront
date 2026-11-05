@@ -14,13 +14,14 @@ export type BaseDataViewPresentation =
   | 'kanban'
   | 'calendar'
   | 'timeline'
+  | 'chart'
 
 export type BaseDataViewProps = {
   readonly header: ReactNode
   readonly body: ReactNode
   /**
    * Active presentation. When set, the shell hides the footer for forms that
-   * must not paginate (kanban, calendar, timeline). Omit to always honor `footer`.
+   * must not paginate (kanban, calendar, timeline, chart). Omit to always honor `footer`.
    */
   readonly presentation?: BaseDataViewPresentation
   readonly footer?: ReactNode

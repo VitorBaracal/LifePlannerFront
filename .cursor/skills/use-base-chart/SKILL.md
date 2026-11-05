@@ -25,7 +25,7 @@ Implemented types: `line` and `bar`. Other registry ids stay on the coming-soon 
 
 ## Usage
 
-Standalone: render `BaseChart` with its params. Inside DataView: put it in the body and do not pass a footer for that presentation. Offer a table alternative for accessibility when a screen is chart-only; that table is the table Structure, composed by the screen, not imported by `BaseChart`.
+Standalone: render `BaseChart` with its params. Inside DataView: pass `chart` on the renderer when `presentation` is `chart`. The shell hides the footer. The period control stays on the DataView header. Offer a table alternative for accessibility when a screen is chart-only; that table is the table Structure, composed by the screen, not imported by `BaseChart`.
 
 ## Do not
 
