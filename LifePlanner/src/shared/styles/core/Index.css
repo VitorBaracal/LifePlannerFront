@@ -58,15 +58,15 @@
 @import '../components/modules/fnt/navigation/topbar/TopBar.css';
 @import '../components/modules/fnt/navigation/profile/ProfileDropdown.css';
 @import '../components/modules/fnt/navigation/sidebar/SideBar.css';
-@import '../components/shared/table/core/BaseTable.css';
-@import '../components/shared/table/grouping/BaseTableGroupedView.css';
-@import '../components/shared/table/actions/BaseTableRowActionsMenu.css';
-@import '../components/shared/table/layout/footer/BaseTableFooter.css';
-@import '../components/shared/table/layout/panels/filters/BaseTableFiltersPanel.css';
-@import '../components/shared/table/layout/panels/groups/BaseTableGroupsPanel.css';
-@import '../components/shared/table/layout/panels/settings/BaseTableSettingsPanel.css';
-@import '../components/shared/table/layout/panels/settings/fields/BaseTableFieldsPanel.css';
-@import '../components/shared/table/layout/panels/settings/export/BaseTableExportPanel.css';
+@import '../components/structures/table/core/BaseTable.css';
+@import '../components/structures/table/grouping/BaseTableGroupedView.css';
+@import '../components/structures/table/actions/BaseTableRowActionsMenu.css';
+@import '../components/structures/table/layout/footer/BaseTableFooter.css';
+@import '../components/structures/table/layout/panels/filters/BaseTableFiltersPanel.css';
+@import '../components/structures/table/layout/panels/groups/BaseTableGroupsPanel.css';
+@import '../components/structures/table/layout/panels/settings/BaseTableSettingsPanel.css';
+@import '../components/structures/table/layout/panels/settings/fields/BaseTableFieldsPanel.css';
+@import '../components/structures/table/layout/panels/settings/export/BaseTableExportPanel.css';
 
 /**
  * Layouts

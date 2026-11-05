@@ -4,7 +4,7 @@ import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   DEFAULT_BASE_TABLE_PAGE_SIZE_OPTIONS,
   type BaseTableFooterProps,
-} from '@/shared/types/app/components/shared/table/layout/footer/BaseTableFooterTypes'
+} from '@/shared/types/app/components/structures/table/layout/footer/BaseTableFooterTypes'
 
 /**
  * Created at: 18/09/2026

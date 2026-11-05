@@ -1,5 +1,5 @@
-import { BaseTableFooterRegistry } from '@/components/shared/table/layout/footer/BaseTableFooterRegistry'
-import type { BaseTableFooterRegistryProps } from '@/shared/types/app/components/shared/table/layout/footer/BaseTableFooterTypes'
+import { BaseTableFooterRegistry } from '@/components/structures/table/layout/footer/BaseTableFooterRegistry'
+import type { BaseTableFooterRegistryProps } from '@/shared/types/app/components/structures/table/layout/footer/BaseTableFooterTypes'
 
 /**
  * Created at: 20/09/2026

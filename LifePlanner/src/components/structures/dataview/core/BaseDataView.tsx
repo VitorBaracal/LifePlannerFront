@@ -7,7 +7,7 @@ import {
 } from '@/components/structures/dataview/core/BaseDataViewContext'
 import { BaseDataViewSideDrawer } from '@/components/structures/dataview/layout/panels/BaseDataViewSideDrawer'
 import type { BaseDataViewProps } from '@/shared/types/app/components/structures/dataview/BaseDataViewTypes'
-import type { BaseTableDrawerNavigation } from '@/shared/types/app/components/shared/table/layout/panels/settings/BaseTableSettingsPanelTypes'
+import type { BaseTableDrawerNavigation } from '@/shared/types/app/components/structures/table/layout/panels/settings/BaseTableSettingsPanelTypes'
 import { resolveBaseDataViewDrawerContent } from '@/shared/utils/components/structures/dataview/baseDataViewShellHelpers'
 
 /**

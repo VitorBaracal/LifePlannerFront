@@ -1,5 +1,5 @@
 import { BaseDataViewCardGrid } from '@/components/shared/cards/BaseDataViewCardGrid'
-import { BaseTableGroupedView } from '@/components/shared/table/grouping/BaseTableGroupedView'
+import { BaseTableGroupedView } from '@/components/structures/table/grouping/BaseTableGroupedView'
 import type { BaseDataViewPresentationRendererProps } from '@/shared/types/app/components/structures/dataview/BaseDataViewPresentationRendererTypes'
 import { getBaseDataViewPresentationComingSoonLabel } from '@/shared/utils/components/structures/dataview/baseDataViewPresentationHelpers'
 

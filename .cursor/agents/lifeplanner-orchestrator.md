@@ -90,7 +90,7 @@ Next: Invoke Task subagent_type=lifeplanner-context; then re-run the orchestrato
 - Prefer **one** primary route. Do not invent agent names outside the map.
 - Never claim a specialist exists if it is missing under `.cursor/agents/`.
 - Mixed “explain + build”: clarify domain via context first when placement is ambiguous; otherwise prioritize the build specialist and note docs/placement constraints in Briefing.
-- **Entity lists / DataView:** never implement without skill **`use-base-table`** (`.cursor/skills/use-base-table/SKILL.md`). Lists = hook + builder + registry + feature view composing `BaseDataView`; shell/presentation in `components/structures/dataview/`; grid in `components/shared/table/`; drawer panels are Shared companions.
+- **Entity lists / DataView:** never implement without skill **`use-base-table`** (`.cursor/skills/use-base-table/SKILL.md`). Lists = hook + builder + registry + feature view composing `BaseDataView`; shell/presentation in `components/structures/dataview/`; grid in `components/structures/table/`.
 - **Structures:** home is `components/structures/<form>/`; never put a Structure under `components/core/`. Follow the closed list in `module-placement`.
 - **Components:** route UI work to `lifeplanner-component-creator`; pure logic must land in `shared/utils/components/**/{component}Helpers.ts` (see skill **`create-component`**), not inline in `.tsx`.
 - Respect always-on rules: English in repo artifacts, ask before guessing, no auto-commit.

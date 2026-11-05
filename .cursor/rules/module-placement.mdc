@@ -39,7 +39,7 @@ Structures present organized data: **one public component per form**, each with 
 | Kanban | `components/structures/kanban/` |
 | Calendar (collection grid; ≠ date pickers) | `components/structures/calendar/` |
 
-Macro package skeleton (repeat per form): `core/` (public export), `layout/`, `views/` or `types/` as needed; mirror under `shared/styles|types|utils/components/structures/...`. Filter/groups/settings panels stay Shared — they are not Structures.
+Macro package skeleton (repeat per form): `core/` (public export), `layout/`, `views/` or `types/` as needed; mirror under `shared/styles|types|utils/components/structures/...`. Filter/groups/settings panels are not their own Structure; they live inside the table package.
 
 ## Enums
 

@@ -92,7 +92,7 @@ Mirror the same relative folder structure as the component when the helper is ca
 | `BaseDateTimeField` | `shared/utils/components/core/inputs/dateTimeFieldHelpers.ts` |
 | `BaseDateRangeField` | `shared/utils/components/shared/inputs/dateRangeFieldHelpers.ts` |
 | `BaseDropdown` | `shared/utils/components/core/dropdowns/baseDropdownHelpers.ts` |
-| `BaseTable` | `shared/utils/components/shared/table/core/baseTableHelpers.ts` |
+| `BaseTable` | `shared/utils/components/structures/table/core/baseTableHelpers.ts` |
 | `BaseDataView` | `shared/utils/components/structures/dataview/baseDataViewShellHelpers.ts` |
 | `BaseDataViewPresentationRenderer` | `shared/utils/components/structures/dataview/baseDataViewPresentationHelpers.ts` |
 

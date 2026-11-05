@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { BaseTableDrawerNavigation } from '@/shared/types/app/components/shared/table/layout/panels/settings/BaseTableSettingsPanelTypes'
+import type { BaseTableDrawerNavigation } from '@/shared/types/app/components/structures/table/layout/panels/settings/BaseTableSettingsPanelTypes'
 
 /**
  * Created at: 18/09/2026

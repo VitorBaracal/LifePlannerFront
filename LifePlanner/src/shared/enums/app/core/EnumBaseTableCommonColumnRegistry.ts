@@ -1,4 +1,4 @@
-import type { BaseTableColumnDefinition } from '@/shared/types/app/components/shared/table/core/BaseTableColumnDefinition'
+import type { BaseTableColumnDefinition } from '@/shared/types/app/components/structures/table/core/BaseTableColumnDefinition'
 
 /**
  * Created at: 01/09/2026

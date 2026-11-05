@@ -25,7 +25,7 @@ Cross-module **data table widget** (not a page). It provides:
 - Shared cell renderers for common API fields (`BaseTableFieldCells`)
 - Column builders from module registries (`buildTableColumnsFromDefinitions`)
 
-**Do not** put entity-specific logic inside `components/shared/table/`. Entity wiring lives in hooks, utils, enums, and features.
+**Do not** put entity-specific logic inside `components/structures/table/`. Entity wiring lives in hooks, utils, enums, and features.
 
 ## Layering (mandatory)
 
@@ -33,9 +33,9 @@ Cross-module **data table widget** (not a page). It provides:
 | --- | --- |
 | DataView shell + presentations | `components/structures/dataview/` |
 | DataView types / utils | `shared/types/app/components/structures/dataview/`, `shared/utils/components/structures/dataview/` |
-| Shared table widget (grid + panels) | `components/shared/table/` |
-| Table widget types | `shared/types/app/components/shared/table/` |
-| Table widget utils | `shared/utils/components/shared/table/` |
+| Shared table widget (grid + panels) | `components/structures/table/` |
+| Table widget types | `shared/types/app/components/structures/table/` |
+| Table widget utils | `shared/utils/components/structures/table/` |
 | Common column + field registries | `shared/enums/app/core/EnumBaseTable*` |
 | Entity column registry | `shared/enums/app/modules/<mod>/Enum<Entity>TableColumnRegistry.ts` |
 | Entity column builder (`.ts`) | `shared/utils/modules/<mod>/<entity>/build<Entity>TableColumns.ts` |
@@ -169,7 +169,7 @@ Generic drawer shell: `BaseDataViewSideDrawer` (supports optional back navigatio
 ### Filters (API-driven schema)
 
 ```text
-components/shared/table/layout/panels/filters/
+components/structures/table/layout/panels/filters/
   BaseTableFilterField.tsx
   BaseTableFiltersPanel.tsx   (dynamic schema from structure=true)
 ```
@@ -181,11 +181,11 @@ Entity list hooks fetch structure once, keep draft/applied filter values, and pa
 ### Groups (enum-like columns)
 
 ```text
-components/shared/table/layout/panels/groups/
+components/structures/table/layout/panels/groups/
   BaseTableGroupsPanel.tsx
 shared/utils/.../groups/baseTableGroupsPanelHelpers.ts
 shared/enums/app/core/EnumBaseTableGroupablePresentationRegistry.ts
-components/shared/table/grouping/
+components/structures/table/grouping/
   BaseTableGroupedView.tsx
   BaseTableGroupFieldBadge.tsx
   BaseTableGroupValueBadge.tsx
