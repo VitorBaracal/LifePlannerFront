@@ -35,6 +35,7 @@
 @import '../components/core/spinner/BaseSpinner.css';
 @import '../components/core/list/BaseList.css';
 @import '../components/core/modal/BaseModal.css';
+@import '../components/core/drawer/BaseDrawer.css';
 @import '../components/core/tooltip/BaseTooltip.css';
 @import '../components/core/alert/BaseAlert.css';
 @import '../components/core/avatar/BaseAvatar.css';
