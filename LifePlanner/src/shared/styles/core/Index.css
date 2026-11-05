@@ -40,6 +40,7 @@
 @import '../components/core/tag/BaseTag.css';
 @import '../components/core/emptystate/BaseEmptyState.css';
 @import '../components/core/skeleton/BaseSkeleton.css';
+@import '../components/core/progress/BaseProgress.css';
 @import '../components/core/dataview/core/BaseDataView.css';
 @import '../components/core/dataview/layout/header/core/BaseDataViewHeader.css';
 @import '../components/core/dataview/layout/header/components/BaseDataViewHeaderToolbar.css';

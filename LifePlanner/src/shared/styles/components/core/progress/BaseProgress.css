@@ -1,0 +1,121 @@
+/**
+ * Horizontal progress bar aligned with LifePlanner.html `.progress` /
+ * `.progress-row`. Track uses a CURRENT Theme sunken stand-in; primary fill
+ * follows `--module-accent` / `--color-primary`; success/warning reuse Toast
+ * local accents (no dedicated Theme tokens yet); danger uses `--color-error-text`.
+ */
+
+.base-progress-row {
+  display: grid;
+  gap: 0.375rem; /* 6px — .progress-row */
+  width: 100%;
+  min-width: 0;
+}
+
+.base-progress__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem; /* 8px — .progress-row__h */
+  font-size: 0.875rem; /* 14px — --text-sm stand-in */
+  line-height: 1.25rem;
+  color: var(--color-text);
+}
+
+.base-progress__label {
+  min-width: 0;
+}
+
+.base-progress__value {
+  flex: none;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.base-progress {
+  --base-progress-track: color-mix(
+    in srgb,
+    var(--color-text) 6%,
+    var(--color-surface)
+  ); /* --surface-sunken stand-in */
+  --base-progress-fill: var(--module-accent, var(--color-primary));
+
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px; /* --r-full stand-in until Phase 0 */
+  background: var(--base-progress-track);
+}
+
+.base-progress--md {
+  height: 0.375rem; /* 6px — .progress */
+}
+
+.base-progress--lg {
+  height: 0.5rem; /* 8px — .progress--lg */
+}
+
+.base-progress--primary {
+  --base-progress-fill: var(--module-accent, var(--color-primary));
+}
+
+.base-progress--success {
+  /* Toast.css .toast--success local accent (no Theme success token). */
+  --base-progress-fill: #166534;
+}
+
+.base-progress--warning {
+  /* Toast.css .toast--warning local accent (no Theme warning token). */
+  --base-progress-fill: #92400e;
+}
+
+.base-progress--danger {
+  --base-progress-fill: var(--color-error-text);
+}
+
+[data-theme='dark'] .base-progress--success {
+  --base-progress-fill: #7edbaa;
+}
+
+[data-theme='dark'] .base-progress--warning {
+  --base-progress-fill: #f8cb7a;
+}
+
+.base-progress__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--base-progress-fill);
+  transition: width 280ms ease; /* --dur-4 / --ease-standard stand-in */
+}
+
+.base-progress--indeterminate .base-progress__fill {
+  width: 35% !important;
+  transition: none;
+  animation: base-progress-indeterminate 1.3s ease infinite;
+}
+
+@keyframes base-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base-progress__fill {
+    transition: none;
+  }
+
+  .base-progress--indeterminate .base-progress__fill {
+    /* Static mid-track fill — no sliding indeterminate motion. */
+    animation: none;
+    transform: none;
+    width: 35% !important;
+  }
+}
