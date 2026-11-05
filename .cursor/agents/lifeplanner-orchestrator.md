@@ -35,7 +35,7 @@ You:
 | New screen / page / route / wire sidebar item to a page | `lifeplanner-screen-creator` |
 | Entity list screen / BaseTable integration / list view / table columns / filters drawer on a list | `lifeplanner-screen-creator` + skill **`use-base-table`** |
 | Change BaseDataView shell / presentation renderer / footer or drawer slots | `lifeplanner-dataview-structure` + skill **`use-base-dataview`** |
-| Change BaseTable grid or table panels (not one entity list) | `lifeplanner-component-creator` + skill **`use-base-table`** |
+| Change BaseTable grid or table panels (not one entity list) | `lifeplanner-table-structure` + skill **`use-base-table`** |
 | Structure package work (normalize / composition / new form under `components/structures/`) | `lifeplanner-component-creator` + **`create-component`** + relevant `use-base-*` when present |
 | New UI component (Base*, shared widget, module/fnt piece) | `lifeplanner-component-creator` |
 | Enum / Registry catalog (ids, Record, ordered list under shared/enums) | `lifeplanner-enum-creator` |
@@ -54,6 +54,7 @@ Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. D
 - `lifeplanner-screen-creator`
 - `lifeplanner-component-creator`
 - `lifeplanner-dataview-structure`
+- `lifeplanner-table-structure`
 - `lifeplanner-enum-creator`
 - `lifeplanner-api-call-creator`
 - `lifeplanner-module-pack-creator`
