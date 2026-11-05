@@ -1,151 +1,474 @@
 /**
  * Theme definitions — CSS variables for light and dark modes.
- * Components should reference these variables instead of hardcoded colors.
+ * Source of truth aligned with LifePlanner.html design tokens.
+ *
+ * Layers:
+ * 1) Primitive scales on :root (do not use directly in components).
+ * 2) Semantic tokens for light / dark.
+ * 3) Compatibility aliases (--color-*, field/chrome) so existing Base* keep working.
  */
 
+/* =====================================================================
+   1. PRIMITIVE TOKENS
+   ===================================================================== */
+:root {
+  /* Color ramps */
+  --navy-50: #eef3fa;
+  --navy-100: #dce7f4;
+  --navy-200: #bbd0ea;
+  --navy-300: #8fb0da;
+  --navy-400: #5e89c2;
+  --navy-500: #3b6aa6;
+  --navy-600: #2b5585;
+  --navy-700: #224670;
+  --navy-800: #19375b;
+  --navy-900: #10263f;
+  --navy-950: #0a1a2d;
+
+  --teal-50: #e8faf9;
+  --teal-100: #c6f2f1;
+  --teal-300: #6fdddb;
+  --teal-500: #22c7c4;
+  --teal-600: #0e9b98;
+  --teal-700: #0a7472;
+  --teal-800: #0b5856;
+
+  --gray-0: #ffffff;
+  --gray-25: #f8fafc;
+  --gray-50: #f2f5f9;
+  --gray-100: #e8edf3;
+  --gray-200: #d8e0e9;
+  --gray-300: #bcc7d4;
+  --gray-400: #8191a5;
+  --gray-500: #5f6f82;
+  --gray-600: #46566a;
+  --gray-700: #334255;
+  --gray-800: #1f2b3b;
+  --gray-900: #111c2b;
+  --gray-950: #0a121d;
+
+  --green-50: #ecfdf3;
+  --green-100: #d1fadf;
+  --green-500: #22a55b;
+  --green-600: #15803d;
+  --green-700: #116632;
+
+  --amber-50: #fff8eb;
+  --amber-100: #feebc8;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+  --amber-800: #8a4108;
+
+  --red-50: #fef2f2;
+  --red-100: #fde0e0;
+  --red-500: #e5484d;
+  --red-600: #c0262d;
+  --red-700: #a11d24;
+
+  --blue-50: #eef5ff;
+  --blue-100: #d9e8ff;
+  --blue-500: #2f6bd8;
+  --blue-600: #0b6bcb;
+  --blue-700: #0a57a6;
+
+  --violet-50: #f3f0fd;
+  --violet-500: #7c5cd6;
+  --violet-600: #6644c4;
+
+  --rose-500: #d9576b;
+  --ochre-500: #e0a030;
+  --slate-500: #6b7e95;
+
+  /* Typography */
+  --font-sans:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-mono:
+    ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, 'Liberation Mono',
+    monospace;
+  --font-size-xs: 12px;
+  --lh-xs: 16px;
+  --font-size-sm: 13px;
+  --lh-sm: 18px;
+  --font-size-md: 14px;
+  --lh-md: 20px;
+  --font-size-lg: 16px;
+  --lh-lg: 24px;
+  --font-size-xl: 18px;
+  --lh-xl: 26px;
+  --font-size-2xl: 24px;
+  --lh-2xl: 32px;
+  --font-size-3xl: 30px;
+  --lh-3xl: 38px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  /* Spacing — 4px grid (+ 2px half-steps) */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Geometry */
+  --control-sm: 32px;
+  --control-md: 36px;
+  --control-lg: 40px;
+  --control-touch: 44px;
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-full: 999px;
+  --bw: 1px;
+  --bw-strong: 2px;
+
+  /* Layout */
+  --sidebar-w: 256px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h: 60px;
+  --content-max: 1440px;
+  --form-max: 720px;
+  --content-pad: 28px;
+
+  /* Motion */
+  --dur-1: 100ms;
+  --dur-2: 160ms;
+  --dur-3: 220ms;
+  --dur-4: 280ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Layers */
+  --z-sticky: 10;
+  --z-sidebar: 40;
+  --z-overlay: 1000;
+  --z-popover: 1200;
+  --z-toast: 1300;
+  --z-tooltip: 1400;
+}
+
+/* =====================================================================
+   2. SEMANTIC TOKENS — light
+   ===================================================================== */
 :root,
 [data-theme='light'] {
   color-scheme: light;
 
-  --font-family-sans:
-    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bg: var(--gray-25);
+  --surface: var(--gray-0);
+  --surface-muted: var(--gray-50);
+  --surface-sunken: var(--gray-100);
+  --surface-raised: var(--gray-0);
+  --surface-inverse: var(--gray-950);
+  --text-on-inverse: #f2f5f9;
+  --border-subtle: var(--gray-100);
+  --border: var(--gray-200);
+  --border-strong: var(--gray-300);
+  --border-input: var(--gray-400);
+  --border-input-hover: var(--gray-500);
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --text-muted: var(--gray-500);
+  --text-disabled: var(--gray-400);
+  --text-link: var(--navy-600);
+  --text-link-hover: var(--navy-800);
 
-  --color-bg: #fafafa;
-  --color-bg-gradient-start: #fafafa;
-  --color-bg-gradient-end: #fafafa;
-  --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-text-secondary: #475569;
-  --color-border: #cbd5e1;
-  /* Core chrome borders (top bar, sidebar, primary cards). Design token: primaryBorderColor. */
-  --primary-border-color: #eeeeee;
-  --primary-border-width: 1.5px;
-  --top-bar-height: 3.75rem;
-  --shell-content-radius: 0.75rem;
-  --top-bar-profile-name-color: #1b4332;
-  --search-field-background: #f5f5f5;
-  --color-border-subtle: #f2f2f2;
-  --color-grid-border: #f2f2f2;
-  --color-primary: #2563eb;
-  --color-primary-text: #ffffff;
-  --color-focus: #3b82f6;
-  --color-error-bg: #fef2f2;
-  --color-error-text: #b91c1c;
-  --shadow-surface: 0 10px 30px rgb(15 23 42 / 8%);
+  --primary: var(--navy-600);
+  --primary-hover: var(--navy-700);
+  --primary-active: var(--navy-800);
+  --on-primary: #ffffff;
+  --primary-subtle: var(--navy-50);
+  --primary-subtle-hover: var(--navy-100);
+  --on-primary-subtle: var(--navy-700);
 
-  --badge-status-default-bg: #f3f4f6;
-  --badge-status-default-text: #374151;
-  --badge-status-launched-bg: #ecfdf5;
-  --badge-status-launched-text: #0f766e;
-  --badge-status-in-progress-bg: #ffedd5;
-  --badge-status-in-progress-text: #c2410c;
-  --badge-status-suspended-bg: #fffbeb;
-  --badge-status-suspended-text: #b45309;
-  --badge-status-finished-bg: #e5e7eb;
-  --badge-status-finished-text: #4b5563;
-  --badge-priority-low-bg: #ede9fe;
-  --badge-priority-low-text: #6d28d9;
-  --badge-priority-medium-bg: #ccfbf1;
-  --badge-priority-medium-text: #0f766e;
-  --badge-priority-high-bg: #ffe4e6;
-  --badge-priority-high-text: #e11d48;
-  --badge-priority-critical-bg: #ffe4e6;
-  --badge-priority-critical-text: #be123c;
+  --accent: var(--teal-500);
+  --accent-strong: var(--teal-700);
+  --accent-subtle: var(--teal-50);
 
-  --chart-1: #2563eb;
-  --chart-2: #0d9488;
-  --chart-3: #7c3aed;
-  --chart-4: #ea580c;
-  --chart-5: #db2777;
-  --base-chart-grid-stroke: color-mix(in srgb, var(--color-text) 12%, transparent);
-  --base-chart-axis-tick: var(--color-text-muted);
-  --base-chart-axis-line: var(--color-border-subtle);
-  --base-chart-cursor-stroke: color-mix(in srgb, var(--color-text) 20%, transparent);
+  --success: var(--green-600);
+  --success-text: var(--green-700);
+  --success-bg: var(--green-50);
+  --success-border: #a6e3bf;
+  --warning: var(--amber-600);
+  --warning-icon: var(--amber-600);
+  --warning-text: var(--amber-800);
+  --warning-bg: var(--amber-50);
+  --warning-border: #f7d28c;
+  --danger: var(--red-600);
+  --danger-hover: var(--red-700);
+  --danger-text: var(--red-700);
+  --danger-bg: var(--red-50);
+  --danger-border: #f6c1c3;
+  --info: var(--blue-600);
+  --info-text: var(--blue-700);
+  --info-bg: var(--blue-50);
+  --info-border: #b7d3f7;
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-icon: 0.75rem;
+  --focus: var(--blue-500);
+  --focus-soft: rgb(47 107 216 / 22%);
+  --overlay: rgb(10 18 29 / 48%);
+  --selection: rgb(43 85 133 / 14%);
 
-  --field-border-width: 2px;
-  --field-border-color: #e2e8f0;
-  --field-border-radius: var(--radius-md);
+  --shadow-1: 0 1px 2px rgb(17 28 43 / 6%);
+  --shadow-2:
+    0 4px 12px -2px rgb(17 28 43 / 10%), 0 2px 4px -2px rgb(17 28 43 / 6%);
+  --shadow-3:
+    0 16px 40px -8px rgb(17 28 43 / 22%), 0 4px 10px -4px rgb(17 28 43 / 8%);
+
+  --chart-1: var(--navy-600);
+  --chart-2: #1e9e9b;
+  --chart-3: var(--ochre-500);
+  --chart-4: var(--violet-500);
+  --chart-5: var(--rose-500);
+  --chart-6: var(--slate-500);
+  --chart-in: #1e9e9b;
+  --chart-out: var(--rose-500);
+  --chart-grid: var(--gray-100);
+  --chart-axis: var(--gray-300);
+  --chart-text: var(--gray-500);
+  --heat-0: var(--gray-100);
+  --heat-1: var(--navy-100);
+  --heat-2: var(--navy-300);
+  --heat-3: var(--navy-500);
+  --heat-4: var(--navy-700);
+
+  --mod-tasks: var(--navy-500);
+  --mod-finance: var(--teal-600);
+  --mod-travel: var(--violet-500);
+
+  /* --- Compatibility aliases (existing Base* / shell consumers) --- */
+  --font-family-sans: var(--font-sans);
+
+  --color-bg: var(--bg);
+  --color-bg-gradient-start: var(--bg);
+  --color-bg-gradient-end: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-grid-border: var(--border-subtle);
+  --color-primary: var(--primary);
+  --color-primary-text: var(--on-primary);
+  --color-focus: var(--focus);
+  --color-error-bg: var(--danger-bg);
+  --color-error-text: var(--danger-text);
+
+  --shadow-surface: var(--shadow-2);
+
+  /* Keep prior footprint: sm≈8px, md≈12px */
+  --radius-sm: var(--r-md);
+  --radius-md: var(--r-lg);
+  --radius-icon: var(--r-lg);
+
+  --primary-border-color: var(--border-subtle);
+  --primary-border-width: var(--bw);
+  --top-bar-height: var(--topbar-h);
+  --shell-content-radius: var(--r-lg);
+  --top-bar-profile-name-color: var(--navy-800);
+  --search-field-background: var(--surface-muted);
+
+  --badge-status-default-bg: var(--gray-100);
+  --badge-status-default-text: var(--gray-700);
+  --badge-status-launched-bg: var(--teal-50);
+  --badge-status-launched-text: var(--teal-800);
+  --badge-status-in-progress-bg: var(--amber-50);
+  --badge-status-in-progress-text: var(--amber-800);
+  --badge-status-suspended-bg: var(--amber-50);
+  --badge-status-suspended-text: var(--amber-700);
+  --badge-status-finished-bg: var(--gray-100);
+  --badge-status-finished-text: var(--gray-600);
+  --badge-priority-low-bg: var(--violet-50);
+  --badge-priority-low-text: var(--violet-600);
+  --badge-priority-medium-bg: var(--teal-50);
+  --badge-priority-medium-text: var(--teal-800);
+  --badge-priority-high-bg: var(--red-50);
+  --badge-priority-high-text: var(--red-600);
+  --badge-priority-critical-bg: var(--red-50);
+  --badge-priority-critical-text: var(--red-700);
+
+  --base-chart-grid-stroke: var(--chart-grid);
+  --base-chart-axis-tick: var(--chart-text);
+  --base-chart-axis-line: var(--border-subtle);
+  --base-chart-cursor-stroke: color-mix(in srgb, var(--text-primary) 20%, transparent);
+
+  --field-border-width: var(--bw);
+  --field-border-color: var(--border-input);
+  --field-border-radius: var(--r-md);
   --field-padding-block: 0.5625rem;
   --field-padding-inline: 0.875rem;
-  --field-min-height: 2.375rem;
-  --field-focus-border-color: var(--module-accent, var(--color-primary));
-  --field-background: color-mix(in srgb, var(--color-text) 2%, var(--color-surface));
-  --field-hover-background: color-mix(in srgb, var(--color-text) 3.5%, var(--color-surface));
-  --field-focus-shadow:
-    0 0 0 2px color-mix(in srgb, var(--field-focus-border-color) 16%, transparent),
-    0 0 5px color-mix(in srgb, var(--field-focus-border-color) 10%, transparent);
+  --field-min-height: var(--control-md);
+  --field-focus-border-color: var(--module-accent, var(--primary));
+  --field-background: var(--surface);
+  --field-hover-background: var(--surface-muted);
+  --field-focus-shadow: 0 0 0 3px var(--focus-soft);
 }
 
+/* =====================================================================
+   3. SEMANTIC TOKENS — dark
+   ===================================================================== */
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --color-bg: #0f172a;
-  --color-bg-gradient-start: #0f172a;
-  --color-bg-gradient-end: #1e293b;
-  --color-surface: #1e293b;
-  --color-text: #f8fafc;
-  --color-text-muted: #94a3b8;
-  --color-text-secondary: #cbd5e1;
-  --color-border: #334155;
-  --primary-border-color: #334155;
-  --primary-border-width: 1.5px;
-  --top-bar-height: 3.75rem;
-  --shell-content-radius: 0.75rem;
-  --top-bar-profile-name-color: #bbf7d0;
-  --search-field-background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
-  --color-border-subtle: #334155;
-  --color-grid-border: color-mix(in srgb, var(--color-text) 7%, transparent);
-  --color-primary: #3b82f6;
-  --color-primary-text: #ffffff;
-  --color-focus: #60a5fa;
-  --color-error-bg: #450a0a;
-  --color-error-text: #fca5a5;
-  --shadow-surface: 0 10px 30px rgb(0 0 0 / 35%);
+  --bg: #0b1420;
+  --surface: #111c2b;
+  --surface-muted: #162233;
+  --surface-sunken: #1c2a3c;
+  --surface-raised: #1a2738;
+  --surface-inverse: #e8eef5;
+  --text-on-inverse: #0a121d;
+  --border-subtle: #1c2a3c;
+  --border: #26364a;
+  --border-strong: #33465d;
+  --border-input: #5e7088;
+  --border-input-hover: #7a8ca3;
+  --text-primary: #e8eef5;
+  --text-secondary: #b4c0ce;
+  --text-muted: #8d9bad;
+  --text-disabled: #5e7088;
+  --text-link: var(--navy-300);
+  --text-link-hover: var(--navy-200);
 
-  --badge-status-default-bg: #334155;
-  --badge-status-default-text: #e2e8f0;
-  --badge-status-launched-bg: #134e4a;
-  --badge-status-launched-text: #5eead4;
-  --badge-status-in-progress-bg: #7c2d12;
-  --badge-status-in-progress-text: #fdba74;
-  --badge-status-suspended-bg: #78350f;
-  --badge-status-suspended-text: #fcd34d;
-  --badge-status-finished-bg: #374151;
-  --badge-status-finished-text: #d1d5db;
-  --badge-priority-low-bg: #4c1d95;
+  --primary: var(--navy-300);
+  --primary-hover: #a9c3e4;
+  --primary-active: var(--navy-200);
+  --on-primary: var(--navy-950);
+  --primary-subtle: rgb(143 176 218 / 14%);
+  --primary-subtle-hover: rgb(143 176 218 / 22%);
+  --on-primary-subtle: var(--navy-200);
+
+  --accent: var(--teal-500);
+  --accent-strong: var(--teal-300);
+  --accent-subtle: rgb(34 199 196 / 12%);
+
+  --success: #4cc38a;
+  --success-text: #7edbaa;
+  --success-bg: rgb(76 195 138 / 12%);
+  --success-border: rgb(76 195 138 / 35%);
+  --warning: #f5b544;
+  --warning-icon: #f5b544;
+  --warning-text: #f8cb7a;
+  --warning-bg: rgb(245 181 68 / 12%);
+  --warning-border: rgb(245 181 68 / 35%);
+  --danger: var(--red-600);
+  --danger-hover: var(--red-700);
+  --danger-text: #ff9da0;
+  --danger-bg: rgb(229 72 77 / 13%);
+  --danger-border: rgb(229 72 77 / 38%);
+  --info: #6fa8f5;
+  --info-text: #9cc3fa;
+  --info-bg: rgb(111 168 245 / 12%);
+  --info-border: rgb(111 168 245 / 35%);
+
+  --focus: #8ab4ff;
+  --focus-soft: rgb(138 180 255 / 28%);
+  --overlay: rgb(3 7 12 / 64%);
+  --selection: rgb(143 176 218 / 18%);
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-2:
+    0 6px 16px -4px rgb(0 0 0 / 45%), 0 2px 4px -2px rgb(0 0 0 / 30%);
+  --shadow-3:
+    0 20px 48px -8px rgb(0 0 0 / 60%), 0 4px 12px -4px rgb(0 0 0 / 35%);
+
+  --chart-1: var(--navy-300);
+  --chart-2: #3fd3d0;
+  --chart-3: #f0bc5e;
+  --chart-4: #a48bea;
+  --chart-5: #f08a9a;
+  --chart-6: #93a4b9;
+  --chart-in: #3fd3d0;
+  --chart-out: #f08a9a;
+  --chart-grid: #1c2a3c;
+  --chart-axis: #33465d;
+  --chart-text: #8d9bad;
+  --heat-0: #1c2a3c;
+  --heat-1: #22406a;
+  --heat-2: #2f5f98;
+  --heat-3: #5e89c2;
+  --heat-4: #a9c3e4;
+
+  --mod-tasks: var(--navy-400);
+  --mod-finance: var(--teal-600);
+  --mod-travel: var(--violet-500);
+
+  /* Compatibility aliases */
+  --font-family-sans: var(--font-sans);
+
+  --color-bg: var(--bg);
+  --color-bg-gradient-start: var(--bg);
+  --color-bg-gradient-end: var(--surface-muted);
+  --color-surface: var(--surface);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-grid-border: var(--border-subtle);
+  --color-primary: var(--primary);
+  --color-primary-text: var(--on-primary);
+  --color-focus: var(--focus);
+  --color-error-bg: var(--danger-bg);
+  --color-error-text: var(--danger-text);
+
+  --shadow-surface: var(--shadow-2);
+
+  --radius-sm: var(--r-md);
+  --radius-md: var(--r-lg);
+  --radius-icon: var(--r-lg);
+
+  --primary-border-color: var(--border);
+  --primary-border-width: var(--bw);
+  --top-bar-height: var(--topbar-h);
+  --shell-content-radius: var(--r-lg);
+  --top-bar-profile-name-color: var(--teal-300);
+  --search-field-background: var(--surface-muted);
+
+  --badge-status-default-bg: var(--surface-sunken);
+  --badge-status-default-text: var(--text-secondary);
+  --badge-status-launched-bg: rgb(14 155 152 / 18%);
+  --badge-status-launched-text: var(--teal-300);
+  --badge-status-in-progress-bg: rgb(245 181 68 / 16%);
+  --badge-status-in-progress-text: var(--warning-text);
+  --badge-status-suspended-bg: rgb(245 181 68 / 12%);
+  --badge-status-suspended-text: var(--warning);
+  --badge-status-finished-bg: var(--surface-sunken);
+  --badge-status-finished-text: var(--text-muted);
+  --badge-priority-low-bg: rgb(124 92 214 / 18%);
   --badge-priority-low-text: #c4b5fd;
-  --badge-priority-medium-bg: #134e4a;
-  --badge-priority-medium-text: #5eead4;
-  --badge-priority-high-bg: #881337;
+  --badge-priority-medium-bg: rgb(14 155 152 / 18%);
+  --badge-priority-medium-text: var(--teal-300);
+  --badge-priority-high-bg: rgb(229 72 77 / 18%);
   --badge-priority-high-text: #fda4af;
-  --badge-priority-critical-bg: #881337;
+  --badge-priority-critical-bg: rgb(229 72 77 / 22%);
   --badge-priority-critical-text: #fecdd3;
 
-  --chart-1: #60a5fa;
-  --chart-2: #2dd4bf;
-  --chart-3: #a78bfa;
-  --chart-4: #fb923c;
-  --chart-5: #f472b6;
-  --base-chart-grid-stroke: color-mix(in srgb, var(--color-text) 14%, transparent);
-  --base-chart-axis-tick: var(--color-text-muted);
-  --base-chart-axis-line: var(--color-border-subtle);
-  --base-chart-cursor-stroke: color-mix(in srgb, var(--color-text) 24%, transparent);
+  --base-chart-grid-stroke: var(--chart-grid);
+  --base-chart-axis-tick: var(--chart-text);
+  --base-chart-axis-line: var(--border-subtle);
+  --base-chart-cursor-stroke: color-mix(in srgb, var(--text-primary) 24%, transparent);
 
-  --field-border-width: 2px;
-  --field-border-color: #475569;
-  --field-border-radius: var(--radius-md);
+  --field-border-width: var(--bw);
+  --field-border-color: var(--border-input);
+  --field-border-radius: var(--r-md);
   --field-padding-block: 0.5625rem;
   --field-padding-inline: 0.875rem;
-  --field-min-height: 2.375rem;
-  --field-focus-border-color: var(--module-accent, var(--color-primary));
-  --field-background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
-  --field-hover-background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
-  --field-focus-shadow:
-    0 0 0 2px color-mix(in srgb, var(--field-focus-border-color) 22%, transparent),
-    0 0 6px color-mix(in srgb, var(--field-focus-border-color) 12%, transparent);
+  --field-min-height: var(--control-md);
+  --field-focus-border-color: var(--module-accent, var(--primary));
+  --field-background: var(--surface);
+  --field-hover-background: var(--surface-muted);
+  --field-focus-shadow: 0 0 0 3px var(--focus-soft);
 }

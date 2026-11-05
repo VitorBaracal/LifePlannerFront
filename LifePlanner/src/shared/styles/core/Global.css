@@ -18,10 +18,20 @@ body,
 body {
   margin: 0;
   font-family: var(--font-family-sans);
-  line-height: 1.5;
+  font-size: var(--font-size-md);
+  line-height: var(--lh-md);
   color: var(--color-text);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .app-loading {
