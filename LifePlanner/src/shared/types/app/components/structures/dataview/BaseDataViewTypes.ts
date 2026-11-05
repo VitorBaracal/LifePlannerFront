@@ -7,7 +7,12 @@ import type { ReactNode } from 'react'
  * Description: Type definitions for the BaseDataView shell wrapper.
  */
 
-export type BaseDataViewPresentation = 'list' | 'cards' | 'kanban' | 'calendar'
+export type BaseDataViewPresentation =
+  | 'table'
+  | 'list'
+  | 'cards'
+  | 'kanban'
+  | 'calendar'
 
 export type BaseDataViewProps = {
   readonly header: ReactNode

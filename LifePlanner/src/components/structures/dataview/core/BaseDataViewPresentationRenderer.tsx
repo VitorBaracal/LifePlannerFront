@@ -1,4 +1,5 @@
 import { BaseDataViewCardGrid } from '@/components/structures/cards/BaseDataViewCardGrid'
+import { BaseRecordList } from '@/components/structures/list/core/BaseRecordList'
 import { BaseTableGroupedView } from '@/components/structures/table/grouping/BaseTableGroupedView'
 import type { BaseDataViewPresentationRendererProps } from '@/shared/types/app/components/structures/dataview/BaseDataViewPresentationRendererTypes'
 import { getBaseDataViewPresentationComingSoonLabel } from '@/shared/utils/components/structures/dataview/baseDataViewPresentationHelpers'
@@ -11,10 +12,20 @@ import { getBaseDataViewPresentationComingSoonLabel } from '@/shared/utils/compo
  */
 export function BaseDataViewPresentationRenderer<TRow>({
   presentation,
+  table,
   list,
   cards,
 }: BaseDataViewPresentationRendererProps<TRow>) {
   switch (presentation) {
+    case 'table': {
+      if (!table) {
+        throw new Error(
+          'BaseDataViewPresentationRenderer requires table props when presentation is "table".',
+        )
+      }
+
+      return <BaseTableGroupedView {...table} />
+    }
     case 'list': {
       if (!list) {
         throw new Error(
@@ -22,7 +33,7 @@ export function BaseDataViewPresentationRenderer<TRow>({
         )
       }
 
-      return <BaseTableGroupedView {...list} />
+      return <BaseRecordList {...list} />
     }
     case 'cards': {
       if (!cards) {

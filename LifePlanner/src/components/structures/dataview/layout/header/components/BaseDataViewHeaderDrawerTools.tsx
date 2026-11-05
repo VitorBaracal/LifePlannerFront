@@ -10,12 +10,12 @@ import type { BaseDataViewHeaderDrawerToolsProps } from '@/shared/types/app/comp
  * Description: Drawer trigger buttons for BaseDataView header toolbar — filters, groups, and settings.
  */
 export function BaseDataViewHeaderDrawerTools({
-  presentation = 'list',
+  presentation = 'table',
   hasActiveGroups = false,
   className,
 }: BaseDataViewHeaderDrawerToolsProps) {
   const { isDrawerOpen, toggleDrawer } = useBaseDataView()
-  const showGroupsTool = presentation === 'list'
+  const showGroupsTool = presentation === 'table'
 
   return (
     <div className={joinClassNames('base-data-view-header-toolbar__drawer-tools', className)}>

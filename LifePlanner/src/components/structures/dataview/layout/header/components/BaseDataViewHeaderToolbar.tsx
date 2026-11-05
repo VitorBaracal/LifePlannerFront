@@ -13,7 +13,7 @@ import type { BaseDataViewHeaderToolbarProps } from '@/shared/types/app/componen
  */
 export function BaseDataViewHeaderToolbar({
   search,
-  presentation = 'list',
+  presentation = 'table',
   onPresentationChange,
   hasActiveGroups = false,
   primaryActionLabel = 'New item',

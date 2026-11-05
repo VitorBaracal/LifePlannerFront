@@ -57,7 +57,8 @@ Paging a board or a calendar cuts the reading. `shouldRenderBaseDataViewFooter` 
 
 `BaseDataViewPresentationRenderer` mounts one child:
 
-- `list` → `BaseTableGroupedView` (table today; a real list Structure is separate)
+- `table` → `BaseTableGroupedView` (`table` prop)
+- `list` → `BaseRecordList` (`list` prop)
 - `cards` → `BaseDataViewCardGrid`
 - `kanban`, `calendar` → coming-soon placeholder until those packages exist
 

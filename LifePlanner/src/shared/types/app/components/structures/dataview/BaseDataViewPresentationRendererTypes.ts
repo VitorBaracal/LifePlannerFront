@@ -1,5 +1,6 @@
 import type { BaseDataViewPresentation } from '@/shared/types/app/components/structures/dataview/BaseDataViewTypes'
 import type { BaseDataViewCardGridProps } from '@/shared/types/app/components/structures/cards/BaseDataViewCardGridTypes'
+import type { BaseRecordListProps } from '@/shared/types/app/components/structures/list/BaseRecordListTypes'
 import type { BaseTableProps } from '@/shared/types/app/components/structures/table/core/BaseTableTypes'
 
 /**
@@ -11,8 +12,10 @@ import type { BaseTableProps } from '@/shared/types/app/components/structures/ta
 
 export type BaseDataViewPresentationRendererProps<TRow> = {
   readonly presentation: BaseDataViewPresentation
-  /** Props for the list grid when `presentation` is `list`. */
-  readonly list?: BaseTableProps<TRow>
+  /** Props for the grid when `presentation` is `table`. */
+  readonly table?: BaseTableProps<TRow>
+  /** Props for the record list when `presentation` is `list`. */
+  readonly list?: BaseRecordListProps<TRow>
   /** Props for the card grid when `presentation` is `cards`. */
   readonly cards?: BaseDataViewCardGridProps<TRow>
 }

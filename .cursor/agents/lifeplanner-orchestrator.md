@@ -38,6 +38,7 @@ You:
 | Change BaseTable grid or table panels (not one entity list) | `lifeplanner-table-structure` + skill **`use-base-table`** |
 | Change the card-grid structure | `lifeplanner-cards-structure` + skill **`use-base-cards`** |
 | Change BaseChart or a chart type view | `lifeplanner-chart-structure` + skill **`use-base-chart`** |
+| Change the record-list structure | `lifeplanner-list-structure` + skill **`use-base-list`** |
 | Structure package work (normalize / composition / new form under `components/structures/`) | `lifeplanner-component-creator` + **`create-component`** + relevant `use-base-*` when present |
 | New UI component (Base*, shared widget, module/fnt piece) | `lifeplanner-component-creator` |
 | Enum / Registry catalog (ids, Record, ordered list under shared/enums) | `lifeplanner-enum-creator` |
@@ -59,6 +60,7 @@ Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. D
 - `lifeplanner-table-structure`
 - `lifeplanner-cards-structure`
 - `lifeplanner-chart-structure`
+- `lifeplanner-list-structure`
 - `lifeplanner-enum-creator`
 - `lifeplanner-api-call-creator`
 - `lifeplanner-module-pack-creator`

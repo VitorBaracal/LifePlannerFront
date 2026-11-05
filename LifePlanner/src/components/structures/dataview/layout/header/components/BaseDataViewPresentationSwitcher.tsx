@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { CalendarDays, Kanban, LayoutGrid, List } from 'lucide-react'
+import { CalendarDays, Kanban, LayoutGrid, List, Table2 } from 'lucide-react'
 import { ToggleGroup } from '@/components/core/controls/ToggleGroup'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseDataViewPresentationSwitcherProps } from '@/shared/types/app/components/structures/dataview/layout/BaseDataViewHeaderTypes'
@@ -7,6 +7,7 @@ import type { BaseDataViewPresentation } from '@/shared/types/app/components/str
 import { BASE_DATA_VIEW_PRESENTATION_OPTIONS } from '@/shared/utils/components/structures/dataview/layout/header/baseDataViewPresentationSwitcherHelpers'
 
 const PRESENTATION_ICONS: Record<BaseDataViewPresentation, ReactElement> = {
+  table: <Table2 size={16} aria-hidden="true" />,
   list: <List size={16} aria-hidden="true" />,
   cards: <LayoutGrid size={16} aria-hidden="true" />,
   kanban: <Kanban size={16} aria-hidden="true" />,
