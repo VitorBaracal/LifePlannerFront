@@ -8,13 +8,13 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { BaseChartTooltipContent } from '@/components/shared/charts/cartesian/tooltip/BaseChartTooltipContent'
+import { BaseChartTooltipContent } from '@/components/structures/charts/cartesian/tooltip/BaseChartTooltipContent'
 import {
   resolveBaseChartMargin,
   resolveBaseChartSeriesColor,
   resolveBaseChartSeriesLabel,
-} from '@/shared/utils/components/shared/charts/core/baseChartHelpers'
-import type { BaseChartLineViewProps } from '@/shared/types/app/components/shared/charts/types/BaseChartLineViewTypes'
+} from '@/shared/utils/components/structures/charts/core/baseChartHelpers'
+import type { BaseChartLineViewProps } from '@/shared/types/app/components/structures/charts/types/BaseChartLineViewTypes'
 
 /**
  * Created at: 06/10/2026

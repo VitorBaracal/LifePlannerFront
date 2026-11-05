@@ -1,4 +1,4 @@
-import type { BaseChartConfig } from '@/shared/types/app/components/shared/charts/core/BaseChartTypes'
+import type { BaseChartConfig } from '@/shared/types/app/components/structures/charts/core/BaseChartTypes'
 
 /**
  * Created at: 06/10/2026

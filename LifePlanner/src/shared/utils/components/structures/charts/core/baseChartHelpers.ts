@@ -3,7 +3,7 @@ import { getBaseChartTypeLabel } from '@/shared/enums/app/core/EnumBaseChartType
 import type {
   BaseChartConfig,
   BaseChartSeriesDefinition,
-} from '@/shared/types/app/components/shared/charts/core/BaseChartTypes'
+} from '@/shared/types/app/components/structures/charts/core/BaseChartTypes'
 
 /**
  * Created at: 06/10/2026

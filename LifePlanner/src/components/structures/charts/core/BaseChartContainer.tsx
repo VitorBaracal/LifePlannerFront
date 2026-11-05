@@ -1,5 +1,5 @@
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
-import type { BaseChartContainerProps } from '@/shared/types/app/components/shared/charts/core/BaseChartTypes'
+import type { BaseChartContainerProps } from '@/shared/types/app/components/structures/charts/core/BaseChartTypes'
 
 /**
  * Created at: 06/10/2026

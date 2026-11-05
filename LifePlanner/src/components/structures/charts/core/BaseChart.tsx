@@ -1,21 +1,21 @@
-import { BaseChartContainer } from '@/components/shared/charts/core/BaseChartContainer'
-import { BaseChartLineView } from '@/components/shared/charts/types/BaseChartLineView'
+import { BaseChartContainer } from '@/components/structures/charts/core/BaseChartContainer'
+import { BaseChartLineView } from '@/components/structures/charts/types/BaseChartLineView'
 import { EnumBaseChartType } from '@/shared/enums/app/core/EnumBaseChartType'
 import { isBaseChartTypeImplemented } from '@/shared/enums/app/core/EnumBaseChartTypeRegistry'
-import type { BaseChartProps } from '@/shared/types/app/components/shared/charts/core/BaseChartTypes'
+import type { BaseChartProps } from '@/shared/types/app/components/structures/charts/core/BaseChartTypes'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   DEFAULT_BASE_CHART_HEIGHT,
   getBaseChartTypeComingSoonLabel,
   isBaseChartDataEmpty,
   mergeBaseChartConfig,
-} from '@/shared/utils/components/shared/charts/core/baseChartHelpers'
+} from '@/shared/utils/components/structures/charts/core/baseChartHelpers'
 
 /**
  * Created at: 06/10/2026
  * Author: Vitor Guimarães TI
  * Module: Shared
- * Description: Shared chart widget; dispatches by {@link EnumBaseChartType} (line implemented in v1).
+ * Description: Chart structure; dispatches by {@link EnumBaseChartType} (line implemented in v1).
  */
 
 /**
