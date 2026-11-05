@@ -27,7 +27,10 @@ export const EnumBaseChartTypeRegistry: Record<BaseChartType, BaseChartTypeRegis
     },
   }
 
-const IMPLEMENTED_BASE_CHART_TYPES = new Set<BaseChartType>([EnumBaseChartType.LINE])
+const IMPLEMENTED_BASE_CHART_TYPES = new Set<BaseChartType>([
+  EnumBaseChartType.LINE,
+  EnumBaseChartType.BAR,
+])
 
 /**
  * Returns whether a chart type is implemented in {@link BaseChart}.

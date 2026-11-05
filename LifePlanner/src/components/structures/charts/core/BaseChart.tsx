@@ -1,4 +1,5 @@
 import { BaseChartContainer } from '@/components/structures/charts/core/BaseChartContainer'
+import { BaseChartBarView } from '@/components/structures/charts/types/BaseChartBarView'
 import { BaseChartLineView } from '@/components/structures/charts/types/BaseChartLineView'
 import { EnumBaseChartType } from '@/shared/enums/app/core/EnumBaseChartType'
 import { isBaseChartTypeImplemented } from '@/shared/enums/app/core/EnumBaseChartTypeRegistry'
@@ -15,7 +16,7 @@ import {
  * Created at: 06/10/2026
  * Author: Vitor Guimarães TI
  * Module: Shared
- * Description: Chart structure; dispatches by {@link EnumBaseChartType} (line implemented in v1).
+ * Description: Chart structure; dispatches by {@link EnumBaseChartType} (line and bar).
  */
 
 /**
@@ -80,6 +81,16 @@ export function BaseChart({
     <BaseChartContainer height={height} className={className} aria-label={ariaLabel}>
       {chartType === EnumBaseChartType.LINE ? (
         <BaseChartLineView
+          data={data}
+          xKey={xKey}
+          series={series}
+          config={mergedConfig}
+          showGrid={showGrid}
+          showLegend={showLegend}
+        />
+      ) : null}
+      {chartType === EnumBaseChartType.BAR ? (
+        <BaseChartBarView
           data={data}
           xKey={xKey}
           series={series}
