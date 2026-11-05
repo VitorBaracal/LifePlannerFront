@@ -29,6 +29,7 @@
 @import '../components/core/radio/BaseRadio.css';
 @import '../components/core/radio/BaseRadioGroup.css';
 @import '../components/core/choicechips/BaseChoiceChips.css';
+@import '../components/core/choicechips/BaseFilterChip.css';
 @import '../components/core/divider/BaseDivider.css';
 @import '../components/core/spinner/BaseSpinner.css';
 @import '../components/core/list/BaseList.css';
