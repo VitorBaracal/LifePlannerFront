@@ -3,7 +3,7 @@
 ## File map
 
 ```text
-components/core/dataview/
+components/structures/dataview/
 ├── core/
 │   ├── BaseDataView.tsx                    Shell (header + body + footer + drawer)
 │   ├── BaseDataViewContext.ts
@@ -14,17 +14,17 @@ components/core/dataview/
 │   │   ├── core/BaseDataViewHeader.tsx
 │   │   └── components/                     Toolbar, switcher, drawer tools, CTA
 │   ├── body/core/BaseDataViewBody.tsx
-│   └── footer/
-│       ├── core/BaseDataViewFooter.tsx
-│       └── components/                     Pagination + registry wrappers
-└── panels/BaseDataViewSideDrawer.tsx
+│   ├── footer/
+│   │   ├── core/BaseDataViewFooter.tsx
+│   │   └── components/                     Pagination + registry wrappers
+│   └── panels/BaseDataViewSideDrawer.tsx
 
-shared/types/app/components/core/dataview/
+shared/types/app/components/structures/dataview/
 ├── BaseDataViewTypes.ts
 ├── BaseDataViewPresentationRendererTypes.ts
 └── layout/BaseDataViewHeaderTypes.ts
 
-shared/utils/components/core/dataview/
+shared/utils/components/structures/dataview/
 ├── baseDataViewShellHelpers.ts
 ├── baseDataViewPresentationHelpers.ts
 └── layout/header/baseDataViewPresentationSwitcherHelpers.ts

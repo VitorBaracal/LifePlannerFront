@@ -18,7 +18,7 @@ Deep API and file map: [reference.md](reference.md). Sprint example paths: [exam
 Cross-module **data table widget** (not a page). It provides:
 
 - Grid with sort, row selection, loading/empty states (`BaseTable`)
-- Layout shell: header + body + footer + right side drawer (`BaseDataView` in `components/core/dataview/`)
+- Layout shell: header + body + footer + right side drawer (`BaseDataView` in `components/structures/dataview/`)
 - Toolbar: quick search, presentation switcher, filter/groups/settings drawers, primary action (`BaseDataViewHeader`)
 - List presentation: `BaseDataViewPresentationRenderer` → `BaseTable` grid
 - Server-side pagination footer (`BaseDataViewFooter`)
@@ -31,8 +31,8 @@ Cross-module **data table widget** (not a page). It provides:
 
 | Concern | Path |
 | --- | --- |
-| DataView shell + presentations | `components/core/dataview/` |
-| DataView types / utils | `shared/types/app/components/core/dataview/`, `shared/utils/components/core/dataview/` |
+| DataView shell + presentations | `components/structures/dataview/` |
+| DataView types / utils | `shared/types/app/components/structures/dataview/`, `shared/utils/components/structures/dataview/` |
 | Shared table widget (grid + panels) | `components/shared/table/` |
 | Table widget types | `shared/types/app/components/shared/table/` |
 | Table widget utils | `shared/utils/components/shared/table/` |

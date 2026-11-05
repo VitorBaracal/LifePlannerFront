@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Created at: 04/06/2026
  * Author: Vitor Guimarães TI
  * Description: Central stylesheet entry. Imports global, component, feature, and page styles.
@@ -45,11 +45,11 @@
 @import '../components/core/skeleton/BaseSkeleton.css';
 @import '../components/core/progress/BaseProgress.css';
 @import '../components/core/tabs/BaseTabs.css';
-@import '../components/core/dataview/core/BaseDataView.css';
-@import '../components/core/dataview/layout/header/core/BaseDataViewHeader.css';
-@import '../components/core/dataview/layout/header/components/BaseDataViewHeaderToolbar.css';
-@import '../components/core/dataview/layout/footer/core/BaseDataViewFooter.css';
-@import '../components/core/dataview/panels/BaseDataViewSideDrawer.css';
+@import '../components/structures/dataview/core/BaseDataView.css';
+@import '../components/structures/dataview/layout/header/core/BaseDataViewHeader.css';
+@import '../components/structures/dataview/layout/header/components/BaseDataViewHeaderToolbar.css';
+@import '../components/structures/dataview/layout/footer/core/BaseDataViewFooter.css';
+@import '../components/structures/dataview/layout/panels/BaseDataViewSideDrawer.css';
 @import '../components/shared/modal/CreateModal.css';
 @import '../components/shared/cards/BaseDataViewCardGrid.css';
 @import '../components/shared/charts/core/BaseChart.css';

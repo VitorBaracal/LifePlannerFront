@@ -10,7 +10,7 @@ import { BaseList } from '@/components/core/list/BaseList'
 import { BaseSwitch } from '@/components/core/switch/BaseSwitch'
 import { BaseTableExportPanel } from '@/components/shared/table/layout/panels/settings/export/BaseTableExportPanel'
 import { BaseTableFieldsPanel } from '@/components/shared/table/layout/panels/settings/fields/BaseTableFieldsPanel'
-import { useDataViewShellDrawer } from '@/components/core/dataview/core/useDataViewShellDrawer'
+import { useDataViewShellDrawer } from '@/components/structures/dataview/core/useDataViewShellDrawer'
 import {
   EnumBaseTableSettingsMenuItem,
   getBaseTableSettingsMenuList,

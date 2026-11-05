@@ -1,6 +1,6 @@
 ---
 description: BaseTable + BaseDataView — read use-base-table skill before changing lists, columns, shell, or table layout
-globs: LifePlanner/src/components/core/dataview/**,LifePlanner/src/components/shared/table/**,LifePlanner/src/shared/utils/components/core/dataview/**,LifePlanner/src/shared/utils/components/shared/table/**,LifePlanner/src/shared/types/app/components/core/dataview/**,LifePlanner/src/shared/types/app/components/shared/table/**,LifePlanner/src/shared/enums/app/core/EnumBaseTable*.ts,LifePlanner/src/shared/enums/app/modules/**/Enum*TableColumnRegistry.ts,LifePlanner/src/shared/hooks/modules/**/use*List.ts,LifePlanner/src/shared/utils/modules/**/build*TableColumns.ts,LifePlanner/src/features/**/*ListView.tsx
+globs: LifePlanner/src/components/structures/dataview/**,LifePlanner/src/components/shared/table/**,LifePlanner/src/shared/utils/components/structures/dataview/**,LifePlanner/src/shared/utils/components/shared/table/**,LifePlanner/src/shared/types/app/components/structures/dataview/**,LifePlanner/src/shared/types/app/components/shared/table/**,LifePlanner/src/shared/enums/app/core/EnumBaseTable*.ts,LifePlanner/src/shared/enums/app/modules/**/Enum*TableColumnRegistry.ts,LifePlanner/src/shared/hooks/modules/**/use*List.ts,LifePlanner/src/shared/utils/modules/**/build*TableColumns.ts,LifePlanner/src/features/**/*ListView.tsx
 alwaysApply: false
 ---
 
@@ -8,11 +8,11 @@ alwaysApply: false
 
 Before editing entity lists, the DataView shell, or the shared table widget, read **`.cursor/skills/use-base-table/SKILL.md`**.
 
-DataView and Table are **Structures** (classification): one public component each, usable alone or inside DataView. Homes stay under `core/dataview` and `shared/table` — **not** `components/structures/`.
+DataView and Table are **Structures**: one public component each, usable alone or inside DataView. Homes are `components/structures/dataview/` and `components/structures/table/` (table still under `shared/table` until its move slice).
 
 ## Non-negotiables
 
-- **DataView shell** lives in `components/core/dataview/` (`core/`, `layout/`, `panels/`).
+- **DataView shell** lives in `components/structures/dataview/` (`core/`, `layout/` including `layout/panels/`).
 - **Shared table widget** (grid) stays in `components/shared/table/` — no module/entity imports. Filter/groups/settings panels are Shared companions, not Structures.
 - **Feature views** (`*ListView.tsx`) compose `BaseDataView` slots + `BaseDataViewPresentationRenderer`; no API or registry logic.
 - **Entity hook** → `shared/hooks/modules/<mod>/<entity>/use<Entity>List.ts`
