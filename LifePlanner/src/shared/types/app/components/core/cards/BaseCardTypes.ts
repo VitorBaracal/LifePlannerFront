@@ -17,6 +17,10 @@ export type BaseCardElement = 'div' | 'article'
 
 export type BaseCardProps = {
   readonly children: ReactNode
+  /** Optional header row (title/actions). Additive; omitted when unset. */
+  readonly header?: ReactNode
+  /** Optional footer row (meta/actions). Additive; omitted when unset. */
+  readonly footer?: ReactNode
   readonly variant?: BaseCardVariant
   readonly padding?: BaseCardPadding
   readonly tone?: BaseCardTone

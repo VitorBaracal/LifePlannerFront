@@ -1,0 +1,125 @@
+/**
+ * Inline page/form alert aligned with LifePlanner.html `.alert` / `.note` tones.
+ * Error uses Theme --color-error-*; info mixes --color-primary; success/warning
+ * follow Toast.css local accent/bg (no dedicated Theme success/warning tokens yet).
+ */
+
+.base-alert {
+  --base-alert-accent: var(--color-primary);
+  --base-alert-bg: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  --base-alert-border: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem; /* 12px — .alert */
+  align-items: start;
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem 0.875rem; /* 12px 14px — .alert */
+  border: 1px solid var(--base-alert-border);
+  border-radius: var(--radius-md);
+  background: var(--base-alert-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem; /* 20px — .alert */
+}
+
+.base-alert--with-icon {
+  grid-template-columns: auto 1fr;
+}
+
+.base-alert--dismissible {
+  grid-template-columns: 1fr auto;
+}
+
+.base-alert--with-icon.base-alert--dismissible {
+  grid-template-columns: auto 1fr auto;
+}
+
+.base-alert--info {
+  --base-alert-accent: var(--color-primary);
+  --base-alert-bg: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  --base-alert-border: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+}
+
+.base-alert--success {
+  /* Toast.css .toast--success local palette (no Theme success token). */
+  --base-alert-accent: #166534;
+  --base-alert-bg: #ecfdf5;
+  --base-alert-border: color-mix(in srgb, #166534 28%, transparent);
+}
+
+.base-alert--warning {
+  /* Toast.css .toast--warning local palette (no Theme warning token). */
+  --base-alert-accent: #92400e;
+  --base-alert-bg: #fffbeb;
+  --base-alert-border: color-mix(in srgb, #92400e 28%, transparent);
+}
+
+.base-alert--error {
+  --base-alert-accent: var(--color-error-text);
+  --base-alert-bg: var(--color-error-bg);
+  --base-alert-border: color-mix(in srgb, var(--color-error-text) 28%, transparent);
+}
+
+[data-theme='dark'] .base-alert--success {
+  --base-alert-accent: #7edbaa;
+  --base-alert-bg: color-mix(in srgb, #4cc38a 12%, var(--color-surface));
+  --base-alert-border: color-mix(in srgb, #4cc38a 35%, transparent);
+}
+
+[data-theme='dark'] .base-alert--warning {
+  --base-alert-accent: #f8cb7a;
+  --base-alert-bg: color-mix(in srgb, #f5b544 12%, var(--color-surface));
+  --base-alert-border: color-mix(in srgb, #f5b544 35%, transparent);
+}
+
+.base-alert__icon {
+  display: grid;
+  flex: none;
+  place-items: start center;
+  margin-top: 0.125rem; /* 2px — .alert > .ic */
+  color: var(--base-alert-accent);
+  line-height: 0;
+}
+
+.base-alert__icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.base-alert__body {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.base-alert__title {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.base-alert__description {
+  display: block;
+  color: var(--color-text-secondary);
+}
+
+.base-alert__description:only-child {
+  color: var(--color-text);
+}
+
+.base-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem; /* 8px — .alert__acts */
+  margin-top: 0.5rem; /* 8px — .alert__acts */
+}
+
+.base-alert__dismiss {
+  flex: none;
+  align-self: start;
+  color: var(--base-alert-accent);
+}

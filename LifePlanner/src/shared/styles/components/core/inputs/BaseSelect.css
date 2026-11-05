@@ -1,0 +1,141 @@
+.base-select {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.base-select__label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.base-select__label-text {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.base-select__required {
+  color: var(--color-error-text);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.base-select__control {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  appearance: none;
+  font: inherit;
+  color: var(--color-text);
+  padding: var(--field-padding-block) 2.25rem var(--field-padding-block)
+    var(--field-padding-inline);
+  border: var(--field-border-width) solid var(--field-border-color);
+  border-radius: var(--field-border-radius);
+  background-color: var(--field-background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem 1rem;
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    color 0.15s ease;
+}
+
+.base-select__control:hover:not(:focus):not(:disabled) {
+  background-color: var(--field-hover-background);
+}
+
+.base-select__control:focus {
+  outline: none;
+  border-color: var(--field-focus-border-color);
+  box-shadow: var(--field-focus-shadow);
+}
+
+.base-select__control[aria-invalid='true'] {
+  border-color: var(--color-error-text);
+}
+
+.base-select__control[aria-invalid='true']:focus {
+  border-color: var(--color-error-text);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--color-error-text) 16%, transparent),
+    0 0 5px color-mix(in srgb, var(--color-error-text) 10%, transparent);
+}
+
+.base-select__control:disabled {
+  color: var(--color-text-muted);
+  background-color: color-mix(
+    in srgb,
+    var(--color-text) 4%,
+    var(--color-surface)
+  );
+  border-color: color-mix(in srgb, var(--field-border-color) 70%, transparent);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Sizes (~32 / token md / 40px) */
+.base-select--sm .base-select__control {
+  min-height: 2rem;
+  padding-block: 0.25rem;
+}
+
+.base-select--md .base-select__control {
+  min-height: var(--field-min-height);
+}
+
+.base-select--lg .base-select__control {
+  min-height: 2.5rem;
+  padding-block: 0.5rem;
+}
+
+.base-select__footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.base-select__hint,
+.base-select__error {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.base-select__hint {
+  color: var(--color-text-muted);
+}
+
+.base-select__error {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  color: var(--color-error-text);
+}
+
+.base-select__error-icon {
+  flex-shrink: 0;
+  margin-top: 0.1em;
+}
+
+.base-select--disabled .base-select__label-text,
+.base-select--disabled .base-select__hint,
+.base-select--readonly .base-select__label-text,
+.base-select--readonly .base-select__hint {
+  color: var(--color-text-muted);
+}
+
+/**
+ * iOS Safari zooms the viewport whenever a focused control renders below 16px.
+ * Touch pointers get the full 16px; pointer-precise devices keep 14px.
+ */
+@media (pointer: coarse) {
+  .base-select__control {
+    font-size: 1rem;
+  }
+}

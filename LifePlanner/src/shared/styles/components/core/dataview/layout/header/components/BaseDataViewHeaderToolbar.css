@@ -38,11 +38,10 @@
   flex: 0 0 auto;
   width: auto;
   max-width: max-content;
-  padding: 0.1875rem;
 }
 
 .base-data-view-header-toolbar__presentation .toggle-group__option {
-  flex: 0 0 2rem;
+  flex: 0 0 2rem; /* 32px — matches LifePlanner.html .seg--icon */
   width: 2rem;
   min-width: 2rem;
   max-width: 2rem;

@@ -1,19 +1,21 @@
 .base-icon-button {
-  display: grid;
+  box-sizing: border-box;
+  display: inline-grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  flex-shrink: 0;
+  margin: 0;
   padding: 0;
-  border: var(--primary-border-width) solid var(--primary-border-color);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  box-shadow: 0 1px 3px rgb(15 23 42 / 5%);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  line-height: 1;
   cursor: pointer;
   transition:
     background-color 0.15s ease,
+    border-color 0.15s ease,
     color 0.15s ease,
-    border-color 0.15s ease;
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
 }
 
 .base-icon-button svg {
@@ -22,18 +24,132 @@
   stroke-width: 1.75;
 }
 
-.base-icon-button:hover:not(:disabled) {
-  background: var(--color-bg);
-  color: var(--color-text);
-  border-color: var(--primary-border-color);
-}
-
 .base-icon-button:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
+.base-icon-button:active:not(:disabled):not(.base-icon-button--link) {
+  transform: translateY(1px);
+}
+
+/* --- Sizes (square hit targets: 32 / 36 / 40px) --- */
+
+.base-icon-button--sm {
+  width: 2rem;
+  height: 2rem;
+}
+
+.base-icon-button--md {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.base-icon-button--lg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* --- Variants (shared visual language with BaseButton) --- */
+
+.base-icon-button--primary {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.base-icon-button--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-primary) 88%, #000);
+}
+
+.base-icon-button--primary:active:not(:disabled) {
+  background: color-mix(in srgb, var(--color-primary) 78%, #000);
+}
+
+.base-icon-button--secondary {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.base-icon-button--secondary:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-border) 70%, var(--color-text));
+  background: color-mix(in srgb, var(--color-text) 3.5%, var(--color-surface));
+  color: var(--color-text);
+}
+
+.base-icon-button--ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.base-icon-button--ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  color: var(--color-text);
+}
+
+.base-icon-button--danger {
+  background: var(--color-error-text);
+  color: var(--color-primary-text);
+}
+
+.base-icon-button--danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-error-text) 88%, #000);
+}
+
+.base-icon-button--danger:active:not(:disabled) {
+  background: color-mix(in srgb, var(--color-error-text) 78%, #000);
+}
+
+.base-icon-button--danger-ghost {
+  background: transparent;
+  color: var(--color-error-text);
+}
+
+.base-icon-button--danger-ghost:hover:not(:disabled) {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+}
+
+.base-icon-button--link {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.base-icon-button--link:hover:not(:disabled) {
+  color: color-mix(in srgb, var(--color-primary) 80%, #000);
+}
+
+.base-icon-button--link:active:not(:disabled) {
+  transform: none;
+}
+
+/* --- Disabled (muted surface/text, not opacity-only) --- */
+
 .base-icon-button:disabled {
-  opacity: 0.7;
   cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.base-icon-button--primary:disabled,
+.base-icon-button--secondary:disabled,
+.base-icon-button--danger:disabled {
+  border-color: var(--color-border-subtle);
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+  color: var(--color-text-muted);
+}
+
+.base-icon-button--ghost:disabled,
+.base-icon-button--danger-ghost:disabled,
+.base-icon-button--link:disabled {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+/* --- Loading --- */
+
+.base-icon-button--loading {
+  pointer-events: none;
 }

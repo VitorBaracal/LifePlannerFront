@@ -1,29 +1,36 @@
 /**
  * Created at: 31/08/2026
  * Author: Vitor Guimarães TI
- * Description: Search field aligned with outlined icon control chrome (no shortcut badge).
+ * Description: Search field chrome via BaseTextField; icon prefix and clear suffix only.
  */
 
 .base-search-field {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  box-sizing: border-box;
+  width: 100%;
   min-width: 0;
-  min-height: 2.5rem;
-  padding: 0 0.875rem;
-  border: var(--primary-border-width) solid var(--primary-border-color);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  box-shadow: 0 1px 3px rgb(15 23 42 / 5%);
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
 }
 
-.base-search-field:focus-within {
-  background: var(--color-bg);
-  border-color: var(--primary-border-color);
+/**
+ * Shell/search chrome: lighter fill and border than default form fields
+ * (matches pre–Phase 0 TopBar search look).
+ */
+.base-search-field .base-text-field__control--chrome {
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--search-field-background);
+  box-shadow: 0 1px 3px rgb(17 28 43 / 5%);
+}
+
+.base-search-field
+  .base-text-field__control--chrome:hover:not(:focus-within):not(
+    .base-text-field__control--disabled
+  ) {
+  background: var(--search-field-background);
+}
+
+.base-search-field .base-text-field__control--chrome:focus-within {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: 0 1px 3px rgb(17 28 43 / 5%);
 }
 
 .base-search-field__icon {
@@ -31,26 +38,51 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 1.125rem;
-  height: 1.125rem;
   color: var(--color-text-secondary);
+  pointer-events: none;
 }
 
-.base-search-field__icon svg {
-  width: 1.125rem;
-  height: 1.125rem;
-  stroke-width: 1.75;
-}
-
-.base-search-field__input.base-text-field {
-  flex: 1;
-  min-width: 0;
-}
-
-.base-search-field__input .base-text-field__input--plain {
-  font-size: 0.875rem;
-}
-
-.base-search-field__input .base-text-field__input--plain::placeholder {
+.base-search-field__clear {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.125rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.base-search-field__clear:hover:not(:disabled) {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+.base-search-field__clear:focus-visible {
+  outline: 2px solid var(--field-focus-border-color);
+  outline-offset: 1px;
+}
+
+.base-search-field__clear:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Prefer the custom clear control over native search chrome. */
+.base-search-field input[type='search'] {
+  -moz-appearance: textfield;
+}
+
+.base-search-field input[type='search']::-webkit-search-decoration,
+.base-search-field input[type='search']::-webkit-search-cancel-button,
+.base-search-field input[type='search']::-webkit-search-results-button,
+.base-search-field input[type='search']::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
 }

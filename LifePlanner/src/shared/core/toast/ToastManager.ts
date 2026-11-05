@@ -7,31 +7,51 @@ import {
   TriangleAlert,
   X,
 } from 'lucide-react'
+import { BaseSpinner } from '@/components/core/spinner/BaseSpinner'
 import {
   EnumToastRegistry,
   type EnumToastRegistry as EnumToastRegistryValue,
 } from '@/shared/enums/app/core/EnumToastRegistry'
+import type {
+  ToastAction,
+  ToastHandle,
+  ToastShowOptions,
+  ToastUpdatePayload,
+} from '@/shared/core/toast/ToastTypes'
 
 /**
  * Created at: 04/06/2026
  * Author: Vitor Guimarães TI
- * Description: Imperative toast notification service. Renders stacked toasts in the top-right corner with slide-in animation.
+ * Description: Imperative toast notification service aligned with LifePlanner.html
+ * §notificacoes (bottom-right stack, typed durations, optional action, loading spinner).
  */
 
 const TOAST_STACK_ID = 'lifeplanner-toast-stack'
-const TOAST_AUTO_DISMISS_MS = 5000
 const TOAST_DEDUPE_WINDOW_MS = 2000
+const TOAST_MAX_VISIBLE = 3
+const TOAST_ACTION_MIN_MS = 8000
+const TOAST_EXIT_MS = 170
 
 const TOAST_MODIFIER: Record<EnumToastRegistryValue, string> = {
   [EnumToastRegistry.Success]: 'success',
   [EnumToastRegistry.Error]: 'error',
   [EnumToastRegistry.Warning]: 'warning',
-  [EnumToastRegistry.Information]: 'information',
+  [EnumToastRegistry.Information]: 'info',
+  [EnumToastRegistry.Loading]: 'loading',
+}
+
+/** Auto-dismiss durations from LifePlanner.html (0 = persistent). */
+const TOAST_DURATION_MS: Record<EnumToastRegistryValue, number> = {
+  [EnumToastRegistry.Success]: 5000,
+  [EnumToastRegistry.Information]: 6000,
+  [EnumToastRegistry.Warning]: 8000,
+  [EnumToastRegistry.Error]: 0,
+  [EnumToastRegistry.Loading]: 0,
 }
 
 function renderLucideIcon(
   icon: typeof CircleCheck,
-  size = 20,
+  size = 16,
   strokeWidth = 2,
 ): string {
   return renderToStaticMarkup(
@@ -43,14 +63,30 @@ function renderLucideIcon(
   )
 }
 
-const TOAST_ICON: Record<EnumToastRegistryValue, string> = {
+const TOAST_ICON: Partial<Record<EnumToastRegistryValue, string>> = {
   [EnumToastRegistry.Success]: renderLucideIcon(CircleCheck),
   [EnumToastRegistry.Error]: renderLucideIcon(CircleAlert),
   [EnumToastRegistry.Warning]: renderLucideIcon(TriangleAlert),
   [EnumToastRegistry.Information]: renderLucideIcon(Info),
 }
 
+const TOAST_SPINNER = renderToStaticMarkup(
+  createElement(BaseSpinner, {
+    size: 'md',
+    decorative: true,
+    className: 'toast__spinner',
+  }),
+)
+
 const TOAST_CLOSE_ICON = renderLucideIcon(X, 16, 2.25)
+
+type ToastRuntimeState = {
+  type: EnumToastRegistryValue
+  code: string
+  message: string
+  action?: ToastAction
+  duration?: number
+}
 
 export class ToastManager {
   private stackElement: HTMLElement | null = null
@@ -58,17 +94,20 @@ export class ToastManager {
   private lastToastShownAt = 0
 
   /**
-   * Displays a toast notification in the top-right corner.
+   * Displays a toast in the bottom-right stack.
    *
-   * @param type Visual variant (success, error, warning, information).
-   * @param code Code shown as the toast title.
-   * @param message Description shown below the code.
+   * @param type Visual variant (success, error, warning, information, loading).
+   * @param code Code / title shown as the toast heading.
+   * @param message Description shown below the title (may be empty).
+   * @param options Optional action link and duration override.
+   * @returns Handle with {@link ToastHandle.close} and {@link ToastHandle.update}.
    */
   public showToast(
     type: EnumToastRegistryValue,
     code: string,
     message: string,
-  ): void {
+    options?: ToastShowOptions,
+  ): ToastHandle {
     const toastKey = `${type}:${code}:${message}`
     const now = Date.now()
 
@@ -76,28 +115,151 @@ export class ToastManager {
       toastKey === this.lastToastKey &&
       now - this.lastToastShownAt < TOAST_DEDUPE_WINDOW_MS
     ) {
-      return
+      return {
+        close: () => undefined,
+        update: () => undefined,
+      }
     }
 
     this.lastToastKey = toastKey
     this.lastToastShownAt = now
 
     const stack = this.ensureStack()
-    const toast = this.createToastElement(type, code, message)
+    const toast = document.createElement('article')
+    let state: ToastRuntimeState = {
+      type,
+      code,
+      message,
+      action: options?.action,
+      duration: options?.duration,
+    }
 
-    stack.appendChild(toast)
+    let dismissTimer = 0
+    let remainingMs = 0
+    let startedAt = 0
+
+    const clearDismissTimer = () => {
+      if (dismissTimer) {
+        window.clearTimeout(dismissTimer)
+        dismissTimer = 0
+      }
+    }
+
+    const close = () => {
+      this.dismissToast(toast, clearDismissTimer)
+    }
+
+    const armDismiss = () => {
+      clearDismissTimer()
+      if (remainingMs > 0) {
+        startedAt = Date.now()
+        dismissTimer = window.setTimeout(close, remainingMs)
+        toast.dataset.dismissTimer = String(dismissTimer)
+      } else {
+        delete toast.dataset.dismissTimer
+      }
+    }
+
+    const pauseDismiss = () => {
+      if (remainingMs <= 0 || !dismissTimer) {
+        return
+      }
+      clearDismissTimer()
+      remainingMs = Math.max(0, remainingMs - (Date.now() - startedAt))
+      delete toast.dataset.dismissTimer
+    }
+
+    const resolveDuration = (): number => {
+      if (typeof state.duration === 'number') {
+        return state.duration
+      }
+      const byType = TOAST_DURATION_MS[state.type]
+      if (state.action) {
+        return Math.max(TOAST_ACTION_MIN_MS, byType)
+      }
+      return byType
+    }
+
+    const render = () => {
+      const modifier = TOAST_MODIFIER[state.type]
+      const isError = state.type === EnumToastRegistry.Error
+      const leading =
+        state.type === EnumToastRegistry.Loading
+          ? TOAST_SPINNER
+          : `<div class="toast__icon">${TOAST_ICON[state.type] ?? ''}</div>`
+
+      const messageHtml = state.message
+        ? `<p class="toast__message">${this.escapeHtml(state.message)}</p>`
+        : ''
+
+      const actionHtml = state.action
+        ? `<div class="toast__actions"><button type="button" class="toast__action" data-toast-action>${this.escapeHtml(state.action.label)}</button></div>`
+        : ''
+
+      toast.className = `toast toast--${modifier} is-open`
+      toast.setAttribute('role', isError ? 'alert' : 'status')
+
+      toast.innerHTML = `
+        ${leading}
+        <div class="toast__body">
+          <p class="toast__title">${this.escapeHtml(state.code)}</p>
+          ${messageHtml}
+          ${actionHtml}
+        </div>
+        <button type="button" class="toast__close" aria-label="Close notification">
+          ${TOAST_CLOSE_ICON}
+        </button>
+      `
+
+      toast.querySelector('.toast__close')?.addEventListener('click', close)
+
+      const actionButton = toast.querySelector('[data-toast-action]')
+      const action = state.action
+      if (actionButton && action) {
+        actionButton.addEventListener('click', () => {
+          action.onClick()
+          close()
+        })
+      }
+
+      remainingMs = resolveDuration()
+      armDismiss()
+    }
+
+    toast.addEventListener('mouseenter', pauseDismiss)
+    toast.addEventListener('mouseleave', armDismiss)
+    toast.addEventListener('focusin', pauseDismiss)
+    toast.addEventListener('focusout', armDismiss)
+
+    render()
+    toast.classList.remove('is-open')
+    stack.prepend(toast)
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        toast.classList.add('toast--visible')
+        toast.classList.add('is-open')
       })
     })
 
-    const dismissTimer = window.setTimeout(() => {
-      this.dismissToast(toast)
-    }, TOAST_AUTO_DISMISS_MS)
+    this.trimStack(stack)
 
-    toast.dataset.dismissTimer = String(dismissTimer)
+    return {
+      close,
+      update: (next: ToastUpdatePayload) => {
+        state = {
+          type: next.type ?? state.type,
+          code: next.code ?? state.code,
+          message: next.message ?? state.message,
+          action:
+            next.action === null
+              ? undefined
+              : (next.action ?? state.action),
+          duration:
+            next.duration !== undefined ? next.duration : state.duration,
+        }
+        render()
+      },
+    }
   }
 
   /**
@@ -117,9 +279,10 @@ export class ToastManager {
 
     const stack = document.createElement('div')
     stack.id = TOAST_STACK_ID
-    stack.className = 'toast-stack'
+    stack.className = 'toast-stack toasts'
     stack.setAttribute('aria-live', 'polite')
     stack.setAttribute('aria-relevant', 'additions')
+    stack.setAttribute('aria-label', 'Notifications')
     document.body.appendChild(stack)
     this.stackElement = stack
 
@@ -127,72 +290,72 @@ export class ToastManager {
   }
 
   /**
-   * Builds the toast DOM structure for the given type, code, and message.
+   * Keeps at most {@link TOAST_MAX_VISIBLE} non-leaving toasts (oldest removed first).
    */
-  private createToastElement(
-    type: EnumToastRegistryValue,
-    code: string,
-    message: string,
-  ): HTMLElement {
-    const modifier = TOAST_MODIFIER[type]
-    const toast = document.createElement('article')
-    toast.className = `toast toast--${modifier}`
-    toast.setAttribute('role', 'status')
+  private trimStack(stack: HTMLElement): void {
+    const visible = Array.from(stack.children).filter(
+      (node): node is HTMLElement =>
+        node instanceof HTMLElement &&
+        !node.classList.contains('is-leaving') &&
+        !node.classList.contains('toast--exit'),
+    )
 
-    toast.innerHTML = `
-      <div class="toast__accent" aria-hidden="true"></div>
-      <div class="toast__body">
-        <div class="toast__icon">${TOAST_ICON[type]}</div>
-        <div class="toast__content">
-          <p class="toast__title">${this.escapeHtml(code)}</p>
-          <p class="toast__message">${this.escapeHtml(message)}</p>
-        </div>
-      </div>
-      <button type="button" class="toast__close" aria-label="Fechar notificação">
-        ${TOAST_CLOSE_ICON}
-      </button>
-    `
-
-    const closeButton = toast.querySelector('.toast__close')
-
-    closeButton?.addEventListener('click', () => {
-      this.dismissToast(toast)
+    visible.slice(TOAST_MAX_VISIBLE).forEach((extra) => {
+      extra.remove()
     })
-
-    return toast
   }
 
   /**
    * Animates the toast out and removes it from the stack.
    */
-  private dismissToast(toast: HTMLElement): void {
+  private dismissToast(
+    toast: HTMLElement,
+    clearDismissTimer?: () => void,
+  ): void {
     if (toast.dataset.dismissing === 'true') {
       return
     }
 
     toast.dataset.dismissing = 'true'
+    clearDismissTimer?.()
 
     const dismissTimer = toast.dataset.dismissTimer
-
     if (dismissTimer) {
       window.clearTimeout(Number(dismissTimer))
     }
 
-    toast.classList.remove('toast--visible')
-    toast.classList.add('toast--exit')
+    toast.classList.remove('is-open', 'toast--visible')
+    toast.classList.add('is-leaving', 'toast--exit')
 
-    toast.addEventListener(
-      'transitionend',
-      () => {
-        toast.remove()
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
 
-        if (this.stackElement?.childElementCount === 0) {
-          this.stackElement.remove()
-          this.stackElement = null
-        }
-      },
-      { once: true },
-    )
+    const remove = () => {
+      toast.remove()
+
+      if (this.stackElement?.childElementCount === 0) {
+        this.stackElement.remove()
+        this.stackElement = null
+      }
+    }
+
+    if (reducedMotion) {
+      remove()
+      return
+    }
+
+    let settled = false
+    const finish = () => {
+      if (settled) {
+        return
+      }
+      settled = true
+      remove()
+    }
+
+    toast.addEventListener('transitionend', finish, { once: true })
+    window.setTimeout(finish, TOAST_EXIT_MS)
   }
 
   /**

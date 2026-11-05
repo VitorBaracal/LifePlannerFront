@@ -7,7 +7,10 @@
 export type BaseChoiceChipOption<TId extends string = string> = {
   readonly id: TId
   readonly label: string
-  /** Maps to `base-choice-chips__chip--tone-*` for accent styling. */
+  /**
+   * Maps to `base-choice-chips__chip--tone-*` for option accent styling when selected.
+   * Option color — not the module accent — unless the tone deliberately points at it.
+   */
   readonly tone?: string
 }
 

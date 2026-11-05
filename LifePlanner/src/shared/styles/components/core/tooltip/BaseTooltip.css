@@ -1,0 +1,45 @@
+/**
+ * Hover/focus tip aligned with LifePlanner.html `.tip`.
+ * Inverse surface: maps to --color-text / --color-surface until Phase 0
+ * --surface-inverse / --text-on-inverse land. z-index 1400 matches HTML --z-tooltip.
+ */
+
+.base-tooltip {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.base-tooltip__tip {
+  position: fixed;
+  /* LifePlanner.html --z-tooltip (no Theme z-token yet). */
+  z-index: 1400;
+  box-sizing: border-box;
+  max-width: 16.25rem; /* 260px — .tip */
+  padding: 0.375rem 0.5rem; /* 6px 8px — .tip */
+  border-radius: var(--radius-sm);
+  /* Inverse tip: dark on light / light on dark via current Theme tokens. */
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(2px);
+  transition:
+    opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.base-tooltip__tip--open {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base-tooltip__tip {
+    transition: none;
+    transform: none;
+  }
+}

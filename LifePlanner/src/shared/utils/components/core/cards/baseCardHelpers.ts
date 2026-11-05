@@ -4,12 +4,13 @@ import type {
   BaseCardTone,
   BaseCardVariant,
 } from '@/shared/types/app/components/core/cards/BaseCardTypes'
+import type { ReactNode } from 'react'
 
 /**
  * Created at: 22/09/2026
  * Author: Vitor Guimarães TI
  * Module: Core
- * Description: Class name resolution helpers for {@link BaseCard}.
+ * Description: Class name and slot resolution helpers for {@link BaseCard}.
  */
 
 export type ResolveBaseCardClassNamesOptions = {
@@ -19,7 +20,18 @@ export type ResolveBaseCardClassNamesOptions = {
   readonly selected: boolean
   readonly interactive: boolean
   readonly fullWidth: boolean
+  readonly hasSlots: boolean
   readonly className?: string
+}
+
+/**
+ * Returns whether the card should render header/body/footer slot structure.
+ */
+export function resolveBaseCardHasSlots(
+  header: ReactNode | undefined,
+  footer: ReactNode | undefined,
+): boolean {
+  return header != null || footer != null
 }
 
 /**
@@ -32,6 +44,7 @@ export function resolveBaseCardClassNames({
   selected,
   interactive,
   fullWidth,
+  hasSlots,
   className,
 }: ResolveBaseCardClassNamesOptions): string {
   return joinClassNames(
@@ -42,6 +55,7 @@ export function resolveBaseCardClassNames({
     selected && 'base-card--selected',
     interactive && 'base-card--interactive',
     fullWidth && 'base-card--full-width',
+    hasSlots && 'base-card--with-slots',
     className,
   )
 }
