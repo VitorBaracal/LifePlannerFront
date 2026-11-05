@@ -2,10 +2,31 @@
  * Created at: 18/09/2026
  * Author: Vitor Guimarães TI
  * Module: Core
- * Description: Helpers for {@link BaseDataView} drawer panel titles and content resolution.
+ * Description: Helpers for {@link BaseDataView} footer visibility and drawer content.
  */
 
 import type { ReactNode } from 'react'
+import type { BaseDataViewPresentation } from '@/shared/types/app/components/structures/dataview/BaseDataViewTypes'
+
+/** Presentations whose sequence or board must not be cut by pagination. */
+const PRESENTATIONS_WITHOUT_FOOTER = new Set<BaseDataViewPresentation>([
+  'kanban',
+  'calendar',
+])
+
+/**
+ * Whether {@link BaseDataView} should render the footer for this presentation.
+ * Unknown or omitted presentation keeps the footer when the screen passes one.
+ */
+export function shouldRenderBaseDataViewFooter(
+  presentation: BaseDataViewPresentation | undefined,
+): boolean {
+  if (presentation == null) {
+    return true
+  }
+
+  return !PRESENTATIONS_WITHOUT_FOOTER.has(presentation)
+}
 
 export type BaseDataViewDrawerPanel = 'filters' | 'groups' | 'settings'
 

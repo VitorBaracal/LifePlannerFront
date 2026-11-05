@@ -8,7 +8,10 @@ import {
 import { BaseDataViewSideDrawer } from '@/components/structures/dataview/layout/panels/BaseDataViewSideDrawer'
 import type { BaseDataViewProps } from '@/shared/types/app/components/structures/dataview/BaseDataViewTypes'
 import type { BaseTableDrawerNavigation } from '@/shared/types/app/components/structures/table/layout/panels/settings/BaseTableSettingsPanelTypes'
-import { resolveBaseDataViewDrawerContent } from '@/shared/utils/components/structures/dataview/baseDataViewShellHelpers'
+import {
+  resolveBaseDataViewDrawerContent,
+  shouldRenderBaseDataViewFooter,
+} from '@/shared/utils/components/structures/dataview/baseDataViewShellHelpers'
 
 /**
  * Created at: 18/09/2026
@@ -19,6 +22,7 @@ import { resolveBaseDataViewDrawerContent } from '@/shared/utils/components/stru
 export function BaseDataView({
   header,
   body,
+  presentation,
   footer,
   filtersPanel,
   filtersPanelTitle,
@@ -82,7 +86,9 @@ export function BaseDataView({
       >
         <header className="base-data-view__header">{header}</header>
         <div className="base-data-view__body">{body}</div>
-        {footer ? <footer className="base-data-view__footer">{footer}</footer> : null}
+        {footer && shouldRenderBaseDataViewFooter(presentation) ? (
+          <footer className="base-data-view__footer">{footer}</footer>
+        ) : null}
 
         <BaseDataViewSideDrawer
           isOpen={activeDrawer != null}
