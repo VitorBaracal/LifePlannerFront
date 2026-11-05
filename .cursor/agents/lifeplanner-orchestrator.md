@@ -34,7 +34,8 @@ You:
 | Domain / vision / pillars / “where does this go?” / module folders | `lifeplanner-context` |
 | New screen / page / route / wire sidebar item to a page | `lifeplanner-screen-creator` |
 | Entity list screen / BaseTable integration / list view / table columns / filters drawer on a list | `lifeplanner-screen-creator` + skill **`use-base-table`** |
-| Change BaseDataView shell / presentation renderer / shared BaseTable grid or table panels (not one entity list) | `lifeplanner-component-creator` + skill **`use-base-table`** (until dedicated `lifeplanner-*-structure` agents exist) |
+| Change BaseDataView shell / presentation renderer / footer or drawer slots | `lifeplanner-dataview-structure` + skill **`use-base-dataview`** |
+| Change BaseTable grid or table panels (not one entity list) | `lifeplanner-component-creator` + skill **`use-base-table`** |
 | Structure package work (normalize / composition / new form under `components/structures/`) | `lifeplanner-component-creator` + **`create-component`** + relevant `use-base-*` when present |
 | New UI component (Base*, shared widget, module/fnt piece) | `lifeplanner-component-creator` |
 | Enum / Registry catalog (ids, Record, ordered list under shared/enums) | `lifeplanner-enum-creator` |
@@ -45,13 +46,14 @@ You:
 
 ### Structures classification
 
-Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. Disk home: `components/structures/<form>/` (not Core). One public export + params; standalone and DataView body; no cross-imports between forms. Dedicated `lifeplanner-*-structure` agents land in later plan waves — until then use the rows above.
+Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. Disk home: `components/structures/<form>/` (not Core). One public export + params; standalone and DataView body; no cross-imports between forms. DataView shell routes to `lifeplanner-dataview-structure`. Other forms use the rows above until their agents exist.
 
 ### Available specialists
 
 - `lifeplanner-context` (readonly)
 - `lifeplanner-screen-creator`
 - `lifeplanner-component-creator`
+- `lifeplanner-dataview-structure`
 - `lifeplanner-enum-creator`
 - `lifeplanner-api-call-creator`
 - `lifeplanner-module-pack-creator`
