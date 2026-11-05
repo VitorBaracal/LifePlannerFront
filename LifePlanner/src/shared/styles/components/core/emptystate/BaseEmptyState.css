@@ -1,0 +1,103 @@
+/**
+ * Centered empty / zero-data stack aligned with LifePlanner.html `.empty`.
+ * Art tile tones use CURRENT Theme tokens; success/warning follow Toast local
+ * palettes (no dedicated Theme success/warning tokens yet). Not a card —
+ * callers may wrap in BaseCard.
+ */
+
+.base-empty-state {
+  --base-empty-state-art-bg: color-mix(
+    in srgb,
+    var(--color-primary) 12%,
+    var(--color-surface)
+  ); /* --primary-subtle stand-in */
+  --base-empty-state-art-fg: var(--color-primary);
+
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem; /* 8px — .empty */
+  max-width: 27.5rem; /* 440px — .empty */
+  margin: 0 auto;
+  padding: 3rem 1.5rem; /* 48px 24px — .empty */
+  text-align: center;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.base-empty-state__art {
+  display: grid;
+  place-items: center;
+  width: 3.5rem; /* 56px — .empty__art */
+  height: 3.5rem;
+  margin: 0 0 0.5rem; /* 8px — .empty__art margin-bottom */
+  border-radius: 1rem; /* 16px — --r-xl stand-in until Phase 0 */
+  background: var(--base-empty-state-art-bg);
+  color: var(--base-empty-state-art-fg);
+  line-height: 0;
+}
+
+.base-empty-state__art svg {
+  width: 1.5rem; /* 24px — .ic--xl */
+  height: 1.5rem;
+}
+
+.base-empty-state--neutral {
+  --base-empty-state-art-bg: color-mix(
+    in srgb,
+    var(--color-text) 6%,
+    var(--color-surface)
+  ); /* --surface-sunken stand-in */
+  --base-empty-state-art-fg: var(--color-text-secondary);
+}
+
+.base-empty-state--success {
+  /* Toast.css .toast--success local palette (no Theme success token). */
+  --base-empty-state-art-bg: #ecfdf5;
+  --base-empty-state-art-fg: #166534;
+}
+
+.base-empty-state--warning {
+  /* Toast.css .toast--warning local palette (no Theme warning token). */
+  --base-empty-state-art-bg: #fffbeb;
+  --base-empty-state-art-fg: #92400e;
+}
+
+.base-empty-state--danger {
+  --base-empty-state-art-bg: var(--color-error-bg);
+  --base-empty-state-art-fg: var(--color-error-text);
+}
+
+[data-theme='dark'] .base-empty-state--success {
+  --base-empty-state-art-bg: color-mix(in srgb, #4cc38a 12%, var(--color-surface));
+  --base-empty-state-art-fg: #7edbaa;
+}
+
+[data-theme='dark'] .base-empty-state--warning {
+  --base-empty-state-art-bg: color-mix(in srgb, #f5b544 12%, var(--color-surface));
+  --base-empty-state-art-fg: #f8cb7a;
+}
+
+.base-empty-state__title {
+  margin: 0;
+  font-size: 1rem; /* 16px — --text-lg */
+  font-weight: 600;
+  line-height: 1.5rem; /* 24px — --lh-lg */
+  color: var(--color-text);
+}
+
+.base-empty-state__description {
+  margin: 0;
+  max-width: 100%;
+  font-size: 0.875rem; /* 14px — --text-md */
+  line-height: 1.25rem; /* 20px — --lh-md */
+  color: var(--color-text-secondary);
+}
+
+.base-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem; /* 8px — .row */
+  margin-top: 0.75rem; /* 12px — .empty .row */
+}
