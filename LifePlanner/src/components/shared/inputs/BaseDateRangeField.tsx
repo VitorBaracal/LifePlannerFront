@@ -45,15 +45,15 @@ const CALENDAR_YEAR_PICKER_SPAN = 12
  * Description: Inline date range picker with dual calendars, endpoint times, and selection summary.
  */
 export function BaseDateRangeField({
-  className,
+  startValue = '',
+  endValue = '',
   disabled = false,
   disablePastDates = true,
   fromLabel = 'From',
   toLabel = 'To',
-  startValue = '',
-  endValue = '',
   onStartChange,
   onEndChange,
+  className,
 }: BaseDateRangeFieldProps) {
   const today = useMemo(() => getTodayCalendarDay(), [])
   const startParts = parseIsoToDateTimeParts(startValue)
@@ -456,9 +456,9 @@ export function BaseDateRangeField({
 }
 
 type DateRangeEndpointPanelProps = {
+  readonly disabled: boolean
   readonly label: string
   readonly parts: DateTimeParts | null
-  readonly disabled: boolean
   readonly onClear: () => void
   readonly onTimeChange: (time: TwelveHourTimeParts) => void
 }
