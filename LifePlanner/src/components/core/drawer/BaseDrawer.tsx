@@ -25,18 +25,18 @@ export type {
  * left/right placement, focus trap, Esc dismiss, and return-focus on close.
  */
 export function BaseDrawer({
-  open,
-  onClose,
-  title,
-  ariaLabel,
-  children,
-  footer,
-  side,
   size,
+  side,
   width,
-  className,
-  panelClassName,
+  ariaLabel,
+  open,
   closeOnBackdropClick = true,
+  children,
+  title,
+  footer,
+  onClose,
+  panelClassName,
+  className,
 }: BaseDrawerProps) {
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
