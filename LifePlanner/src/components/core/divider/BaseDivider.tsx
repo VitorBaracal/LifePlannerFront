@@ -7,9 +7,9 @@ import type { BaseDividerProps } from '@/shared/types/app/components/core/divide
  * Description: 1px divider rule for layout sections; supports optional centered label and vertical orientation.
  */
 export function BaseDivider({
-  className,
   orientation = 'horizontal',
   label,
+  className,
 }: BaseDividerProps) {
   const isVertical = orientation === 'vertical'
   const isLabeled = !isVertical && label != null && label !== ''
