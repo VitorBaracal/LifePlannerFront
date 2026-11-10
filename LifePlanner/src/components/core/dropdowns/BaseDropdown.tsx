@@ -30,9 +30,6 @@ export type BaseDropdownTriggerMode = 'select' | 'fixed'
 
 export type BaseDropdownOptionPresentation = 'button' | 'checkbox'
 
-/**
- * Control sizes for the default (non-icon) trigger (~32 / 36 / 40px height).
- */
 export type BaseDropdownSize = 'sm' | 'md' | 'lg'
 
 export type BaseDropdownTrigger = {
@@ -47,33 +44,26 @@ export type BaseDropdownOption<TId extends string = string> = {
 }
 
 type BaseDropdownCommonProps<TId extends string> = {
-  readonly options: readonly BaseDropdownOption<TId>[]
-  readonly trigger?: BaseDropdownTrigger
-  readonly triggerMode?: BaseDropdownTriggerMode
-  readonly optionPresentation?: BaseDropdownOptionPresentation
-  readonly minSelection?: number
-  readonly showOptionIcons?: boolean
-  /** @deprecated Prefer {@link BaseDropdownTrigger.icon} on the trigger prop. */
-  readonly showTriggerIcon?: boolean
+  readonly size?: BaseDropdownSize
   readonly triggerVariant?: 'default' | 'icon'
-  /** @deprecated Prefer {@link BaseDropdownTrigger.icon} with triggerVariant="icon". */
-  readonly triggerContent?: ReactNode
+  readonly optionPresentation?: BaseDropdownOptionPresentation
   readonly menuAlign?: 'start' | 'center' | 'end'
   readonly menuPlacement?: 'bottom' | 'top'
-  readonly searchable?: boolean
-  readonly searchPlaceholder?: string
-  readonly placeholder?: string
-  readonly disabled?: boolean
-  /**
-   * Marks the default trigger as invalid (error border / `aria-invalid`).
-   * Ignored visually for `triggerVariant="icon"`.
-   */
-  readonly invalid?: boolean
-  /** Control height for the default trigger; ignored by icon triggers. */
-  readonly size?: BaseDropdownSize
   readonly matchTriggerWidth?: boolean
-  readonly className?: string
+  readonly showOptionIcons?: boolean
   readonly 'aria-label'?: string
+  readonly options: readonly BaseDropdownOption<TId>[]
+  readonly triggerMode?: BaseDropdownTriggerMode
+  readonly disabled?: boolean
+  readonly invalid?: boolean
+  readonly searchable?: boolean
+  readonly minSelection?: number
+  readonly showTriggerIcon?: boolean
+  readonly placeholder?: string
+  readonly trigger?: BaseDropdownTrigger
+  readonly triggerContent?: ReactNode
+  readonly searchPlaceholder?: string
+  readonly className?: string
 }
 
 type BaseDropdownSingleProps<TId extends string> = BaseDropdownCommonProps<TId> & {
@@ -92,30 +82,27 @@ export type BaseDropdownProps<TId extends string = string> =
   | BaseDropdownSingleProps<TId>
   | BaseDropdownMultipleProps<TId>
 
-/**
- * Shared dropdown abstraction for single and multiple selection menus.
- */
 export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) {
   const {
-    options,
-    triggerMode = 'select',
-    optionPresentation = 'button',
-    minSelection = 1,
-    showOptionIcons = true,
-    showTriggerIcon = true,
+    size = 'md',
     triggerVariant = 'default',
-    triggerContent,
+    optionPresentation = 'button',
     menuAlign = 'center',
     menuPlacement = 'bottom',
-    searchable = false,
-    searchPlaceholder = 'Search',
-    placeholder = 'Select',
+    matchTriggerWidth = false,
+    showOptionIcons = true,
+    'aria-label': ariaLabel,
+    options,
+    triggerMode = 'select',
     disabled = false,
     invalid = false,
-    size = 'md',
-    matchTriggerWidth = false,
+    searchable = false,
+    minSelection = 1,
+    showTriggerIcon = true,
+    placeholder = 'Select',
+    triggerContent,
+    searchPlaceholder = 'Search',
     className,
-    'aria-label': ariaLabel,
   } = props
 
   const listId = useId()
