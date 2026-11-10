@@ -22,14 +22,14 @@ export type {
  * label / value header (`.progress-row`).
  */
 export function BaseProgress({
-  value,
-  max = 100,
-  indeterminate = false,
-  tone = 'default',
   size = 'md',
+  tone = 'default',
+  ariaLabel,
+  max = 100,
+  value,
+  indeterminate = false,
   label,
   valueLabel,
-  ariaLabel,
   className,
 }: BaseProgressProps) {
   const hasHeader = resolveBaseProgressHasHeader(label, valueLabel)
