@@ -21,8 +21,8 @@ export function BaseBadge({
   size = 'md',
   count = false,
   dot = false,
-  icon,
   children,
+  icon,
   className,
 }: BaseBadgeProps) {
   const hasIcon = !dot && icon != null
