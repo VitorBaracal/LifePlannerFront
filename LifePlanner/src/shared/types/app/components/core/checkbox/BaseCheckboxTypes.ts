@@ -7,22 +7,15 @@ import type { ReactNode } from 'react'
  */
 
 export type BaseCheckboxProps = {
-  readonly checked: boolean
-  readonly onCheckedChange: (checked: boolean) => void
-  readonly disabled?: boolean
-  /** Visual and ARIA mixed state (e.g. “select all” when some rows are selected). */
-  readonly indeterminate?: boolean
-  readonly className?: string
+  readonly row?: boolean
+  readonly bare?: boolean
   readonly id?: string
   readonly 'aria-label'?: string
+  readonly checked: boolean
+  readonly disabled?: boolean
+  readonly indeterminate?: boolean
   readonly label?: ReactNode
-  /** Optional supporting copy under the label (HTML `.check__txt small`). */
   readonly description?: ReactNode
-  /** Renders a full-width padded row with label — for settings lists and drawers. */
-  readonly row?: boolean
-  /**
-   * Compact hit target without visible text (table / card selection).
-   * When omitted, bare is inferred when there is no `label` or `description`.
-   */
-  readonly bare?: boolean
+  readonly onCheckedChange: (checked: boolean) => void
+  readonly className?: string
 }
