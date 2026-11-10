@@ -13,14 +13,12 @@ export type SideBarNavItem = {
   readonly label: string
   readonly to: string
   readonly icon?: ReactNode
-  /** When false, renders as a non-navigating control (route not wired yet). */
   readonly navigable?: boolean
 }
 
 type SideBarContextItemBase = {
   readonly id: string
   readonly to: string
-  /** When false, renders as a non-navigating control (route not wired yet). */
   readonly navigable?: boolean
 }
 
@@ -57,7 +55,6 @@ export type SideBarContextSection = {
   readonly count: number
   readonly seeAllLabel?: string
   readonly seeAllTo?: string
-  /** When false, "see all" does not navigate (route not wired yet). */
   readonly seeAllNavigable?: boolean
   readonly items: readonly SideBarContextItem[]
 }
@@ -67,9 +64,7 @@ export type SideBarQuickAction = {
   readonly label: string
   readonly to: string
   readonly icon?: ReactNode
-  /** When false, renders as a non-navigating control (route not wired yet). */
   readonly navigable?: boolean
-  /** Optional side effect (e.g. open modal) when the action is triggered. */
   readonly onClick?: () => void
 }
 
@@ -81,6 +76,6 @@ export type SideBarHeaderConfig = {
 export type SideBarProps = {
   readonly header: SideBarHeaderConfig
   readonly navItems: readonly SideBarNavItem[]
-  readonly context?: SideBarContextSection
   readonly quickActions: readonly SideBarQuickAction[]
+  readonly context?: SideBarContextSection
 }
