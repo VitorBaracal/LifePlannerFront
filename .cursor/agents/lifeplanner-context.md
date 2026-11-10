@@ -121,13 +121,15 @@ A primitive does not mention a task or a ledger entry. A structure does not impo
 | Kanban | `BaseKanban` | `components/structures/kanban/` |
 | Calendar | `BaseCalendar` | `components/structures/calendar/` |
 
-One public export per form. It works alone and as the DataView body. Filter, group, and settings panels belong to the table package. They are not a ninth form and they are not Shared. A new form is a change to the pattern, not a folder opened while building a screen.
+One public export per form. It works alone and as the DataView body. A new form is a change to the pattern, not a folder opened while building a screen.
+
+`LifePlanner.html` calls filter, group, and settings panels Shared, and says they are not a structure. The files live in `components/structures/table/layout/panels/`. Do not create a second set under `components/shared/`.
 
 ### Placement summary
 
 - **Primitive** → `components/core/<category>/`
 - **Structure** → `components/structures/<form>/`
-- **Shared widget** → `components/shared/<category>/` (date range, create modal)
+- **Shared widget** → `components/shared/<category>/` (date range, create modal, and — when they exist — a task, sprint, or budget record card)
 - **Shell** → `components/modules/fnt/`
 - **Product UI** → `components/modules/<tsk|fin|trv|…>/`
 - **Pages** → `pages/modules/<mod>/`
@@ -135,7 +137,20 @@ One public export per form. It works alone and as the DataView body. Filter, gro
 - **Fnt registries** → `shared/enums/app/modules/fnt/`
 - **Module system registry** → `shared/enums/app/core/`
 
-A card that names one module's entity (a task card, a sprint card) lives in that module. A widget that must serve every module without naming one stays Shared. The HTML column "Lugar" is stale where it still puts DataView under `core` and the table under `shared`. The pattern and this map win.
+The guide (`LifePlannerDocs/LifePlanner.html`, component index `#t-cidx`) is the visual source: states (`#t-cp`), buttons (`#t-btn`), identity (`#t-ident`), type (`#t-tipo`). A task, sprint, or budget card is a Shared proposal there, not the card grid and not Core `BaseCard`. The screen passes it through `renderCard`.
+
+The guide's "Lugar" / "Hoje no front" column, and the note that `components/structures` does not exist, are a snapshot from before that folder. Create files at the paths in this map. Do not move DataView back under `core`, or the table, grid, and chart back under `shared`.
+
+Other guide facts agents must keep:
+
+- Teal `#22C7C4` is an accent, not the action color. Action is navy.
+- Inter is the application type. Fraunces and Space Grotesk stay on brand surfaces (login, landing). That limit is still marked as needing approval.
+- The guide proposes pt-BR for all interface copy. It is an open question. Login copy is already pt-BR. New UI strings stay English until that question is closed.
+- Travel is a conflict with the product vision. Show it as coming soon. Do not design its screens from the tasks or finance pages.
+- Command palette (`Ctrl+K`) is drawn and not built. It would be Shared.
+- WhatsApp is not a login channel and not the product frame. The old login draft that says "WhatsApp-first" is not the guide.
+- A chart has no footer. Donut is allowed only with the guide's restrictions. Scatter, radar, and 3D are out.
+- One primary button per region. A modal is for a short decision. A long record is a page. A side panel is for reading a record without leaving the list.
 
 ## Authenticated shell
 

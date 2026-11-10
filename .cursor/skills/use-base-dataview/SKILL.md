@@ -10,11 +10,11 @@ description: >-
 
 Follow always-on rules: `lifeplanner-core`, `module-placement`, `clean-architecture`, `documentation-standards`.
 
-## What it is
+## Guide
 
-`BaseDataView` is the **only** Structure that does not draw the record. It organizes the collection screen and gives the body to **one** other Structure at a time.
+`LifePlanner.html` `#t-tab`. Header, body, and optional footer. The shell does not draw the record. One child structure at a time. Filter, group, and settings panels are not this structure. The guide calls them Shared. The files live with the table. A chart, a timeline, a kanban, and a calendar do not paginate.
 
-It is the shell, not a standalone record view. Child forms (table, cards, and later list, timeline, charts, kanban, calendar) must also work alone, outside this shell.
+It is the shell, not a standalone record view. Every child form also works alone, outside this shell.
 
 ## Paths
 

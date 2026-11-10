@@ -2,8 +2,8 @@
 name: use-base-cards
 description: >-
   LifePlannerFront card-grid structure. Use when changing BaseDataViewCardGrid
-  or mounting it inside or outside DataView. Record cards are Shared, not this
-  structure.
+  or mounting it inside or outside DataView. A task, sprint, or budget card is a
+  Shared proposal in LifePlanner.html, not this structure.
 ---
 
 # Use BaseDataViewCardGrid
@@ -27,7 +27,7 @@ description: >-
 
 ## Usage
 
-Standalone: render the grid with those params. Inside DataView: pass the same props through `BaseDataViewPresentationRenderer` when `presentation` is `cards`. The shell footer may paginate. Density is fixed. Sort stays in a screen menu, not in column headers.
+`LifePlanner.html` `#t-estrutura-cards`. The grid does not know task, sprint, or budget. `renderCard` is the screen's card. Core `BaseCard` stays a primitive. Standalone: render the grid with the params above. Inside DataView: pass them through `BaseDataViewPresentationRenderer` when `presentation` is `cards`. The shell footer may paginate. Density is fixed. Sort stays in a screen menu, not in column headers.
 
 ## Do not
 

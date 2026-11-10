@@ -51,7 +51,7 @@ You:
 
 ### Structures classification
 
-Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. Disk home: `components/structures/<form>/`. One public export; standalone and as the DataView body; no import between forms. Filter, group, and settings panels stay inside the table package. A ninth form is not created during a screen request. Route each existing form to the specialist in the table above. `lifeplanner-component-creator` does not build a structure. Core `BaseList` and `BaseCard` are primitives.
+Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. Disk home: `components/structures/<form>/`. One public export; standalone and as the DataView body; no import between forms. The guide calls filter, group, and settings panels Shared and not a structure; the files live in the table package. Do not add a second copy. A ninth form is not created during a screen request. Route each existing form to the specialist in the table above. `lifeplanner-component-creator` does not build a structure. Core `BaseList` and `BaseCard` are primitives. Visual behavior comes from `LifePlannerDocs/LifePlanner.html`. When that file's "Hoje no front" path disagrees with this map, follow this map.
 
 ### Available specialists
 

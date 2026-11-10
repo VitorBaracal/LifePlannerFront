@@ -7,7 +7,8 @@ alwaysApply: true
 
 ## Language
 
-- All TSDoc/JSDoc, UI strings, comments intended for the repo, and commit messages: **English**.
+- All TSDoc/JSDoc, comments intended for the repo, and commit messages: **English**.
+- UI strings stay **English**. `LifePlanner.html` proposes pt-BR for the whole interface and still lists that as an open question. The login screen is already pt-BR. Do not translate the shell or invent a second language in a component pass.
 
 ## Export header skeleton
 

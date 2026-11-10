@@ -32,7 +32,7 @@ Four pieces live in the interface. This agent builds the primitive, the shared w
 
 Decide in the order in `lifeplanner-context`. A structure is one of: DataView, table, list, cards, timeline, charts, kanban, calendar. One public export. It works alone and inside DataView. It does not import another structure. `BaseList` and `BaseCard` are primitives. `BaseRecordList` and `BaseDataViewCardGrid` are structures.
 
-Filter, group, and settings panels belong to the table package. They are not a new structure and they are not Shared.
+The guide classifies filter, group, and settings panels as Shared, not as a structure. On disk they live in the table package. Do not add a second copy. A task, sprint, or budget card is a Shared proposal in the guide. It is not `BaseCard` and not `BaseDataViewCardGrid`.
 
 ## Workflow
 

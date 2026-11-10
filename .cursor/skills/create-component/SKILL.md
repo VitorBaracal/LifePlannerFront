@@ -27,7 +27,7 @@ When building or extending a Structure form:
 - **One public export** composed of internal classes under a macro skeleton: `core/`, `layout/`, `views/` or `types/` as needed.
 - Params are the personalization API; support **standalone** and **DataView body** usage.
 - Do not import another Structure package; meet only in DataView.
-- Filter, group, and settings panels belong to the table package. They are not Shared and they are not a new structure.
+- The guide classifies filter, group, and settings panels as Shared, not as a structure. On disk they live in `components/structures/table/layout/panels/`. Do not add a second copy under `components/shared/`.
 - Dedicated structure agents/skills (when present) override generic placement for that form.
 
 ## Steps

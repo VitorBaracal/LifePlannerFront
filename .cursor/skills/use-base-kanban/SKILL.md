@@ -7,6 +7,8 @@ description: >-
 
 # Use BaseKanban
 
+`LifePlanner.html` `#t-estrutura-kanban`. Columns are status. The card moves when the status changes. The guide's prototype is the visual reference. The component exists at the path below. Do not paginate the board.
+
 ## Paths
 
 | Piece | Path |

@@ -18,9 +18,12 @@ These rules apply to **every** chat and subagent in this repository.
 
 Full product vision and pillar detail: consult `lifeplanner-context`.
 
+Visual behavior, variants, and states come from `LifePlannerDocs/LifePlanner.html`. Folder placement comes from `module-placement` and `lifeplanner-context`. When the guide's "Hoje no front" path still says `components/core/dataview` or `components/shared/table`, follow the structures folder. Do not revive a Tailwind, WhatsApp-first, or purple/amber product palette from `.cursor/design`.
+
 ## Language
 
-- Write **all** code, UI copy, comments, TSDoc/JSDoc, commit messages, and agent docs in **English**.
+- Write code, comments, TSDoc/JSDoc, commit messages, and agent docs in **English**.
+- UI strings stay English, except the login screen, which is already pt-BR. The guide's proposal to use pt-BR everywhere is still an open question.
 - Chat with the user may be in Portuguese when they write in Portuguese; repo artifacts stay English.
 
 ## Ask before acting

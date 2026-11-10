@@ -7,6 +7,8 @@ description: >-
 
 # Use BaseTimeline
 
+`LifePlanner.html` `#t-estrutura-timeline`. Records in sequence: vertical, horizontal, agenda, or a duration span. Not a chart and not the calendar grid. Do not paginate the sequence.
+
 ## Paths
 
 | Piece | Path |

@@ -7,6 +7,8 @@ description: >-
 
 # Use BaseCalendar
 
+`LifePlanner.html` `#t-estrutura-calendario`. A day, week, or month grid of records. Not a date field. The guide's prototype is the visual reference. Do not paginate the grid.
+
 ## Paths
 
 | Piece | Path |

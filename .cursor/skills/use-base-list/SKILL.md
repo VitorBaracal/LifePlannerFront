@@ -7,6 +7,8 @@ description: >-
 
 # Use BaseRecordList
 
+`LifePlanner.html` `#t-estrutura-lista`. This is the record column. Core `BaseList` is a menu, not this structure.
+
 ## Paths
 
 | Piece | Path |

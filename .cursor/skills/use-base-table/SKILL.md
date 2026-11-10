@@ -1,10 +1,9 @@
 ---
 name: use-base-table
 description: >-
-  LifePlannerFront BaseTable shared data table widget — architecture, layering,
-  column registries, hooks, views, drawers, pagination, and customization.
-  Use when adding or changing entity list screens, table columns, filters drawer,
-  BaseDataView shell, table presentation, filters/settings drawers, or sprint-style list integrations.
+  LifePlannerFront BaseTable structure — grid, columns, grouping, cells, and the
+  filter, groups, and settings panels. Use when changing the table, not the
+  DataView shell and not the record-list structure.
 ---
 
 # Use BaseTable
@@ -15,13 +14,14 @@ Deep API and file map: [reference.md](reference.md). Sprint example paths: [exam
 
 ## What BaseTable is
 
-Cross-module **data table widget** (not a page). It provides:
+`LifePlanner.html` `#t-estrutura-tabela`. The grid: columns, sort, selection, density, grouping. Pagination sits in the DataView footer. The guide calls the filter, groups, and settings panels Shared. They are not a structure. Their files live in this package, under `layout/panels/`.
+
+`BaseTable` provides:
 
 - Grid with sort, row selection, loading/empty states (`BaseTable`)
-- Layout shell: header + body + footer + right side drawer (`BaseDataView` in `components/structures/dataview/`)
-- Toolbar: quick search, presentation switcher, filter/groups/settings drawers, primary action (`BaseDataViewHeader`)
-- List presentation: `BaseDataViewPresentationRenderer` → `BaseTable` grid
-- Server-side pagination footer (`BaseDataViewFooter`)
+- It does not own the DataView shell (`components/structures/dataview/`)
+- Presentation `table` mounts this grid. Presentation `list` mounts `BaseRecordList`.
+- Server-side pagination is the DataView footer, not a second footer inside the grid when the grid is the DataView body
 - Shared cell renderers for common API fields (`BaseTableFieldCells`)
 - Column builders from module registries (`buildTableColumnsFromDefinitions`)
 
@@ -33,7 +33,7 @@ Cross-module **data table widget** (not a page). It provides:
 | --- | --- |
 | DataView shell + presentations | `components/structures/dataview/` |
 | DataView types / utils | `shared/types/app/components/structures/dataview/`, `shared/utils/components/structures/dataview/` |
-| Shared table widget (grid + panels) | `components/structures/table/` |
+| Table structure (grid + panels) | `components/structures/table/` |
 | Table widget types | `shared/types/app/components/structures/table/` |
 | Table widget utils | `shared/utils/components/structures/table/` |
 | Common column + field registries | `shared/enums/app/core/EnumBaseTable*` |
@@ -50,7 +50,7 @@ Cross-module **data table widget** (not a page). It provides:
 ```text
 BaseDataView (accentColor, drawer slots)
 ├── header → BaseDataViewHeader (title + BaseDataViewHeaderToolbar)
-├── body   → BaseDataViewBody → BaseDataViewPresentationRenderer (list → BaseTable grid)
+├── body   → BaseDataViewBody → BaseDataViewPresentationRenderer (table → BaseTable grid; list → BaseRecordList)
 ├── footer → BaseDataViewFooter (pagination + page-size registry)
 └── BaseDataViewSideDrawer (filters | groups | settings content)
 ```
