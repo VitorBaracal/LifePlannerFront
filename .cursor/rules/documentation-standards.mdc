@@ -27,6 +27,14 @@ Every new or standardized exported file uses this opening block (order matters):
 - Prefer `{@link SymbolName}` when referencing another export.
 - Do not invent Module names that contradict folder paths (`pages/modules/tsk` → Tsk / Tasks).
 
+## Component files
+
+A component `.tsx` keeps only the export header above. Do not add a TSDoc block on the props type, the function, or a prop. Enums, API calls, dispatchers, and helper files keep their TSDoc.
+
+Props in the type and in the destructure follow one order, with no comment between them: appearance (`variant`, `size`), semantics (`type`, `form`, `name`, `id`, `aria-*`), state (`disabled`, `isLoading`, `value`, `checked`), content (`children`, label, icon), events (`on*`), `className` last.
+
+What each prop means lives in that component's usage agent. Skill `component-library` is the contract.
+
 ## By file role
 
 - **Pages:** `<Module> <purpose> page.` (or `… page placeholder.` for stubs)

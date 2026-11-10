@@ -35,7 +35,7 @@ When building or extending a Structure form:
 1. Place the file under `components/core/`, `components/shared/`, or `components/modules/`. Do not put a primitive in a module, and do not put a structure here.
 2. Named export; `readonly` props; extend Base* when possible.
 3. Add CSS next to the mirrored styles tree; import in `Index.css` if peers are there.
-4. TSDoc header with Module line when applicable.
+4. File header only (`Created at`, `Author`, `Module` when the folder uses it, `Description`). No TSDoc on the props type, the function, or a prop. Order props as in skill `component-library`: appearance, semantics, state, content, events, `className` last. The destructure matches. Enums, calls, and helpers keep their TSDoc.
 5. Prefer existing peers (`BaseButton`, `FinanceSideBar`, fnt topbar pieces) over new patterns.
 6. **Extract pure logic into component helpers** (see below) — never leave formatting, parsing, selection math, or state-resolution functions inline in the `.tsx`.
 
@@ -103,7 +103,7 @@ Each helpers file must include the standard export TSDoc header (`Created at`, `
 
 - [ ] Correct layer path
 - [ ] Styles mirrored (if any)
-- [ ] TSDoc present
+- [ ] File header present; no type, function, or prop TSDoc; props ordered with `className` last
 - [ ] Reuses Base*/icons when applicable
 - [ ] No axios / magic endpoints in UI
 - [ ] Pure logic lives in `{component}Helpers.ts` under `shared/utils/components/` (not inline in `.tsx`)

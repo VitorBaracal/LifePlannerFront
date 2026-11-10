@@ -58,6 +58,7 @@ Full detail: skill section **Component helpers (required pattern)** in `.cursor/
 ## Out of scope
 
 - DataView, table, list, cards, timeline, charts, kanban, calendar → the matching `lifeplanner-*-structure` agent
+- Comment pass, prop order, or a usage agent for a component that already exists → `lifeplanner-component-library`
 - New routes/pages → `lifeplanner-screen-creator`
 - Enum / Registry catalogs → `lifeplanner-enum-creator`
 - API layers → `lifeplanner-api-call-creator`

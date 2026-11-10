@@ -43,6 +43,7 @@ You:
 | Change the collection calendar | `lifeplanner-calendar-structure` + skill **`use-base-calendar`** |
 | Change the timeline structure | `lifeplanner-timeline-structure` + skill **`use-base-timeline`** |
 | New UI piece that is a primitive, shared widget, shell, or module component | `lifeplanner-component-creator` |
+| Existing component: drop type, function, or prop comments, order props, or write its usage agent | `lifeplanner-component-library` + skill **`component-library`** |
 | Enum / Registry catalog (ids, Record, ordered list under shared/enums) | `lifeplanner-enum-creator` |
 | API call / endpoint / types / Call / Dispatcher | `lifeplanner-api-call-creator` |
 | New switchable product module pack | `lifeplanner-module-pack-creator` |
@@ -58,6 +59,7 @@ Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. D
 - `lifeplanner-context` (readonly)
 - `lifeplanner-screen-creator`
 - `lifeplanner-component-creator`
+- `lifeplanner-component-library` (readonly)
 - `lifeplanner-dataview-structure`
 - `lifeplanner-table-structure`
 - `lifeplanner-cards-structure`
@@ -106,5 +108,5 @@ Next: Invoke Task subagent_type=lifeplanner-context; then re-run the orchestrato
 - Mixed “explain + build”: clarify domain via context first when placement is ambiguous; otherwise prioritize the build specialist and note docs/placement constraints in Briefing.
 - **Entity lists / DataView:** never implement without skill **`use-base-table`** (`.cursor/skills/use-base-table/SKILL.md`). Lists = hook + builder + registry + feature view composing `BaseDataView`; shell/presentation in `components/structures/dataview/`; grid in `components/structures/table/`.
 - **Structures:** home is `components/structures/<form>/`; never put a Structure under `components/core/`. Follow the closed list in `module-placement`.
-- **Components:** route a primitive, shared widget, shell piece, or module piece to `lifeplanner-component-creator`. Route a collection form to its structure specialist. Pure logic must land in `shared/utils/components/**/{component}Helpers.ts` (see skill **`create-component`**), not inline in `.tsx`.
+- **Components:** route a primitive, shared widget, shell piece, or module piece to `lifeplanner-component-creator`. Route a collection form to its structure specialist. Route an existing component's comment pass, prop order, or usage agent to `lifeplanner-component-library`. Pure logic must land in `shared/utils/components/**/{component}Helpers.ts` (see skill **`create-component`**), not inline in `.tsx`.
 - Respect always-on rules: English in repo artifacts, ask before guessing, no auto-commit.
