@@ -13,25 +13,21 @@ import type { ReactNode } from 'react'
  * Description: Generic surface card shell with variant, padding, selected/interactive states, and optional header/footer slots.
  */
 
-/**
- * Reusable card shell for module-specific compositions such as DataView card presentations.
- * Optional {@link BaseCardProps.header} / {@link BaseCardProps.footer} are additive; when omitted, children render as today.
- */
 export function BaseCard({
+  variant = 'default',
+  tone = 'surface',
+  padding = 'md',
+  fullWidth = false,
+  interactive,
+  as = 'div',
+  'aria-label': ariaLabel,
+  selected = false,
   children,
   header,
   footer,
-  variant = 'default',
-  padding = 'md',
-  tone = 'surface',
-  selected = false,
-  interactive,
-  fullWidth = false,
-  className,
-  style,
   onClick,
-  as = 'div',
-  'aria-label': ariaLabel,
+  style,
+  className,
 }: BaseCardProps) {
   const isInteractive = resolveBaseCardInteractive(interactive, onClick != null)
   const hasSlots = resolveBaseCardHasSlots(header, footer)
@@ -89,9 +85,6 @@ type BaseCardSlotsProps = {
   readonly footer?: ReactNode
 }
 
-/**
- * Optional header / body / footer layout for {@link BaseCard}.
- */
 function BaseCardSlots({ children, header, footer }: BaseCardSlotsProps) {
   return (
     <>
