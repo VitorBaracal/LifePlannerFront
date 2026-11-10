@@ -18,18 +18,18 @@ import type { BaseModalProps } from '@/shared/types/app/components/core/modal/Ba
  * optional header icon, focus trap, Esc dismiss, and return-focus on close.
  */
 export function BaseModal({
-  open,
-  onClose,
-  title,
-  ariaLabel,
-  children,
-  footer,
-  headerIcon,
   size,
-  className,
-  panelClassName,
-  panelStyle,
+  ariaLabel,
+  open,
   closeOnBackdropClick = true,
+  children,
+  title,
+  headerIcon,
+  footer,
+  onClose,
+  panelStyle,
+  panelClassName,
+  className,
 }: BaseModalProps) {
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
