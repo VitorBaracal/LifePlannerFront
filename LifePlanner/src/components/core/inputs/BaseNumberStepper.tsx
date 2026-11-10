@@ -49,25 +49,22 @@ function BaseNumberStepperErrorIcon() {
   )
 }
 
-/**
- * Shared number stepper for bounded integer/decimal counts (e.g. recurrence interval).
- */
 export function BaseNumberStepper({
-  label,
-  ariaLabel,
-  className,
+  size = 'md',
   name,
-  value,
+  ariaLabel,
   min,
   max,
   step = 1,
-  placeholder,
-  required = false,
+  value,
   disabled = false,
-  size = 'md',
+  required = false,
+  label,
   hint,
   error,
+  placeholder,
   onChange,
+  className,
 }: BaseNumberStepperProps) {
   const fieldId = useId()
   const inputId = `${fieldId}-input`
