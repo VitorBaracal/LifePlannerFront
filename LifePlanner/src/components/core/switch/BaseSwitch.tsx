@@ -9,16 +9,16 @@ import type { BaseSwitchProps } from '@/shared/types/app/components/core/switch/
  * Description: Accessible boolean toggle aligned with LifePlanner.html switch / switch-row.
  */
 export function BaseSwitch({
-  checked,
-  onCheckedChange,
-  disabled = false,
-  className,
+  row,
   id,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
+  checked,
+  disabled = false,
   label,
   description,
-  row,
+  onCheckedChange,
+  className,
 }: BaseSwitchProps) {
   const generatedLabelId = useId()
   const descriptionId = useId()
