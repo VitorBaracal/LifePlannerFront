@@ -15,18 +15,18 @@ import type { BaseRadioProps } from '@/shared/types/app/components/core/radio/Ba
  * Description: Accessible radio with label, optional description, and row/bare layouts (LifePlanner.html `.check` radio).
  */
 export function BaseRadio({
-  value,
-  checked,
-  onCheckedChange,
-  disabled = false,
-  className,
-  id,
-  name,
-  'aria-label': ariaLabel,
-  label,
-  description,
   row = false,
   bare,
+  name,
+  id,
+  'aria-label': ariaLabel,
+  value,
+  checked,
+  disabled = false,
+  label,
+  description,
+  onCheckedChange,
+  className,
 }: BaseRadioProps) {
   const descriptionId = useId()
   const group = useBaseRadioGroupContext()
