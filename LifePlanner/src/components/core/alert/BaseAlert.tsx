@@ -22,13 +22,13 @@ export type {
  */
 export function BaseAlert({
   tone = 'info',
-  icon,
+  dismissAriaLabel,
+  children,
   title,
   description,
-  children,
+  icon,
   action,
   onDismiss,
-  dismissAriaLabel,
   className,
 }: BaseAlertProps) {
   const body = resolveBaseAlertDescription(children, description)
