@@ -18,41 +18,34 @@ import {
 
 export type BaseTextFieldVariant = 'default' | 'plain'
 
-/**
- * Control sizes for {@link BaseTextField} (~32 / 36 / 40px height).
- */
 export type BaseTextFieldSize = 'sm' | 'md' | 'lg'
 
 export type BaseTextFieldProps = {
-  readonly label?: string
-  readonly ariaLabel?: string
   readonly variant?: BaseTextFieldVariant
   readonly size?: BaseTextFieldSize
-  readonly className?: string
   readonly type?: InputHTMLAttributes<HTMLInputElement>['type']
   readonly name?: string
-  readonly value?: string
-  readonly placeholder?: string
-  readonly autoComplete?: string
+  readonly ariaLabel?: string
   readonly inputMode?: InputHTMLAttributes<HTMLInputElement>['inputMode']
+  readonly autoComplete?: string
   readonly autoCapitalize?: string
   readonly autoCorrect?: string
   readonly spellCheck?: boolean
   readonly enterKeyHint?: InputHTMLAttributes<HTMLInputElement>['enterKeyHint']
-  readonly required?: boolean
+  readonly maxLength?: number
+  readonly value?: string
   readonly disabled?: boolean
   readonly readOnly?: boolean
-  readonly maxLength?: number
-  /** When true and `maxLength` is set, shows a character count in the footer. */
+  readonly required?: boolean
   readonly showCount?: boolean
-  /** Supporting text below the field; replaced by `error` when present. */
+  readonly label?: string
   readonly hint?: string
   readonly error?: string
-  /** Optional leading affix inside the control chrome. */
+  readonly placeholder?: string
   readonly prefix?: ReactNode
-  /** Optional trailing affix inside the control chrome. */
   readonly suffix?: ReactNode
   readonly onChange?: InputHTMLAttributes<HTMLInputElement>['onChange']
+  readonly className?: string
 }
 
 function BaseTextFieldErrorIcon() {
@@ -79,35 +72,32 @@ function BaseTextFieldErrorIcon() {
   )
 }
 
-/**
- * Shared text field abstraction used across features and app shell controls.
- */
 export function BaseTextField({
-  label,
-  ariaLabel,
   variant = 'default',
   size = 'md',
-  className,
   type = 'text',
   name,
-  value,
-  placeholder,
-  autoComplete,
+  ariaLabel,
   inputMode,
+  autoComplete,
   autoCapitalize,
   autoCorrect,
   spellCheck,
   enterKeyHint,
-  required = false,
+  maxLength,
+  value,
   disabled = false,
   readOnly = false,
-  maxLength,
+  required = false,
   showCount = false,
+  label,
   hint,
   error,
+  placeholder,
   prefix,
   suffix,
   onChange,
+  className,
 }: BaseTextFieldProps) {
   const fieldId = useId()
   const inputId = `${fieldId}-input`
