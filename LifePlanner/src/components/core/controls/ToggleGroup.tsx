@@ -12,10 +12,6 @@ import {
  */
 export type ToggleGroupPurpose = 'selection' | 'navigation' | 'view'
 
-/**
- * Single mutually exclusive option. Prefer `icon` for compact `.seg--icon` layouts;
- * when `icon` is omitted the visible `label` is rendered (text segmented control).
- */
 export type ToggleGroupOption<TId extends string = string> = {
   readonly id: TId
   readonly icon?: ReactNode
@@ -24,11 +20,11 @@ export type ToggleGroupOption<TId extends string = string> = {
 
 export type ToggleGroupProps<TId extends string = string> = {
   readonly purpose?: Extract<ToggleGroupPurpose, 'selection'>
+  readonly 'aria-label'?: string
   readonly options: readonly ToggleGroupOption<TId>[]
   readonly value: TId
   readonly onChange: (value: TId) => void
   readonly className?: string
-  readonly 'aria-label'?: string
 }
 
 /**
@@ -39,11 +35,11 @@ export type ToggleGroupProps<TId extends string = string> = {
  */
 export function ToggleGroup<TId extends string>({
   purpose = 'selection',
+  'aria-label': ariaLabel = 'Options',
   options,
   value,
   onChange,
   className,
-  'aria-label': ariaLabel = 'Options',
 }: ToggleGroupProps<TId>) {
   void purpose
 
