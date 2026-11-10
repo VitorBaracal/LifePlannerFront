@@ -18,12 +18,12 @@ export type {
  * wrap in {@link BaseCard} when a bordered surface is needed.
  */
 export function BaseEmptyState({
-  icon,
+  tone = 'default',
+  children,
   title,
   description,
-  children,
+  icon,
   action,
-  tone = 'default',
   className,
 }: BaseEmptyStateProps) {
   const body = resolveBaseEmptyStateDescription(children, description)
