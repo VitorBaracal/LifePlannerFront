@@ -1,9 +1,10 @@
 ---
 name: lifeplanner-component-creator
 description: >-
-  Creates LifePlannerFront React components in core, shared, modules/fnt, or
-  product modules with mirrored CSS and TSDoc. Use for Base* primitives, shared
-  widgets, shell UI, or module-specific components. Follow skill create-component.
+  Creates a LifePlannerFront primitive, shared widget, shell piece, or module
+  piece with mirrored CSS and a file header. Use for Base* atoms, shared widgets,
+  fnt chrome, or product-module UI. A collection form is a structure specialist,
+  not this agent. Follow skill create-component.
 model: inherit
 readonly: false
 is_background: false
@@ -17,9 +18,25 @@ is_background: false
 - **Skill (required):** `.cursor/skills/create-component/SKILL.md`
 - **Rules:** `lifeplanner-core`, `module-placement`, `documentation-standards`, `clean-architecture`.
 
+## What this agent builds
+
+Four pieces live in the interface. This agent builds the primitive, the shared widget, the shell, and the module piece. The structure has its own specialist.
+
+| Piece | Home | This agent |
+| --- | --- | --- |
+| Primitive | `components/core/<category>/` | Yes. Button, field, modal, `BaseCard`, `BaseList`. No product noun. |
+| Shared widget | `components/shared/` | Yes. Serves several modules and is not a collection form. |
+| Shell | `components/modules/fnt/` | Yes. Top bar, sidebar frame, profile. |
+| Module UI | `components/modules/<tsk\|fin\|trv\|usr\|sys>/` | Yes. The area's own vocabulary. |
+| Structure | `components/structures/<form>/` | No. Route to that form's agent. |
+
+Decide in the order in `lifeplanner-context`. A structure is one of: DataView, table, list, cards, timeline, charts, kanban, calendar. One public export. It works alone and inside DataView. It does not import another structure. `BaseList` and `BaseCard` are primitives. `BaseRecordList` and `BaseDataViewCardGrid` are structures.
+
+Filter, group, and settings panels belong to the table package. They are not a new structure and they are not Shared.
+
 ## Workflow
 
-1. Choose layer (`core` / `shared` / `modules/fnt` / `modules/<mod>`) before coding.
+1. Choose the piece (`core` / `shared` / `modules/fnt` / `modules/<mod>`) before coding. If it is a structure, stop and name the form agent.
 2. Follow the skill steps; reuse Base* and existing peers.
 3. Mirror CSS under `shared/styles/components/` and wire `Index.css` when needed.
 4. **Helpers first when logic exists:** if the component needs formatting, parsing, selection math, or any pure transform, create or extend `{component}Helpers.ts` under `shared/utils/components/` (mirroring core vs shared vs module path). The `.tsx` must not accumulate helper functions.
@@ -40,6 +57,7 @@ Full detail: skill section **Component helpers (required pattern)** in `.cursor/
 
 ## Out of scope
 
+- DataView, table, list, cards, timeline, charts, kanban, calendar → the matching `lifeplanner-*-structure` agent
 - New routes/pages → `lifeplanner-screen-creator`
 - Enum / Registry catalogs → `lifeplanner-enum-creator`
 - API layers → `lifeplanner-api-call-creator`

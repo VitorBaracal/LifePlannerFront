@@ -2,8 +2,8 @@
 name: lifeplanner-context
 description: >-
   LifePlannerFront domain context agent. Explains product vision, development
-  pillars, modules (tsk/fin/trv/fnt/usr/sys), folder layers (core/shared/modules),
-  shell vs product UI, and where things belong. Use for architecture questions,
+  pillars, modules (tsk/fin/trv/fnt/usr/sys), and the four interface pieces
+  (primitive, structure, shared widget, shell/module). Use for architecture questions,
   placement decisions, or when the orchestrator needs product context.
   Does not create or edit application source files.
 model: inherit
@@ -43,7 +43,7 @@ together.
 
 These pillars guide every LifePlannerFront change:
 
-1. **Architecture** — Clear layers (`core` / `shared` / `modules` / `fnt`),
+1. **Architecture** — Clear layers (primitive, structure, shared widget, shell, module),
    registries as source of truth, no parallel structures.
 2. **Documentation** — English TSDoc headers on exports (`Created at`, `Author`,
    `Module`, `Description`).
@@ -81,28 +81,61 @@ Module metadata, Lucide icons, and sidebar components live in
 LifePlanner/src/
   app/           # providers, layouts, router
   components/
-    core/        # Base* design-system primitives
-    shared/      # Cross-module widgets (tables, kanban, …) when they exist
+    core/        # primitives: button, field, modal, BaseCard, BaseList
+    structures/  # collection forms only (closed set below)
+    shared/      # widgets that are neither atoms nor collection forms
     modules/
-      fnt/       # Shell UI (topbar, sidebar shell, profile dropdown)
+      fnt/       # shell: topbar, sidebar frame, profile
       tsk|fin|trv|usr|sys/
-  features/      # Feature compositions (e.g. login form)
-  pages/modules/ # Routed pages per module folder
+  features/      # screen flows (e.g. login). A list hook is not a feature
+  pages/modules/ # one thin file per route
   shared/
     enums/app/core|modules|exceptions|api/
     styles/components/  # MUST mirror components/ tree
 ```
 
+### Four interface pieces
+
+Decide in this order. The first line that fits wins. If none fits, ask. Do not open a folder.
+
+1. The piece names one product area → `components/modules/<tsk|fin|trv|usr|sys>/`.
+2. It is chrome (top bar, sidebar frame, profile) → `components/modules/fnt/`.
+3. It is the smallest visual atom (button, field, select, modal, alert, tag, divider, `BaseCard`, `BaseList`) → `components/core/<category>/`. Prefix `Base`.
+4. It shows many records in a known form → `components/structures/<form>/`.
+5. It serves several modules and is neither an atom nor a collection form → `components/shared/`.
+6. It is a screen use case → `features/<code>/<flow>/`.
+7. It is only the address of a URL → `pages/modules/<code>/`.
+
+A primitive does not mention a task or a ledger entry. A structure does not import another structure. They meet in DataView. Core `BaseList` is a menu list. Core `BaseCard` is a shell. Neither is the record list or the card grid.
+
+### Structures (closed)
+
+| Form | Public export | Home |
+| --- | --- | --- |
+| Data view | `BaseDataView` | `components/structures/dataview/` |
+| Table | `BaseTable` | `components/structures/table/` |
+| List | `BaseRecordList` | `components/structures/list/` |
+| Cards | `BaseDataViewCardGrid` | `components/structures/cards/` |
+| Timeline | `BaseTimeline` | `components/structures/timeline/` |
+| Charts | `BaseChart` | `components/structures/charts/` |
+| Kanban | `BaseKanban` | `components/structures/kanban/` |
+| Calendar | `BaseCalendar` | `components/structures/calendar/` |
+
+One public export per form. It works alone and as the DataView body. Filter, group, and settings panels belong to the table package. They are not a ninth form and they are not Shared. A new form is a change to the pattern, not a folder opened while building a screen.
+
 ### Placement summary
 
-- **Base primitives** → `components/core/<category>/`
-- **Shared widgets** → `components/shared/<category>/`
-- **Shell (topbar, sidebar shell, profile)** → `components/modules/fnt/`
+- **Primitive** → `components/core/<category>/`
+- **Structure** → `components/structures/<form>/`
+- **Shared widget** → `components/shared/<category>/` (date range, create modal)
+- **Shell** → `components/modules/fnt/`
 - **Product UI** → `components/modules/<tsk|fin|trv|…>/`
 - **Pages** → `pages/modules/<mod>/`
 - **Styles** → `shared/styles/components/...` mirroring the same paths
 - **Fnt registries** → `shared/enums/app/modules/fnt/`
 - **Module system registry** → `shared/enums/app/core/`
+
+A card that names one module's entity (a task card, a sprint card) lives in that module. A widget that must serve every module without naming one stays Shared. The HTML column "Lugar" is stale where it still puts DataView under `core` and the table under `shared`. The pattern and this map win.
 
 ## Authenticated shell
 
