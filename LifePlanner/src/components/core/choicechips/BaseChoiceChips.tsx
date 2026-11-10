@@ -12,12 +12,12 @@ import type { BaseChoiceChipsProps } from '@/shared/types/app/components/core/ch
  * Description: Single-select pill chips (LifePlanner.html `.chip--toggle`) with optional per-option tone accents.
  */
 export function BaseChoiceChips<TId extends string>({
-  label,
+  'aria-label': ariaLabel,
   options,
   value,
+  label,
   onChange,
   className,
-  'aria-label': ariaLabel,
 }: BaseChoiceChipsProps<TId>) {
   const groupLabel = ariaLabel ?? label ?? 'Choice options'
   const optionRefs = useRef(new Map<TId, HTMLButtonElement>())

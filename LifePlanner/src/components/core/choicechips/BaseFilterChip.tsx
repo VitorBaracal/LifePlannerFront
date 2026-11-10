@@ -15,13 +15,13 @@ export type { BaseFilterChipProps } from '@/shared/types/app/components/core/cho
  * Description: Removable filter summary chip (LifePlanner.html `.chip`) with optional bold value and × control.
  */
 export function BaseFilterChip({
-  label,
-  children,
+  removeAriaLabel,
   value,
+  disabled = false,
+  children,
+  label,
   detail,
   onRemove,
-  removeAriaLabel,
-  disabled = false,
   className,
 }: BaseFilterChipProps) {
   const resolvedDetail = resolveBaseFilterChipDetail(value, detail)
