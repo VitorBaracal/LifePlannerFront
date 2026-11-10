@@ -45,24 +45,21 @@ function BaseSelectErrorIcon() {
   )
 }
 
-/**
- * Native `<select>` field for simple form options. Prefer {@link BaseDropdown} for searchable/combobox UX.
- */
 export function BaseSelect({
-  label,
-  ariaLabel,
-  className,
+  size = 'md',
   name,
-  value,
+  ariaLabel,
   options,
-  placeholder,
-  required = false,
+  value,
   disabled = false,
   readOnly = false,
-  size = 'md',
+  required = false,
+  label,
   hint,
   error,
+  placeholder,
   onChange,
+  className,
 }: BaseSelectProps) {
   const fieldId = useId()
   const selectId = `${fieldId}-select`
