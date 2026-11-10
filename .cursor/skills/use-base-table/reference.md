@@ -3,7 +3,7 @@
 ## File map
 
 ```text
-components/core/dataview/
+components/structures/dataview/
 ├── core/
 │   ├── BaseDataView.tsx                    Shell (header + body + footer + drawer)
 │   ├── BaseDataViewContext.ts
@@ -14,22 +14,22 @@ components/core/dataview/
 │   │   ├── core/BaseDataViewHeader.tsx
 │   │   └── components/                     Toolbar, switcher, drawer tools, CTA
 │   ├── body/core/BaseDataViewBody.tsx
-│   └── footer/
-│       ├── core/BaseDataViewFooter.tsx
-│       └── components/                     Pagination + registry wrappers
-└── panels/BaseDataViewSideDrawer.tsx
+│   ├── footer/
+│   │   ├── core/BaseDataViewFooter.tsx
+│   │   └── components/                     Pagination + registry wrappers
+│   └── panels/BaseDataViewSideDrawer.tsx
 
-shared/types/app/components/core/dataview/
+shared/types/app/components/structures/dataview/
 ├── BaseDataViewTypes.ts
 ├── BaseDataViewPresentationRendererTypes.ts
 └── layout/BaseDataViewHeaderTypes.ts
 
-shared/utils/components/core/dataview/
+shared/utils/components/structures/dataview/
 ├── baseDataViewShellHelpers.ts
 ├── baseDataViewPresentationHelpers.ts
 └── layout/header/baseDataViewPresentationSwitcherHelpers.ts
 
-components/shared/table/
+components/structures/table/
 ├── core/BaseTable.tsx              Grid only
 ├── cells/BaseTableFieldCells.tsx   status/priority/datetime/text cells
 ├── grouping/
@@ -51,10 +51,10 @@ components/shared/table/
             ├── fields/BaseTableFieldsPanel.tsx  column visibility sub-panel
             └── export/BaseTableExportPanel.tsx  export sub-panel
 
-shared/types/app/components/shared/table/   All *Types.ts (mirrors components)
-shared/utils/components/shared/table/       Pure helpers (mirrors components)
-shared/styles/components/shared/table/      Mirrored CSS
-shared/enums/app/components/shared/table/layout/panels/settings/
+shared/types/app/components/structures/table/   All *Types.ts (mirrors components)
+shared/utils/components/structures/table/       Pure helpers (mirrors components)
+shared/styles/components/structures/table/      Mirrored CSS
+shared/enums/app/components/structures/table/layout/panels/settings/
   EnumBaseTableSettingsMenuRegistry.ts
 shared/enums/app/core/
 ├── EnumBaseTableFieldRegistry.ts              accessorKey → presentation

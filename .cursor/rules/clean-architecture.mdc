@@ -10,33 +10,39 @@ alwaysApply: true
 | Layer | Path | Allowed content |
 | --- | --- | --- |
 | Core | `components/core/` | Base* primitives only (buttons, inputs, dropdowns, icons, controls) |
-| Shared | `components/shared/` | Cross-module widgets (table, kanban, …) — not shell, not Base* |
+| Structures | `components/structures/` | Data presentation forms only (`dataview`, `table`, `list`, `cards`, `timeline`, `charts`, `kanban`, `calendar`) |
+| Shared | `components/shared/` | Cross-module widgets that are not Structures (filter/groups/settings panels, modals, date range) |
 | Fnt | `components/modules/fnt/` | App chrome only (topbar, sidebar shell, profile) |
 | Modules | `components/modules/<tsk\|fin\|trv\|usr\|sys>/` | Product-specific UI |
 | Features | `features/<mod>/` | User flows composing primitives |
 | Pages | `pages/modules/<mod>/` | Routed screens |
 
+See `module-placement` for the closed Structures list. Do **not** put a Structure under `components/core/` or `components/shared/`.
+
 ## Hard rules
 
-- Do **not** put Base* primitives under `modules/` or `shared/`.
+- Do **not** put Base* primitives under `modules/`, `shared/`, or `structures/`.
 - Do **not** put topbar/sidebar/profile under `components/core/`.
 - Do **not** invent a second design system or duplicate button/input markup — reuse `BaseButton`, `BaseIconButton`, `BaseTextField`, `BaseDropdown`, `ToggleGroup`, `BaseIcon`, `ModuleIcon`.
+- Do **not** keep Structure packages under `core/` or `shared/`. Home is `components/structures/<form>/`.
+- Structure packages: many internal classes → **one public export** with params; no cross-imports between Structures.
 - Prefer named exports matching the file name.
 - Match existing peers (e.g. Finance sidebar pack) instead of new architecture for the same problem.
 - Keep diffs scoped to the request; no unrelated refactors.
-- **Component helpers:** pure logic (format, parse, validate, resolve next selection/sort/filter state) lives in `shared/utils/components/{core|shared|modules/...}/**/{component}Helpers.ts`, not inline in `.tsx`. Components keep UI + hooks + thin handlers only. See skill `create-component`.
+- **Component helpers:** pure logic (format, parse, validate, resolve next selection/sort/filter state) lives in `shared/utils/components/{core|shared|structures|modules/...}/**/{component}Helpers.ts`, not inline in `.tsx`. Components keep UI + hooks + thin handlers only. See skill `create-component`.
 
 ## Utils
 
 | Kind | Path |
 | --- | --- |
 | Generic util (e.g. `joinClassNames`) | `shared/utils/core/` |
-| Component helper (`{component}Helpers.ts`) | `shared/utils/components/{core\|shared\|modules}/...` mirroring the component |
+| Component helper (`{component}Helpers.ts`) | `shared/utils/components/{core\|shared\|structures\|modules}/...` mirroring the component |
 
 | Component path | Helpers path |
 | --- | --- |
 | `components/core/...` | `shared/utils/components/core/...` |
 | `components/shared/...` | `shared/utils/components/shared/...` |
+| `components/structures/...` | `shared/utils/components/structures/...` |
 | `components/modules/...` | `shared/utils/components/modules/...` |
 
 ## Styles

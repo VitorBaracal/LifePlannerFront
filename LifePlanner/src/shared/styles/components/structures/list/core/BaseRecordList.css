@@ -1,0 +1,48 @@
+/**
+ * Created at: 05/11/2026
+ * Author: Vitor Guimarães TI
+ * Description: Record-list structure rows.
+ */
+
+.base-record-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.base-record-list__state {
+  margin: 0;
+  padding: 1rem;
+  color: var(--color-text-muted);
+}
+
+.base-record-list__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.base-record-list--comfortable .base-record-list__row {
+  min-height: 52px;
+  padding: 0.5rem 0;
+}
+
+.base-record-list--compact .base-record-list__row {
+  min-height: 40px;
+  padding: 0.25rem 0;
+}
+
+.base-record-list__row--activatable {
+  cursor: pointer;
+}
+
+.base-record-list__row--activatable:hover {
+  background: var(--color-surface);
+}
+
+.base-record-list__row > * {
+  min-width: 0;
+  flex: 1;
+}

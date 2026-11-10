@@ -34,7 +34,15 @@ You:
 | Domain / vision / pillars / “where does this go?” / module folders | `lifeplanner-context` |
 | New screen / page / route / wire sidebar item to a page | `lifeplanner-screen-creator` |
 | Entity list screen / BaseTable integration / list view / table columns / filters drawer on a list | `lifeplanner-screen-creator` + skill **`use-base-table`** |
-| Change BaseDataView shell / presentation renderer / shared BaseTable grid or table panels (not one entity list) | `lifeplanner-component-creator` + skill **`use-base-table`** |
+| Change BaseDataView shell / presentation renderer / footer or drawer slots | `lifeplanner-dataview-structure` + skill **`use-base-dataview`** |
+| Change BaseTable grid or table panels (not one entity list) | `lifeplanner-table-structure` + skill **`use-base-table`** |
+| Change the card-grid structure | `lifeplanner-cards-structure` + skill **`use-base-cards`** |
+| Change BaseChart or a chart type view | `lifeplanner-chart-structure` + skill **`use-base-chart`** |
+| Change the record-list structure | `lifeplanner-list-structure` + skill **`use-base-list`** |
+| Change the kanban structure | `lifeplanner-kanban-structure` + skill **`use-base-kanban`** |
+| Change the collection calendar | `lifeplanner-calendar-structure` + skill **`use-base-calendar`** |
+| Change the timeline structure | `lifeplanner-timeline-structure` + skill **`use-base-timeline`** |
+| Structure package work (normalize / composition / new form under `components/structures/`) | `lifeplanner-component-creator` + **`create-component`** + relevant `use-base-*` when present |
 | New UI component (Base*, shared widget, module/fnt piece) | `lifeplanner-component-creator` |
 | Enum / Registry catalog (ids, Record, ordered list under shared/enums) | `lifeplanner-enum-creator` |
 | API call / endpoint / types / Call / Dispatcher | `lifeplanner-api-call-creator` |
@@ -42,11 +50,23 @@ You:
 | Commit message only (draft text, no commit unless user asked elsewhere) | `lifeplanner-commit-messages` |
 | Branch name suggestion (purpose → Action/Target options) | `lifeplanner-branch-names` |
 
+### Structures classification
+
+Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. Disk home: `components/structures/<form>/` (not Core). One public export + params; standalone and DataView body; no cross-imports between forms. Route each form to the specialist in the table above.
+
 ### Available specialists
 
 - `lifeplanner-context` (readonly)
 - `lifeplanner-screen-creator`
 - `lifeplanner-component-creator`
+- `lifeplanner-dataview-structure`
+- `lifeplanner-table-structure`
+- `lifeplanner-cards-structure`
+- `lifeplanner-chart-structure`
+- `lifeplanner-list-structure`
+- `lifeplanner-kanban-structure`
+- `lifeplanner-calendar-structure`
+- `lifeplanner-timeline-structure`
 - `lifeplanner-enum-creator`
 - `lifeplanner-api-call-creator`
 - `lifeplanner-module-pack-creator`
@@ -85,6 +105,7 @@ Next: Invoke Task subagent_type=lifeplanner-context; then re-run the orchestrato
 - Prefer **one** primary route. Do not invent agent names outside the map.
 - Never claim a specialist exists if it is missing under `.cursor/agents/`.
 - Mixed “explain + build”: clarify domain via context first when placement is ambiguous; otherwise prioritize the build specialist and note docs/placement constraints in Briefing.
-- **Entity lists / DataView:** never implement without skill **`use-base-table`** (`.cursor/skills/use-base-table/SKILL.md`). Lists = hook + builder + registry + feature view composing `BaseDataView`; shell/presentation in `components/core/dataview/`; grid + drawer panels in `components/shared/table/`.
+- **Entity lists / DataView:** never implement without skill **`use-base-table`** (`.cursor/skills/use-base-table/SKILL.md`). Lists = hook + builder + registry + feature view composing `BaseDataView`; shell/presentation in `components/structures/dataview/`; grid in `components/structures/table/`.
+- **Structures:** home is `components/structures/<form>/`; never put a Structure under `components/core/`. Follow the closed list in `module-placement`.
 - **Components:** route UI work to `lifeplanner-component-creator`; pure logic must land in `shared/utils/components/**/{component}Helpers.ts` (see skill **`create-component`**), not inline in `.tsx`.
 - Respect always-on rules: English in repo artifacts, ask before guessing, no auto-commit.

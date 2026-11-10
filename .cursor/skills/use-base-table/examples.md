@@ -13,11 +13,11 @@
 ## Minimal view composition
 
 ```tsx
-import { BaseDataView } from '@/components/core/dataview/core/BaseDataView'
-import { BaseDataViewPresentationRenderer } from '@/components/core/dataview/core/BaseDataViewPresentationRenderer'
-import { BaseDataViewBody } from '@/components/core/dataview/layout/body/core/BaseDataViewBody'
-import { BaseDataViewFooter } from '@/components/core/dataview/layout/footer/core/BaseDataViewFooter'
-import { BaseDataViewHeader } from '@/components/core/dataview/layout/header/core/BaseDataViewHeader'
+import { BaseDataView } from '@/components/structures/dataview/core/BaseDataView'
+import { BaseDataViewPresentationRenderer } from '@/components/structures/dataview/core/BaseDataViewPresentationRenderer'
+import { BaseDataViewBody } from '@/components/structures/dataview/layout/body/core/BaseDataViewBody'
+import { BaseDataViewFooter } from '@/components/structures/dataview/layout/footer/core/BaseDataViewFooter'
+import { BaseDataViewHeader } from '@/components/structures/dataview/layout/header/core/BaseDataViewHeader'
 
 export function SprintListView() {
   const [presentation, setPresentation] = useState<BaseDataViewPresentation>('list')

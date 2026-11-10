@@ -1,0 +1,75 @@
+---
+name: use-base-dataview
+description: >-
+  LifePlannerFront BaseDataView shell — regions, drawer slots, presentation
+  renderer, and footer rules. Use when changing the collection shell, not the
+  table grid or a single entity list screen.
+---
+
+# Use BaseDataView
+
+Follow always-on rules: `lifeplanner-core`, `module-placement`, `clean-architecture`, `documentation-standards`.
+
+## What it is
+
+`BaseDataView` is the **only** Structure that does not draw the record. It organizes the collection screen and gives the body to **one** other Structure at a time.
+
+It is the shell, not a standalone record view. Child forms (table, cards, and later list, timeline, charts, kanban, calendar) must also work alone, outside this shell.
+
+## Paths
+
+| Piece | Path |
+| --- | --- |
+| Public export | `components/structures/dataview/core/BaseDataView.tsx` |
+| Presentation renderer | `components/structures/dataview/core/BaseDataViewPresentationRenderer.tsx` |
+| Header / body / footer / drawer | `components/structures/dataview/layout/` |
+| Props | `shared/types/app/components/structures/dataview/BaseDataViewTypes.ts` |
+| Footer + drawer helpers | `shared/utils/components/structures/dataview/baseDataViewShellHelpers.ts` |
+| Styles | `shared/styles/components/structures/dataview/` |
+
+## Composition
+
+Internal classes meet in **one** export:
+
+- `BaseDataViewHeader` + toolbar (search, presentation switcher, drawer tools, primary action)
+- `BaseDataViewBody` (required) — hosts the active child
+- `BaseDataViewFooter` (optional) — page size + pagination
+- `BaseDataViewSideDrawer` — slot, not a Structure
+
+## Params
+
+| Param | Role |
+| --- | --- |
+| `header` | Required. Title and toolbar. The shell does not know which modal the primary action opens. |
+| `body` | Required. The active Structure. |
+| `footer` | Optional. Omitted means no footer region. |
+| `presentation` | Optional. When set, the shell hides the footer for `kanban` and `calendar`. `list` and `cards` keep it. Omit to always honor `footer`. |
+| `filtersPanel`, `groupsPanel`, `settingsPanel` | Drawer slots. Panel components live with the table package; they are not Structures. |
+| `accentColor` | Optional module accent. |
+
+Search renders only when the screen passes `search` on the header toolbar. The presentation switcher renders only when the screen passes `onPresentationChange`.
+
+## Footer rule
+
+Paging a board or a calendar cuts the reading. `shouldRenderBaseDataViewFooter` returns false for `kanban` and `calendar`. Timeline and charts follow the same rule when those ids exist. Switching presentation does not swap the header chrome.
+
+## Renderer
+
+`BaseDataViewPresentationRenderer` mounts one child:
+
+- `table` → `BaseTableGroupedView` (`table` prop)
+- `list` → `BaseRecordList` (`list` prop)
+- `cards` → `BaseDataViewCardGrid`
+- `kanban` → `BaseKanban`
+- `calendar` → `BaseCalendar`
+- `timeline` → `BaseTimeline`
+- `chart` → `BaseChart`
+
+Do not import sibling Structures from header, footer, or drawer code. Only the renderer chooses the child.
+
+## Do not
+
+- Put the shell back under `components/core/`.
+- Put filter, groups, or settings panels in a new Structure package.
+- Paginate kanban or calendar.
+- Teach table columns, density, or cell registries here — that is `use-base-table`.

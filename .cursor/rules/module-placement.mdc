@@ -20,6 +20,27 @@ alwaysApply: true
 - Front shell (topbar, sidebar shell, profile) → `LifePlanner/src/components/modules/fnt/`
 - Product UI → `LifePlanner/src/components/modules/<tsk|fin|trv|usr|sys>/`
 
+## Structures
+
+Structures present organized data: **one public component per form**, each with its own params. Closed list: DataView, table, list, cards, timeline, charts, kanban, calendar.
+
+- Disk home is `LifePlanner/src/components/structures/<form>/`. **Not** `components/core/`.
+- A structure does **not** import another; they only meet in the DataView body.
+- Every structure must work **standalone** and **inside DataView**.
+
+| Form | Home |
+| --- | --- |
+| DataView (shell) | `components/structures/dataview/` |
+| Table | `components/structures/table/` |
+| List (record rows; ≠ Core `BaseList`) | `components/structures/list/` |
+| Cards (grid; ≠ Core `BaseCard` / Shared record cards) | `components/structures/cards/` |
+| Timeline | `components/structures/timeline/` |
+| Charts | `components/structures/charts/` |
+| Kanban | `components/structures/kanban/` |
+| Calendar (collection grid; ≠ date pickers) | `components/structures/calendar/` |
+
+Macro package skeleton (repeat per form): `core/` (public export), `layout/`, `views/` or `types/` as needed; mirror under `shared/styles|types|utils/components/structures/...`. Filter/groups/settings panels are not their own Structure; they live inside the table package.
+
 ## Enums
 
 - Module system registry → `shared/enums/app/core/`

@@ -17,10 +17,21 @@ Follow always-on rules: `lifeplanner-core`, `module-placement`, `documentation-s
 3. Category folder (e.g. `buttons`, `navigation/topbar/children`)
 4. Props / variants / behavior
 5. Whether new CSS is needed (mirror under `shared/styles/components/...`)
+6. If it is a **Structure** (DataView, table, list, cards, timeline, charts, kanban, calendar): place it under `components/structures/<form>/` — never under `core/` or `shared/`
+
+## Structures packages
+
+When building or extending a Structure form:
+
+- **One public export** composed of internal classes under a macro skeleton: `core/`, `layout/`, `views/` or `types/` as needed.
+- Params are the personalization API; support **standalone** and **DataView body** usage.
+- Do not import another Structure package; meet only in DataView.
+- Filter/groups/settings panels stay Shared (not Structure packages).
+- Dedicated structure agents/skills (when present) override generic placement for that form.
 
 ## Steps
 
-1. Place file under the correct `components/` path (never mix Base* into modules).
+1. Place file under the correct `components/` path (never mix Base* into modules or structures; Structures go in `components/structures/<form>/`).
 2. Named export; `readonly` props; extend Base* when possible.
 3. Add CSS next to the mirrored styles tree; import in `Index.css` if peers are there.
 4. TSDoc header with Module line when applicable.
@@ -37,6 +48,7 @@ Follow always-on rules: `lifeplanner-core`, `module-placement`, `documentation-s
 | --- | --- |
 | `components/core/<category>/` | `shared/utils/components/core/<category>/` |
 | `components/shared/<category>/` | `shared/utils/components/shared/<category>/` |
+| `components/structures/<form>/` | `shared/utils/components/structures/<form>/` |
 | `components/modules/fnt/...` | `shared/utils/components/modules/fnt/...` |
 | `components/modules/<mod>/...` | `shared/utils/components/modules/<mod>/...` |
 
@@ -80,9 +92,9 @@ Mirror the same relative folder structure as the component when the helper is ca
 | `BaseDateTimeField` | `shared/utils/components/core/inputs/dateTimeFieldHelpers.ts` |
 | `BaseDateRangeField` | `shared/utils/components/shared/inputs/dateRangeFieldHelpers.ts` |
 | `BaseDropdown` | `shared/utils/components/core/dropdowns/baseDropdownHelpers.ts` |
-| `BaseTable` | `shared/utils/components/shared/table/core/baseTableHelpers.ts` |
-| `BaseDataView` | `shared/utils/components/core/dataview/baseDataViewShellHelpers.ts` |
-| `BaseDataViewPresentationRenderer` | `shared/utils/components/core/dataview/baseDataViewPresentationHelpers.ts` |
+| `BaseTable` | `shared/utils/components/structures/table/core/baseTableHelpers.ts` |
+| `BaseDataView` | `shared/utils/components/structures/dataview/baseDataViewShellHelpers.ts` |
+| `BaseDataViewPresentationRenderer` | `shared/utils/components/structures/dataview/baseDataViewPresentationHelpers.ts` |
 
 Each helpers file must include the standard export TSDoc header (`Created at`, `Author`, `Description`, optional `Module`).
 

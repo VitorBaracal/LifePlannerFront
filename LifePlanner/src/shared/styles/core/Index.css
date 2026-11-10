@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Created at: 04/06/2026
  * Author: Vitor Guimarães TI
  * Description: Central stylesheet entry. Imports global, component, feature, and page styles.
@@ -45,28 +45,32 @@
 @import '../components/core/skeleton/BaseSkeleton.css';
 @import '../components/core/progress/BaseProgress.css';
 @import '../components/core/tabs/BaseTabs.css';
-@import '../components/core/dataview/core/BaseDataView.css';
-@import '../components/core/dataview/layout/header/core/BaseDataViewHeader.css';
-@import '../components/core/dataview/layout/header/components/BaseDataViewHeaderToolbar.css';
-@import '../components/core/dataview/layout/footer/core/BaseDataViewFooter.css';
-@import '../components/core/dataview/panels/BaseDataViewSideDrawer.css';
+@import '../components/structures/dataview/core/BaseDataView.css';
+@import '../components/structures/dataview/layout/header/core/BaseDataViewHeader.css';
+@import '../components/structures/dataview/layout/header/components/BaseDataViewHeaderToolbar.css';
+@import '../components/structures/dataview/layout/footer/core/BaseDataViewFooter.css';
+@import '../components/structures/dataview/layout/panels/BaseDataViewSideDrawer.css';
 @import '../components/shared/modal/CreateModal.css';
-@import '../components/shared/cards/BaseDataViewCardGrid.css';
-@import '../components/shared/charts/core/BaseChart.css';
-@import '../components/shared/charts/cartesian/tooltip/BaseChartTooltipContent.css';
+@import '../components/structures/cards/BaseDataViewCardGrid.css';
+@import '../components/structures/list/core/BaseRecordList.css';
+@import '../components/structures/kanban/core/BaseKanban.css';
+@import '../components/structures/calendar/core/BaseCalendar.css';
+@import '../components/structures/timeline/core/BaseTimeline.css';
+@import '../components/structures/charts/core/BaseChart.css';
+@import '../components/structures/charts/cartesian/tooltip/BaseChartTooltipContent.css';
 @import '../components/shared/inputs/BaseDateRangeField.css';
 @import '../components/modules/fnt/navigation/topbar/TopBar.css';
 @import '../components/modules/fnt/navigation/profile/ProfileDropdown.css';
 @import '../components/modules/fnt/navigation/sidebar/SideBar.css';
-@import '../components/shared/table/core/BaseTable.css';
-@import '../components/shared/table/grouping/BaseTableGroupedView.css';
-@import '../components/shared/table/actions/BaseTableRowActionsMenu.css';
-@import '../components/shared/table/layout/footer/BaseTableFooter.css';
-@import '../components/shared/table/layout/panels/filters/BaseTableFiltersPanel.css';
-@import '../components/shared/table/layout/panels/groups/BaseTableGroupsPanel.css';
-@import '../components/shared/table/layout/panels/settings/BaseTableSettingsPanel.css';
-@import '../components/shared/table/layout/panels/settings/fields/BaseTableFieldsPanel.css';
-@import '../components/shared/table/layout/panels/settings/export/BaseTableExportPanel.css';
+@import '../components/structures/table/core/BaseTable.css';
+@import '../components/structures/table/grouping/BaseTableGroupedView.css';
+@import '../components/structures/table/actions/BaseTableRowActionsMenu.css';
+@import '../components/structures/table/layout/footer/BaseTableFooter.css';
+@import '../components/structures/table/layout/panels/filters/BaseTableFiltersPanel.css';
+@import '../components/structures/table/layout/panels/groups/BaseTableGroupsPanel.css';
+@import '../components/structures/table/layout/panels/settings/BaseTableSettingsPanel.css';
+@import '../components/structures/table/layout/panels/settings/fields/BaseTableFieldsPanel.css';
+@import '../components/structures/table/layout/panels/settings/export/BaseTableExportPanel.css';
 
 /**
  * Layouts

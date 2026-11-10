@@ -1,0 +1,137 @@
+import { BaseChartContainer } from '@/components/structures/charts/core/BaseChartContainer'
+import { BaseChartAreaView } from '@/components/structures/charts/types/BaseChartAreaView'
+import { BaseChartBarHorizontalView } from '@/components/structures/charts/types/BaseChartBarHorizontalView'
+import { BaseChartBarStackedView } from '@/components/structures/charts/types/BaseChartBarStackedView'
+import { BaseChartBarView } from '@/components/structures/charts/types/BaseChartBarView'
+import { BaseChartLineView } from '@/components/structures/charts/types/BaseChartLineView'
+import { EnumBaseChartType } from '@/shared/enums/app/core/EnumBaseChartType'
+import { isBaseChartTypeImplemented } from '@/shared/enums/app/core/EnumBaseChartTypeRegistry'
+import type { BaseChartProps } from '@/shared/types/app/components/structures/charts/core/BaseChartTypes'
+import { joinClassNames } from '@/shared/utils/core/joinClassNames'
+import {
+  DEFAULT_BASE_CHART_HEIGHT,
+  getBaseChartTypeComingSoonLabel,
+  isBaseChartDataEmpty,
+  mergeBaseChartConfig,
+} from '@/shared/utils/components/structures/charts/core/baseChartHelpers'
+
+/**
+ * Created at: 06/10/2026
+ * Author: Vitor Guimarães TI
+ * Module: Shared
+ * Description: Chart structure; dispatches by {@link EnumBaseChartType}.
+ */
+
+/**
+ * Renders a themed chart from tabular data and series definitions.
+ */
+export function BaseChart({
+  chartType,
+  data,
+  xKey,
+  series,
+  config,
+  height = DEFAULT_BASE_CHART_HEIGHT,
+  showGrid = true,
+  showLegend = true,
+  loading = false,
+  emptyMessage = 'No chart data.',
+  className,
+  'aria-label': ariaLabel = 'Chart',
+}: BaseChartProps) {
+  const mergedConfig = mergeBaseChartConfig(series, config ?? {})
+
+  if (loading) {
+    return (
+      <div
+        className={joinClassNames('base-chart', 'base-chart--state', className)}
+        style={{ ['--base-chart-height' as string]: `${height}px` }}
+        role="status"
+        aria-label={ariaLabel}
+      >
+        <p className="base-chart__state">Loading...</p>
+      </div>
+    )
+  }
+
+  if (!isBaseChartTypeImplemented(chartType)) {
+    return (
+      <div
+        className={joinClassNames('base-chart', 'base-chart--state', className)}
+        style={{ ['--base-chart-height' as string]: `${height}px` }}
+        role="status"
+        aria-label={ariaLabel}
+      >
+        <p className="base-chart__state">{getBaseChartTypeComingSoonLabel(chartType)}</p>
+      </div>
+    )
+  }
+
+  if (isBaseChartDataEmpty(data, series)) {
+    return (
+      <div
+        className={joinClassNames('base-chart', 'base-chart--state', className)}
+        style={{ ['--base-chart-height' as string]: `${height}px` }}
+        role="status"
+        aria-label={ariaLabel}
+      >
+        <p className="base-chart__state">{emptyMessage}</p>
+      </div>
+    )
+  }
+
+  return (
+    <BaseChartContainer height={height} className={className} aria-label={ariaLabel}>
+      {chartType === EnumBaseChartType.LINE ? (
+        <BaseChartLineView
+          data={data}
+          xKey={xKey}
+          series={series}
+          config={mergedConfig}
+          showGrid={showGrid}
+          showLegend={showLegend}
+        />
+      ) : null}
+      {chartType === EnumBaseChartType.BAR ? (
+        <BaseChartBarView
+          data={data}
+          xKey={xKey}
+          series={series}
+          config={mergedConfig}
+          showGrid={showGrid}
+          showLegend={showLegend}
+        />
+      ) : null}
+      {chartType === EnumBaseChartType.BAR_HORIZONTAL ? (
+        <BaseChartBarHorizontalView
+          data={data}
+          xKey={xKey}
+          series={series}
+          config={mergedConfig}
+          showGrid={showGrid}
+          showLegend={showLegend}
+        />
+      ) : null}
+      {chartType === EnumBaseChartType.BAR_STACKED ? (
+        <BaseChartBarStackedView
+          data={data}
+          xKey={xKey}
+          series={series}
+          config={mergedConfig}
+          showGrid={showGrid}
+          showLegend={showLegend}
+        />
+      ) : null}
+      {chartType === EnumBaseChartType.AREA ? (
+        <BaseChartAreaView
+          data={data}
+          xKey={xKey}
+          series={series}
+          config={mergedConfig}
+          showGrid={showGrid}
+          showLegend={showLegend}
+        />
+      ) : null}
+    </BaseChartContainer>
+  )
+}
