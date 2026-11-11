@@ -12,7 +12,9 @@ description: >-
 
 | Piece | Path |
 | --- | --- |
-| Export | `components/structures/cards/BaseDataViewCardGrid.tsx` |
+| Export | `components/structures/cards/core/BaseDataViewCardGrid.tsx` |
+| Item | `components/structures/cards/layout/item/BaseDataViewCardGridItem.tsx` |
+| States | `components/structures/cards/states/BaseDataViewCardGridState.tsx` |
 | Props | `shared/types/app/components/structures/cards/BaseDataViewCardGridTypes.ts` |
 | Styles | `shared/styles/components/structures/cards/BaseDataViewCardGrid.css` |
 
@@ -22,7 +24,8 @@ description: >-
 | --- | --- |
 | `data` | Rows of the current page. The grid does not call an endpoint. |
 | `getRowId` | Stable id for each card. |
-| `renderCard` | Screen-owned card. This is what changes per module. |
+| `renderCard` | Feature-owned card. This is what changes per module. |
+| `cardActions` | Optional. The actions button and the secondary button open that menu. The feature handles each item. |
 | `loading`, `emptyMessage` | Grid states. A full empty state with an action is Shared, not this grid. |
 
 ## Usage
