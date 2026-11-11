@@ -51,6 +51,7 @@
 @import '../components/structures/dataview/layout/footer/core/BaseDataViewFooter.css';
 @import '../components/structures/dataview/layout/panels/BaseDataViewSideDrawer.css';
 @import '../components/shared/modal/CreateModal.css';
+@import '../components/shared/menu/BasePointerMenu.css';
 @import '../components/structures/cards/BaseDataViewCardGrid.css';
 @import '../components/structures/list/core/BaseRecordList.css';
 @import '../components/structures/kanban/core/BaseKanban.css';

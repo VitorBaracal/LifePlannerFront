@@ -14,12 +14,16 @@ description: >-
 | Piece | Path |
 | --- | --- |
 | Export | `components/structures/list/core/BaseRecordList.tsx` |
+| Row | `components/structures/list/layout/row/BaseRecordListRow.tsx` |
+| States | `components/structures/list/states/BaseRecordListState.tsx` |
 | Props | `shared/types/app/components/structures/list/BaseRecordListTypes.ts` |
 | Styles | `shared/styles/components/structures/list/core/BaseRecordList.css` |
 
 ## Params
 
-`data`, `getRowId`, `renderRow`, `density` (`comfortable` | `compact`), optional `onRowActivate` (the whole row is clickable only for that single destination), `loading`, `emptyMessage`.
+`data`, `getRowId`, `renderRow` (the feature's row body), `density` (`comfortable` | `compact`), optional `onRowActivate` (the whole row opens that one destination and receives `{ row, rowId }`), optional `rowActions` (the actions button and the secondary button open the same menu), `loading`, `emptyMessage`.
+
+The structure does not call the API. The feature handles activate and each menu item.
 
 ## Usage
 

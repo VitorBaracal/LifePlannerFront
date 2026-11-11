@@ -1,94 +1,90 @@
+import { useState } from 'react'
+import { BasePointerMenu } from '@/components/shared/menu/BasePointerMenu'
+import { BaseRecordListRow } from '@/components/structures/list/layout/row/BaseRecordListRow'
+import { BaseRecordListState } from '@/components/structures/list/states/BaseRecordListState'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
+import type { BaseMenuEntry } from '@/shared/types/app/components/core/menu/BaseMenuTypes'
+import type { BasePointerMenuPoint } from '@/shared/utils/components/shared/menu/basePointerMenuHelpers'
 import type { BaseRecordListProps } from '@/shared/types/app/components/structures/list/BaseRecordListTypes'
 
 /**
  * Created at: 05/11/2026
  * Author: Vitor Guimarães TI
  * Module: Shared
- * Description: One-column record list. Not Core {@link BaseList}, which is for menus.
+ * Description: One-column record list. Not Core BaseList, which is for menus.
  */
+
+type ListMenuState = {
+  readonly rowId: string
+  readonly point: BasePointerMenuPoint
+  readonly items: readonly BaseMenuEntry[]
+}
 
 /**
  * Renders one reading row per record. Standalone, or as the DataView `list` body.
+ * The feature draws the row and handles each action.
  */
 export function BaseRecordList<TRow>({
-  data,
-  getRowId,
-  renderRow,
-  density = 'comfortable',
-  onRowActivate,
-  loading = false,
-  emptyMessage = 'No results found.',
-  className,
   'aria-label': ariaLabel = 'Record list',
+  density = 'comfortable',
+  loading = false,
+  data,
+  renderRow,
+  rowActions,
+  emptyMessage = 'No results found.',
+  getRowId,
+  onRowActivate,
+  className,
 }: BaseRecordListProps<TRow>) {
+  const [menu, setMenu] = useState<ListMenuState | null>(null)
+  const rootClassName = joinClassNames('base-record-list', className)
+
   if (loading) {
-    return (
-      <div
-        className={joinClassNames('base-record-list', className)}
-        role="status"
-        aria-label={ariaLabel}
-      >
-        <p className="base-record-list__state">Loading...</p>
-      </div>
-    )
+    return <BaseRecordListState aria-label={ariaLabel} message="Loading..." className={rootClassName} />
   }
 
   if (data.length === 0) {
-    return (
-      <div
-        className={joinClassNames('base-record-list', className)}
-        role="status"
-        aria-label={ariaLabel}
-      >
-        <p className="base-record-list__state">{emptyMessage}</p>
-      </div>
-    )
+    return <BaseRecordListState aria-label={ariaLabel} message={emptyMessage} className={rootClassName} />
   }
 
   return (
     <div
-      className={joinClassNames(
-        'base-record-list',
-        `base-record-list--${density}`,
-        className,
-      )}
+      className={joinClassNames(rootClassName, `base-record-list--${density}`)}
       role="list"
       aria-label={ariaLabel}
     >
       {data.map((row) => {
         const rowId = getRowId(row)
-        const activate = onRowActivate
-          ? () => {
-              onRowActivate(row)
-            }
-          : undefined
+        const context = { row, rowId }
+        const items = rowActions?.(context) ?? []
+        const activatable = onRowActivate != null
 
         return (
-          <div
+          <BaseRecordListRow
             key={rowId}
-            className={joinClassNames(
-              'base-record-list__row',
-              activate && 'base-record-list__row--activatable',
-            )}
-            role="listitem"
-            tabIndex={activate ? 0 : undefined}
-            onClick={activate}
-            onKeyDown={
-              activate
-                ? (event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault()
-                      activate()
-                    }
-                  }
-                : undefined
-            }
+            activatable={activatable}
+            showMenu={items.length > 0}
+            onActivate={onRowActivate ? () => onRowActivate(context) : undefined}
+            onOpenMenu={(point) => setMenu({ rowId, point, items })}
+            onToggleMenu={(point) => {
+              setMenu((current) => (current?.rowId === rowId ? null : { rowId, point, items }))
+            }}
           >
-            {renderRow({ row, rowId })}
-          </div>
+            {renderRow(context)}
+          </BaseRecordListRow>
         )
       })}
+      <BasePointerMenu
+        aria-label="Row actions"
+        open={menu != null}
+        point={menu?.point ?? null}
+        items={menu?.items ?? []}
+        onOpenChange={(open) => {
+          if (!open) {
+            setMenu(null)
+          }
+        }}
+      />
     </div>
   )
 }
