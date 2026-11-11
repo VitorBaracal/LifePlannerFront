@@ -139,3 +139,13 @@ export function timelineSpanGridColumn(span: BaseTimelineSpan, days: readonly Da
   const endIndex = Math.max(startIndex, keys.indexOf(timelineDayKey(resolveTimelineSpanEnd(span))))
   return `${startIndex + 1} / ${endIndex + 2}`
 }
+
+/**
+ * Short day label for a marker. An empty date stays blank.
+ */
+export function formatTimelineDate(date: Date | null): string {
+  if (!date) {
+    return ''
+  }
+  return date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' })
+}

@@ -20,9 +20,9 @@ description: >-
 
 ## Params
 
-`data`, `getRowId`, `renderItem`, `type` (default `vertical`).
+`data`, `getRowId`, `renderItem` (the feature's item), optional `dateField`, optional `itemActions`, optional `onItemActivate`. `type` is controlled when passed; otherwise the switcher inside the structure starts at `vertical`.
 
-`getDate` positions vertical, horizontal, and agenda markers. `getSpan` (`start`, optional `end`) is required for `span`; a missing end is one day. Vertical and agenda read newest first. Horizontal and span read oldest first. Below 680 px the horizontal axis stacks. Agenda writes empty days between the first and last marker.
+`getDate` positions vertical, horizontal, and agenda markers. `getSpan` (`start`, optional `end`) is required for `span`; a missing end is one day. Vertical and agenda read newest first. Horizontal and span read oldest first. Agenda writes empty days between the first and last marker. The feature handles each menu item. The structure does not call the API.
 
 ## Usage
 

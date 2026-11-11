@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
+import type { BaseMenuEntry } from '@/shared/types/app/components/core/menu/BaseMenuTypes'
 
 /**
  * Created at: 05/11/2026
  * Author: Vitor Guimarães TI
  * Module: Shared
- * Description: Props for the timeline structure ({@link BaseTimeline}).
+ * Description: Props for the timeline structure ({@link BaseTimeline}). The feature owns each item.
  */
 
 /** `span` is the duration band: bar length is the interval. */
@@ -15,14 +16,24 @@ export type BaseTimelineSpan = {
   readonly end?: Date
 }
 
+export type BaseTimelineItemContext<TRow> = {
+  readonly row: TRow
+  readonly rowId: string
+  readonly field?: string
+}
+
 export type BaseTimelineProps<TRow> = {
-  readonly data: readonly TRow[]
-  readonly getRowId: (row: TRow) => string
-  readonly renderItem: (args: { row: TRow; rowId: string }) => ReactNode
+  readonly 'aria-label'?: string
   readonly type?: BaseTimelineType
-  /** Positions a marker. Required for vertical, horizontal, and agenda. */
+  readonly dateField?: string
+  readonly data: readonly TRow[]
+  readonly renderItem: (context: BaseTimelineItemContext<TRow>) => ReactNode
+  readonly itemActions?: (context: BaseTimelineItemContext<TRow>) => readonly BaseMenuEntry[]
+  readonly emptyMessage?: string
+  readonly getRowId: (row: TRow) => string
   readonly getDate?: (row: TRow) => Date | null
-  /** Positions a duration bar. Required for `span`. Missing end is one day. */
   readonly getSpan?: (row: TRow) => BaseTimelineSpan | null
+  readonly onTypeChange?: (type: BaseTimelineType) => void
+  readonly onItemActivate?: (context: BaseTimelineItemContext<TRow>) => void
   readonly className?: string
 }
