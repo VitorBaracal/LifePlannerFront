@@ -60,6 +60,7 @@
 @import '../components/structures/kanban/layout/card/BaseKanbanCardShell.css';
 @import '../components/structures/kanban/actions/menu/BaseKanbanCardMenu.css';
 @import '../components/structures/calendar/core/BaseCalendar.css';
+@import '../components/structures/calendar/layout/event/BaseCalendarEvent.css';
 @import '../components/structures/timeline/core/BaseTimeline.css';
 @import '../components/structures/charts/core/BaseChart.css';
 @import '../components/structures/charts/cartesian/tooltip/BaseChartTooltipContent.css';

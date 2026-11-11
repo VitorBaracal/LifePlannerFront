@@ -14,15 +14,21 @@ description: >-
 | Piece | Path |
 | --- | --- |
 | Export | `components/structures/calendar/core/BaseCalendar.tsx` |
+| Chrome | `components/structures/calendar/layout/chrome/BaseCalendarChrome.tsx` |
+| Month | `components/structures/calendar/layout/month/BaseCalendarMonthGrid.tsx` |
+| Day and week | `components/structures/calendar/layout/week/BaseCalendarTimeGrid.tsx` |
+| Event shell | `components/structures/calendar/layout/event/BaseCalendarEvent.tsx` |
 | Props | `shared/types/app/components/structures/calendar/BaseCalendarTypes.ts` |
 | Helpers | `shared/utils/components/structures/calendar/baseCalendarHelpers.ts` |
 | Styles | `shared/styles/components/structures/calendar/core/BaseCalendar.css` |
 
 ## Params
 
-`data`, `getRowId`, `getOccurrence` (`at`, optional `allDay`), `renderEvent`. Optional controlled `scale` (`day` | `week` | `month`, default month) and `anchor`.
+`data`, `getRowId`, `getOccurrence` (`at`, optional `allDay`), `renderEvent` (the feature's event). Optional `field` (default `at`), `eventActions`, and `onMove`. Optional controlled `scale` (`day` | `week` | `month`, default month) and `anchor`.
 
-The month shows at most three events per day, then `+ N`. Week starts on Monday. Timed events land on the matching hour from 08 to 18; `allDay` uses the band above the hours.
+A drop reports `{ row, rowId, field, from, to, source: 'drag' }`. The month cell keeps the clock and changes the day. The all-day band sets `allDay`. An hour cell sets that hour. The same slot does not call `onMove`. `buildCalendarFieldPatch(change)` returns `{ [field]: to.at ISO string, allDay }`. The feature persists that patch. The actions button and the right-click menu are the feature's `eventActions`.
+
+The month shows at most three events per day, then `+ N`. Week starts on Monday. Timed events land on the matching hour from 08 to 18; `allDay` uses the band above the hours. Day uses the same time grid with one column.
 
 ## Usage
 

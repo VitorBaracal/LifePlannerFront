@@ -137,3 +137,58 @@ export function filterRowsOnCalendarDay<TRow>(
     return occurrence != null && calendarDayKey(occurrence.at) === key
   })
 }
+
+/**
+ * Same clock and all-day flag. A drop on that slot does not report a change.
+ */
+export function isSameCalendarSlot(
+  left: BaseCalendarOccurrence,
+  right: BaseCalendarOccurrence,
+): boolean {
+  return Boolean(left.allDay) === Boolean(right.allDay) && left.at.getTime() === right.at.getTime()
+}
+
+/**
+ * Month cell: keep the clock, change the day. An all-day event stays all-day.
+ */
+export function moveCalendarOccurrenceToDay(
+  from: BaseCalendarOccurrence,
+  day: Date,
+): BaseCalendarOccurrence {
+  if (from.allDay) {
+    return { at: startOfCalendarDay(day), allDay: true }
+  }
+  return {
+    at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), from.at.getHours(), from.at.getMinutes(), 0, 0),
+    allDay: false,
+  }
+}
+
+/**
+ * All-day band, or one hour cell on `day`.
+ */
+export function moveCalendarOccurrenceToSlot(
+  day: Date,
+  slot: 'allDay' | number,
+): BaseCalendarOccurrence {
+  if (slot === 'allDay') {
+    return { at: startOfCalendarDay(day), allDay: true }
+  }
+  return {
+    at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), slot, 0, 0, 0),
+    allDay: false,
+  }
+}
+
+/**
+ * Patch the feature can send on the date field. `allDay` travels beside it.
+ */
+export function buildCalendarFieldPatch(change: {
+  readonly field: string
+  readonly to: BaseCalendarOccurrence
+}): Record<string, string | boolean> {
+  return {
+    [change.field]: change.to.at.toISOString(),
+    allDay: Boolean(change.to.allDay),
+  }
+}
