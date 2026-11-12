@@ -1,4 +1,5 @@
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import type { SideBarNavDefinition } from '@/shared/types/app/core/SideBarNavDefinition'
 
 /**
@@ -33,56 +34,56 @@ export const EnumSideBarFinanceNavRegistry: Record<
 > = {
   [EnumSideBarFinanceNav.DASHBOARD]: {
     id: EnumSideBarFinanceNav.DASHBOARD,
-    name: 'Dashboard',
+    name: EnumAppDictionary.fin.NAV_DASHBOARD,
     icon: 'dashboard',
     navigate: AppRoutes.FINANCE_OVERVIEW,
     navigable: true,
   },
   [EnumSideBarFinanceNav.ACCOUNTS]: {
     id: EnumSideBarFinanceNav.ACCOUNTS,
-    name: 'Accounts',
+    name: EnumAppDictionary.fin.NAV_ACCOUNTS,
     icon: 'wallet',
     navigate: '/finance/accounts',
     navigable: false,
   },
   [EnumSideBarFinanceNav.TRANSACTIONS]: {
     id: EnumSideBarFinanceNav.TRANSACTIONS,
-    name: 'Transactions',
+    name: EnumAppDictionary.fin.NAV_TRANSACTIONS,
     icon: 'transfer',
     navigate: '/finance/transactions',
     navigable: false,
   },
   [EnumSideBarFinanceNav.CARDS]: {
     id: EnumSideBarFinanceNav.CARDS,
-    name: 'Cards',
+    name: EnumAppDictionary.fin.NAV_CARDS,
     icon: 'card',
     navigate: '/finance/cards',
     navigable: false,
   },
   [EnumSideBarFinanceNav.BUDGETS]: {
     id: EnumSideBarFinanceNav.BUDGETS,
-    name: 'Budgets',
+    name: EnumAppDictionary.fin.NAV_BUDGETS,
     icon: 'folder',
     navigate: '/finance/budgets',
     navigable: false,
   },
   [EnumSideBarFinanceNav.REPORTS]: {
     id: EnumSideBarFinanceNav.REPORTS,
-    name: 'Reports',
+    name: EnumAppDictionary.fin.NAV_REPORTS,
     icon: 'chart',
     navigate: '/finance/reports',
     navigable: false,
   },
   [EnumSideBarFinanceNav.CATEGORIES]: {
     id: EnumSideBarFinanceNav.CATEGORIES,
-    name: 'Categories',
+    name: EnumAppDictionary.fin.NAV_CATEGORIES,
     icon: 'tag',
     navigate: '/finance/categories',
     navigable: false,
   },
   [EnumSideBarFinanceNav.GOALS]: {
     id: EnumSideBarFinanceNav.GOALS,
-    name: 'Goals',
+    name: EnumAppDictionary.fin.NAV_GOALS,
     icon: 'target',
     navigate: '/finance/goals',
     navigable: false,

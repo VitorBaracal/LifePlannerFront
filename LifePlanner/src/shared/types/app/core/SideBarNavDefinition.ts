@@ -1,3 +1,5 @@
+import type { AppDictionaryId } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+
 /**
  * Created at: 14/07/2026
  * Author: Vitor Guimarães TI
@@ -26,7 +28,7 @@ export type SideBarNavIconKey =
 
 export type SideBarNavDefinition = {
   readonly id: string
-  readonly name: string
+  readonly name: AppDictionaryId
   readonly icon: SideBarNavIconKey
   readonly navigate: string
   readonly navigable: boolean

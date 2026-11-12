@@ -1,3 +1,4 @@
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import type { SideBarNavDefinition } from '@/shared/types/app/core/SideBarNavDefinition'
 
 /**
@@ -27,21 +28,21 @@ export const EnumSideBarFinanceQuickActionsRegistry: Record<
 > = {
   [EnumSideBarFinanceQuickAction.NEW_TRANSACTION]: {
     id: EnumSideBarFinanceQuickAction.NEW_TRANSACTION,
-    name: 'Nova transação',
+    name: EnumAppDictionary.fin.QUICK_NEW_TRANSACTION,
     icon: 'transfer',
     navigate: '/finance/transactions/new',
     navigable: false,
   },
   [EnumSideBarFinanceQuickAction.NEW_ACCOUNT]: {
     id: EnumSideBarFinanceQuickAction.NEW_ACCOUNT,
-    name: 'Nova conta',
+    name: EnumAppDictionary.fin.QUICK_NEW_ACCOUNT,
     icon: 'wallet',
     navigate: '/finance/accounts/new',
     navigable: false,
   },
   [EnumSideBarFinanceQuickAction.IMPORT_STATEMENT]: {
     id: EnumSideBarFinanceQuickAction.IMPORT_STATEMENT,
-    name: 'Importar extrato',
+    name: EnumAppDictionary.fin.QUICK_IMPORT_STATEMENT,
     icon: 'doc',
     navigate: '/finance/import',
     navigable: false,

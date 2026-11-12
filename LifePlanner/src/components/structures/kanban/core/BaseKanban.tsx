@@ -4,6 +4,8 @@ import { useBaseKanbanDrag } from '@/components/structures/kanban/actions/drag/u
 import { BaseKanbanCardShell } from '@/components/structures/kanban/layout/card/BaseKanbanCardShell'
 import { BaseKanbanColumnView } from '@/components/structures/kanban/layout/column/BaseKanbanColumnView'
 import { BaseKanbanFrame } from '@/components/structures/kanban/layout/frame/BaseKanbanFrame'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import type { BaseMenuEntry } from '@/shared/types/app/components/core/menu/BaseMenuTypes'
 import type { BaseKanbanCardMenuPoint } from '@/shared/utils/components/structures/kanban/actions/baseKanbanCardMenuHelpers'
 import type {
@@ -50,6 +52,7 @@ export function BaseKanban<TRow>({
   className,
 }: BaseKanbanProps<TRow>) {
   const drag = useBaseKanbanDrag()
+  const dictionary = useAppDictionary()
   const [menu, setMenu] = useState<KanbanMenuState | null>(null)
   const columnCounts = Object.fromEntries(
     columns.map((column) => [column.id, filterRowsForKanbanColumn(data, column, getColumnId).length]),
@@ -91,6 +94,7 @@ export function BaseKanban<TRow>({
       currentColumnId: columnId,
       actions: cardActions?.({ row, rowId, columnId }) ?? [],
       onMoveTo: onMove ? (toColumnId) => emitMove(row, toColumnId, 'menu') : undefined,
+      formatMoveLabel: (label) => dictionary(EnumAppDictionary.structures.KANBAN_MOVE_TO, { label }),
     })
   }
 

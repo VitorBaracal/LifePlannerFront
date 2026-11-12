@@ -1,4 +1,7 @@
 import type { DragEvent, ReactNode } from 'react'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
+import { useAppLanguage } from '@/shared/hooks/app/useAppLanguage'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseCalendarDropSlot, BaseCalendarOccurrence } from '@/shared/types/app/components/structures/calendar/BaseCalendarTypes'
 import {
@@ -37,6 +40,9 @@ export function BaseCalendarTimeGrid<TRow>({
   onDragOver,
   onDrop,
 }: BaseCalendarTimeGridProps<TRow>) {
+  const dictionary = useAppDictionary()
+  const language = useAppLanguage()
+
   return (
     <div
       className="base-calendar__time"
@@ -53,10 +59,10 @@ export function BaseCalendarTimeGrid<TRow>({
             isSameCalendarDay(day, today) && 'base-calendar__time-head--today',
           )}
         >
-          {day.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' })}
+          {day.toLocaleDateString(language, { weekday: 'short', day: 'numeric' })}
         </div>
       ))}
-      <div className="base-calendar__hour">All day</div>
+      <div className="base-calendar__hour">{dictionary(EnumAppDictionary.structures.CALENDAR_ALL_DAY)}</div>
       {days.map((day) => (
         <div
           key={`all-${calendarHeaderKey(day)}`}

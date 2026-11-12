@@ -6,6 +6,9 @@ import { useTheme } from '@/app/providers/UseTheme'
 import { ToggleGroup } from '@/components/core/controls/ToggleGroup'
 import { ProfileDropdownItem } from '@/components/modules/fnt/navigation/profile/dropdown/children/ProfileDropdownItem'
 import { getProfileDropdownNavList } from '@/shared/enums/app/modules/fnt/EnumProfileDropdownRegistry'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
+import { useLocalizedPath } from '@/shared/hooks/app/useLocalizedPath'
 import type { ResponsePostAuthUserType } from '@/shared/types/api/modules/sys/auth/webServicePostAuth/types/ResponsePostAuthUserType'
 import { getProfileAvatarInitial } from '@/shared/utils/components/modules/fnt/navigation/profile/profileDropdownHelpers'
 
@@ -13,18 +16,10 @@ type ProfileDropdownProps = {
   readonly user: ResponsePostAuthUserType
 }
 
-const THEME_OPTIONS = [
-  {
-    id: 'light' as const,
-    label: 'Light',
-    icon: <Sun size={18} strokeWidth={2} />,
-  },
-  {
-    id: 'dark' as const,
-    label: 'Dark',
-    icon: <Moon size={18} strokeWidth={2} />,
-  },
-]
+const THEME_OPTION_ICONS = {
+  light: <Sun size={18} strokeWidth={2} />,
+  dark: <Moon size={18} strokeWidth={2} />,
+} as const
 
 /**
  * Created at: 21/07/2026
@@ -34,6 +29,12 @@ const THEME_OPTIONS = [
  */
 export function ProfileDropdown({ user }: ProfileDropdownProps) {
   const { logout } = useAuth()
+  const localize = useLocalizedPath()
+  const dictionary = useAppDictionary()
+  const themeOptions = [
+    { id: 'light' as const, label: dictionary(EnumAppDictionary.fnt.PROFILE_LIGHT), icon: THEME_OPTION_ICONS.light },
+    { id: 'dark' as const, label: dictionary(EnumAppDictionary.fnt.PROFILE_DARK), icon: THEME_OPTION_ICONS.dark },
+  ]
   const { themeMode, resolvedTheme, setThemeMode } = useTheme()
   const menuId = useId()
   const containerRef = useRef<HTMLDivElement>(null)
@@ -86,7 +87,7 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
       <button
         type="button"
         className="profile-dropdown__trigger"
-        aria-label="User menu"
+        aria-label={dictionary(EnumAppDictionary.fnt.PROFILE_USER_MENU)}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-controls={menuId}
@@ -111,7 +112,7 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
           id={menuId}
           className="profile-dropdown__menu"
           role="menu"
-          aria-label="User menu"
+          aria-label={dictionary(EnumAppDictionary.fnt.PROFILE_USER_MENU)}
         >
           <div className="profile-dropdown__header">
             <span className="profile-dropdown__avatar" aria-hidden="true">
@@ -128,10 +129,10 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
           <div className="profile-dropdown__section">
             <ToggleGroup
               purpose="selection"
-              options={THEME_OPTIONS}
+              options={themeOptions}
               value={selectedTheme}
               onChange={setThemeMode}
-              aria-label="Theme"
+              aria-label={dictionary(EnumAppDictionary.fnt.PROFILE_THEME)}
             />
           </div>
 
@@ -146,7 +147,7 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
                   return (
                     <li key={item.id}>
                       <Link
-                        to={item.to}
+                        to={localize(item.to)}
                         role="menuitem"
                         className="profile-dropdown__item"
                         onClick={() => setIsOpen(false)}
@@ -158,7 +159,7 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
                           <Icon size={18} strokeWidth={2} />
                         </span>
                         <span className="profile-dropdown__item-label">
-                          {item.name}
+                          {dictionary(item.name)}
                         </span>
                       </Link>
                     </li>
@@ -168,7 +169,7 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
                 return (
                   <li key={item.id}>
                     <ProfileDropdownItem
-                      label={item.name}
+                      label={dictionary(item.name)}
                       icon={Icon}
                       onClick={() => setIsOpen(false)}
                     />
@@ -184,7 +185,7 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
             <ul className="profile-dropdown__list">
               <li>
                 <ProfileDropdownItem
-                  label="Log out"
+                  label={dictionary(EnumAppDictionary.fnt.PROFILE_LOG_OUT)}
                   icon={LogOut}
                   onClick={() => {
                     setIsOpen(false)

@@ -8,7 +8,7 @@ This file replaces the old React + Tailwind draft. That draft is not the product
 
 - Login is a brand surface. Fraunces and Space Grotesk may appear here. The rest of the application uses Inter (`#t-tipo`). That split is still marked as needing approval.
 - Navy is the action color. Teal `#22C7C4` is an accent on this screen. It is not the action color, because it fails contrast with white text (`#t-ident`).
-- The on-screen login copy is pt-BR. The guide's proposal to use pt-BR on every screen is still an open question.
+- Login sentences come from the dictionary, like every other screen. `/login?lang=en` is English. `/login?lang=pt-br` is Portuguese.
 - The screen shows the three module marks as atmosphere. Travel stays "coming soon" until the product vision includes it.
 - There is no WhatsApp login and no "WhatsApp-first" frame. The guide records that phrase as absent from the product vision.
 

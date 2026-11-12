@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { AppDictionaryId } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import type { ModuleSystemIcon } from '@/shared/types/app/core/ModuleSystemDefinition'
 
 /**
@@ -10,7 +11,7 @@ import type { ModuleSystemIcon } from '@/shared/types/app/core/ModuleSystemDefin
 
 export type SideBarNavItem = {
   readonly id: string
-  readonly label: string
+  readonly label: AppDictionaryId
   readonly to: string
   readonly icon?: ReactNode
   readonly navigable?: boolean
@@ -61,7 +62,7 @@ export type SideBarContextSection = {
 
 export type SideBarQuickAction = {
   readonly id: string
-  readonly label: string
+  readonly label: AppDictionaryId
   readonly to: string
   readonly icon?: ReactNode
   readonly navigable?: boolean
@@ -69,7 +70,7 @@ export type SideBarQuickAction = {
 }
 
 export type SideBarHeaderConfig = {
-  readonly title: string
+  readonly title: AppDictionaryId
   readonly icon: ModuleSystemIcon
 }
 

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { CalendarDays, DollarSign, HandCoins, Luggage, Plane, SquareCheckBig, type LucideIcon } from 'lucide-react'
 import { useTheme } from '@/app/providers/UseTheme'
-import { EnumModuleSystem, MODULE_REGISTRY, type ModuleSystemId } from '@/shared/enums/app/core/EnumModuleRegistry'
+import { EnumModuleSystem, MODULE_REGISTRY, type ModuleSystemId } from '@/shared/enums/app/core/module/EnumModuleSystem'
 import lpBrandMark1x from '@/shared/styles/images/lp-brand-mark-1x.png'
 import lpBrandMark2x from '@/shared/styles/images/lp-brand-mark-2x.png'
 import lpBrandMark3x from '@/shared/styles/images/lp-brand-mark-3x.png'

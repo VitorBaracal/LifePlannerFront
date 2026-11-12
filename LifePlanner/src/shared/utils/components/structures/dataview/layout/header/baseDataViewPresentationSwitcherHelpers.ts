@@ -1,3 +1,4 @@
+import { EnumAppDictionary, type AppDictionaryId } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import type { BaseDataViewPresentation } from '@/shared/types/app/components/structures/dataview/BaseDataViewTypes'
 
 /**
@@ -9,15 +10,15 @@ import type { BaseDataViewPresentation } from '@/shared/types/app/components/str
 
 export type BaseDataViewPresentationOption = {
   readonly id: BaseDataViewPresentation
-  readonly label: string
+  readonly label: AppDictionaryId
 }
 
 export const BASE_DATA_VIEW_PRESENTATION_OPTIONS: readonly BaseDataViewPresentationOption[] = [
-  { id: 'table', label: 'Table' },
-  { id: 'list', label: 'List' },
-  { id: 'cards', label: 'Cards' },
-  { id: 'kanban', label: 'Kanban' },
-  { id: 'calendar', label: 'Calendar' },
-  { id: 'timeline', label: 'Timeline' },
-  { id: 'chart', label: 'Chart' },
+  { id: 'table', label: EnumAppDictionary.structures.DATAVIEW_TABLE },
+  { id: 'list', label: EnumAppDictionary.structures.DATAVIEW_LIST },
+  { id: 'cards', label: EnumAppDictionary.structures.DATAVIEW_CARDS },
+  { id: 'kanban', label: EnumAppDictionary.structures.DATAVIEW_KANBAN },
+  { id: 'calendar', label: EnumAppDictionary.structures.DATAVIEW_CALENDAR },
+  { id: 'timeline', label: EnumAppDictionary.structures.DATAVIEW_TIMELINE },
+  { id: 'chart', label: EnumAppDictionary.structures.DATAVIEW_CHART },
 ]

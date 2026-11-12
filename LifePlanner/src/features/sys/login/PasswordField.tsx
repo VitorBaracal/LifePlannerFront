@@ -1,5 +1,7 @@
 import { useState, type InputHTMLAttributes } from 'react'
 import { EyeIcon, EyeOffIcon } from '@/features/sys/login/LoginIcons'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 
 /**
  * Created at: 25/08/2026
@@ -31,6 +33,7 @@ export function PasswordField({
   onChange,
 }: PasswordFieldProps) {
   const [visible, setVisible] = useState(false)
+  const dictionary = useAppDictionary()
 
   return (
     <div className={['base-text-field', 'password-field', className].filter(Boolean).join(' ')}>
@@ -55,7 +58,7 @@ export function PasswordField({
             type="button"
             className="password-field__toggle"
             onClick={() => setVisible((current) => !current)}
-            aria-label={visible ? 'Ocultar senha' : 'Mostrar senha'}
+            aria-label={dictionary(visible ? EnumAppDictionary.usr.LOGIN_HIDE_PASSWORD : EnumAppDictionary.usr.LOGIN_SHOW_PASSWORD)}
           >
             {visible ? <EyeOffIcon /> : <EyeIcon />}
           </button>

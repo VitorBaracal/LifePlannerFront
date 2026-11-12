@@ -1,4 +1,6 @@
 import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { SideBarContext } from '@/components/modules/fnt/navigation/sidebar/children/SideBarContext'
 import { SideBarFooter } from '@/components/modules/fnt/navigation/sidebar/children/SideBarFooter'
 import { SideBarHeader } from '@/components/modules/fnt/navigation/sidebar/children/SideBarHeader'
@@ -19,6 +21,8 @@ export function SideBar({
   context,
 }: SideBarProps) {
   const { isCollapsed } = useSideBarCollapse()
+  const dictionary = useAppDictionary()
+  const title = dictionary(header.title)
 
   return (
     <aside
@@ -28,7 +32,7 @@ export function SideBar({
       ]
         .filter(Boolean)
         .join(' ')}
-      aria-label={`${header.title} sidebar`}
+      aria-label={dictionary(EnumAppDictionary.fnt.SIDEBAR_ARIA, { title })}
       aria-expanded={!isCollapsed}
     >
       <div className="side-bar__top">

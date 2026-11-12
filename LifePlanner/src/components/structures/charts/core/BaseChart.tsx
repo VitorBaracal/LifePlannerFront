@@ -4,13 +4,15 @@ import { BaseChartBarHorizontalView } from '@/components/structures/charts/types
 import { BaseChartBarStackedView } from '@/components/structures/charts/types/BaseChartBarStackedView'
 import { BaseChartBarView } from '@/components/structures/charts/types/BaseChartBarView'
 import { BaseChartLineView } from '@/components/structures/charts/types/BaseChartLineView'
-import { EnumBaseChartType } from '@/shared/enums/app/core/EnumBaseChartType'
-import { isBaseChartTypeImplemented } from '@/shared/enums/app/core/EnumBaseChartTypeRegistry'
+import { EnumBaseChartType } from '@/shared/enums/app/components/structures/charts/EnumBaseChartType'
+import { isBaseChartTypeImplemented } from '@/shared/enums/app/components/structures/charts/EnumBaseChartTypeRegistry'
 import type { BaseChartProps } from '@/shared/types/app/components/structures/charts/core/BaseChartTypes'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import {
   DEFAULT_BASE_CHART_HEIGHT,
-  getBaseChartTypeComingSoonLabel,
+  getBaseChartTypeCopyId,
   isBaseChartDataEmpty,
   mergeBaseChartConfig,
 } from '@/shared/utils/components/structures/charts/core/baseChartHelpers'
@@ -35,10 +37,12 @@ export function BaseChart({
   showGrid = true,
   showLegend = true,
   loading = false,
-  emptyMessage = 'No chart data.',
+  emptyMessage,
   className,
   'aria-label': ariaLabel = 'Chart',
 }: BaseChartProps) {
+  const dictionary = useAppDictionary()
+  const resolvedEmpty = emptyMessage ?? dictionary(EnumAppDictionary.structures.CHART_EMPTY)
   const mergedConfig = mergeBaseChartConfig(series, config ?? {})
 
   if (loading) {
@@ -49,7 +53,7 @@ export function BaseChart({
         role="status"
         aria-label={ariaLabel}
       >
-        <p className="base-chart__state">Loading...</p>
+        <p className="base-chart__state">{dictionary(EnumAppDictionary.structures.CHART_LOADING)}</p>
       </div>
     )
   }
@@ -62,7 +66,11 @@ export function BaseChart({
         role="status"
         aria-label={ariaLabel}
       >
-        <p className="base-chart__state">{getBaseChartTypeComingSoonLabel(chartType)}</p>
+        <p className="base-chart__state">
+          {dictionary(EnumAppDictionary.structures.CHART_COMING_SOON, {
+            type: dictionary(getBaseChartTypeCopyId(chartType)),
+          })}
+        </p>
       </div>
     )
   }
@@ -75,7 +83,7 @@ export function BaseChart({
         role="status"
         aria-label={ariaLabel}
       >
-        <p className="base-chart__state">{emptyMessage}</p>
+        <p className="base-chart__state">{resolvedEmpty}</p>
       </div>
     )
   }

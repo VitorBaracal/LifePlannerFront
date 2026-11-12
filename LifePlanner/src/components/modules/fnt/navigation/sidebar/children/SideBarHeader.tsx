@@ -1,5 +1,6 @@
 import { ModuleIcon } from '@/components/core/icons/ModuleIcon'
 import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { SideBarCollapseControl } from '@/components/modules/fnt/navigation/sidebar/children/SideBarCollapseControl'
 import type { SideBarHeaderConfig } from '@/shared/types/app/core/SideBarTypes'
 
@@ -15,17 +16,19 @@ type SideBarHeaderProps = {
  */
 export function SideBarHeader({ header }: SideBarHeaderProps) {
   const { isCollapsed } = useSideBarCollapse()
+  const dictionary = useAppDictionary()
+  const title = dictionary(header.title)
 
   return (
     <div className="side-bar__header-row">
       <div
         className="side-bar__header"
-        title={isCollapsed ? header.title : undefined}
+        title={isCollapsed ? title : undefined}
       >
         <span className="side-bar__header-icon">
           <ModuleIcon icon={header.icon} size="lg" />
         </span>
-        <span className="side-bar__header-title">{header.title}</span>
+        <span className="side-bar__header-title">{title}</span>
       </div>
       <SideBarCollapseControl placement="header" />
     </div>

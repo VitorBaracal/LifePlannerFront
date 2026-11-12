@@ -1,9 +1,9 @@
-import type { DragEvent, ReactNode } from 'react'
+import { useMemo, type DragEvent, type ReactNode } from 'react'
+import { useAppLanguage } from '@/shared/hooks/app/useAppLanguage'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseCalendarDropSlot, BaseCalendarOccurrence } from '@/shared/types/app/components/structures/calendar/BaseCalendarTypes'
 import {
   BASE_CALENDAR_MONTH_EVENT_LIMIT,
-  BASE_CALENDAR_WEEKDAY_LABELS,
   buildCalendarMonthCells,
   filterRowsOnCalendarDay,
   isSameCalendarDay,
@@ -40,11 +40,20 @@ export function BaseCalendarMonthGrid<TRow>({
   onDrop,
 }: BaseCalendarMonthGridProps<TRow>) {
   const cells = buildCalendarMonthCells(anchor)
+  const language = useAppLanguage()
+  const weekdays = useMemo(() => {
+    const monday = new Date(2024, 0, 1)
+    return Array.from({ length: 7 }, (_, index) => {
+      const day = new Date(monday)
+      day.setDate(monday.getDate() + index)
+      return day.toLocaleDateString(language, { weekday: 'short' })
+    })
+  }, [language])
 
   return (
     <div className="base-calendar__month" role="grid" aria-label={label}>
-      {BASE_CALENDAR_WEEKDAY_LABELS.map((weekday) => (
-        <div key={weekday} className="base-calendar__dow" role="columnheader">
+      {weekdays.map((weekday, index) => (
+        <div key={index} className="base-calendar__dow" role="columnheader">
           {weekday}
         </div>
       ))}

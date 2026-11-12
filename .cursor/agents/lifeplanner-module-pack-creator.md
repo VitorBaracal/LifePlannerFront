@@ -21,7 +21,7 @@ is_background: false
 ## Workflow
 
 1. Complete the naming map from the skill before coding.
-2. Wire EnumModuleRegistry + icon type + sidebar pack + home screen/route.
+2. Wire EnumModuleSystem + icon type + sidebar pack + home screen/route.
 3. Extra pages after the pack exists → `lifeplanner-screen-creator`.
 
 ## Out of scope

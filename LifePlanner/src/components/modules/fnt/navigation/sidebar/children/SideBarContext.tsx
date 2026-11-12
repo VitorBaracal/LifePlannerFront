@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { useLocalizedPath } from '@/shared/hooks/app/useLocalizedPath'
 import type {
   SideBarContextItem,
   SideBarContextSection,
@@ -64,6 +65,7 @@ function SideBarContextRowContent({ item }: { readonly item: SideBarContextItem 
 }
 
 function SideBarContextRow({ item }: { readonly item: SideBarContextItem }) {
+  const localize = useLocalizedPath()
   const className = [
     'side-bar__context-item',
     item.kind === 'trip' ? 'side-bar__context-item--trip' : '',
@@ -83,7 +85,7 @@ function SideBarContextRow({ item }: { readonly item: SideBarContextItem }) {
 
   return (
     <li>
-      <Link to={item.to} className={className}>
+      <Link to={localize(item.to)} className={className}>
         {content}
       </Link>
     </li>
@@ -97,6 +99,8 @@ function SideBarContextRow({ item }: { readonly item: SideBarContextItem }) {
  * Description: Module context panel (tasks today, latest transactions, upcoming trips).
  */
 export function SideBarContext({ context }: SideBarContextProps) {
+  const localize = useLocalizedPath()
+
   return (
     <section className="side-bar__context" aria-label={context.title}>
       <div className="side-bar__context-header">
@@ -116,7 +120,7 @@ export function SideBarContext({ context }: SideBarContextProps) {
             {context.seeAllLabel}
           </button>
         ) : (
-          <Link to={context.seeAllTo} className="side-bar__context-see-all">
+          <Link to={localize(context.seeAllTo)} className="side-bar__context-see-all">
             {context.seeAllLabel}
           </Link>
         )

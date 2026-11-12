@@ -2,7 +2,7 @@ import type { ComponentType } from 'react'
 import { FinanceModuleIcon } from '@/components/core/icons/moduleIcons/FinanceModuleIcon'
 import { TasksModuleIcon } from '@/components/core/icons/moduleIcons/TasksModuleIcon'
 import { TravelModuleIcon } from '@/components/core/icons/moduleIcons/TravelModuleIcon'
-import type { ModuleSystemId } from '@/shared/enums/app/core/EnumModuleRegistry'
+import type { ModuleSystemId } from '@/shared/enums/app/core/module/EnumModuleSystem'
 
 type ModuleCustomIconComponent = ComponentType<{
   readonly className?: string

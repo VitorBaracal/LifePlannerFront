@@ -143,9 +143,9 @@ export function timelineSpanGridColumn(span: BaseTimelineSpan, days: readonly Da
 /**
  * Short day label for a marker. An empty date stays blank.
  */
-export function formatTimelineDate(date: Date | null): string {
+export function formatTimelineDate(date: Date | null, locale: string): string {
   if (!date) {
     return ''
   }
-  return date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' })
+  return date.toLocaleDateString(locale, { day: '2-digit', month: '2-digit' })
 }

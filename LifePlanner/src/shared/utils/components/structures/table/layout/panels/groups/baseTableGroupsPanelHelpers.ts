@@ -1,9 +1,9 @@
-import { EnumBaseTableCommonColumnRegistry } from '@/shared/enums/app/core/EnumBaseTableCommonColumnRegistry'
-import { EnumBaseTableGroupablePresentationRegistry } from '@/shared/enums/app/core/EnumBaseTableGroupablePresentationRegistry'
+import { EnumBaseTableCommonColumnRegistry } from '@/shared/enums/app/components/structures/table/core/EnumBaseTableCommonColumnRegistry'
+import { EnumBaseTableGroupablePresentationRegistry } from '@/shared/enums/app/components/structures/table/core/EnumBaseTableGroupablePresentationRegistry'
 import {
   getBaseTableFieldPresentation,
   type BaseTableFieldPresentation,
-} from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
+} from '@/shared/enums/app/components/structures/table/core/EnumBaseTableFieldRegistry'
 import type { BaseTableColumnDefinition } from '@/shared/types/app/components/structures/table/core/BaseTableColumnDefinition'
 import type { BaseTableGroupableColumnOption } from '@/shared/types/app/components/structures/table/layout/panels/groups/BaseTableGroupsPanelTypes'
 

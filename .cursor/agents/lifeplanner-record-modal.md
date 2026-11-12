@@ -33,5 +33,5 @@ is_background: false
 ## Out of scope
 
 - A new modal shell
-- Changing interface language
+- Adding a language switcher. Button sentences still come from the dictionary.
 - Commits, unless the user asks in the same task

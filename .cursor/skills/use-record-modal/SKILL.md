@@ -28,7 +28,7 @@ The page owns `open`, the initial value, and close. The feature owns the fields.
 2. Kanban **New** gives the page `{ field, columnId }`. The page opens this same modal with that field set to `columnId`.
 3. Fields are Core controls. The feature keeps their state. A field the server requires gets `required`. While that field is empty, the feature sets `submitDisabled`. `CreateModal` also disables the submit button while `submitting` is set.
 4. `onSubmit` has no arguments. Inside it the feature builds the request object and calls the dispatcher method (`dispatcher.action(request)`). No axios in the feature, the page, or the modal.
-5. Pass `submitting` from the feature. Pass `submitLabel` and `submittingLabel` from the screen. Create: the create verb and `Creating...`. Edit: `Save` and `Saving...`. Edit is the same modal with the record as the initial value.
+5. Pass `submitting` from the feature. The screen resolves `submitLabel` and `submittingLabel` with `useAppDictionary` and passes the strings. Create: the create verb and the creating sentence. Edit: the save sentence and the saving sentence. Edit is the same modal with the record as the initial value. `cancelLabel` is optional; `CreateModal` resolves Cancel when it is omitted.
 6. The error sentence is the last child. Use `BaseAlert` for that sentence. Do not add an error prop to the modal.
 7. Wait for the dispatcher. On success, the feature tells the page, and the page closes. On failure, clear `submitting`, show the sentence, and leave the modal open.
 
@@ -53,4 +53,4 @@ Compose `BaseModal`. No form and no `CreateModal`.
 - Close the modal from inside `CreateModal` when `onSubmit` resolves.
 - Hide the field that the column, the row, or the record already set.
 - Add a second create shell or a delete form.
-- Translate the shell. The screen passes the label strings above.
+- Hardcode the button sentences. Resolve them from the dictionary, then pass the strings.

@@ -1,6 +1,6 @@
 ---
 description: BaseTable + BaseDataView — read use-base-table skill before changing lists, columns, shell, or table layout
-globs: LifePlanner/src/components/structures/dataview/**,LifePlanner/src/components/structures/table/**,LifePlanner/src/shared/utils/components/structures/dataview/**,LifePlanner/src/shared/utils/components/structures/table/**,LifePlanner/src/shared/types/app/components/structures/dataview/**,LifePlanner/src/shared/types/app/components/structures/table/**,LifePlanner/src/shared/enums/app/core/EnumBaseTable*.ts,LifePlanner/src/shared/enums/app/components/structures/table/**,LifePlanner/src/shared/enums/app/modules/**/Enum*TableColumnRegistry.ts,LifePlanner/src/shared/hooks/modules/**/use*List.ts,LifePlanner/src/shared/utils/modules/**/build*TableColumns.ts,LifePlanner/src/features/**/*ListView.tsx
+globs: LifePlanner/src/components/structures/dataview/**,LifePlanner/src/components/structures/table/**,LifePlanner/src/shared/utils/components/structures/dataview/**,LifePlanner/src/shared/utils/components/structures/table/**,LifePlanner/src/shared/types/app/components/structures/dataview/**,LifePlanner/src/shared/types/app/components/structures/table/**,LifePlanner/src/shared/enums/app/components/structures/table/**,LifePlanner/src/shared/enums/app/modules/**/Enum*TableColumnRegistry.ts,LifePlanner/src/shared/hooks/modules/**/use*List.ts,LifePlanner/src/shared/utils/modules/**/build*TableColumns.ts,LifePlanner/src/features/**/*ListView.tsx
 alwaysApply: false
 ---
 

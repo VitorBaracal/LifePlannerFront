@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { BasePointerMenu } from '@/components/shared/menu/BasePointerMenu'
 import { BaseDataViewCardGridItem } from '@/components/structures/cards/layout/item/BaseDataViewCardGridItem'
 import { BaseDataViewCardGridState } from '@/components/structures/cards/states/BaseDataViewCardGridState'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseMenuEntry } from '@/shared/types/app/components/core/menu/BaseMenuTypes'
 import type { BasePointerMenuPoint } from '@/shared/utils/components/shared/menu/basePointerMenuHelpers'
@@ -29,22 +31,24 @@ export function BaseDataViewCardGrid<TRow>({
   data,
   renderCard,
   cardActions,
-  emptyMessage = 'No results found.',
+  emptyMessage,
   getRowId,
   className,
 }: BaseDataViewCardGridProps<TRow>) {
   const [menu, setMenu] = useState<CardMenuState | null>(null)
+  const dictionary = useAppDictionary()
+  const resolvedEmpty = emptyMessage ?? dictionary(EnumAppDictionary.structures.CARDS_EMPTY)
   const rootClassName = joinClassNames('base-data-view-card-grid', className)
 
   if (loading) {
     return (
-      <BaseDataViewCardGridState aria-label={ariaLabel} message="Loading..." className={rootClassName} />
+      <BaseDataViewCardGridState aria-label={ariaLabel} message={dictionary(EnumAppDictionary.structures.CARDS_LOADING)} className={rootClassName} />
     )
   }
 
   if (data.length === 0) {
     return (
-      <BaseDataViewCardGridState aria-label={ariaLabel} message={emptyMessage} className={rootClassName} />
+      <BaseDataViewCardGridState aria-label={ariaLabel} message={resolvedEmpty} className={rootClassName} />
     )
   }
 
@@ -69,7 +73,7 @@ export function BaseDataViewCardGrid<TRow>({
         )
       })}
       <BasePointerMenu
-        aria-label="Card actions"
+        aria-label={dictionary(EnumAppDictionary.structures.CARDS_CARD_ACTIONS)}
         open={menu != null}
         point={menu?.point ?? null}
         items={menu?.items ?? []}

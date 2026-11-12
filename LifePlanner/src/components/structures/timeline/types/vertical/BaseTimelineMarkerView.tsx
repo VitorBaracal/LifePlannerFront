@@ -1,5 +1,6 @@
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { ReactNode } from 'react'
+import { useAppLanguage } from '@/shared/hooks/app/useAppLanguage'
 import { formatTimelineDate, sortTimelineRows } from '@/shared/utils/components/structures/timeline/baseTimelineHelpers'
 
 /**
@@ -27,6 +28,7 @@ export function BaseTimelineMarkerView<TRow>({
   className,
 }: BaseTimelineMarkerViewProps<TRow>) {
   const rows = sortTimelineRows(data, getDate, true)
+  const language = useAppLanguage()
 
   return (
     <ol className={joinClassNames('base-timeline', className)} aria-label={label}>
@@ -34,7 +36,7 @@ export function BaseTimelineMarkerView<TRow>({
         const date = getDate(row)
         return (
           <li key={getRowId(row)} className="base-timeline__item">
-            <time dateTime={date?.toISOString()}>{formatTimelineDate(date)}</time>
+            <time dateTime={date?.toISOString()}>{formatTimelineDate(date, language)}</time>
             <span className="base-timeline__rail" aria-hidden="true">
               <span className="base-timeline__dot" />
             </span>

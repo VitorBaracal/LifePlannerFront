@@ -16,7 +16,7 @@ Create and edit use `CreateModal`. Delete uses `BaseModal`. The modal never call
 ## Create and edit
 
 - Edit uses the same `CreateModal`, with the record as the initial value.
-- The screen passes `submitLabel` and `submittingLabel`. Create uses a create verb and `Creating...`. Edit uses `Save` and `Saving...`.
+- The screen resolves `submitLabel` and `submittingLabel` from the dictionary and passes the strings. Create uses a create verb and the creating sentence. Edit uses the save sentence and the saving sentence.
 - A field the server requires uses `required`. The feature sets `submitDisabled` while that field is empty. The modal also disables submit while `submitting` is set.
 
 ## Structure actions

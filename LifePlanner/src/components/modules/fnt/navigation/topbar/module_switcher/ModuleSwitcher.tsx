@@ -9,7 +9,10 @@ import {
   getModuleLucideIcon,
   MODULE_LIST,
   type ModuleSystemId,
-} from '@/shared/enums/app/core/EnumModuleRegistry'
+} from '@/shared/enums/app/core/module/EnumModuleSystem'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
+import { useLocalizedPath } from '@/shared/hooks/app/useLocalizedPath'
 
 type ModuleSwitcherProps = {
   readonly activeModuleId: ModuleSystemId
@@ -23,6 +26,8 @@ type ModuleSwitcherProps = {
  */
 export function ModuleSwitcher({ activeModuleId }: ModuleSwitcherProps) {
   const navigate = useNavigate()
+  const localize = useLocalizedPath()
+  const dictionary = useAppDictionary()
 
   const options = useMemo<BaseDropdownOption<ModuleSystemId>[]>(
     () =>
@@ -31,11 +36,11 @@ export function ModuleSwitcher({ activeModuleId }: ModuleSwitcherProps) {
 
         return {
           id: module.id,
-          label: module.shortLabel,
+          label: dictionary(module.shortLabel),
           icon: <Icon size={16} strokeWidth={2} aria-hidden="true" />,
         }
       }),
-    [],
+    [dictionary],
   )
 
   return (
@@ -49,8 +54,8 @@ export function ModuleSwitcher({ activeModuleId }: ModuleSwitcherProps) {
       menuAlign="end"
       showOptionIcons
       searchable
-      searchPlaceholder="Search"
-      aria-label="Switch module"
+      searchPlaceholder={dictionary(EnumAppDictionary.fnt.SWITCHER_SEARCH)}
+      aria-label={dictionary(EnumAppDictionary.fnt.SWITCHER_ARIA)}
       onChange={(moduleId) => {
         const module = MODULE_LIST.find((entry) => entry.id === moduleId)
 
@@ -58,7 +63,7 @@ export function ModuleSwitcher({ activeModuleId }: ModuleSwitcherProps) {
           return
         }
 
-        navigate(module.basePath)
+        navigate(localize(module.basePath))
       }}
     />
   )

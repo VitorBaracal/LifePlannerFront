@@ -1,7 +1,7 @@
 import {
   EnumBaseTableFieldPresentation,
   type BaseTableFieldPresentation,
-} from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
+} from '@/shared/enums/app/components/structures/table/core/EnumBaseTableFieldRegistry'
 import { BaseTableGroupFieldBadge } from '@/components/structures/table/grouping/BaseTableGroupFieldBadge'
 import {
   formatBaseTableFieldLabel,

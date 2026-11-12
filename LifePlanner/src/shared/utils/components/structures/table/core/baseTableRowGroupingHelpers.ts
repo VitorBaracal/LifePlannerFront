@@ -1,4 +1,4 @@
-import type { BaseTableFieldPresentation } from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
+import type { BaseTableFieldPresentation } from '@/shared/enums/app/components/structures/table/core/EnumBaseTableFieldRegistry'
 import type { BaseTableColumnDef } from '@/shared/types/app/components/structures/table/core/BaseTableTypes'
 import type { BaseTableColumnDefinition } from '@/shared/types/app/components/structures/table/core/BaseTableColumnDefinition'
 import {

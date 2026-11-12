@@ -16,7 +16,7 @@ import {
   EnumFrontSuccess,
   formatFrontSuccess,
 } from '@/shared/enums/app/exceptions/EnumFrontSuccess'
-import { EnumToastRegistry } from '@/shared/enums/app/core/EnumToastRegistry'
+import { EnumToastRegistry } from '@/shared/enums/app/core/toast/EnumToastRegistry'
 import { mapPostAuthToSession } from '@/shared/types/app/modules/usr/MapPostAuthToSession'
 import type { AuthSession } from '@/shared/types/app/modules/usr/AuthSession'
 import { toastManager } from '@/shared/core/toast/ToastManagerInstance'

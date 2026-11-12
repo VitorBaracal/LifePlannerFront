@@ -1,5 +1,7 @@
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 
 type SideBarCollapseControlProps = {
   readonly placement: 'header' | 'footer'
@@ -13,8 +15,11 @@ type SideBarCollapseControlProps = {
  */
 export function SideBarCollapseControl({ placement }: SideBarCollapseControlProps) {
   const { isCollapsed, toggleCollapsed } = useSideBarCollapse()
+  const dictionary = useAppDictionary()
   const CollapseIcon = isCollapsed ? PanelLeftOpen : PanelLeftClose
-  const actionLabel = isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'
+  const actionLabel = isCollapsed
+    ? dictionary(EnumAppDictionary.fnt.SIDEBAR_EXPAND)
+    : dictionary(EnumAppDictionary.fnt.SIDEBAR_COLLAPSE)
 
   if (placement === 'header') {
     if (isCollapsed) {
@@ -45,7 +50,7 @@ export function SideBarCollapseControl({ placement }: SideBarCollapseControlProp
       <span className="side-bar__nav-icon" aria-hidden="true">
         <CollapseIcon size={18} strokeWidth={2} />
       </span>
-      <span className="side-bar__nav-label">Collapse</span>
+      <span className="side-bar__nav-label">{dictionary(EnumAppDictionary.fnt.SIDEBAR_COLLAPSE)}</span>
     </button>
   )
 }

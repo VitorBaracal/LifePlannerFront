@@ -9,7 +9,6 @@ export const EnumToastRegistry = {
   Success: 'Success',
   Error: 'Error',
   Warning: 'Warning',
-  /** Maps to HTML / CSS `info`. */
   Information: 'Information',
   Loading: 'Loading',
 } as const

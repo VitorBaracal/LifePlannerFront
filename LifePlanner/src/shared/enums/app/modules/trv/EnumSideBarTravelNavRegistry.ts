@@ -1,4 +1,5 @@
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import type { SideBarNavDefinition } from '@/shared/types/app/core/SideBarNavDefinition'
 
 /**
@@ -33,56 +34,56 @@ export const EnumSideBarTravelNavRegistry: Record<
 > = {
   [EnumSideBarTravelNav.DASHBOARD]: {
     id: EnumSideBarTravelNav.DASHBOARD,
-    name: 'Dashboard',
+    name: EnumAppDictionary.trv.NAV_DASHBOARD,
     icon: 'dashboard',
     navigate: AppRoutes.TRAVEL_TRIPS,
     navigable: true,
   },
   [EnumSideBarTravelNav.TRIPS]: {
     id: EnumSideBarTravelNav.TRIPS,
-    name: 'Trips',
+    name: EnumAppDictionary.trv.NAV_TRIPS,
     icon: 'plane',
     navigate: '/travel/trips-list',
     navigable: false,
   },
   [EnumSideBarTravelNav.RESERVATIONS]: {
     id: EnumSideBarTravelNav.RESERVATIONS,
-    name: 'Reservations',
+    name: EnumAppDictionary.trv.NAV_RESERVATIONS,
     icon: 'booking',
     navigate: '/travel/reservations',
     navigable: false,
   },
   [EnumSideBarTravelNav.FLIGHTS]: {
     id: EnumSideBarTravelNav.FLIGHTS,
-    name: 'Flights',
+    name: EnumAppDictionary.trv.NAV_FLIGHTS,
     icon: 'plane',
     navigate: '/travel/flights',
     navigable: false,
   },
   [EnumSideBarTravelNav.HOTELS]: {
     id: EnumSideBarTravelNav.HOTELS,
-    name: 'Hotels',
+    name: EnumAppDictionary.trv.NAV_HOTELS,
     icon: 'hotel',
     navigate: '/travel/hotels',
     navigable: false,
   },
   [EnumSideBarTravelNav.EXPENSES]: {
     id: EnumSideBarTravelNav.EXPENSES,
-    name: 'Expenses',
+    name: EnumAppDictionary.trv.NAV_EXPENSES,
     icon: 'transfer',
     navigate: '/travel/expenses',
     navigable: false,
   },
   [EnumSideBarTravelNav.DOCUMENTS]: {
     id: EnumSideBarTravelNav.DOCUMENTS,
-    name: 'Documents',
+    name: EnumAppDictionary.trv.NAV_DOCUMENTS,
     icon: 'doc',
     navigate: '/travel/documents',
     navigable: false,
   },
   [EnumSideBarTravelNav.PACKING]: {
     id: EnumSideBarTravelNav.PACKING,
-    name: 'Packing Lists',
+    name: EnumAppDictionary.trv.NAV_PACKING,
     icon: 'pack',
     navigate: '/travel/packing',
     navigable: false,

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { BaseChartType } from '@/shared/enums/app/core/EnumBaseChartType'
+import type { BaseChartType } from '@/shared/enums/app/components/structures/charts/EnumBaseChartType'
 
 /**
  * Created at: 06/10/2026

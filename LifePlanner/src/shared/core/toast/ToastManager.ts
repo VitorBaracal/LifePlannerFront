@@ -11,7 +11,7 @@ import { BaseSpinner } from '@/components/core/spinner/BaseSpinner'
 import {
   EnumToastRegistry,
   type EnumToastRegistry as EnumToastRegistryValue,
-} from '@/shared/enums/app/core/EnumToastRegistry'
+} from '@/shared/enums/app/core/toast/EnumToastRegistry'
 import type {
   ToastAction,
   ToastHandle,

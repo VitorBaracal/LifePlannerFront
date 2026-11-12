@@ -1,7 +1,8 @@
+import { EnumAppDictionary, type AppDictionaryId } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import {
   EnumBaseChartType,
   type BaseChartType,
-} from '@/shared/enums/app/core/EnumBaseChartType'
+} from '@/shared/enums/app/components/structures/charts/EnumBaseChartType'
 
 /**
  * Created at: 06/10/2026
@@ -12,30 +13,30 @@ import {
 
 export type BaseChartTypeRegistryEntry = {
   readonly id: BaseChartType
-  readonly label: string
+  readonly label: AppDictionaryId
 }
 
 export const EnumBaseChartTypeRegistry: Record<BaseChartType, BaseChartTypeRegistryEntry> =
   {
     [EnumBaseChartType.LINE]: {
       id: EnumBaseChartType.LINE,
-      label: 'Line',
+      label: EnumAppDictionary.structures.CHART_LINE,
     },
     [EnumBaseChartType.BAR]: {
       id: EnumBaseChartType.BAR,
-      label: 'Bar',
+      label: EnumAppDictionary.structures.CHART_BAR,
     },
     [EnumBaseChartType.BAR_HORIZONTAL]: {
       id: EnumBaseChartType.BAR_HORIZONTAL,
-      label: 'Horizontal bar',
+      label: EnumAppDictionary.structures.CHART_HORIZONTAL,
     },
     [EnumBaseChartType.BAR_STACKED]: {
       id: EnumBaseChartType.BAR_STACKED,
-      label: 'Stacked bar',
+      label: EnumAppDictionary.structures.CHART_STACKED,
     },
     [EnumBaseChartType.AREA]: {
       id: EnumBaseChartType.AREA,
-      label: 'Area',
+      label: EnumAppDictionary.structures.CHART_AREA,
     },
   }
 
@@ -57,6 +58,6 @@ export function isBaseChartTypeImplemented(chartType: BaseChartType): boolean {
 /**
  * Returns the display label for a chart type id.
  */
-export function getBaseChartTypeLabel(chartType: BaseChartType): string {
+export function getBaseChartTypeLabel(chartType: BaseChartType): AppDictionaryId {
   return EnumBaseChartTypeRegistry[chartType].label
 }

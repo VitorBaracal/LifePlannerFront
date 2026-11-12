@@ -1,4 +1,4 @@
-import type { ModuleSystemId } from '@/shared/enums/app/core/EnumModuleRegistry'
+import type { ModuleSystemId } from '@/shared/enums/app/core/module/EnumModuleSystem'
 import financeModuleIcon from '@/assets/icons/modules/finance-module-icon.svg'
 import tasksModuleIcon from '@/assets/icons/modules/tasks-module-icon.svg'
 import travelModuleIcon from '@/assets/icons/modules/travel-module-icon.svg'

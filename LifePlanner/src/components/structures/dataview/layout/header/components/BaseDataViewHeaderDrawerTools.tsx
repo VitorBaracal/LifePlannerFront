@@ -1,5 +1,7 @@
 import { Filter, Layers, Settings } from 'lucide-react'
 import { useBaseDataView } from '@/components/structures/dataview/core/BaseDataViewContext'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseDataViewHeaderDrawerToolsProps } from '@/shared/types/app/components/structures/dataview/layout/BaseDataViewHeaderTypes'
 
@@ -15,6 +17,7 @@ export function BaseDataViewHeaderDrawerTools({
   className,
 }: BaseDataViewHeaderDrawerToolsProps) {
   const { isDrawerOpen, toggleDrawer } = useBaseDataView()
+  const dictionary = useAppDictionary()
   const showGroupsTool = presentation === 'table'
 
   return (
@@ -22,7 +25,7 @@ export function BaseDataViewHeaderDrawerTools({
       <button
         type="button"
         className="base-data-view-header-toolbar__icon-tool"
-        aria-label="Apply Filters"
+        aria-label={dictionary(EnumAppDictionary.structures.DATAVIEW_APPLY_FILTERS)}
         aria-expanded={isDrawerOpen('filters')}
         onClick={() => toggleDrawer('filters')}
       >
@@ -36,7 +39,7 @@ export function BaseDataViewHeaderDrawerTools({
             'base-data-view-header-toolbar__icon-tool',
             hasActiveGroups && 'base-data-view-header-toolbar__icon-tool--active',
           )}
-          aria-label="Group by field"
+          aria-label={dictionary(EnumAppDictionary.structures.DATAVIEW_GROUP_FIELD)}
           aria-expanded={isDrawerOpen('groups')}
           aria-pressed={hasActiveGroups}
           onClick={() => toggleDrawer('groups')}
@@ -48,7 +51,7 @@ export function BaseDataViewHeaderDrawerTools({
       <button
         type="button"
         className="base-data-view-header-toolbar__icon-tool"
-        aria-label="View settings"
+        aria-label={dictionary(EnumAppDictionary.structures.DATAVIEW_VIEW_SETTINGS)}
         aria-expanded={isDrawerOpen('settings')}
         onClick={() => toggleDrawer('settings')}
       >

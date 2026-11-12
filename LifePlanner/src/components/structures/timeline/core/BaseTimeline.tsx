@@ -14,7 +14,8 @@ import type {
   BaseTimelineProps,
   BaseTimelineType,
 } from '@/shared/types/app/components/structures/timeline/BaseTimelineTypes'
-import { timelineOrderLabel } from '@/shared/utils/components/structures/timeline/baseTimelineHelpers'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 
 /**
  * Created at: 05/11/2026
@@ -40,7 +41,7 @@ export function BaseTimeline<TRow>({
   data,
   renderItem,
   itemActions,
-  emptyMessage = 'No records in this sequence.',
+  emptyMessage,
   getRowId,
   getDate,
   getSpan,
@@ -50,8 +51,16 @@ export function BaseTimeline<TRow>({
 }: BaseTimelineProps<TRow>) {
   const [internalType, setInternalType] = useState<BaseTimelineType>('vertical')
   const [menu, setMenu] = useState<TimelineMenuState | null>(null)
+  const dictionary = useAppDictionary()
   const activeType = type ?? internalType
-  const label = ariaLabel ?? timelineOrderLabel(activeType)
+  const orderCopy = {
+    vertical: EnumAppDictionary.structures.TIMELINE_ORDER_VERTICAL,
+    horizontal: EnumAppDictionary.structures.TIMELINE_ORDER_HORIZONTAL,
+    agenda: EnumAppDictionary.structures.TIMELINE_ORDER_AGENDA,
+    span: EnumAppDictionary.structures.TIMELINE_ORDER_SPAN,
+  } as const
+  const label = ariaLabel ?? dictionary(orderCopy[activeType])
+  const resolvedEmpty = emptyMessage ?? dictionary(EnumAppDictionary.structures.TIMELINE_EMPTY)
 
   function setType(next: BaseTimelineType) {
     onTypeChange?.(next)
@@ -86,7 +95,7 @@ export function BaseTimeline<TRow>({
 
   function renderBody(): ReactNode {
     if (data.length === 0) {
-      return <BaseTimelineEmpty message={emptyMessage} />
+      return <BaseTimelineEmpty message={resolvedEmpty} />
     }
     if (activeType === 'span') {
       if (!getSpan) {
@@ -147,7 +156,7 @@ export function BaseTimeline<TRow>({
       <BaseTimelineTypeSwitcher value={activeType} onChange={setType} />
       {renderBody()}
       <BasePointerMenu
-        aria-label="Item actions"
+        aria-label={dictionary(EnumAppDictionary.structures.TIMELINE_ITEM_ACTIONS)}
         open={menu != null}
         point={menu?.point ?? null}
         items={menu?.items ?? []}

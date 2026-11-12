@@ -1,6 +1,8 @@
 import type { MouseEvent, ReactNode } from 'react'
 import { MoreHorizontal } from 'lucide-react'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BasePointerMenuPoint } from '@/shared/utils/components/shared/menu/basePointerMenuHelpers'
 
@@ -30,6 +32,8 @@ export function BaseTimelineItem({
   onToggleMenu,
   className,
 }: BaseTimelineItemProps) {
+  const dictionary = useAppDictionary()
+
   return (
     <div
       className={joinClassNames('base-timeline__record', activatable && 'base-timeline__record--activatable', className)}
@@ -58,7 +62,7 @@ export function BaseTimelineItem({
         <BaseIconButton
           variant="ghost"
           size="sm"
-          ariaLabel="Item actions"
+          ariaLabel={dictionary(EnumAppDictionary.structures.TIMELINE_ITEM_ACTIONS)}
           className="base-timeline__menu"
           onClick={(event: MouseEvent<HTMLButtonElement>) => {
             event.stopPropagation()

@@ -15,6 +15,8 @@ import {
   getBaseTableColumnWidthStyle,
   resolveBaseTableColumnWidthPercents,
 } from '@/shared/utils/components/structures/table/core/baseTableColumnWidthHelpers'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   type BaseTableProps,
@@ -70,7 +72,7 @@ export function BaseTable<TRow>({
   data,
   getRowId,
   loading = false,
-  emptyMessage = 'No results found.',
+  emptyMessage,
   sort = null,
   onSortChange,
   selectedRowIds = [],
@@ -130,6 +132,9 @@ export function BaseTable<TRow>({
     )
   }
 
+  const dictionary = useAppDictionary()
+  const resolvedEmpty = emptyMessage ?? dictionary(EnumAppDictionary.structures.TABLE_EMPTY)
+
   let bodyContent: ReactNode
 
   if (loading) {
@@ -139,7 +144,7 @@ export function BaseTable<TRow>({
           className="base-table__state-cell"
           colSpan={columnCount}
         >
-          Loading...
+          {dictionary(EnumAppDictionary.structures.TABLE_LOADING)}
         </td>
       </tr>
     )
@@ -150,7 +155,7 @@ export function BaseTable<TRow>({
           className="base-table__state-cell"
           colSpan={columnCount}
         >
-          {emptyMessage}
+          {resolvedEmpty}
         </td>
       </tr>
     )

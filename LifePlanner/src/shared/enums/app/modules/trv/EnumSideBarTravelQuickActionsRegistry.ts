@@ -1,3 +1,4 @@
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import type { SideBarNavDefinition } from '@/shared/types/app/core/SideBarNavDefinition'
 
 /**
@@ -27,21 +28,21 @@ export const EnumSideBarTravelQuickActionsRegistry: Record<
 > = {
   [EnumSideBarTravelQuickAction.NEW_TRIP]: {
     id: EnumSideBarTravelQuickAction.NEW_TRIP,
-    name: 'Nova viagem',
+    name: EnumAppDictionary.trv.QUICK_NEW_TRIP,
     icon: 'plane',
     navigate: '/travel/trips/new',
     navigable: false,
   },
   [EnumSideBarTravelQuickAction.NEW_RESERVATION]: {
     id: EnumSideBarTravelQuickAction.NEW_RESERVATION,
-    name: 'Nova reserva',
+    name: EnumAppDictionary.trv.QUICK_NEW_RESERVATION,
     icon: 'booking',
     navigate: '/travel/reservations/new',
     navigable: false,
   },
   [EnumSideBarTravelQuickAction.ADD_EXPENSE]: {
     id: EnumSideBarTravelQuickAction.ADD_EXPENSE,
-    name: 'Adicionar despesa',
+    name: EnumAppDictionary.trv.QUICK_ADD_EXPENSE,
     icon: 'transfer',
     navigate: '/travel/expenses/new',
     navigable: false,

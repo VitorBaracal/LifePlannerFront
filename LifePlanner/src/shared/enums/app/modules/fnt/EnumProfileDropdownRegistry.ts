@@ -1,4 +1,5 @@
 import { CreditCard, HelpCircle, Settings, type LucideIcon } from 'lucide-react'
+import { EnumAppDictionary, type AppDictionaryId } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 
 /**
  * Created at: 21/07/2026
@@ -17,7 +18,7 @@ export type ProfileDropdownNavId =
 
 export type ProfileDropdownNavDefinition = {
   readonly id: ProfileDropdownNavId
-  readonly name: string
+  readonly name: AppDictionaryId
   readonly icon: LucideIcon
   readonly to: string
   readonly navigable: boolean
@@ -35,21 +36,21 @@ export const EnumProfileDropdownRegistry: Record<
 > = {
   [EnumProfileDropdownNav.SETTINGS]: {
     id: EnumProfileDropdownNav.SETTINGS,
-    name: 'Settings',
+    name: EnumAppDictionary.fnt.PROFILE_SETTINGS,
     icon: Settings,
     to: '/settings',
     navigable: false,
   },
   [EnumProfileDropdownNav.BILLING]: {
     id: EnumProfileDropdownNav.BILLING,
-    name: 'Billing',
+    name: EnumAppDictionary.fnt.PROFILE_BILLING,
     icon: CreditCard,
     to: '/billing',
     navigable: false,
   },
   [EnumProfileDropdownNav.HELP_CENTER]: {
     id: EnumProfileDropdownNav.HELP_CENTER,
-    name: 'Help center',
+    name: EnumAppDictionary.fnt.PROFILE_HELP,
     icon: HelpCircle,
     to: '/help-center',
     navigable: false,

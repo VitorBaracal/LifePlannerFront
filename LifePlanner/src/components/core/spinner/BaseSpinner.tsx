@@ -18,9 +18,10 @@ export type BaseSpinnerProps = {
 export function BaseSpinner({
   size = 'md',
   decorative = false,
-  label = 'Loading',
+  label,
   className,
 }: BaseSpinnerProps) {
+  const resolvedLabel = label ?? 'Loading'
   return (
     <span
       className={joinClassNames('base-spinner', `base-spinner--${size}`, className)}
@@ -28,7 +29,7 @@ export function BaseSpinner({
       role={decorative ? undefined : 'status'}
     >
       {decorative ? null : (
-        <span className="base-spinner__label">{label}</span>
+        <span className="base-spinner__label">{resolvedLabel}</span>
       )}
     </span>
   )

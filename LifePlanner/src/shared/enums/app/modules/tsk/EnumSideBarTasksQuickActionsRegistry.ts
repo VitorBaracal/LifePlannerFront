@@ -1,3 +1,4 @@
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import type { SideBarNavDefinition } from '@/shared/types/app/core/SideBarNavDefinition'
 
 /**
@@ -27,21 +28,21 @@ export const EnumSideBarTasksQuickActionsRegistry: Record<
 > = {
   [EnumSideBarTasksQuickAction.NEW_TASK]: {
     id: EnumSideBarTasksQuickAction.NEW_TASK,
-    name: 'Nova tarefa',
+    name: EnumAppDictionary.tsk.QUICK_NEW_TASK,
     icon: 'list',
     navigate: '/tasks/new',
     navigable: false,
   },
   [EnumSideBarTasksQuickAction.NEW_PROJECT]: {
     id: EnumSideBarTasksQuickAction.NEW_PROJECT,
-    name: 'Novo projeto',
+    name: EnumAppDictionary.tsk.QUICK_NEW_PROJECT,
     icon: 'folder',
     navigate: '/tasks/projects/new',
     navigable: false,
   },
   [EnumSideBarTasksQuickAction.IMPORT_TASKS]: {
     id: EnumSideBarTasksQuickAction.IMPORT_TASKS,
-    name: 'Importar tarefas',
+    name: EnumAppDictionary.tsk.QUICK_IMPORT_TASKS,
     icon: 'doc',
     navigate: '/tasks/import',
     navigable: false,

@@ -1,6 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { MoreHorizontal } from 'lucide-react'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   resolveBaseTableRowActionsMenuPosition,
@@ -35,6 +37,7 @@ export function BaseTableRowActionsMenu<TRow>({
   onOpenChange,
   className,
 }: BaseTableRowActionsMenuProps<TRow>) {
+  const dictionary = useAppDictionary()
   const menuId = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -140,7 +143,7 @@ export function BaseTableRowActionsMenu<TRow>({
                 : undefined
             }
             role="menu"
-            aria-label="Row actions"
+            aria-label={dictionary(EnumAppDictionary.structures.TABLE_ROW_ACTIONS)}
           >
             <ul className="base-table-row-actions__list">
               {items.map((action) => (
@@ -187,7 +190,7 @@ export function BaseTableRowActionsMenu<TRow>({
             'base-icon-button',
             'base-table-row-actions__trigger',
           )}
-          aria-label="Row actions"
+          aria-label={dictionary(EnumAppDictionary.structures.TABLE_ROW_ACTIONS)}
           aria-haspopup="menu"
           aria-expanded={isOpen}
           aria-controls={menuId}

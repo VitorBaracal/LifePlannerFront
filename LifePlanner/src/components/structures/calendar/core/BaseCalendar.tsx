@@ -4,6 +4,9 @@ import { BaseCalendarChrome } from '@/components/structures/calendar/layout/chro
 import { BaseCalendarEvent } from '@/components/structures/calendar/layout/event/BaseCalendarEvent'
 import { BaseCalendarMonthGrid } from '@/components/structures/calendar/layout/month/BaseCalendarMonthGrid'
 import { BaseCalendarTimeGrid } from '@/components/structures/calendar/layout/week/BaseCalendarTimeGrid'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
+import { useAppLanguage } from '@/shared/hooks/app/useAppLanguage'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseMenuEntry } from '@/shared/types/app/components/core/menu/BaseMenuTypes'
 import type { BasePointerMenuPoint } from '@/shared/utils/components/shared/menu/basePointerMenuHelpers'
@@ -59,6 +62,8 @@ export function BaseCalendar<TRow>({
   const [internalScale, setInternalScale] = useState<BaseCalendarScale>('month')
   const [internalAnchor, setInternalAnchor] = useState(() => startOfCalendarDay(new Date()))
   const [menu, setMenu] = useState<CalendarMenuState | null>(null)
+  const dictionary = useAppDictionary()
+  const language = useAppLanguage()
   const dragRowId = useRef<string | null>(null)
   const activeScale = scale ?? internalScale
   const activeAnchor = anchor ?? internalAnchor
@@ -145,7 +150,7 @@ export function BaseCalendar<TRow>({
   return (
     <div className={joinClassNames('base-calendar', className)}>
       <BaseCalendarChrome
-        heading={formatCalendarHeading(activeAnchor, activeScale)}
+        heading={formatCalendarHeading(activeAnchor, activeScale, language)}
         scale={activeScale}
         onScaleChange={setScale}
         onPrevious={() => setAnchor(shiftCalendarAnchor(activeAnchor, activeScale, -1))}
@@ -178,7 +183,7 @@ export function BaseCalendar<TRow>({
         />
       )}
       <BasePointerMenu
-        aria-label="Event actions"
+        aria-label={dictionary(EnumAppDictionary.structures.CALENDAR_EVENT_ACTIONS)}
         open={menu != null}
         point={menu?.point ?? null}
         items={menu?.items ?? []}

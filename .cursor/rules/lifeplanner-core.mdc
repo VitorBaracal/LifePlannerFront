@@ -23,7 +23,7 @@ Visual behavior, variants, and states come from `LifePlannerDocs/LifePlanner.htm
 ## Language
 
 - Write code, comments, TSDoc/JSDoc, commit messages, and agent docs in **English**.
-- UI strings stay English, except the login screen, which is already pt-BR. The guide's proposal to use pt-BR everywhere is still an open question.
+- Screen text comes from the dictionary. The `lang` query is `en` or `pt-br`, always lowercase, and it is the last parameter. A URL without a supported `lang` is English, and the query is corrected to `lang=en`.
 - Chat with the user may be in Portuguese when they write in Portuguese; repo artifacts stay English.
 
 ## Ask before acting

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { BasePointerMenu } from '@/components/shared/menu/BasePointerMenu'
 import { BaseRecordListRow } from '@/components/structures/list/layout/row/BaseRecordListRow'
 import { BaseRecordListState } from '@/components/structures/list/states/BaseRecordListState'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseMenuEntry } from '@/shared/types/app/components/core/menu/BaseMenuTypes'
 import type { BasePointerMenuPoint } from '@/shared/utils/components/shared/menu/basePointerMenuHelpers'
@@ -31,20 +33,22 @@ export function BaseRecordList<TRow>({
   data,
   renderRow,
   rowActions,
-  emptyMessage = 'No results found.',
+  emptyMessage,
   getRowId,
   onRowActivate,
   className,
 }: BaseRecordListProps<TRow>) {
   const [menu, setMenu] = useState<ListMenuState | null>(null)
+  const dictionary = useAppDictionary()
+  const resolvedEmpty = emptyMessage ?? dictionary(EnumAppDictionary.structures.LIST_EMPTY)
   const rootClassName = joinClassNames('base-record-list', className)
 
   if (loading) {
-    return <BaseRecordListState aria-label={ariaLabel} message="Loading..." className={rootClassName} />
+    return <BaseRecordListState aria-label={ariaLabel} message={dictionary(EnumAppDictionary.structures.LIST_LOADING)} className={rootClassName} />
   }
 
   if (data.length === 0) {
-    return <BaseRecordListState aria-label={ariaLabel} message={emptyMessage} className={rootClassName} />
+    return <BaseRecordListState aria-label={ariaLabel} message={resolvedEmpty} className={rootClassName} />
   }
 
   return (
@@ -75,7 +79,7 @@ export function BaseRecordList<TRow>({
         )
       })}
       <BasePointerMenu
-        aria-label="Row actions"
+        aria-label={dictionary(EnumAppDictionary.structures.LIST_ROW_ACTIONS)}
         open={menu != null}
         point={menu?.point ?? null}
         items={menu?.items ?? []}
