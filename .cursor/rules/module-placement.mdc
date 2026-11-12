@@ -43,10 +43,14 @@ Macro package skeleton (repeat per form): `core/` (public export), `layout/`, `v
 
 ## Enums
 
-- Module system registry → `shared/enums/app/core/`
-- Product module registries → `shared/enums/app/modules/<mod>/`
-- Front shell registries → `shared/enums/app/modules/fnt/`
-- API endpoints → `shared/enums/api/core/`
+`shared/enums/app/core/` keeps only app-wide catalogs, each in its own folder:
+
+- Language prefix → `shared/enums/app/core/language/`
+- Module system → `shared/enums/app/core/module/EnumModuleSystem.ts`
+- Dictionary of screen sentences → `shared/enums/app/core/dictionary/` (`EnumAppDictionary` plus one registry per language)
+- Toast kinds → `shared/enums/app/core/toast/`
+
+A structure catalog follows the component: `shared/enums/app/components/structures/<form>/`. Product module registries stay in `shared/enums/app/modules/<mod>/`. Front shell registries stay in `shared/enums/app/modules/fnt/`. API endpoints stay in `shared/enums/api/core/`. Frontend exceptions stay in `shared/enums/app/exceptions/`.
 
 ## Styles
 

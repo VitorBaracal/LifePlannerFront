@@ -9,6 +9,8 @@ import {
   resolveBaseDrawerPanelClassNames,
   resolveBaseDrawerRootClassNames,
 } from '@/shared/utils/components/core/drawer/baseDrawerHelpers'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import type { BaseDrawerProps } from '@/shared/types/app/components/core/drawer/BaseDrawerTypes'
 
 export type {
@@ -38,6 +40,7 @@ export function BaseDrawer({
   panelClassName,
   className,
 }: BaseDrawerProps) {
+  const dictionary = useAppDictionary()
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
   const previouslyFocusedRef = useRef<HTMLElement | null>(null)
@@ -104,7 +107,7 @@ export function BaseDrawer({
       <button
         type="button"
         className="base-drawer__backdrop"
-        aria-label="Close drawer"
+        aria-label={dictionary(EnumAppDictionary.core.CLOSE_DRAWER)}
         onClick={closeOnBackdropClick ? onClose : undefined}
         tabIndex={-1}
       />
@@ -128,7 +131,7 @@ export function BaseDrawer({
           </h2>
           <BaseIconButton
             className="base-drawer__close"
-            ariaLabel="Close"
+            ariaLabel={dictionary(EnumAppDictionary.core.CLOSE)}
             onClick={onClose}
           >
             <X size={18} strokeWidth={2} aria-hidden="true" />

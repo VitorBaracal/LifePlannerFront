@@ -1,3 +1,5 @@
+import { EnumAppDictionary, type AppDictionaryId } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+
 /**
  * Created at: 07/09/2026
  * Author: Vitor Guimarães TI
@@ -16,7 +18,7 @@ export type EnumBaseTableSettingsMenuItemId =
 
 export type BaseTableSettingsMenuItemDefinition = {
   readonly id: EnumBaseTableSettingsMenuItemId
-  readonly label: string
+  readonly label: AppDictionaryId
 }
 
 /**
@@ -28,19 +30,19 @@ export const EnumBaseTableSettingsMenuRegistry: Record<
 > = {
   [EnumBaseTableSettingsMenuItem.FIELDS]: {
     id: EnumBaseTableSettingsMenuItem.FIELDS,
-    label: 'Fields',
+    label: EnumAppDictionary.structures.TABLE_FIELDS,
   },
   [EnumBaseTableSettingsMenuItem.SUBTASKS]: {
     id: EnumBaseTableSettingsMenuItem.SUBTASKS,
-    label: 'Subtasks',
+    label: EnumAppDictionary.structures.TABLE_SUBTASKS,
   },
   [EnumBaseTableSettingsMenuItem.SET_DEFAULT_VIEW]: {
     id: EnumBaseTableSettingsMenuItem.SET_DEFAULT_VIEW,
-    label: 'Set As Default View',
+    label: EnumAppDictionary.structures.TABLE_SET_DEFAULT,
   },
   [EnumBaseTableSettingsMenuItem.EXPORT]: {
     id: EnumBaseTableSettingsMenuItem.EXPORT,
-    label: 'Export Table',
+    label: EnumAppDictionary.structures.TABLE_EXPORT,
   },
 }
 

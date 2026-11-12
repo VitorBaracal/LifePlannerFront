@@ -1,3 +1,5 @@
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { WebServiceFilterFieldDataType } from '@/shared/types/api/core/structures/WebServiceFilterFieldDefinitionType'
 import type { WebServiceFilterFieldDefinitionType } from '@/shared/types/api/core/structures/WebServiceFilterFieldDefinitionType'
 import type { BaseTableFilterValues } from '@/shared/types/app/components/structures/table/layout/panels/filters/BaseTableFiltersPanelTypes'
@@ -27,6 +29,7 @@ function EnumFilterField({
   onChange,
 }: BaseTableFilterFieldProps) {
   const alternatives = definition.alternatives ?? []
+  const dictionary = useAppDictionary()
 
   if (definition.multiValue) {
     return (
@@ -73,7 +76,7 @@ function EnumFilterField({
           onChange(nextValue ? [nextValue] : [])
         }}
       >
-        <option value="">Any</option>
+        <option value="">{dictionary(EnumAppDictionary.structures.TABLE_ANY)}</option>
         {alternatives.map((alternative) => (
           <option key={alternative} value={alternative}>
             {alternative.replace(/_/g, ' ')}

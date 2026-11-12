@@ -65,7 +65,7 @@ These pillars guide every LifePlannerFront change:
 | `travel` | `trv` | Travel |
 
 Module metadata, Lucide icons, and sidebar components live in
-`LifePlanner/src/shared/enums/app/core/EnumModuleRegistry.ts`.
+`LifePlanner/src/shared/enums/app/core/module/EnumModuleSystem.ts`.
 
 ## Front / system folders (not switchable modules)
 
@@ -145,7 +145,7 @@ Other guide facts agents must keep:
 
 - Teal `#22C7C4` is an accent, not the action color. Action is navy.
 - Inter is the application type. Fraunces and Space Grotesk stay on brand surfaces (login, landing). That limit is still marked as needing approval.
-- The guide proposes pt-BR for all interface copy. It is an open question. Login copy is already pt-BR. New UI strings stay English until that question is closed.
+- Screen text comes from the dictionary. The `lang` query is `en` or `pt-br`, always lowercase, and it is the last parameter. A URL without a supported `lang` is English, and the query is corrected to `lang=en`. There is no language switcher yet.
 - Travel is a conflict with the product vision. Show it as coming soon. Do not design its screens from the tasks or finance pages.
 - Command palette (`Ctrl+K`) is drawn and not built. It would be Shared.
 - WhatsApp is not a login channel and not the product frame. The old login draft that says "WhatsApp-first" is not the guide.
@@ -167,4 +167,4 @@ Other guide facts agents must keep:
 4. If the request is to **implement** something, say the orchestrator should route
    to a specialist — do not implement here.
 5. If something is unknown or not in the repo yet, say so; do not invent modules
-   or paths that conflict with `EnumModuleRegistry` / `AppRoutes`.
+   or paths that conflict with `EnumModuleSystem` / `AppRoutes`.

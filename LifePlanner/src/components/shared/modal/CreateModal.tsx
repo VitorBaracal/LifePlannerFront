@@ -1,6 +1,8 @@
 import type { CSSProperties, FormEvent } from 'react'
 import { BaseButton } from '@/components/core/buttons/BaseButton'
 import { BaseModal } from '@/components/core/modal/BaseModal'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { CreateModalProps } from '@/shared/types/app/components/shared/modal/CreateModalTypes'
 
@@ -19,12 +21,13 @@ export function CreateModal({
   title,
   submitLabel,
   submittingLabel,
-  cancelLabel = 'Cancel',
+  cancelLabel,
   onClose,
   onSubmit,
   panelClassName,
   className,
 }: CreateModalProps) {
+  const dictionary = useAppDictionary()
   const panelStyle: CSSProperties | undefined = accentColor
     ? ({ '--module-accent': accentColor } as CSSProperties)
     : undefined
@@ -50,7 +53,7 @@ export function CreateModal({
       footer={
         <>
           <BaseButton variant="secondary" type="button" onClick={onClose} disabled={submitting}>
-            {cancelLabel}
+            {cancelLabel ?? dictionary(EnumAppDictionary.core.CANCEL)}
           </BaseButton>
           <BaseButton
             variant="primary"

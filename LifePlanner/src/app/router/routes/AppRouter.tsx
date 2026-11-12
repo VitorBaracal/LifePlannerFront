@@ -1,7 +1,9 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AuthenticatedLayout } from '@/app/layouts/AuthenticatedLayout'
 import { ProtectedRoute } from '@/app/router/middlewares/ProtectedRoute'
 import { PublicRoute } from '@/app/router/middlewares/PublicRoute'
+import { LanguageRoute } from '@/app/router/routes/LanguageRoute'
+import { LocalizedNavigate } from '@/app/router/routes/LocalizedNavigate'
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
 import { FinanceOverviewPage } from '@/pages/modules/fin/FinanceOverviewPage'
 import { TravelTripsPage } from '@/pages/modules/trv/TravelTripsPage'
@@ -11,45 +13,30 @@ import { LoginPage } from '@/pages/modules/usr/LoginPage'
 /**
  * Created at: 04/06/2026
  * Author: Vitor Guimarães TI
- * Description: Application router with public and protected route groups.
+ * Description: Application router. Page paths stay language-free; `lang` is a query parameter.
  */
 export function AppRouter() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<PublicRoute />}>
-          <Route path={AppRoutes.LOGIN} element={<LoginPage />} />
-        </Route>
-
-        <Route element={<ProtectedRoute />}>
-          <Route element={<AuthenticatedLayout />}>
-            <Route
-              path={AppRoutes.TASKS_DASHBOARD}
-              element={<TasksDashboardPage />}
-            />
-            <Route
-              path={AppRoutes.FINANCE_OVERVIEW}
-              element={<FinanceOverviewPage />}
-            />
-            <Route path={AppRoutes.TRAVEL_TRIPS} element={<TravelTripsPage />} />
+      <LanguageRoute>
+        <Routes>
+          <Route element={<PublicRoute />}>
+            <Route path={AppRoutes.LOGIN} element={<LoginPage />} />
           </Route>
-        </Route>
 
-        <Route
-          path={AppRoutes.HOME}
-          element={<Navigate to={AppRoutes.TASKS_DASHBOARD} replace />}
-        />
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AuthenticatedLayout />}>
+              <Route path={AppRoutes.TASKS_DASHBOARD} element={<TasksDashboardPage />} />
+              <Route path={AppRoutes.FINANCE_OVERVIEW} element={<FinanceOverviewPage />} />
+              <Route path={AppRoutes.TRAVEL_TRIPS} element={<TravelTripsPage />} />
+            </Route>
+          </Route>
 
-        <Route
-          path={AppRoutes.ROOT}
-          element={<Navigate to={AppRoutes.TASKS_DASHBOARD} replace />}
-        />
-
-        <Route
-          path="*"
-          element={<Navigate to={AppRoutes.TASKS_DASHBOARD} replace />}
-        />
-      </Routes>
+          <Route path={AppRoutes.HOME} element={<LocalizedNavigate to={AppRoutes.TASKS_DASHBOARD} />} />
+          <Route path={AppRoutes.ROOT} element={<LocalizedNavigate to={AppRoutes.TASKS_DASHBOARD} />} />
+          <Route path="*" element={<LocalizedNavigate to={AppRoutes.TASKS_DASHBOARD} />} />
+        </Routes>
+      </LanguageRoute>
     </BrowserRouter>
   )
 }

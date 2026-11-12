@@ -62,6 +62,7 @@ export type BuildKanbanCardMenuEntriesInput = {
   readonly currentColumnId: string
   readonly actions: readonly BaseMenuEntry[]
   readonly onMoveTo?: (columnId: string) => void
+  readonly formatMoveLabel?: (columnLabel: string) => string
 }
 
 /**
@@ -73,13 +74,14 @@ export function buildKanbanCardMenuEntries({
   currentColumnId,
   actions,
   onMoveTo,
+  formatMoveLabel,
 }: BuildKanbanCardMenuEntriesInput): BaseMenuEntry[] {
   const moveEntries: BaseMenuEntry[] = onMoveTo
     ? columns
         .filter((column) => column.id !== currentColumnId)
         .map((column) => ({
           id: `move-${column.id}`,
-          label: `Move to ${column.label}`,
+          label: formatMoveLabel ? formatMoveLabel(column.label) : column.label,
           disabled: isKanbanColumnAtLimit(columnCounts[column.id] ?? 0, column.limit),
           onSelect: () => onMoveTo(column.id),
         }))

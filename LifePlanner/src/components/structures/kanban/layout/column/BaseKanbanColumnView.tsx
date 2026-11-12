@@ -1,6 +1,8 @@
 import type { DragEvent, ReactNode } from 'react'
 import { Plus } from 'lucide-react'
 import { BaseButton } from '@/components/core/buttons/BaseButton'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseKanbanColumn } from '@/shared/types/app/components/structures/kanban/BaseKanbanTypes'
 
@@ -38,6 +40,8 @@ export function BaseKanbanColumnView({
   onDragOver,
   onDrop,
 }: BaseKanbanColumnViewProps) {
+  const dictionary = useAppDictionary()
+
   return (
     <section
       className={joinClassNames(
@@ -66,14 +70,14 @@ export function BaseKanbanColumnView({
         </span>
       </header>
       <div className="base-kanban__cards">
-        {isLoading && count === 0 ? <p className="base-kanban__loading">Loading…</p> : null}
-        {showEmpty ? <p className="base-kanban__empty">No records in this column.</p> : null}
+        {isLoading && count === 0 ? <p className="base-kanban__loading">{dictionary(EnumAppDictionary.structures.KANBAN_LOADING)}</p> : null}
+        {showEmpty ? <p className="base-kanban__empty">{dictionary(EnumAppDictionary.structures.KANBAN_EMPTY)}</p> : null}
         {children}
       </div>
       {onCreate ? (
         <BaseButton type="button" variant="ghost" size="sm" onClick={onCreate}>
           <Plus size={16} strokeWidth={2} aria-hidden="true" />
-          New
+          {dictionary(EnumAppDictionary.structures.KANBAN_NEW)}
         </BaseButton>
       ) : null}
     </section>

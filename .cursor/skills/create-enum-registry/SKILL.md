@@ -14,10 +14,12 @@ Follow always-on rules: `lifeplanner-core`, `module-placement`, `documentation-s
 
 | Kind | Path |
 | --- | --- |
-| App-wide / system catalogs | `shared/enums/app/core/` |
+| Language, module system, dictionary, toast | `shared/enums/app/core/<language\|module\|dictionary\|toast>/` |
+| Structure catalog | `shared/enums/app/components/structures/<form>/` |
 | Front shell (fnt) | `shared/enums/app/modules/fnt/` |
 | Product module | `shared/enums/app/modules/<tsk\|fin\|trv\|usr\|sys>/` |
 | API endpoints | `shared/enums/api/core/` (existing endpoint enum peers) |
+| Frontend exceptions | `shared/enums/app/exceptions/` |
 
 File name: `Enum<Area><Purpose>Registry.ts` (e.g. `EnumSideBarTasksNavRegistry.ts`, `EnumProfileDropdownRegistry.ts`).
 
@@ -43,7 +45,7 @@ Simple single-object enums (e.g. toast types) may stay as one `as const` + type 
 
 ## Rules
 
-- English labels and descriptions.
+- Visible labels are `AppDictionaryId` values from `EnumAppDictionary`, not sentences. Add the sentence in both dictionary registries. TSDoc stays English.
 - Prefer existing definition types under `shared/types/` over inventing new ones.
 - Wire `AppRoutes` for navigable entries when a route already exists; mark `navigable: false` for placeholders.
 - Do not put registry data inside React components.

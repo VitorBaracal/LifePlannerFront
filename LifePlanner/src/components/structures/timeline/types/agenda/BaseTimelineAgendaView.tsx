@@ -1,3 +1,6 @@
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
+import { useAppLanguage } from '@/shared/hooks/app/useAppLanguage'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { ReactNode } from 'react'
 import { BaseTimelineEmpty } from '@/components/structures/timeline/states/BaseTimelineEmpty'
@@ -28,20 +31,22 @@ export function BaseTimelineAgendaView<TRow>({
   className,
 }: BaseTimelineAgendaViewProps<TRow>) {
   const groups = buildTimelineAgendaGroups(data, getDate)
+  const dictionary = useAppDictionary()
+  const language = useAppLanguage()
 
   return (
     <div className={joinClassNames('base-timeline', 'base-timeline--agenda', className)} aria-label={label}>
       {groups.map((group) => (
         <section key={group.day.toISOString()} className="base-timeline__day">
           <h3 className="base-timeline__day-label">
-            {group.day.toLocaleDateString('en-GB', {
+            {group.day.toLocaleDateString(language, {
               day: '2-digit',
               month: '2-digit',
               weekday: 'long',
             })}
           </h3>
           {group.rows.length === 0 ? (
-            <BaseTimelineEmpty message="Nothing on this day." />
+            <BaseTimelineEmpty message={dictionary(EnumAppDictionary.structures.TIMELINE_EMPTY_DAY)} />
           ) : (
             group.rows.map((row) => (
               <div key={getRowId(row)} className="base-timeline__agenda-row">

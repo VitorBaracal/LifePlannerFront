@@ -9,7 +9,7 @@ import { SIDEBAR_FINANCE_NAV_LIST } from '@/shared/enums/app/modules/fin/EnumSid
 import {
   EnumModuleSystem,
   getModuleDefinition,
-} from '@/shared/enums/app/core/EnumModuleRegistry'
+} from '@/shared/enums/app/core/module/EnumModuleSystem'
 
 /**
  * Created at: 13/07/2026

@@ -1,4 +1,6 @@
 import { BaseDropdown } from '@/components/core/dropdowns/BaseDropdown'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   DEFAULT_BASE_TABLE_PAGE_SIZE_OPTIONS,
@@ -18,6 +20,7 @@ export function BaseTableFooterRegistry({
   onPageSizeChange,
   className,
 }: BaseTableFooterRegistryProps) {
+  const dictionary = useAppDictionary()
   const { totalRecords, recordsPerPage } = pagination
   const resolvedPageSize = pageSize ?? recordsPerPage
   const pageSizeDropdownOptions = pageSizeOptions.map((size) => ({
@@ -29,7 +32,7 @@ export function BaseTableFooterRegistry({
     <div
       className={joinClassNames('base-table-footer-registry', className)}
     >
-      <span>Show</span>
+      <span>{dictionary(EnumAppDictionary.structures.TABLE_SHOW)}</span>
       <BaseDropdown
         selectionMode="single"
         options={pageSizeDropdownOptions}
@@ -40,10 +43,15 @@ export function BaseTableFooterRegistry({
         showOptionIcons={false}
         showTriggerIcon={false}
         className="base-table-footer-registry__page-size"
-        aria-label="Records per page"
+        aria-label={dictionary(EnumAppDictionary.structures.TABLE_PAGE_SIZE)}
       />
       <span>
-        of {totalRecords} result{totalRecords === 1 ? '' : 's'}
+        {dictionary(
+          totalRecords === 1
+            ? EnumAppDictionary.structures.TABLE_RESULTS_ONE
+            : EnumAppDictionary.structures.TABLE_RESULTS_MANY,
+          { count: String(totalRecords) },
+        )}
       </span>
     </div>
   )

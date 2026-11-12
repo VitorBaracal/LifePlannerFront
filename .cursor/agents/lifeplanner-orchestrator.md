@@ -32,6 +32,7 @@ You:
 | Intent | Route to |
 | --- | --- |
 | Domain / vision / pillars / “where does this go?” / module folders | `lifeplanner-context` |
+| Add or change a visible screen sentence | skill **`use-app-dictionary`** on the specialist for that surface |
 | New screen / page / route / wire sidebar item to a page | `lifeplanner-screen-creator` |
 | Create, edit, or delete a record in a modal, including the call inside `onSubmit` | `lifeplanner-record-modal` + skill **`use-record-modal`** |
 | Entity list screen / BaseTable integration / list view / table columns / filters drawer on a list | `lifeplanner-screen-creator` + skill **`use-base-table`** |
@@ -111,4 +112,5 @@ Next: Invoke Task subagent_type=lifeplanner-context; then re-run the orchestrato
 - **Entity lists / DataView:** never implement without skill **`use-base-table`** (`.cursor/skills/use-base-table/SKILL.md`). Lists = hook + builder + registry + feature view composing `BaseDataView`; shell/presentation in `components/structures/dataview/`; grid in `components/structures/table/`.
 - **Structures:** home is `components/structures/<form>/`; never put a Structure under `components/core/`. Follow the closed list in `module-placement`.
 - **Components:** route a primitive, shared widget, shell piece, or module piece to `lifeplanner-component-creator`. Route a collection form to its structure specialist. Route an existing component's comment pass, prop order, or usage agent to `lifeplanner-component-library`. Pure logic must land in `shared/utils/components/**/{component}Helpers.ts` (see skill **`create-component`**), not inline in `.tsx`.
+- **Dictionary:** a new visible sentence follows skill **`use-app-dictionary`** (`.cursor/skills/use-app-dictionary/SKILL.md`). Add the key to both language registries. The `lang` query chooses the sentence.
 - Respect always-on rules: English in repo artifacts, ask before guessing, no auto-commit.

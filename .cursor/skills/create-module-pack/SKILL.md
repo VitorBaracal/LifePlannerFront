@@ -28,7 +28,7 @@ Path **must** start with `/${ModuleSystemId}` so `resolveModuleFromPath` works.
 
 ## Steps
 
-1. Extend `EnumModuleRegistry.ts` (EnumModuleSystem, MODULE_REGISTRY, MODULE_LIST, Lucide registry, SIDEBAR_REGISTRY).
+1. Extend `EnumModuleSystem.ts` (EnumModuleSystem, MODULE_REGISTRY, MODULE_LIST, Lucide registry, SIDEBAR_REGISTRY).
 2. Extend `ModuleSystemIcon` in `ModuleSystemDefinition.ts`.
 3. Add AppRoutes + page + AppRouter (follow `create-module-screen` patterns).
 4. Create `components/modules/<folder>/sidebar/<Name>SideBar.tsx` mirroring Finance/Tasks.

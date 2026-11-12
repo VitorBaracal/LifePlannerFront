@@ -3,7 +3,7 @@ import { useAuth } from '@/app/providers/UseAuth'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
 import { ProfileDropdown } from '@/components/modules/fnt/navigation/profile/dropdown/ProfileDropdown'
 import { ModuleSwitcher } from '@/components/modules/fnt/navigation/topbar/module_switcher/ModuleSwitcher'
-import type { ModuleSystemId } from '@/shared/enums/app/core/EnumModuleRegistry'
+import type { ModuleSystemId } from '@/shared/enums/app/core/module/EnumModuleSystem'
 
 type TopBarActionsProps = {
   readonly activeModuleId: ModuleSystemId

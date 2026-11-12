@@ -10,8 +10,6 @@ import type {
  * Description: Date math for the collection calendar grid.
  */
 
-export const BASE_CALENDAR_WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const
-
 export const BASE_CALENDAR_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] as const
 
 export const BASE_CALENDAR_MONTH_EVENT_LIMIT = 3
@@ -106,16 +104,16 @@ export function shiftCalendarAnchor(
 /**
  * Short heading for the toolbar.
  */
-export function formatCalendarHeading(anchor: Date, scale: BaseCalendarScale): string {
+export function formatCalendarHeading(anchor: Date, scale: BaseCalendarScale, locale: string): string {
   if (scale === 'month') {
-    return anchor.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
+    return anchor.toLocaleDateString(locale, { month: 'long', year: 'numeric' })
   }
   if (scale === 'week') {
     const start = startOfCalendarWeek(anchor)
     const end = addCalendarDays(start, 6)
-    return `${start.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} – ${end.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`
+    return `${start.toLocaleDateString(locale, { day: 'numeric', month: 'short' })} – ${end.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' })}`
   }
-  return anchor.toLocaleDateString('en-GB', {
+  return anchor.toLocaleDateString(locale, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

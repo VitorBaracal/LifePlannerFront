@@ -1,5 +1,8 @@
+import { useMemo } from 'react'
 import { BaseButton } from '@/components/core/buttons/BaseButton'
 import { ToggleGroup } from '@/components/core/controls/ToggleGroup'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import type { BaseCalendarScale } from '@/shared/types/app/components/structures/calendar/BaseCalendarTypes'
 
 /**
@@ -9,10 +12,10 @@ import type { BaseCalendarScale } from '@/shared/types/app/components/structures
  * Description: Calendar toolbar: heading, previous/today/next, and the day, week, or month switch.
  */
 
-const SCALE_OPTIONS = [
-  { id: 'day' as const, label: 'Day' },
-  { id: 'week' as const, label: 'Week' },
-  { id: 'month' as const, label: 'Month' },
+const SCALE_IDS = [
+  { id: 'day' as const, copyId: EnumAppDictionary.structures.CALENDAR_DAY },
+  { id: 'week' as const, copyId: EnumAppDictionary.structures.CALENDAR_WEEK },
+  { id: 'month' as const, copyId: EnumAppDictionary.structures.CALENDAR_MONTH },
 ]
 
 export type BaseCalendarChromeProps = {
@@ -32,25 +35,31 @@ export function BaseCalendarChrome({
   onToday,
   onNext,
 }: BaseCalendarChromeProps) {
+  const dictionary = useAppDictionary()
+  const scaleOptions = useMemo(
+    () => SCALE_IDS.map((option) => ({ id: option.id, label: dictionary(option.copyId) })),
+    [dictionary],
+  )
+
   return (
     <div className="base-calendar__toolbar">
       <strong>{heading}</strong>
       <div className="base-calendar__nav">
         <BaseButton type="button" variant="ghost" size="sm" onClick={onPrevious}>
-          Previous
+          {dictionary(EnumAppDictionary.structures.CALENDAR_PREVIOUS)}
         </BaseButton>
         <BaseButton type="button" variant="ghost" size="sm" onClick={onToday}>
-          Today
+          {dictionary(EnumAppDictionary.structures.CALENDAR_TODAY)}
         </BaseButton>
         <BaseButton type="button" variant="ghost" size="sm" onClick={onNext}>
-          Next
+          {dictionary(EnumAppDictionary.structures.CALENDAR_NEXT)}
         </BaseButton>
       </div>
       <ToggleGroup
-        options={SCALE_OPTIONS}
+        options={scaleOptions}
         value={scale}
         onChange={onScaleChange}
-        aria-label="Calendar scale"
+        aria-label={dictionary(EnumAppDictionary.structures.CALENDAR_SCALE)}
       />
     </div>
   )

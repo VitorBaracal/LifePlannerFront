@@ -8,7 +8,7 @@ import {
   EnumFrontException,
   formatFrontException,
 } from '@/shared/enums/app/exceptions/EnumFrontException'
-import { EnumToastRegistry } from '@/shared/enums/app/core/EnumToastRegistry'
+import { EnumToastRegistry } from '@/shared/enums/app/core/toast/EnumToastRegistry'
 import {
   EnumTypeMethod,
   type EnumTypeMethod as EnumTypeMethodValue,

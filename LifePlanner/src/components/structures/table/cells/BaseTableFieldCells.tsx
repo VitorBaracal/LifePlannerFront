@@ -1,6 +1,6 @@
 import { formatDateTime } from '@/shared/utils/format/formatDateTime'
-import type { BaseTableFieldPresentation } from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
-import { EnumBaseTableFieldPresentation } from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
+import type { BaseTableFieldPresentation } from '@/shared/enums/app/components/structures/table/core/EnumBaseTableFieldRegistry'
+import { EnumBaseTableFieldPresentation } from '@/shared/enums/app/components/structures/table/core/EnumBaseTableFieldRegistry'
 import {
   formatBaseTableFieldLabel,
   getBaseTablePriorityBadgeClassName,

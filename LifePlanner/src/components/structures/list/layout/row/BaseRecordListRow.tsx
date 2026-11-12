@@ -1,6 +1,8 @@
 import type { KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import { MoreHorizontal } from 'lucide-react'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BasePointerMenuPoint } from '@/shared/utils/components/shared/menu/basePointerMenuHelpers'
 
@@ -28,6 +30,8 @@ export function BaseRecordListRow({
   onOpenMenu,
   onToggleMenu,
 }: BaseRecordListRowProps) {
+  const dictionary = useAppDictionary()
+
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (!activatable || (event.key !== 'Enter' && event.key !== ' ')) {
       return
@@ -59,7 +63,7 @@ export function BaseRecordListRow({
         <BaseIconButton
           variant="ghost"
           size="sm"
-          ariaLabel="Row actions"
+          ariaLabel={dictionary(EnumAppDictionary.structures.LIST_ROW_ACTIONS)}
           className="base-record-list__menu"
           onClick={(event: MouseEvent<HTMLButtonElement>) => {
             event.stopPropagation()

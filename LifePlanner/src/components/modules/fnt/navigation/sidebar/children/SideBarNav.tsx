@@ -1,5 +1,8 @@
 import { NavLink } from 'react-router-dom'
 import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
+import { useLocalizedPath } from '@/shared/hooks/app/useLocalizedPath'
 import { SideBarCollapseControl } from '@/components/modules/fnt/navigation/sidebar/children/SideBarCollapseControl'
 import type { SideBarNavItem } from '@/shared/types/app/core/SideBarTypes'
 
@@ -16,17 +19,21 @@ type SideBarNavProps = {
  * Description: Primary navigation list for the module sidebar.
  */
 export function SideBarNav({
-  ariaLabel = 'Module navigation',
+  ariaLabel,
   items,
   includeCollapseToggle = false,
 }: SideBarNavProps) {
   const { isCollapsed } = useSideBarCollapse()
+  const localize = useLocalizedPath()
+  const dictionary = useAppDictionary()
+  const navLabel = ariaLabel ?? dictionary(EnumAppDictionary.fnt.SIDEBAR_NAV)
 
   return (
-    <nav className="side-bar__nav" aria-label={ariaLabel}>
+    <nav className="side-bar__nav" aria-label={navLabel}>
       <ul className="side-bar__nav-list">
         {items.map((item) => {
-          const tooltip = isCollapsed ? item.label : undefined
+          const label = dictionary(item.label)
+          const tooltip = isCollapsed ? label : undefined
           const content = (
             <>
               {item.icon ? (
@@ -34,7 +41,7 @@ export function SideBarNav({
                   {item.icon}
                 </span>
               ) : null}
-              <span className="side-bar__nav-label">{item.label}</span>
+              <span className="side-bar__nav-label">{label}</span>
             </>
           )
 
@@ -56,7 +63,7 @@ export function SideBarNav({
           return (
             <li key={item.id}>
               <NavLink
-                to={item.to}
+                to={localize(item.to)}
                 title={tooltip}
                 className={({ isActive }) =>
                   [

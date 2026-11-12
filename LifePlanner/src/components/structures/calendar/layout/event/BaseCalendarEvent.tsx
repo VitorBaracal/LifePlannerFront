@@ -1,6 +1,8 @@
 import type { DragEvent, MouseEvent, ReactNode } from 'react'
 import { MoreHorizontal } from 'lucide-react'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 
 /**
  * Created at: 11/11/2026
@@ -28,6 +30,7 @@ export function BaseCalendarEvent({
   onOpenMenu,
   onToggleMenu,
 }: BaseCalendarEventProps) {
+  const dictionary = useAppDictionary()
   const openFrom = (event: MouseEvent<HTMLElement>) => {
     onOpenMenu?.({ x: event.clientX, y: event.clientY })
   }
@@ -51,7 +54,7 @@ export function BaseCalendarEvent({
         <BaseIconButton
           variant="ghost"
           size="sm"
-          ariaLabel="Event actions"
+          ariaLabel={dictionary(EnumAppDictionary.structures.CALENDAR_EVENT_ACTIONS)}
           className="base-calendar__menu"
           onClick={(event) => {
             event.stopPropagation()

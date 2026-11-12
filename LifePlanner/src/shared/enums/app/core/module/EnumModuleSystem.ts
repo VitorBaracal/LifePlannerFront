@@ -4,6 +4,7 @@ import { AppRoutes } from '@/app/router/routes/AppRoutes'
 import { FinanceSideBar } from '@/components/modules/fin/sidebar/FinanceSideBar'
 import { TasksSideBar } from '@/components/modules/tsk/sidebar/TasksSideBar'
 import { TravelSideBar } from '@/components/modules/trv/sidebar/TravelSideBar'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import type { ModuleSystemDefinition } from '@/shared/types/app/core/ModuleSystemDefinition'
 
 /**
@@ -27,24 +28,24 @@ export type ModuleSystemId = (typeof EnumModuleSystem)[keyof typeof EnumModuleSy
 export const MODULE_REGISTRY: Record<ModuleSystemId, ModuleSystemDefinition> = {
   [EnumModuleSystem.TASKS]: {
     id: EnumModuleSystem.TASKS,
-    label: 'Task Manager',
-    shortLabel: 'Tasks',
+    label: EnumAppDictionary.fnt.MODULE_TASKS_LABEL,
+    shortLabel: EnumAppDictionary.fnt.MODULE_TASKS_SHORT,
     accentColor: '#2563eb',
     icon: 'tasks',
     basePath: AppRoutes.TASKS_DASHBOARD,
   },
   [EnumModuleSystem.FINANCE]: {
     id: EnumModuleSystem.FINANCE,
-    label: 'Finance',
-    shortLabel: 'Finance',
+    label: EnumAppDictionary.fnt.MODULE_FINANCE_LABEL,
+    shortLabel: EnumAppDictionary.fnt.MODULE_FINANCE_SHORT,
     accentColor: '#059669',
     icon: 'finance',
     basePath: AppRoutes.FINANCE_OVERVIEW,
   },
   [EnumModuleSystem.TRAVEL]: {
     id: EnumModuleSystem.TRAVEL,
-    label: 'Travel',
-    shortLabel: 'Travel',
+    label: EnumAppDictionary.fnt.MODULE_TRAVEL_LABEL,
+    shortLabel: EnumAppDictionary.fnt.MODULE_TRAVEL_SHORT,
     accentColor: '#7c3aed',
     icon: 'travel',
     basePath: AppRoutes.TRAVEL_TRIPS,

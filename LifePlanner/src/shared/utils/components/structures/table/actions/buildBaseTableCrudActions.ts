@@ -39,7 +39,7 @@ export function buildBaseTableCrudActions<TRow>(
   if (showEdit && onEdit) {
     items.push({
       id: DEFAULT_CRUD_ACTION_IDS.edit,
-      label: labels?.edit ?? 'Edit',
+      label: labels.edit,
       icon: createElement(Pencil, { size: 16, strokeWidth: 2 }),
       onClick: onEdit,
     })
@@ -48,7 +48,7 @@ export function buildBaseTableCrudActions<TRow>(
   if (showDelete && onDelete) {
     items.push({
       id: DEFAULT_CRUD_ACTION_IDS.delete,
-      label: labels?.delete ?? 'Delete',
+      label: labels.delete,
       icon: createElement(Trash2, { size: 16, strokeWidth: 2 }),
       onClick: onDelete,
     })

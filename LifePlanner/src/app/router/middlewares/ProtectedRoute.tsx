@@ -1,6 +1,9 @@
 import { Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '@/app/providers/UseAuth'
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
+import { useLocalizedPath } from '@/shared/hooks/app/useLocalizedPath'
 
 /**
  * Created at: 04/06/2026
@@ -9,13 +12,15 @@ import { AppRoutes } from '@/app/router/routes/AppRoutes'
  */
 export function ProtectedRoute() {
   const { isAuthenticated, isLoading } = useAuth()
+  const localize = useLocalizedPath()
+  const dictionary = useAppDictionary()
 
   if (isLoading) {
-    return <p className="app-loading">Loading...</p>
+    return <p className="app-loading">{dictionary(EnumAppDictionary.core.LOADING)}</p>
   }
 
   if (!isAuthenticated) {
-    return <Navigate to={AppRoutes.LOGIN} replace />
+    return <Navigate to={localize(AppRoutes.LOGIN)} replace />
   }
 
   return <Outlet />

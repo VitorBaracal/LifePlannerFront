@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
 import { BaseDivider } from '@/components/core/divider/BaseDivider'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   getBaseModalFocusableElements,
@@ -32,6 +34,7 @@ export function BaseModal({
   panelClassName,
   className,
 }: BaseModalProps) {
+  const dictionary = useAppDictionary()
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
   const previouslyFocusedRef = useRef<HTMLElement | null>(null)
@@ -98,7 +101,7 @@ export function BaseModal({
       <button
         type="button"
         className="base-modal__backdrop"
-        aria-label="Close dialog"
+        aria-label={dictionary(EnumAppDictionary.core.CLOSE_DIALOG)}
         onClick={closeOnBackdropClick ? onClose : undefined}
         tabIndex={-1}
       />
@@ -123,7 +126,7 @@ export function BaseModal({
           </h2>
           <BaseIconButton
             className="base-modal__close"
-            ariaLabel="Close"
+            ariaLabel={dictionary(EnumAppDictionary.core.CLOSE)}
             onClick={onClose}
           >
             <X size={18} strokeWidth={2} aria-hidden="true" />

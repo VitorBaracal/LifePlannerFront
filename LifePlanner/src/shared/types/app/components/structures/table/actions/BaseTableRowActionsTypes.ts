@@ -42,9 +42,9 @@ export type BaseTableRowMutations<TRow> = {
 export type BuildBaseTableCrudActionsOptions<TRow> = BaseTableRowMutations<TRow> & {
   readonly header?: ReactNode
   readonly align?: BaseTableColumnAlignInput
-  readonly labels?: {
-    readonly edit?: string
-    readonly delete?: string
+  readonly labels: {
+    readonly edit: string
+    readonly delete: string
   }
   readonly showEdit?: boolean
   readonly showDelete?: boolean

@@ -1,5 +1,5 @@
 import type { BaseTableColumnAlignInput } from '@/shared/types/app/components/structures/table/core/BaseTableTypes'
-import type { BaseTableFieldPresentation } from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
+import type { BaseTableFieldPresentation } from '@/shared/enums/app/components/structures/table/core/EnumBaseTableFieldRegistry'
 
 /**
  * Created at: 01/09/2026

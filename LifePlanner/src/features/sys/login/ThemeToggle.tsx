@@ -1,5 +1,7 @@
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from '@/app/providers/UseTheme'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
 
 /**
@@ -12,11 +14,12 @@ import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
 export function ThemeToggle() {
   const { resolvedTheme, toggleTheme } = useTheme()
   const isDark = resolvedTheme === 'dark'
+  const dictionary = useAppDictionary()
 
   return (
     <BaseIconButton
       className="auth-theme-toggle"
-      ariaLabel={isDark ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'}
+      ariaLabel={dictionary(isDark ? EnumAppDictionary.usr.LOGIN_THEME_LIGHT : EnumAppDictionary.usr.LOGIN_THEME_DARK)}
       onClick={toggleTheme}
     >
       {isDark ? (

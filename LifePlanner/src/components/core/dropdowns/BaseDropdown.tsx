@@ -8,6 +8,8 @@ import {
 } from 'react'
 import { Check, ChevronDown, Search } from 'lucide-react'
 import { BaseTextField } from '@/components/core/inputs/BaseTextField'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   filterBaseDropdownOptions,
@@ -99,12 +101,15 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
     searchable = false,
     minSelection = 1,
     showTriggerIcon = true,
-    placeholder = 'Select',
+    placeholder,
     triggerContent,
-    searchPlaceholder = 'Search',
+    searchPlaceholder,
     className,
   } = props
 
+  const dictionary = useAppDictionary()
+  const resolvedPlaceholder = placeholder ?? dictionary(EnumAppDictionary.core.SELECT)
+  const resolvedSearchPlaceholder = searchPlaceholder ?? dictionary(EnumAppDictionary.core.SEARCH)
   const listId = useId()
   const containerRef = useRef<HTMLDivElement>(null)
   const [isOpen, setIsOpen] = useState(false)
@@ -202,7 +207,7 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
     triggerMode,
     props.selectionMode,
     selectedOptions,
-    placeholder,
+    resolvedPlaceholder,
     props.trigger,
   )
   const isIconTrigger = triggerVariant === 'icon'
@@ -294,8 +299,8 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
               />
               <BaseTextField
                 variant="plain"
-                ariaLabel={searchPlaceholder}
-                placeholder={searchPlaceholder}
+                ariaLabel={resolvedSearchPlaceholder}
+                placeholder={resolvedSearchPlaceholder}
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 className="base-dropdown__search-field"
@@ -311,7 +316,7 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
             aria-multiselectable={props.selectionMode === 'multiple'}
           >
             {filteredOptions.length === 0 ? (
-              <li className="base-dropdown__empty">No results</li>
+              <li className="base-dropdown__empty">{dictionary(EnumAppDictionary.core.NO_RESULTS)}</li>
             ) : (
               filteredOptions.map((option) => {
                 const isOptionSelected = selectedIds.has(option.id)

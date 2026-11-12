@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { LogIn } from 'lucide-react'
 import { useAuth } from '@/app/providers/UseAuth'
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
+import { useLocalizedPath } from '@/shared/hooks/app/useLocalizedPath'
 import { BaseButton } from '@/components/core/buttons/BaseButton'
 import { BaseTextField } from '@/components/core/inputs/BaseTextField'
 import { PasswordField } from '@/features/sys/login/PasswordField'
@@ -17,6 +20,8 @@ export function LoginForm() {
 
   const { login } = useAuth()
   const navigate = useNavigate()
+  const localize = useLocalizedPath()
+  const dictionary = useAppDictionary()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [remember, setRemember] = useState(false)
@@ -30,10 +35,10 @@ export function LoginForm() {
 
     try {
       await login(email, password)
-      navigate(AppRoutes.TASKS_DASHBOARD, { replace: true })
+      navigate(localize(AppRoutes.TASKS_DASHBOARD), { replace: true })
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'Não foi possível entrar.'
+        error instanceof Error ? error.message : dictionary(EnumAppDictionary.usr.LOGIN_ERROR)
       setErrorMessage(message)
     } finally {
       setIsSubmitting(false)
@@ -50,10 +55,8 @@ export function LoginForm() {
         </span>
       </div>
 
-      <h1 className="login-form__title">Acesse sua conta!</h1>
-      <p className="login-form__subtitle">
-        Continue organizando tarefas, finanças e viagens direto com a LifePlanner.
-      </p>
+      <h1 className="login-form__title">{dictionary(EnumAppDictionary.usr.LOGIN_TITLE)}</h1>
+      <p className="login-form__subtitle">{dictionary(EnumAppDictionary.usr.LOGIN_SUBTITLE)}</p>
 
       {errorMessage && (
         <p className="login-form__error" role="alert">
@@ -63,10 +66,10 @@ export function LoginForm() {
 
       <BaseTextField
         className="login-form__field"
-        label="E-mail"
+        label={dictionary(EnumAppDictionary.usr.LOGIN_EMAIL)}
         type="email"
         name="email"
-        placeholder="voce@email.com"
+        placeholder={dictionary(EnumAppDictionary.usr.LOGIN_EMAIL_PLACEHOLDER)}
         autoComplete="email"
         inputMode="email"
         autoCapitalize="none"
@@ -80,9 +83,9 @@ export function LoginForm() {
 
       <PasswordField
         className="login-form__field"
-        label="Senha"
+        label={dictionary(EnumAppDictionary.usr.LOGIN_PASSWORD)}
         name="password"
-        placeholder="Sua senha"
+        placeholder={dictionary(EnumAppDictionary.usr.LOGIN_PASSWORD_PLACEHOLDER)}
         enterKeyHint="go"
         required
         value={password}
@@ -96,10 +99,10 @@ export function LoginForm() {
             checked={remember}
             onChange={(event) => setRemember(event.target.checked)}
           />
-          Lembrar de mim
+          {dictionary(EnumAppDictionary.usr.LOGIN_REMEMBER)}
         </label>
         <a href="#" className="login-form__link">
-          Esqueceu a senha?
+          {dictionary(EnumAppDictionary.usr.LOGIN_FORGOT)}
         </a>
       </div>
 
@@ -109,11 +112,11 @@ export function LoginForm() {
         disabled={isSubmitting}
         className="login-form__submit"
       >
-        {isSubmitting ? 'Entrando...' : 'Entrar'}
+        {isSubmitting ? dictionary(EnumAppDictionary.usr.LOGIN_SUBMITTING) : dictionary(EnumAppDictionary.usr.LOGIN_SUBMIT)}
       </BaseButton>
 
       <p className="login-form__footer">
-        Não tem conta? <a href="#">Criar conta</a>
+        {dictionary(EnumAppDictionary.usr.LOGIN_NO_ACCOUNT)} <a href="#">{dictionary(EnumAppDictionary.usr.LOGIN_CREATE_ACCOUNT)}</a>
       </p>
     </form>
   )

@@ -1,4 +1,5 @@
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import type { SideBarNavDefinition } from '@/shared/types/app/core/SideBarNavDefinition'
 
 /**
@@ -31,42 +32,42 @@ export const EnumSideBarTasksNavRegistry: Record<
 > = {
   [EnumSideBarTasksNav.DASHBOARD]: {
     id: EnumSideBarTasksNav.DASHBOARD,
-    name: 'Dashboard',
+    name: EnumAppDictionary.tsk.NAV_DASHBOARD,
     icon: 'dashboard',
     navigate: AppRoutes.TASKS_DASHBOARD,
     navigable: true,
   },
   [EnumSideBarTasksNav.MY_TASKS]: {
     id: EnumSideBarTasksNav.MY_TASKS,
-    name: 'My Tasks',
+    name: EnumAppDictionary.tsk.NAV_MY_TASKS,
     icon: 'list',
     navigate: '/tasks/my-tasks',
     navigable: false,
   },
   [EnumSideBarTasksNav.PROJECTS]: {
     id: EnumSideBarTasksNav.PROJECTS,
-    name: 'Projects',
+    name: EnumAppDictionary.tsk.NAV_PROJECTS,
     icon: 'folder',
     navigate: '/tasks/projects',
     navigable: false,
   },
   [EnumSideBarTasksNav.CALENDAR]: {
     id: EnumSideBarTasksNav.CALENDAR,
-    name: 'Calendar',
+    name: EnumAppDictionary.tsk.NAV_CALENDAR,
     icon: 'calendar',
     navigate: '/tasks/calendar',
     navigable: false,
   },
   [EnumSideBarTasksNav.GOALS]: {
     id: EnumSideBarTasksNav.GOALS,
-    name: 'Goals',
+    name: EnumAppDictionary.tsk.NAV_GOALS,
     icon: 'target',
     navigate: '/tasks/goals',
     navigable: false,
   },
   [EnumSideBarTasksNav.TEMPLATES]: {
     id: EnumSideBarTasksNav.TEMPLATES,
-    name: 'Templates',
+    name: EnumAppDictionary.tsk.NAV_TEMPLATES,
     icon: 'template',
     navigate: '/tasks/templates',
     navigable: false,

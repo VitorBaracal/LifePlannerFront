@@ -5,11 +5,11 @@ import { renderBaseTableFieldCell } from '@/components/structures/table/cells/Ba
 import {
   BASE_TABLE_COMMON_COLUMN_ORDER,
   EnumBaseTableCommonColumnRegistry,
-} from '@/shared/enums/app/core/EnumBaseTableCommonColumnRegistry'
+} from '@/shared/enums/app/components/structures/table/core/EnumBaseTableCommonColumnRegistry'
 import {
   EnumBaseTableFieldPresentation,
   getBaseTableFieldPresentation,
-} from '@/shared/enums/app/core/EnumBaseTableFieldRegistry'
+} from '@/shared/enums/app/components/structures/table/core/EnumBaseTableFieldRegistry'
 import type { BaseTableColumnDefinition } from '@/shared/types/app/components/structures/table/core/BaseTableColumnDefinition'
 
 /**

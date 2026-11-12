@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
+import { useLocalizedPath } from '@/shared/hooks/app/useLocalizedPath'
 import type { SideBarQuickAction } from '@/shared/types/app/core/SideBarTypes'
 
 type SideBarQuickActionsProps = {
@@ -14,6 +17,8 @@ type SideBarQuickActionsProps = {
  */
 export function SideBarQuickActions({ actions }: SideBarQuickActionsProps) {
   const { isCollapsed } = useSideBarCollapse()
+  const localize = useLocalizedPath()
+  const dictionary = useAppDictionary()
 
   if (actions.length === 0) {
     return null
@@ -22,12 +27,13 @@ export function SideBarQuickActions({ actions }: SideBarQuickActionsProps) {
   return (
     <section
       className="side-bar__quick-actions-block"
-      aria-label="Quick actions"
+      aria-label={dictionary(EnumAppDictionary.fnt.SIDEBAR_QUICK_ACTIONS)}
     >
       <div className="side-bar__region-divider" role="presentation" />
       <ul className="side-bar__nav-list side-bar__quick-actions-list">
         {actions.map((action) => {
-          const tooltip = isCollapsed ? action.label : undefined
+          const label = dictionary(action.label)
+          const tooltip = isCollapsed ? label : undefined
           const content = (
             <>
               {action.icon ? (
@@ -35,7 +41,7 @@ export function SideBarQuickActions({ actions }: SideBarQuickActionsProps) {
                   {action.icon}
                 </span>
               ) : null}
-              <span className="side-bar__nav-label">{action.label}</span>
+              <span className="side-bar__nav-label">{label}</span>
             </>
           )
 
@@ -57,7 +63,7 @@ export function SideBarQuickActions({ actions }: SideBarQuickActionsProps) {
           return (
             <li key={action.id}>
               <Link
-                to={action.to}
+                to={localize(action.to)}
                 title={tooltip}
                 className="side-bar__nav-item"
                 onClick={action.onClick}

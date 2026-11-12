@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { ChecklistIcon, CheckIcon, PinIcon, WalletIcon } from '@/features/sys/login/LoginIcons'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 
 /**
  * Created at: 25/08/2026
@@ -14,10 +16,10 @@ export type FloatingCardProps = {
   readonly variant: FloatingCardVariant
 }
 
-const LABEL: Record<FloatingCardVariant, string> = {
-  finance: 'Financeiro',
-  tasks: 'Tarefas',
-  travel: 'Viagens',
+const LABEL: Record<FloatingCardVariant, (typeof EnumAppDictionary.usr)[keyof typeof EnumAppDictionary.usr]> = {
+  finance: EnumAppDictionary.usr.LOGIN_CARD_FINANCE,
+  tasks: EnumAppDictionary.usr.LOGIN_CARD_TASKS,
+  travel: EnumAppDictionary.usr.LOGIN_CARD_TRAVEL,
 }
 
 const ICON: Record<FloatingCardVariant, ReactNode> = {
@@ -27,11 +29,13 @@ const ICON: Record<FloatingCardVariant, ReactNode> = {
 }
 
 export function FloatingCard({ variant }: FloatingCardProps) {
+  const dictionary = useAppDictionary()
+
   return (
     <div className={`floating-card floating-card--${variant}`}>
       <p className="floating-card__label">
         <span className={`floating-card__badge floating-card__badge--${variant}`}>{ICON[variant]}</span>
-        {LABEL[variant]}
+        {dictionary(LABEL[variant])}
       </p>
       {variant === 'finance' && <FinanceBody />}
       {variant === 'tasks' && <TasksBody />}
@@ -41,28 +45,34 @@ export function FloatingCard({ variant }: FloatingCardProps) {
 }
 
 function FinanceBody() {
+  const dictionary = useAppDictionary()
+
   return (
     <>
-      <div className="floating-card__amount">R$ 3.200</div>
+      <div className="floating-card__amount">{dictionary(EnumAppDictionary.usr.LOGIN_SAMPLE_AMOUNT)}</div>
       <div className="floating-card__progress-track">
         <div className="floating-card__progress-fill" />
       </div>
-      <p className="floating-card__caption">82% do orçamento de viagem</p>
+      <p className="floating-card__caption">{dictionary(EnumAppDictionary.usr.LOGIN_SAMPLE_BUDGET)}</p>
     </>
   )
 }
 
 function TasksBody() {
+  const dictionary = useAppDictionary()
+
   return (
     <ul className="floating-card__task-list">
-      <TaskItem done>Reservar hotel</TaskItem>
-      <TaskItem done>Pagar cartão</TaskItem>
-      <TaskItem>Confirmar voo</TaskItem>
+      <TaskItem done>{dictionary(EnumAppDictionary.usr.LOGIN_SAMPLE_HOTEL)}</TaskItem>
+      <TaskItem done>{dictionary(EnumAppDictionary.usr.LOGIN_SAMPLE_CARD)}</TaskItem>
+      <TaskItem>{dictionary(EnumAppDictionary.usr.LOGIN_SAMPLE_FLIGHT)}</TaskItem>
     </ul>
   )
 }
 
 function TravelBody() {
+  const dictionary = useAppDictionary()
+
   return (
     <>
       <div className="floating-card__route">
@@ -72,7 +82,7 @@ function TravelBody() {
         <Dash />
         <Dot />
       </div>
-      <p className="floating-card__caption">Dia 2 de 5 — Lisboa</p>
+      <p className="floating-card__caption">{dictionary(EnumAppDictionary.usr.LOGIN_SAMPLE_TRIP)}</p>
     </>
   )
 }

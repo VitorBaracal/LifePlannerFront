@@ -15,7 +15,7 @@ description: >-
 | Line / bar views | `components/structures/charts/types/` |
 | Types | `shared/types/app/components/structures/charts/` |
 | Helpers | `shared/utils/components/structures/charts/core/baseChartHelpers.ts` |
-| Type registry | `shared/enums/app/core/EnumBaseChartType.ts` and `EnumBaseChartTypeRegistry.ts` |
+| Type registry | `shared/enums/app/components/structures/charts/EnumBaseChartType.ts` and `EnumBaseChartTypeRegistry.ts` |
 
 ## Params
 

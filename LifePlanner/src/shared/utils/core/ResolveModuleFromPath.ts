@@ -2,8 +2,7 @@ import {
   EnumModuleSystem,
   MODULE_LIST,
   type ModuleSystemId,
-} from '@/shared/enums/app/core/EnumModuleRegistry'
-
+} from '@/shared/enums/app/core/module/EnumModuleSystem'
 /**
  * Created at: 07/07/2026
  * Author: Vitor Guimarães TI
@@ -11,9 +10,7 @@ import {
  * Description: Resolves the active module from the current URL pathname.
  */
 export function resolveModuleFromPath(pathname: string): ModuleSystemId {
-  const match = MODULE_LIST.find((module) =>
-    pathname.startsWith(`/${module.id}`),
-  )
+  const match = MODULE_LIST.find((module) => pathname.startsWith(`/${module.id}`))
 
   return match?.id ?? EnumModuleSystem.TASKS
 }

@@ -1,5 +1,6 @@
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { ReactNode } from 'react'
+import { useAppLanguage } from '@/shared/hooks/app/useAppLanguage'
 import { formatTimelineDate, sortTimelineRows } from '@/shared/utils/components/structures/timeline/baseTimelineHelpers'
 
 /**
@@ -27,6 +28,7 @@ export function BaseTimelineHorizontalView<TRow>({
   className,
 }: BaseTimelineHorizontalViewProps<TRow>) {
   const rows = sortTimelineRows(data, getDate, false)
+  const language = useAppLanguage()
 
   return (
     <div className={joinClassNames('base-timeline', 'base-timeline--horizontal', className)} aria-label={label}>
@@ -35,7 +37,7 @@ export function BaseTimelineHorizontalView<TRow>({
         return (
           <div key={getRowId(row)} className="base-timeline__step">
             <span className="base-timeline__dot" aria-hidden="true" />
-            <time dateTime={date?.toISOString()}>{formatTimelineDate(date)}</time>
+            <time dateTime={date?.toISOString()}>{formatTimelineDate(date, language)}</time>
             {renderRecord(row)}
           </div>
         )

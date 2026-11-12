@@ -15,6 +15,8 @@ import {
   EnumBaseTableSettingsMenuItem,
   getBaseTableSettingsMenuList,
 } from '@/shared/enums/app/components/structures/table/layout/panels/settings/EnumBaseTableSettingsMenuRegistry'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import { buildFieldsMenuMeta } from '@/shared/utils/components/structures/table/layout/panels/settings/buildFieldsMenuMeta'
 import type {
@@ -22,10 +24,10 @@ import type {
   BaseTableSettingsPanelView,
 } from '@/shared/types/app/components/structures/table/layout/panels/settings/BaseTableSettingsPanelTypes'
 
-const SETTINGS_VIEW_TITLES: Record<Exclude<BaseTableSettingsPanelView, 'menu'>, string> = {
-  fields: 'Fields',
-  export: 'Export Table',
-}
+const SETTINGS_VIEW_TITLES = {
+  fields: EnumAppDictionary.structures.TABLE_FIELDS,
+  export: EnumAppDictionary.structures.TABLE_EXPORT,
+} as const
 
 const MENU_ICONS = {
   [EnumBaseTableSettingsMenuItem.FIELDS]: Columns3,
@@ -53,6 +55,7 @@ export function BaseTableSettingsPanel<TRow>({
   className,
 }: BaseTableSettingsPanelProps<TRow>) {
   const { setDrawerNavigation } = useDataViewShellDrawer()
+  const dictionary = useAppDictionary()
   const [view, setView] = useState<BaseTableSettingsPanelView>('menu')
 
   useEffect(() => {
@@ -68,13 +71,13 @@ export function BaseTableSettingsPanel<TRow>({
     setDrawerNavigation({
       showBack: true,
       onBack: () => setView('menu'),
-      titleOverride: SETTINGS_VIEW_TITLES[view],
+      titleOverride: dictionary(SETTINGS_VIEW_TITLES[view]),
     })
 
     return () => {
       setDrawerNavigation(null)
     }
-  }, [setDrawerNavigation, view])
+  }, [dictionary, setDrawerNavigation, view])
 
   if (view === 'fields') {
     return (
@@ -97,7 +100,7 @@ export function BaseTableSettingsPanel<TRow>({
   return (
     <div className={joinClassNames('base-table-settings-panel', className)}>
       <div className="base-table-settings-panel__content">
-        <BaseList aria-label="Customize Table Options">
+        <BaseList aria-label={dictionary(EnumAppDictionary.structures.TABLE_CUSTOMIZE)}>
           {menuItems.map((item) => {
             const Icon = MENU_ICONS[item.id]
 
@@ -109,13 +112,13 @@ export function BaseTableSettingsPanel<TRow>({
                       <Icon size={18} strokeWidth={2} aria-hidden="true" />
                     </span>
                     <span className="base-list-item__content">
-                      <span className="base-list-item__label">{item.label}</span>
+                      <span className="base-list-item__label">{dictionary(item.label)}</span>
                     </span>
                     <span className="base-list-item__trailing">
                       <BaseSwitch
                         checked={showSubtasks}
                         onCheckedChange={onShowSubtasksChange}
-                        aria-label={`${item.label} Toggle`}
+                        aria-label={dictionary(EnumAppDictionary.structures.TABLE_TOGGLE, { label: dictionary(item.label) })}
                       />
                     </span>
                   </div>
@@ -131,13 +134,13 @@ export function BaseTableSettingsPanel<TRow>({
                       <Icon size={18} strokeWidth={2} aria-hidden="true" />
                     </span>
                     <span className="base-list-item__content">
-                      <span className="base-list-item__label">{item.label}</span>
+                      <span className="base-list-item__label">{dictionary(item.label)}</span>
                     </span>
                     <span className="base-list-item__trailing">
                       <BaseSwitch
                         checked={isDefaultView}
                         onCheckedChange={onIsDefaultViewChange}
-                        aria-label={`${item.label} Toggle`}
+                        aria-label={dictionary(EnumAppDictionary.structures.TABLE_TOGGLE, { label: dictionary(item.label) })}
                       />
                     </span>
                   </div>
@@ -157,7 +160,7 @@ export function BaseTableSettingsPanel<TRow>({
                       <Icon size={18} strokeWidth={2} aria-hidden="true" />
                     </span>
                     <span className="base-list-item__content">
-                      <span className="base-list-item__label">{item.label}</span>
+                      <span className="base-list-item__label">{dictionary(item.label)}</span>
                       <span className="base-list-item__meta">{fieldsMeta}</span>
                     </span>
                     <span className="base-list-item__trailing">
@@ -179,7 +182,7 @@ export function BaseTableSettingsPanel<TRow>({
                     <Icon size={18} strokeWidth={2} aria-hidden="true" />
                   </span>
                   <span className="base-list-item__content">
-                    <span className="base-list-item__label">{item.label}</span>
+                    <span className="base-list-item__label">{dictionary(item.label)}</span>
                   </span>
                   <span className="base-list-item__trailing">
                     <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />

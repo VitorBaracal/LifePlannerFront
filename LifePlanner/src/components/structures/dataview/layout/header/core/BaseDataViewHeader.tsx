@@ -1,4 +1,6 @@
 import { BaseDataViewHeaderToolbar } from '@/components/structures/dataview/layout/header/components/BaseDataViewHeaderToolbar'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseDataViewHeaderProps } from '@/shared/types/app/components/structures/dataview/layout/BaseDataViewHeaderTypes'
 
@@ -14,10 +16,12 @@ export function BaseDataViewHeader({
   presentation,
   onPresentationChange,
   hasActiveGroups = false,
-  primaryActionLabel = 'New item',
+  primaryActionLabel,
   onPrimaryActionClick,
   className,
 }: BaseDataViewHeaderProps) {
+  const dictionary = useAppDictionary()
+
   return (
     <div className={joinClassNames('base-data-view-header', className)}>
       <div className="base-data-view-header__title">{title}</div>
@@ -27,7 +31,7 @@ export function BaseDataViewHeader({
         presentation={presentation}
         onPresentationChange={onPresentationChange}
         hasActiveGroups={hasActiveGroups}
-        primaryActionLabel={primaryActionLabel}
+        primaryActionLabel={primaryActionLabel ?? dictionary(EnumAppDictionary.structures.DATAVIEW_NEW_ITEM)}
         onPrimaryActionClick={onPrimaryActionClick}
       />
     </div>

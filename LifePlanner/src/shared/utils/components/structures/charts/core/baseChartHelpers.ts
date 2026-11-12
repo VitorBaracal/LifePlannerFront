@@ -1,5 +1,6 @@
-import type { BaseChartType } from '@/shared/enums/app/core/EnumBaseChartType'
-import { getBaseChartTypeLabel } from '@/shared/enums/app/core/EnumBaseChartTypeRegistry'
+import type { AppDictionaryId } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import type { BaseChartType } from '@/shared/enums/app/components/structures/charts/EnumBaseChartType'
+import { getBaseChartTypeLabel } from '@/shared/enums/app/components/structures/charts/EnumBaseChartTypeRegistry'
 import type {
   BaseChartConfig,
   BaseChartSeriesDefinition,
@@ -24,10 +25,10 @@ export type BaseChartMargin = {
 }
 
 /**
- * Builds the placeholder label for chart types that are not implemented yet.
+ * Copy key for a chart type name. The screen resolves it for the URL language.
  */
-export function getBaseChartTypeComingSoonLabel(chartType: BaseChartType): string {
-  return `${getBaseChartTypeLabel(chartType)} chart coming soon.`
+export function getBaseChartTypeCopyId(chartType: BaseChartType): AppDictionaryId {
+  return getBaseChartTypeLabel(chartType)
 }
 
 /**

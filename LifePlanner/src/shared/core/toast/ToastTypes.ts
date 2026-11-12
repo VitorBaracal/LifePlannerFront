@@ -1,4 +1,4 @@
-import type { EnumToastRegistry as EnumToastRegistryValue } from '@/shared/enums/app/core/EnumToastRegistry'
+import type { EnumToastRegistry as EnumToastRegistryValue } from '@/shared/enums/app/core/toast/EnumToastRegistry'
 
 /**
  * Created at: 05/11/2026

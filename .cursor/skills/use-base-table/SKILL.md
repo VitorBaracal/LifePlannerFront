@@ -36,7 +36,7 @@ Deep API and file map: [reference.md](reference.md). Sprint example paths: [exam
 | Table structure (grid + panels) | `components/structures/table/` |
 | Table widget types | `shared/types/app/components/structures/table/` |
 | Table widget utils | `shared/utils/components/structures/table/` |
-| Common column + field registries | `shared/enums/app/core/EnumBaseTable*` |
+| Common column + field registries | `shared/enums/app/components/structures/table/core/` |
 | Entity column registry | `shared/enums/app/modules/<mod>/Enum<Entity>TableColumnRegistry.ts` |
 | Entity column builder (`.ts`) | `shared/utils/modules/<mod>/<entity>/build<Entity>TableColumns.ts` |
 | Entity list hook (`.ts`) | `shared/hooks/modules/<mod>/<entity>/use<Entity>List.ts` |
@@ -184,7 +184,7 @@ Entity list hooks fetch structure once, keep draft/applied filter values, and pa
 components/structures/table/layout/panels/groups/
   BaseTableGroupsPanel.tsx
 shared/utils/.../groups/baseTableGroupsPanelHelpers.ts
-shared/enums/app/core/EnumBaseTableGroupablePresentationRegistry.ts
+shared/enums/app/components/structures/table/core/EnumBaseTableGroupablePresentationRegistry.ts
 components/structures/table/grouping/
   BaseTableGroupedView.tsx
   BaseTableGroupFieldBadge.tsx

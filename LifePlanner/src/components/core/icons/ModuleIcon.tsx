@@ -4,7 +4,7 @@ import {
   getModuleDefinition,
   getModuleLucideIcon,
   type ModuleSystemId,
-} from '@/shared/enums/app/core/EnumModuleRegistry'
+} from '@/shared/enums/app/core/module/EnumModuleSystem'
 import type { ModuleSystemIcon } from '@/shared/types/app/core/ModuleSystemDefinition'
 import { resolveBaseIconSizeClass } from '@/shared/utils/components/core/icons/baseIconHelpers'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'

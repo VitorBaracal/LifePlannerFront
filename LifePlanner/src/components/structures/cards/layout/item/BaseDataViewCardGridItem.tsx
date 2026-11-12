@@ -1,6 +1,8 @@
 import type { MouseEvent, ReactNode } from 'react'
 import { MoreHorizontal } from 'lucide-react'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import type { BasePointerMenuPoint } from '@/shared/utils/components/shared/menu/basePointerMenuHelpers'
 
 /**
@@ -23,6 +25,8 @@ export function BaseDataViewCardGridItem({
   onOpenMenu,
   onToggleMenu,
 }: BaseDataViewCardGridItemProps) {
+  const dictionary = useAppDictionary()
+
   return (
     <div
       className="base-data-view-card-grid__item"
@@ -40,7 +44,7 @@ export function BaseDataViewCardGridItem({
         <BaseIconButton
           variant="ghost"
           size="sm"
-          ariaLabel="Card actions"
+          ariaLabel={dictionary(EnumAppDictionary.structures.CARDS_CARD_ACTIONS)}
           className="base-data-view-card-grid__menu"
           onClick={(event: MouseEvent<HTMLButtonElement>) => {
             event.stopPropagation()

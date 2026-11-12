@@ -1,4 +1,6 @@
 import { ChevronDown, Plus } from 'lucide-react'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseDataViewHeaderPrimaryActionProps } from '@/shared/types/app/components/structures/dataview/layout/BaseDataViewHeaderTypes'
 
@@ -9,10 +11,12 @@ import type { BaseDataViewHeaderPrimaryActionProps } from '@/shared/types/app/co
  * Description: Primary split call-to-action for BaseDataView header toolbar.
  */
 export function BaseDataViewHeaderPrimaryAction({
-  label = 'New item',
+  label,
   onClick,
   className,
 }: BaseDataViewHeaderPrimaryActionProps) {
+  const dictionary = useAppDictionary()
+
   return (
     <div className={joinClassNames('base-data-view-header-toolbar__split-cta', className)}>
       <button
@@ -21,7 +25,7 @@ export function BaseDataViewHeaderPrimaryAction({
         onClick={onClick}
       >
         <Plus size={16} strokeWidth={2.5} aria-hidden="true" />
-        <span>{label}</span>
+        <span>{label ?? dictionary(EnumAppDictionary.structures.DATAVIEW_NEW_ITEM)}</span>
       </button>
       <button
         type="button"

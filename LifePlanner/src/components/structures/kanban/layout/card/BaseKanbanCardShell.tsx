@@ -2,6 +2,8 @@ import type { DragEvent, MouseEvent, ReactNode } from 'react'
 import { MoreHorizontal } from 'lucide-react'
 import { BaseButton } from '@/components/core/buttons/BaseButton'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseKanbanCardMenuPoint } from '@/shared/utils/components/structures/kanban/actions/baseKanbanCardMenuHelpers'
 
@@ -39,6 +41,7 @@ export function BaseKanbanCardShell({
   onOpenMenu,
   onToggleMenu,
 }: BaseKanbanCardShellProps) {
+  const dictionary = useAppDictionary()
   return (
     <article
       className={joinClassNames(
@@ -74,14 +77,14 @@ export function BaseKanbanCardShell({
               disabled={moveDisabled}
               onClick={onMove}
             >
-              Move
+              {dictionary(EnumAppDictionary.structures.KANBAN_MOVE)}
             </BaseButton>
           ) : null}
           {showMenu ? (
             <BaseIconButton
               variant="ghost"
               size="sm"
-              ariaLabel="Card actions"
+              ariaLabel={dictionary(EnumAppDictionary.structures.KANBAN_CARD_ACTIONS)}
               className="base-kanban__card-menu"
               onClick={(event: MouseEvent<HTMLButtonElement>) => {
                 const rect = event.currentTarget.getBoundingClientRect()

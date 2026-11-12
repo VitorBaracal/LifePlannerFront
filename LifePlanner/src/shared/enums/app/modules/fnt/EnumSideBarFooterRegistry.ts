@@ -1,4 +1,5 @@
-import type { ModuleSystemId } from '@/shared/enums/app/core/EnumModuleRegistry'
+import type { ModuleSystemId } from '@/shared/enums/app/core/module/EnumModuleSystem'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import type { SideBarNavDefinition } from '@/shared/types/app/core/SideBarNavDefinition'
 
 /**
@@ -32,21 +33,21 @@ export const EnumSideBarFooterRegistry: Record<
 > = {
   [EnumSideBarFooterNav.PREFERENCES]: {
     id: EnumSideBarFooterNav.PREFERENCES,
-    name: 'Preferences',
+    name: EnumAppDictionary.fnt.FOOTER_PREFERENCES,
     icon: 'preferences',
     navigable: false,
     resolveNavigate: (moduleId) => `/preferences/${moduleId}`,
   },
   [EnumSideBarFooterNav.TAGS]: {
     id: EnumSideBarFooterNav.TAGS,
-    name: 'Tags',
+    name: EnumAppDictionary.fnt.FOOTER_TAGS,
     icon: 'tag',
     navigable: false,
     resolveNavigate: () => '/tags',
   },
   [EnumSideBarFooterNav.TRASH]: {
     id: EnumSideBarFooterNav.TRASH,
-    name: 'Trash',
+    name: EnumAppDictionary.fnt.FOOTER_TRASH,
     icon: 'trash',
     navigable: false,
     resolveNavigate: (moduleId) => `/${moduleId}/trash`,

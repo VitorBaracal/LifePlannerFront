@@ -1,5 +1,7 @@
 import { ArrowLeft, X } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 /**
@@ -25,12 +27,15 @@ export type BaseDataViewSideDrawerProps = {
 export function BaseDataViewSideDrawer({
   isOpen,
   onClose,
-  title = 'Customize view',
+  title,
   showBack = false,
   onBack,
   children,
   className,
 }: BaseDataViewSideDrawerProps) {
+  const dictionary = useAppDictionary()
+  const resolvedTitle = title ?? dictionary(EnumAppDictionary.structures.DATAVIEW_CUSTOMIZE)
+
   return (
     <aside
       className={joinClassNames(
@@ -39,7 +44,7 @@ export function BaseDataViewSideDrawer({
         className,
       )}
       aria-hidden={!isOpen}
-      aria-label={title}
+      aria-label={resolvedTitle}
     >
       <div className="base-data-view-side-drawer__header">
         <div className="base-data-view-side-drawer__header-start">
@@ -47,18 +52,18 @@ export function BaseDataViewSideDrawer({
             <button
               type="button"
               className="base-data-view-side-drawer__back"
-              aria-label="Back to previous panel"
+              aria-label={dictionary(EnumAppDictionary.structures.DATAVIEW_BACK)}
               onClick={onBack}
             >
               <ArrowLeft size={18} strokeWidth={2} aria-hidden="true" />
             </button>
           ) : null}
-          <h2 className="base-data-view-side-drawer__title">{title}</h2>
+          <h2 className="base-data-view-side-drawer__title">{resolvedTitle}</h2>
         </div>
         <button
           type="button"
           className="base-data-view-side-drawer__close"
-          aria-label="Close panel"
+          aria-label={dictionary(EnumAppDictionary.structures.DATAVIEW_CLOSE_PANEL)}
           onClick={onClose}
         >
           <X size={18} strokeWidth={2} aria-hidden="true" />
