@@ -70,18 +70,18 @@ function BaseDateTimeFieldErrorIcon() {
  * Description: Compact datetime field with expandable calendar and typed time selection.
  */
 export function BaseDateTimeField({
-  label,
-  ariaLabel,
-  className,
-  name,
-  value = '',
-  placeholder = 'Select date and time',
-  required = false,
-  disabled = false,
   size = 'md',
+  name,
+  ariaLabel,
+  value = '',
+  disabled = false,
+  required = false,
+  label,
   hint,
   error,
+  placeholder = 'Select date and time',
   onChange,
+  className,
 }: BaseDateTimeFieldProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const fieldId = useId()

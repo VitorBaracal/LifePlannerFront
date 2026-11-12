@@ -7,7 +7,8 @@ alwaysApply: true
 
 ## Language
 
-- All TSDoc/JSDoc, UI strings, comments intended for the repo, and commit messages: **English**.
+- All TSDoc/JSDoc, comments intended for the repo, and commit messages: **English**.
+- UI strings stay **English**. `LifePlanner.html` proposes pt-BR for the whole interface and still lists that as an open question. The login screen is already pt-BR. Do not translate the shell or invent a second language in a component pass.
 
 ## Export header skeleton
 
@@ -25,6 +26,14 @@ Every new or standardized exported file uses this opening block (order matters):
 - **Module:** `Tsk`, `Fin`, `Trv`, `Usr`, `Sys`, `Fnt`, `Navigation`, `Icons`, or omit only when peers in that folder omit it (e.g. some providers).
 - Prefer `{@link SymbolName}` when referencing another export.
 - Do not invent Module names that contradict folder paths (`pages/modules/tsk` → Tsk / Tasks).
+
+## Component files
+
+A component `.tsx` keeps only the export header above. Do not add a TSDoc block on the props type, the function, or a prop. Enums, API calls, dispatchers, and helper files keep their TSDoc.
+
+Props in the type and in the destructure follow one order, with no comment between them: appearance (`variant`, `size`), semantics (`type`, `form`, `name`, `id`, `aria-*`), state (`disabled`, `isLoading`, `value`, `checked`), content (`children`, label, icon), events (`on*`), `className` last.
+
+What each prop means lives in that component's usage agent. Skill `component-library` is the contract.
 
 ## By file role
 

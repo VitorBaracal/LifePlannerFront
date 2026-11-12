@@ -15,33 +15,27 @@ import { joinClassNames } from '@/shared/utils/core/joinClassNames'
  */
 
 export type BaseIconButtonProps = {
-  readonly children: ReactNode
-  /** Accessible name; required because the control has no visible text. */
-  readonly ariaLabel: string
   readonly variant?: BaseButtonVariant
   readonly size?: BaseButtonSize
-  /** Busy state: sets `aria-busy`, disables interaction, shows spinner only. */
-  readonly isLoading?: boolean
-  readonly className?: string
-  readonly onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick']
   readonly type?: ButtonHTMLAttributes<HTMLButtonElement>['type']
+  readonly ariaLabel: string
   readonly disabled?: boolean
+  readonly isLoading?: boolean
+  readonly children: ReactNode
+  readonly onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick']
+  readonly className?: string
 }
 
-/**
- * Shared icon button abstraction used across navigation and feature toolbars.
- * Defaults to `secondary` so existing outlined chrome keeps its look.
- */
 export function BaseIconButton({
-  children,
-  ariaLabel,
   variant = 'secondary',
   size = 'md',
-  isLoading = false,
-  className,
-  onClick,
   type = 'button',
+  ariaLabel,
   disabled = false,
+  isLoading = false,
+  children,
+  onClick,
+  className,
 }: BaseIconButtonProps) {
   const isDisabled = disabled || isLoading
   const spinnerSize = size === 'lg' ? 'md' : 'sm'

@@ -7,7 +7,7 @@ import type { ReactNode } from 'react'
  */
 
 export type BaseListProps = {
+  readonly 'aria-label'?: string
   readonly children: ReactNode
   readonly className?: string
-  readonly 'aria-label'?: string
 }

@@ -1,4 +1,4 @@
-import { BaseDataViewCardGrid } from '@/components/structures/cards/BaseDataViewCardGrid'
+import { BaseDataViewCardGrid } from '@/components/structures/cards/core/BaseDataViewCardGrid'
 import { BaseCalendar } from '@/components/structures/calendar/core/BaseCalendar'
 import { BaseChart } from '@/components/structures/charts/core/BaseChart'
 import { BaseTimeline } from '@/components/structures/timeline/core/BaseTimeline'

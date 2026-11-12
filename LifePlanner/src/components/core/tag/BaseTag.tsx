@@ -20,13 +20,13 @@ export type {
  * (semantic status) and {@link BaseFilterChip} (filter summary chips).
  */
 export function BaseTag({
-  children,
-  color,
   size = 'md',
-  onRemove,
+  color,
   removeAriaLabel,
-  className,
+  children,
+  onRemove,
   style,
+  className,
 }: BaseTagProps) {
   const removable = onRemove != null
 

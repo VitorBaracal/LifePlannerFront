@@ -10,8 +10,8 @@ import { resolveBaseIconSizeClass } from '@/shared/utils/components/core/icons/b
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 type ModuleIconProps = {
-  readonly icon: ModuleSystemIcon
   readonly size?: BaseIconSize
+  readonly icon: ModuleSystemIcon
   readonly className?: string
 }
 
@@ -21,7 +21,11 @@ type ModuleIconProps = {
  * Module: Icons
  * Description: Renders a system module icon from a custom SVG asset or Lucide fallback on the {@link BaseIcon} tile scale.
  */
-export function ModuleIcon({ icon, size = 'md', className }: ModuleIconProps) {
+export function ModuleIcon({
+  size = 'md',
+  icon,
+  className,
+}: ModuleIconProps) {
   const moduleId = icon as ModuleSystemId
   const module = getModuleDefinition(moduleId)
   const CustomIcon = getModuleCustomIcon(moduleId)

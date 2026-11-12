@@ -26,14 +26,14 @@ export type {
  */
 export function BaseAvatar({
   size = 'md',
-  src,
-  alt,
-  initials,
-  name,
-  icon,
   presence,
   decorative = false,
+  name,
   ariaLabel,
+  alt,
+  src,
+  initials,
+  icon,
   className,
 }: BaseAvatarProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null)

@@ -16,14 +16,14 @@ import type {
  * Description: Controlled mutually exclusive radio group (fieldset+legend or radiogroup; LifePlanner.html `.fieldset` / `.choice-list`).
  */
 export function BaseRadioGroup({
-  value,
-  onChange,
   name,
-  legend,
   'aria-label': ariaLabel,
+  value,
   disabled = false,
-  className,
   children,
+  legend,
+  onChange,
+  className,
 }: BaseRadioGroupProps) {
   const generatedName = useId()
   const resolvedName = resolveBaseRadioGroupName(name, generatedName)

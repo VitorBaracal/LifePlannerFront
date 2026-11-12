@@ -15,8 +15,8 @@ import type { SideBarProps } from '@/shared/types/app/core/SideBarTypes'
 export function SideBar({
   header,
   navItems,
-  context,
   quickActions,
+  context,
 }: SideBarProps) {
   const { isCollapsed } = useSideBarCollapse()
 

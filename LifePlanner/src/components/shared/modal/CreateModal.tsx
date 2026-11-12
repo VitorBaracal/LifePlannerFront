@@ -10,19 +10,20 @@ import type { CreateModalProps } from '@/shared/types/app/components/shared/moda
  * Description: Shared create-flow modal with predefined cancel and submit footer actions.
  */
 export function CreateModal({
-  open,
-  onClose,
-  title,
-  ariaLabel,
-  submitLabel,
-  cancelLabel = 'Cancel',
-  onSubmit,
-  submitDisabled = false,
-  submitting = false,
-  children,
   accentColor,
-  className,
+  ariaLabel,
+  open,
+  submitting = false,
+  submitDisabled = false,
+  children,
+  title,
+  submitLabel,
+  submittingLabel,
+  cancelLabel = 'Cancel',
+  onClose,
+  onSubmit,
   panelClassName,
+  className,
 }: CreateModalProps) {
   const panelStyle: CSSProperties | undefined = accentColor
     ? ({ '--module-accent': accentColor } as CSSProperties)
@@ -57,7 +58,7 @@ export function CreateModal({
             form="create-modal-form"
             disabled={submitDisabled || submitting || !onSubmit}
           >
-            {submitting ? 'Creating...' : submitLabel}
+            {submitting ? submittingLabel : submitLabel}
           </BaseButton>
         </>
       }

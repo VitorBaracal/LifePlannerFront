@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { BaseMenuEntry } from '@/shared/types/app/components/core/menu/BaseMenuTypes'
 
 /**
  * Created at: 05/11/2026
@@ -15,15 +16,38 @@ export type BaseCalendarOccurrence = {
   readonly allDay?: boolean
 }
 
+export type BaseCalendarMoveSource = 'drag' | 'menu'
+
+export type BaseCalendarEventContext<TRow> = {
+  readonly row: TRow
+  readonly rowId: string
+  readonly field?: string
+}
+
+/** One occurrence change. The feature persists it; the grid does not call the API. */
+export type BaseCalendarOccurrenceChange<TRow> = {
+  readonly row: TRow
+  readonly rowId: string
+  readonly field: string
+  readonly from: BaseCalendarOccurrence
+  readonly to: BaseCalendarOccurrence
+  readonly source: BaseCalendarMoveSource
+}
+
+export type BaseCalendarDropSlot = 'day' | 'allDay' | number
+
 export type BaseCalendarProps<TRow> = {
+  readonly 'aria-label'?: string
+  readonly field?: string
+  readonly scale?: BaseCalendarScale
+  readonly anchor?: Date
   readonly data: readonly TRow[]
+  readonly renderEvent: (context: BaseCalendarEventContext<TRow>) => ReactNode
+  readonly eventActions?: (context: BaseCalendarEventContext<TRow>) => readonly BaseMenuEntry[]
   readonly getRowId: (row: TRow) => string
   readonly getOccurrence: (row: TRow) => BaseCalendarOccurrence | null
-  readonly renderEvent: (args: { row: TRow; rowId: string }) => ReactNode
-  readonly scale?: BaseCalendarScale
   readonly onScaleChange?: (scale: BaseCalendarScale) => void
-  readonly anchor?: Date
   readonly onAnchorChange?: (anchor: Date) => void
+  readonly onMove?: (change: BaseCalendarOccurrenceChange<TRow>) => void
   readonly className?: string
-  readonly 'aria-label'?: string
 }

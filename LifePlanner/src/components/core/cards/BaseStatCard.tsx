@@ -25,9 +25,6 @@ const DELTA_ICON_PROPS = {
   'aria-hidden': true as const,
 }
 
-/**
- * Renders the physical trend glyph for a delta chip.
- */
 function BaseStatCardDeltaIcon({
   trend,
 }: {
@@ -44,17 +41,13 @@ function BaseStatCardDeltaIcon({
   return <Minus {...DELTA_ICON_PROPS} />
 }
 
-/**
- * Displays a summary KPI inside a {@link BaseCard} shell (LifePlanner.html `.kpi` / `.delta`).
- * Sparkline samples in the HTML guide are not part of this component API.
- */
 export function BaseStatCard({
-  icon,
-  title,
+  variant = 'outlined',
   value,
+  title,
+  icon,
   caption,
   delta,
-  variant = 'outlined',
   className,
 }: BaseStatCardProps) {
   const hasMeta = resolveBaseStatCardHasMeta(delta, caption)

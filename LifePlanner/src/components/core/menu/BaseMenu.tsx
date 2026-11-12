@@ -51,19 +51,19 @@ export { BaseMenuItem } from '@/components/core/menu/BaseMenuItem'
  * Distinct from {@link BaseDropdown} listbox selection.
  */
 export function BaseMenu({
-  items,
-  children,
   placement = 'bottom',
   align = 'start',
-  disabled = false,
   'aria-label': ariaLabel = 'Actions',
+  items,
   triggerAriaLabel = 'Open menu',
-  triggerIcon,
   open: openProp,
   defaultOpen = false,
+  disabled = false,
+  children,
+  triggerIcon,
   onOpenChange,
-  className,
   menuClassName,
+  className,
 }: BaseMenuProps) {
   const menuId = useId()
   const triggerId = useId()

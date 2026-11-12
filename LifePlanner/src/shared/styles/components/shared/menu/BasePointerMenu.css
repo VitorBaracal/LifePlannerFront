@@ -1,0 +1,12 @@
+/**
+ * Created at: 11/11/2026
+ * Author: Vitor Guimarães TI
+ * Description: Fixed position for the pointer action menu. Rows come from BaseMenu.
+ */
+
+.base-pointer-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1200;
+}

@@ -2,8 +2,9 @@
 name: create-component
 description: >-
   Creates a LifePlannerFront React component in core, shared, modules/fnt, or
-  product modules with mirrored CSS and TSDoc. Use when adding Base* primitives,
-  shared widgets, shell UI, or module-specific components.
+  product modules with mirrored CSS and a file header. Use when adding Base*
+  primitives, shared widgets, shell UI, or module-specific components. A
+  collection form belongs to its structure specialist, not this skill.
 ---
 
 # Create component
@@ -17,7 +18,7 @@ Follow always-on rules: `lifeplanner-core`, `module-placement`, `documentation-s
 3. Category folder (e.g. `buttons`, `navigation/topbar/children`)
 4. Props / variants / behavior
 5. Whether new CSS is needed (mirror under `shared/styles/components/...`)
-6. If it is a **Structure** (DataView, table, list, cards, timeline, charts, kanban, calendar): place it under `components/structures/<form>/` — never under `core/` or `shared/`
+6. If it is a **Structure** (DataView, table, list, cards, timeline, charts, kanban, calendar): stop. The form specialist owns `components/structures/<form>/`. This skill does not create that package.
 
 ## Structures packages
 
@@ -26,15 +27,15 @@ When building or extending a Structure form:
 - **One public export** composed of internal classes under a macro skeleton: `core/`, `layout/`, `views/` or `types/` as needed.
 - Params are the personalization API; support **standalone** and **DataView body** usage.
 - Do not import another Structure package; meet only in DataView.
-- Filter/groups/settings panels stay Shared (not Structure packages).
+- The guide classifies filter, group, and settings panels as Shared, not as a structure. On disk they live in `components/structures/table/layout/panels/`. Do not add a second copy under `components/shared/`.
 - Dedicated structure agents/skills (when present) override generic placement for that form.
 
 ## Steps
 
-1. Place file under the correct `components/` path (never mix Base* into modules or structures; Structures go in `components/structures/<form>/`).
+1. Place the file under `components/core/`, `components/shared/`, or `components/modules/`. Do not put a primitive in a module, and do not put a structure here.
 2. Named export; `readonly` props; extend Base* when possible.
 3. Add CSS next to the mirrored styles tree; import in `Index.css` if peers are there.
-4. TSDoc header with Module line when applicable.
+4. File header only (`Created at`, `Author`, `Module` when the folder uses it, `Description`). No TSDoc on the props type, the function, or a prop. Order props as in skill `component-library`: appearance, semantics, state, content, events, `className` last. The destructure matches. Enums, calls, and helpers keep their TSDoc.
 5. Prefer existing peers (`BaseButton`, `FinanceSideBar`, fnt topbar pieces) over new patterns.
 6. **Extract pure logic into component helpers** (see below) — never leave formatting, parsing, selection math, or state-resolution functions inline in the `.tsx`.
 
@@ -102,7 +103,7 @@ Each helpers file must include the standard export TSDoc header (`Created at`, `
 
 - [ ] Correct layer path
 - [ ] Styles mirrored (if any)
-- [ ] TSDoc present
+- [ ] File header present; no type, function, or prop TSDoc; props ordered with `className` last
 - [ ] Reuses Base*/icons when applicable
 - [ ] No axios / magic endpoints in UI
 - [ ] Pure logic lives in `{component}Helpers.ts` under `shared/utils/components/` (not inline in `.tsx`)

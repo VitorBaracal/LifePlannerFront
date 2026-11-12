@@ -27,6 +27,10 @@ Follow always-on rules: `lifeplanner-core`, `documentation-standards`, `clean-ar
 5. Mirror peers: `PostAuthCall.ts`, `AuthDispatcher.ts`, `ApiManager.ts`.
 6. Path aliases `@/shared/...`; English TSDoc on exports.
 
+## From a record modal
+
+The feature calls the dispatcher inside `onSubmit`. `CreateModal` and `BaseModal` do not import the Call. The page does not call the endpoint. Follow `.cursor/skills/use-record-modal/SKILL.md` for who closes the modal and where the error sentence goes.
+
 ## Done checklist
 
 - [ ] EnumTypeEndpoint constant added

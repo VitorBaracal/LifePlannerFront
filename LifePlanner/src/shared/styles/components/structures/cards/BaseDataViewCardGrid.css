@@ -33,13 +33,22 @@
 }
 
 .base-data-view-card-grid__item {
+  position: relative;
   display: flex;
   min-width: 0;
 }
 
-.base-data-view-card-grid__item > * {
+.base-data-view-card-grid__body {
   width: 100%;
   min-width: 0;
+}
+
+.base-data-view-card-grid__menu.base-icon-button {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.375rem;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .base-data-view-card-grid__state {

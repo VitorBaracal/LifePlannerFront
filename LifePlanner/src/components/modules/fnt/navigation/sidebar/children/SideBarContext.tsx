@@ -9,9 +9,6 @@ type SideBarContextProps = {
   readonly context: SideBarContextSection
 }
 
-/**
- * Renders the inner content of a context row based on item kind.
- */
 function SideBarContextRowContent({ item }: { readonly item: SideBarContextItem }) {
   if (item.kind === 'task') {
     return (
@@ -66,9 +63,6 @@ function SideBarContextRowContent({ item }: { readonly item: SideBarContextItem 
   )
 }
 
-/**
- * Wraps context row content with Link when navigable, otherwise a static row.
- */
 function SideBarContextRow({ item }: { readonly item: SideBarContextItem }) {
   const className = [
     'side-bar__context-item',

@@ -11,9 +11,7 @@ type SideBarCollapseControlProps = {
  * Module: Navigation
  * Description: Sidebar collapse/expand control for header (expanded only) and footer rail.
  */
-export function SideBarCollapseControl({
-  placement,
-}: SideBarCollapseControlProps) {
+export function SideBarCollapseControl({ placement }: SideBarCollapseControlProps) {
   const { isCollapsed, toggleCollapsed } = useSideBarCollapse()
   const CollapseIcon = isCollapsed ? PanelLeftOpen : PanelLeftClose
   const actionLabel = isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'

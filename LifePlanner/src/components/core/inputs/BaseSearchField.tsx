@@ -20,36 +20,29 @@ import {
 export type BaseSearchFieldSize = BaseTextFieldSize
 
 export type BaseSearchFieldProps = {
-  readonly placeholder?: string
-  /** Accessible name for the search input (required; no visible label). */
+  readonly size?: BaseSearchFieldSize
   readonly ariaLabel: string
   readonly value?: string
-  readonly className?: string
   readonly disabled?: boolean
-  /** Control height aligned with {@link BaseTextField} (~32 / 36 / 40px). */
-  readonly size?: BaseSearchFieldSize
-  /** Supporting text below the field; replaced by `error` when present. */
   readonly hint?: string
   readonly error?: string
+  readonly placeholder?: string
   readonly onChange?: InputHTMLAttributes<HTMLInputElement>['onChange']
-  /** Optional dedicated clear handler; `onChange` with an empty value still fires. */
   readonly onClear?: () => void
+  readonly className?: string
 }
 
-/**
- * Search field with leading icon and clear-when-filled suffix for shell and table toolbars.
- */
 export function BaseSearchField({
-  placeholder,
+  size = 'md',
   ariaLabel,
   value,
-  className,
   disabled = false,
-  size = 'md',
   hint,
   error,
+  placeholder,
   onChange,
   onClear,
+  className,
 }: BaseSearchFieldProps) {
   const isControlled = value !== undefined
   const [uncontrolledValue, setUncontrolledValue] = useState('')

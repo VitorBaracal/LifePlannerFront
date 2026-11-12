@@ -25,7 +25,7 @@ Implemented types: `line`, `bar` (grouped when several series are passed), `bar-
 
 ## Usage
 
-Standalone: render `BaseChart` with its params. Inside DataView: pass `chart` on the renderer when `presentation` is `chart`. The shell hides the footer. The period control stays on the DataView header. Offer a table alternative for accessibility when a screen is chart-only; that table is the table Structure, composed by the screen, not imported by `BaseChart`.
+`LifePlanner.html` `#t-graf`. Bars and lines are the default. A donut is allowed only with the guide's restrictions. No footer inside DataView. "See as table" is a table Structure composed by the screen, not an import from this package.
 
 ## Do not
 

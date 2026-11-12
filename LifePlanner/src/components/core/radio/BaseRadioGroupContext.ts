@@ -9,9 +9,6 @@ import type { BaseRadioGroupContextValue } from '@/shared/types/app/components/c
 
 export const BaseRadioGroupContext = createContext<BaseRadioGroupContextValue | null>(null)
 
-/**
- * Returns the nearest {@link BaseRadioGroup} context, or `null` when the radio is standalone.
- */
 export function useBaseRadioGroupContext(): BaseRadioGroupContextValue | null {
   return useContext(BaseRadioGroupContext)
 }

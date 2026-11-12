@@ -1,0 +1,30 @@
+---
+description: LifePlannerFront record modals — who owns the form, the call, close, validation, edit, and delete
+alwaysApply: true
+---
+
+# Record modals
+
+Create and edit use `CreateModal`. Delete uses `BaseModal`. The modal never calls the API and never receives the request.
+
+## Who owns what
+
+- The feature (`features/<mod>/<feature>/`) holds the fields, builds the request, and calls the dispatcher inside `onSubmit`.
+- The page holds `open`, the initial value, and close. It passes that initial value into the feature. A field that arrives filled stays visible.
+- `onSubmit` takes no arguments. `CreateModal` does not close when it finishes. The page closes only after the call succeeds. On failure the feature clears `submitting`, renders the error sentence as the last child, and leaves the modal open.
+
+## Create and edit
+
+- Edit uses the same `CreateModal`, with the record as the initial value.
+- The screen passes `submitLabel` and `submittingLabel`. Create uses a create verb and `Creating...`. Edit uses `Save` and `Saving...`.
+- A field the server requires uses `required`. The feature sets `submitDisabled` while that field is empty. The modal also disables submit while `submitting` is set.
+
+## Structure actions
+
+- Kanban **New** reports `{ field, columnId }`. The page opens this same modal with that field filled.
+- A row or card menu is a list the feature builds. Each item has its own `onSelect`. Open and edit are items in that list, not a structure action.
+
+## Delete
+
+- `BaseModal`, no form. `Keep` is first and uses `autoFocus`. `Delete` is last, variant `danger`.
+- Escape, the close control, and the backdrop cancel. The page closes only after the delete succeeds.

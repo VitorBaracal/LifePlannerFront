@@ -6,7 +6,11 @@ import type { BaseListProps } from '@/shared/types/app/components/core/list/Base
  * Author: Vitor Guimarães TI
  * Description: Accessible vertical list container for settings menus and option rows.
  */
-export function BaseList({ children, className, 'aria-label': ariaLabel }: BaseListProps) {
+export function BaseList({
+  'aria-label': ariaLabel,
+  children,
+  className,
+}: BaseListProps) {
   return (
     <ul className={joinClassNames('base-list', className)} role="list" aria-label={ariaLabel}>
       {children}

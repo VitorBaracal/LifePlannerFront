@@ -19,12 +19,12 @@ export type {
  * when the skeleton stands alone as a status announcement.
  */
 export function BaseSkeleton({
-  width,
-  height,
   variant = 'rectangular',
-  className,
+  width,
   borderRadius,
   ariaLabel,
+  height,
+  className,
 }: BaseSkeletonProps) {
   return (
     <span

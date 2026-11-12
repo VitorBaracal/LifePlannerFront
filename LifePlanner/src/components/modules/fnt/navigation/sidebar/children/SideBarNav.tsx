@@ -4,9 +4,8 @@ import { SideBarCollapseControl } from '@/components/modules/fnt/navigation/side
 import type { SideBarNavItem } from '@/shared/types/app/core/SideBarTypes'
 
 type SideBarNavProps = {
-  readonly items: readonly SideBarNavItem[]
   readonly ariaLabel?: string
-  /** Appends the shared collapse/expand control as the last row (footer management nav). */
+  readonly items: readonly SideBarNavItem[]
   readonly includeCollapseToggle?: boolean
 }
 
@@ -17,8 +16,8 @@ type SideBarNavProps = {
  * Description: Primary navigation list for the module sidebar.
  */
 export function SideBarNav({
-  items,
   ariaLabel = 'Module navigation',
+  items,
   includeCollapseToggle = false,
 }: SideBarNavProps) {
   const { isCollapsed } = useSideBarCollapse()

@@ -7,17 +7,18 @@ import type { ReactNode } from 'react'
  */
 
 export type CreateModalProps = {
-  readonly open: boolean
-  readonly onClose: () => void
-  readonly title: string
-  readonly ariaLabel?: string
-  readonly submitLabel: string
-  readonly cancelLabel?: string
-  readonly onSubmit?: () => void | Promise<void>
-  readonly submitDisabled?: boolean
-  readonly submitting?: boolean
-  readonly children: ReactNode
   readonly accentColor?: string
-  readonly className?: string
+  readonly ariaLabel?: string
+  readonly open: boolean
+  readonly submitting?: boolean
+  readonly submitDisabled?: boolean
+  readonly children: ReactNode
+  readonly title: string
+  readonly submitLabel: string
+  readonly submittingLabel: string
+  readonly cancelLabel?: string
+  readonly onClose: () => void
+  readonly onSubmit?: () => void | Promise<void>
   readonly panelClassName?: string
+  readonly className?: string
 }

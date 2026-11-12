@@ -42,7 +42,13 @@
   background: var(--color-surface);
 }
 
-.base-record-list__row > * {
+.base-record-list__row > .base-record-list__body {
   min-width: 0;
   flex: 1;
+}
+
+.base-record-list__menu.base-icon-button {
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
 }

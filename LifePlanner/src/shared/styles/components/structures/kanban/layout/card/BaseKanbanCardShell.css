@@ -1,0 +1,39 @@
+/**
+ * Created at: 11/11/2026
+ * Author: Vitor Guimarães TI
+ * Description: Kanban card shell. The feature fills the body.
+ */
+
+.base-kanban__card {
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.base-kanban__card--draggable {
+  cursor: grab;
+}
+
+.base-kanban__card--dragging {
+  opacity: 0.55;
+  cursor: grabbing;
+}
+
+.base-kanban__card-body {
+  min-width: 0;
+}
+
+.base-kanban__card-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.base-kanban__card-menu.base-icon-button {
+  margin-left: auto;
+  width: 1.75rem;
+  height: 1.75rem;
+}

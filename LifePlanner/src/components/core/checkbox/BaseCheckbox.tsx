@@ -13,17 +13,17 @@ import type { BaseCheckboxProps } from '@/shared/types/app/components/core/check
  * Description: Accessible checkbox with label, optional description, indeterminate, and row/bare layouts.
  */
 export function BaseCheckbox({
-  checked,
-  onCheckedChange,
-  disabled = false,
-  indeterminate = false,
-  className,
-  id,
-  'aria-label': ariaLabel,
-  label,
-  description,
   row = false,
   bare,
+  id,
+  'aria-label': ariaLabel,
+  checked,
+  disabled = false,
+  indeterminate = false,
+  label,
+  description,
+  onCheckedChange,
+  className,
 }: BaseCheckboxProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const descriptionId = useId()

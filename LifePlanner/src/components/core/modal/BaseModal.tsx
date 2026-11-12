@@ -7,6 +7,7 @@ import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   getBaseModalFocusableElements,
   resolveBaseModalFocusTrapTarget,
+  resolveBaseModalInitialFocus,
   resolveBaseModalPanelClassNames,
 } from '@/shared/utils/components/core/modal/baseModalHelpers'
 import type { BaseModalProps } from '@/shared/types/app/components/core/modal/BaseModalTypes'
@@ -18,18 +19,18 @@ import type { BaseModalProps } from '@/shared/types/app/components/core/modal/Ba
  * optional header icon, focus trap, Esc dismiss, and return-focus on close.
  */
 export function BaseModal({
-  open,
-  onClose,
-  title,
-  ariaLabel,
-  children,
-  footer,
-  headerIcon,
   size,
-  className,
-  panelClassName,
-  panelStyle,
+  ariaLabel,
+  open,
   closeOnBackdropClick = true,
+  children,
+  title,
+  headerIcon,
+  footer,
+  onClose,
+  panelStyle,
+  panelClassName,
+  className,
 }: BaseModalProps) {
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
@@ -50,7 +51,7 @@ export function BaseModal({
 
     const panel = panelRef.current
     const focusable = panel ? getBaseModalFocusableElements(panel) : []
-    const initialFocus = focusable[0] ?? panel
+    const initialFocus = panel ? resolveBaseModalInitialFocus(panel, focusable) : undefined
     initialFocus?.focus()
 
     function handleKeyDown(event: KeyboardEvent) {

@@ -36,14 +36,14 @@ type TriggerElement = ReactElement<{
  * ~400 ms hover delay, focus show, Esc dismiss, and body portal.
  */
 export function BaseTooltip({
-  content,
-  children,
   placement = 'top',
   delayMs,
   focusDelayMs,
   disabled = false,
-  className,
+  children,
+  content,
   tipClassName,
+  className,
 }: BaseTooltipProps) {
   const tipId = useId()
   const triggerRef = useRef<HTMLSpanElement>(null)

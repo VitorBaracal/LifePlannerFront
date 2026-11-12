@@ -29,12 +29,12 @@ export { BaseTabPanel } from '@/components/core/tabs/BaseTabPanel'
  * via render prop or nested {@link BaseTabPanel}.
  */
 export function BaseTabs<TId extends string>({
+  'aria-label': ariaLabel = 'Tabs',
   tabs,
   value,
+  children,
   onChange,
   className,
-  'aria-label': ariaLabel = 'Tabs',
-  children,
 }: BaseTabsProps<TId>) {
   const idPrefix = useId()
   const tabRefs = useRef(new Map<TId, HTMLButtonElement>())

@@ -10,10 +10,6 @@ import type { BaseTabsContextValue } from '@/shared/types/app/components/core/ta
 
 export const BaseTabsContext = createContext<BaseTabsContextValue | null>(null)
 
-/**
- * Returns the nearest {@link BaseTabs} context.
- * Throws when {@link BaseTabPanel} is used outside {@link BaseTabs}.
- */
 export function useBaseTabsContext(): BaseTabsContextValue {
   const context = useContext(BaseTabsContext)
 

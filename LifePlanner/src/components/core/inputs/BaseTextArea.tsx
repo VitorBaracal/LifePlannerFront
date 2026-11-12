@@ -46,30 +46,27 @@ function BaseTextAreaErrorIcon() {
   )
 }
 
-/**
- * Shared multi-line text area for forms, with optional footer hint/error and character count.
- */
 export function BaseTextArea({
-  label,
-  ariaLabel,
-  className,
-  name,
-  value,
-  placeholder,
-  required = false,
-  disabled = false,
-  readOnly = false,
-  rows = 3,
   size = 'md',
-  maxLength,
-  showCount = false,
-  hint,
-  error,
+  name,
+  ariaLabel,
   autoComplete,
   autoCapitalize,
   autoCorrect,
   spellCheck,
+  rows = 3,
+  maxLength,
+  value,
+  disabled = false,
+  readOnly = false,
+  required = false,
+  showCount = false,
+  label,
+  hint,
+  error,
+  placeholder,
   onChange,
+  className,
 }: BaseTextAreaProps) {
   const fieldId = useId()
   const textareaId = `${fieldId}-textarea`

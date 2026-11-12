@@ -27,7 +27,7 @@ is_background: false
 ## Workflow
 
 1. Keep one public shell export: `BaseDataView`.
-2. Home: `components/structures/dataview/` (`core/`, `layout/`). Never `components/core/` or `components/structures` as a ninth form.
+2. Home: `components/structures/dataview/` (`core/`, `layout/`). Never `components/core/` or `components/shared/`. Do not open a ninth collection form.
 3. Do not import another Structure except the renderer mounting the active child.
 4. Pure logic goes in `shared/utils/components/structures/dataview/*Helpers.ts`.
 5. Footer: render for `list` and `cards`; hide for `kanban` and `calendar` when `presentation` is set (`shouldRenderBaseDataViewFooter`).

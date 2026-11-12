@@ -5,16 +5,13 @@
  */
 
 export type BaseDateRangeFieldProps = {
-  readonly className?: string
+  readonly startValue?: string
+  readonly endValue?: string
   readonly disabled?: boolean
-  /** When true, calendar days before today cannot be selected. Defaults to true. */
   readonly disablePastDates?: boolean
   readonly fromLabel?: string
   readonly toLabel?: string
-  /** ISO 8601 start value stored by the parent form state. */
-  readonly startValue?: string
-  /** ISO 8601 end value stored by the parent form state. */
-  readonly endValue?: string
   readonly onStartChange?: (isoValue: string) => void
   readonly onEndChange?: (isoValue: string) => void
+  readonly className?: string
 }

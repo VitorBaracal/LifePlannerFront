@@ -10,9 +10,6 @@ import { joinClassNames } from '@/shared/utils/core/joinClassNames'
  * a decorative {@link BaseSpinner}.
  */
 
-/**
- * Visual variants supported by {@link BaseButton}.
- */
 export type BaseButtonVariant =
   | 'primary'
   | 'secondary'
@@ -21,37 +18,32 @@ export type BaseButtonVariant =
   | 'danger-ghost'
   | 'link'
 
-/**
- * Control sizes for {@link BaseButton} (~32 / 36 / 40px height).
- */
 export type BaseButtonSize = 'sm' | 'md' | 'lg'
 
 export type BaseButtonProps = {
-  readonly children: ReactNode
   readonly variant?: BaseButtonVariant
   readonly size?: BaseButtonSize
-  /** Busy state: sets `aria-busy`, disables interaction, shows a decorative spinner. */
-  readonly isLoading?: boolean
-  readonly className?: string
-  readonly onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick']
   readonly type?: ButtonHTMLAttributes<HTMLButtonElement>['type']
   readonly form?: string
   readonly disabled?: boolean
+  readonly isLoading?: boolean
+  readonly autoFocus?: boolean
+  readonly children: ReactNode
+  readonly onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick']
+  readonly className?: string
 }
 
-/**
- * Shared button abstraction used across features and pages.
- */
 export function BaseButton({
-  children,
   variant = 'primary',
   size = 'md',
-  isLoading = false,
-  className,
-  onClick,
   type = 'button',
   form,
   disabled = false,
+  isLoading = false,
+  autoFocus = false,
+  children,
+  onClick,
+  className,
 }: BaseButtonProps) {
   const isDisabled = disabled || isLoading
   const spinnerSize = size === 'lg' ? 'md' : 'sm'
@@ -62,6 +54,8 @@ export function BaseButton({
       form={form}
       onClick={onClick}
       disabled={isDisabled}
+      autoFocus={autoFocus ? true : undefined}
+      data-modal-initial-focus={autoFocus ? '' : undefined}
       aria-busy={isLoading || undefined}
       className={joinClassNames(
         'base-button',

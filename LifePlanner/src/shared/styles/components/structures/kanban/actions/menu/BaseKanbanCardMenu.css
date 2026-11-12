@@ -1,0 +1,12 @@
+/**
+ * Created at: 11/11/2026
+ * Author: Vitor Guimarães TI
+ * Description: Fixed position for the kanban card menu. Rows use BaseMenu.
+ */
+
+.base-kanban-card-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1200;
+}
