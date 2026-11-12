@@ -39,6 +39,7 @@ Sizes: `sm` (~32px), `md` (~36px), `lg` (~40px). Hover, focus, and pressed are C
 | `form` | `string` | none | Passed to the `<button>` `form` attribute. |
 | `disabled` | `boolean` | `false` | Disables the button. |
 | `isLoading` | `boolean` | `false` | Disables the button, sets `aria-busy`, and shows the spinner before `children`. |
+| `autoFocus` | `boolean` | `false` | Focuses this button when the dialog opens. Sets `data-modal-initial-focus`. Use it on the delete dialog's `Keep` button. |
 | `children` | `ReactNode` | required | Visible label. An icon may sit inside the label; the control still needs text. |
 | `onClick` | button click handler | none | Click handler. Not called while disabled or loading. |
 | `className` | `string` | none | Extra classes, appended last. |

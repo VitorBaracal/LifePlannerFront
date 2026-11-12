@@ -23,7 +23,7 @@ description: >-
 
 `data`, `getRowId`, `renderRow` (the feature's row body), `density` (`comfortable` | `compact`), optional `onRowActivate` (the whole row opens that one destination and receives `{ row, rowId }`), optional `rowActions` (the actions button and the secondary button open the same menu), `loading`, `emptyMessage`.
 
-The structure does not call the API. The feature handles activate and each menu item.
+The structure does not call the API. `rowActions` is a list the feature builds. Each item has its own `onSelect`. Open and edit are those items, not a list action. Activate stays `onRowActivate`.
 
 ## Usage
 

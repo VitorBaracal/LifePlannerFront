@@ -27,7 +27,7 @@ Ask until clear (do not invent conflicting paths):
 2. Create page at `LifePlanner/src/pages/modules/<mod>/<PageName>.tsx` mirroring `TasksDashboardPage` (module-page classes, TSDoc).
 3. Wire route in `LifePlanner/src/app/router/routes/AppRouter.tsx` under the correct middleware/layout.
 4. If sidebar requested: update `EnumSideBar*NavRegistry` for that module (`navigable: true`, `navigate: AppRoutes.<KEY>`).
-5. Do not invent API calls or heavy UI unless asked.
+5. Do not invent API calls or heavy UI unless asked. A create, edit, or delete modal follows `.cursor/skills/use-record-modal/SKILL.md`: the page keeps `open` and the initial value, and the feature keeps the form and the dispatcher call.
 
 ## Done checklist
 

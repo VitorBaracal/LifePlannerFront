@@ -51,6 +51,18 @@ export function resolveBaseModalPanelClassNames(
 }
 
 /**
+ * First focus inside an open dialog. A control marked `data-modal-initial-focus` wins.
+ * Otherwise the first tabbable control, then the panel.
+ */
+export function resolveBaseModalInitialFocus(
+  panel: HTMLElement,
+  focusable: readonly HTMLElement[],
+): HTMLElement {
+  const marked = focusable.find((element) => element.hasAttribute('data-modal-initial-focus'))
+  return marked ?? focusable[0] ?? panel
+}
+
+/**
  * Returns tabbable elements inside a dialog container (APG dialog focus cycle).
  */
 export function getBaseModalFocusableElements(

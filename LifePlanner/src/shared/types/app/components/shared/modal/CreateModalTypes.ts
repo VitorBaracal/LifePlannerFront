@@ -15,6 +15,7 @@ export type CreateModalProps = {
   readonly children: ReactNode
   readonly title: string
   readonly submitLabel: string
+  readonly submittingLabel: string
   readonly cancelLabel?: string
   readonly onClose: () => void
   readonly onSubmit?: () => void | Promise<void>

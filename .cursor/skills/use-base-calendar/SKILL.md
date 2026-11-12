@@ -26,7 +26,7 @@ description: >-
 
 `data`, `getRowId`, `getOccurrence` (`at`, optional `allDay`), `renderEvent` (the feature's event). Optional `field` (default `at`), `eventActions`, and `onMove`. Optional controlled `scale` (`day` | `week` | `month`, default month) and `anchor`.
 
-A drop reports `{ row, rowId, field, from, to, source: 'drag' }`. The month cell keeps the clock and changes the day. The all-day band sets `allDay`. An hour cell sets that hour. The same slot does not call `onMove`. `buildCalendarFieldPatch(change)` returns `{ [field]: to.at ISO string, allDay }`. The feature persists that patch. The actions button and the right-click menu are the feature's `eventActions`.
+A drop reports `{ row, rowId, field, from, to, source: 'drag' }`. The month cell keeps the clock and changes the day. The all-day band sets `allDay`. An hour cell sets that hour. The same slot does not call `onMove`. `buildCalendarFieldPatch(change)` returns `{ [field]: to.at ISO string, allDay }`. The feature persists that patch. `eventActions` is a list the feature builds. Each item has its own `onSelect`. Open and edit are those items, not a calendar action. The actions button and the right-click menu open that list.
 
 The month shows at most three events per day, then `+ N`. Week starts on Monday. Timed events land on the matching hour from 08 to 18; `allDay` uses the band above the hours. Day uses the same time grid with one column.
 

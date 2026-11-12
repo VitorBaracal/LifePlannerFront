@@ -30,7 +30,7 @@ description: >-
 
 Drag, the **Move** button (next column), and **Move to** in the card menu all call `onMove`. The same column and a column at its limit refuse the change. **Move** stays visible whenever `onMove` is set and is disabled on the last column or when the next column is full. The actions button and the secondary button open the same menu: feature `cardActions`, then the other columns.
 
-`onCreate` receives `{ field, columnId }`. **New** sits on the column. The feature creates the record already in that value, or opens its modal with that value chosen.
+`onCreate` receives `{ field, columnId }`. **New** sits on the column. The page opens the same `CreateModal` with that field set to `columnId`, and the field stays visible. The feature creates the record from that modal. `cardActions` are a list the feature builds. Each item has its own `onSelect`. Open and edit are those items, not a board action.
 
 `renderCard({ row, rowId, columnId })` is the only card content. Title, due date, and priority live in the feature, not in this package.
 

@@ -24,6 +24,7 @@ is_background: false
 2. Implement AppRoutes → page → AppRouter → optional sidebar registry.
 3. Keep pages as placeholders unless the user asks for richer UI.
 4. Do not add API calls here unless explicitly requested (route to api-call-creator).
+5. A create, edit, or delete modal on the page follows `use-record-modal` (`lifeplanner-record-modal`). The page keeps `open` and the initial value. The feature keeps the form and the dispatcher call.
 
 ## Out of scope
 

@@ -25,7 +25,7 @@ description: >-
 | `data` | Rows of the current page. The grid does not call an endpoint. |
 | `getRowId` | Stable id for each card. |
 | `renderCard` | Feature-owned card. This is what changes per module. |
-| `cardActions` | Optional. The actions button and the secondary button open that menu. The feature handles each item. |
+| `cardActions` | Optional. The actions button and the secondary button open that menu. The feature builds the list. Each item has its own `onSelect`. Open and edit are those items, not a grid action. |
 | `loading`, `emptyMessage` | Grid states. A full empty state with an action is Shared, not this grid. |
 
 ## Usage

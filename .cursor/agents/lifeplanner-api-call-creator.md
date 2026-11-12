@@ -22,7 +22,7 @@ is_background: false
 
 1. Collect method, entity, module, public vs auth.
 2. Follow skill order: endpoint → types → Call → Dispatcher.
-3. Never embed raw axios in React components.
+3. Never embed raw axios in React components. A modal calls the dispatcher from the feature `onSubmit` (`use-record-modal`). The modal does not import the Call.
 
 ## Out of scope
 

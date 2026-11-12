@@ -27,6 +27,7 @@ export type BaseButtonProps = {
   readonly form?: string
   readonly disabled?: boolean
   readonly isLoading?: boolean
+  readonly autoFocus?: boolean
   readonly children: ReactNode
   readonly onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick']
   readonly className?: string
@@ -39,6 +40,7 @@ export function BaseButton({
   form,
   disabled = false,
   isLoading = false,
+  autoFocus = false,
   children,
   onClick,
   className,
@@ -52,6 +54,8 @@ export function BaseButton({
       form={form}
       onClick={onClick}
       disabled={isDisabled}
+      autoFocus={autoFocus ? true : undefined}
+      data-modal-initial-focus={autoFocus ? '' : undefined}
       aria-busy={isLoading || undefined}
       className={joinClassNames(
         'base-button',

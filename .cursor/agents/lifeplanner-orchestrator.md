@@ -33,6 +33,7 @@ You:
 | --- | --- |
 | Domain / vision / pillars / “where does this go?” / module folders | `lifeplanner-context` |
 | New screen / page / route / wire sidebar item to a page | `lifeplanner-screen-creator` |
+| Create, edit, or delete a record in a modal, including the call inside `onSubmit` | `lifeplanner-record-modal` + skill **`use-record-modal`** |
 | Entity list screen / BaseTable integration / list view / table columns / filters drawer on a list | `lifeplanner-screen-creator` + skill **`use-base-table`** |
 | Change BaseDataView shell / presentation renderer / footer or drawer slots | `lifeplanner-dataview-structure` + skill **`use-base-dataview`** |
 | Change BaseTable grid or table panels (not one entity list) | `lifeplanner-table-structure` + skill **`use-base-table`** |
@@ -70,6 +71,7 @@ Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. D
 - `lifeplanner-timeline-structure`
 - `lifeplanner-enum-creator`
 - `lifeplanner-api-call-creator`
+- `lifeplanner-record-modal`
 - `lifeplanner-module-pack-creator`
 - `lifeplanner-commit-messages` (readonly)
 - `lifeplanner-branch-names` (readonly)

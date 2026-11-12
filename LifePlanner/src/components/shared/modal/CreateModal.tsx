@@ -18,6 +18,7 @@ export function CreateModal({
   children,
   title,
   submitLabel,
+  submittingLabel,
   cancelLabel = 'Cancel',
   onClose,
   onSubmit,
@@ -57,7 +58,7 @@ export function CreateModal({
             form="create-modal-form"
             disabled={submitDisabled || submitting || !onSubmit}
           >
-            {submitting ? 'Creating...' : submitLabel}
+            {submitting ? submittingLabel : submitLabel}
           </BaseButton>
         </>
       }

@@ -20,7 +20,11 @@ Core primitive. `LifePlanner/src/components/core/modal/BaseModal.tsx`.
 
 Use for a short decision that must be resolved before returning to the page. One primary action in the footer.
 
-Do not use it for a long record. That is a page. Do not use it to read something without leaving the list. That is BaseDrawer.
+Delete confirmation uses this primitive, not `CreateModal`. Footer order is `Keep` (`secondary`, `autoFocus`) then `Delete` (`danger`). Escape, the close control, and the backdrop cancel. The page closes only after the delete succeeds. Follow skill `use-record-modal`.
+
+Initial focus is the control marked `data-modal-initial-focus` (`BaseButton` `autoFocus`). Otherwise the first tabbable control.
+
+Do not use it for a long record. That is a page. Do not use it to read something without leaving the list. That is BaseDrawer. Do not use it for a create or edit form. That is `CreateModal`.
 
 ## Variants and states
 
