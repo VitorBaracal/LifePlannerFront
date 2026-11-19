@@ -9,7 +9,7 @@ import type { BaseChoiceChipsProps } from '@/shared/types/app/components/core/ch
 /**
  * Created at: 10/09/2026
  * Author: Vitor Guimarães TI
- * Description: Single-select pill chips (LifePlanner.html `.chip--toggle`) with optional per-option tone accents.
+ * Description: Single-select pill chips. A tone adds a color dot. An icon replaces the dot.
  */
 export function BaseChoiceChips<TId extends string>({
   'aria-label': ariaLabel,
@@ -21,6 +21,7 @@ export function BaseChoiceChips<TId extends string>({
 }: BaseChoiceChipsProps<TId>) {
   const groupLabel = ariaLabel ?? label ?? 'Choice options'
   const optionRefs = useRef(new Map<TId, HTMLButtonElement>())
+  const hasIcon = options.some((option) => option.icon != null)
 
   function selectValue(nextValue: TId) {
     if (nextValue !== value) {
@@ -61,13 +62,14 @@ export function BaseChoiceChips<TId extends string>({
   }
 
   return (
-    <div className={joinClassNames('base-choice-chips', className)}>
+    <div className={joinClassNames('base-choice-chips', hasIcon && 'base-choice-chips--icons', className)}>
       {label ? <span className="base-choice-chips__label">{label}</span> : null}
 
       <div className="base-choice-chips__list" role="radiogroup" aria-label={groupLabel}>
         {options.map((option) => {
           const isSelected = option.id === value
           const isTabStop = value == null ? option.id === options[0]?.id : isSelected
+          const icon = option.icon
 
           return (
             <button
@@ -86,6 +88,7 @@ export function BaseChoiceChips<TId extends string>({
               className={joinClassNames(
                 'base-choice-chips__chip',
                 option.tone && `base-choice-chips__chip--tone-${option.tone}`,
+                icon != null && 'base-choice-chips__chip--icon',
                 isSelected && 'base-choice-chips__chip--selected',
               )}
               onClick={() => {
@@ -93,7 +96,8 @@ export function BaseChoiceChips<TId extends string>({
               }}
               onKeyDown={handleOptionKeyDown}
             >
-              {option.label}
+              {icon != null ? <span className="base-choice-chips__icon">{icon}</span> : null}
+              <span className="base-choice-chips__text">{option.label}</span>
             </button>
           )
         })}

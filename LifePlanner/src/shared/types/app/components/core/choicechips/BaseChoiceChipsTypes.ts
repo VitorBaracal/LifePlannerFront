@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 /**
  * Created at: 10/09/2026
  * Author: Vitor Guimarães TI
@@ -8,6 +10,7 @@ export type BaseChoiceChipOption<TId extends string = string> = {
   readonly id: TId
   readonly label: string
   readonly tone?: string
+  readonly icon?: ReactNode
 }
 
 export type BaseChoiceChipsProps<TId extends string = string> = {
