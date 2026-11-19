@@ -30,7 +30,7 @@ The page owns `open`, the initial value, and close. The feature owns the fields.
 4. `onSubmit` has no arguments. Inside it the feature builds the request object and calls the dispatcher method (`dispatcher.action(request)`). No axios in the feature, the page, or the modal.
 5. Pass `submitting` from the feature. The screen resolves `submitLabel` and `submittingLabel` with `useAppDictionary` and passes the strings. Create: the create verb and the creating sentence. Edit: the save sentence and the saving sentence. Edit is the same modal with the record as the initial value. `cancelLabel` is optional; `CreateModal` resolves Cancel when it is omitted.
 6. The error sentence is the last child. Use `BaseAlert` for that sentence. Do not add an error prop to the modal.
-7. Wait for the dispatcher. On success, the feature tells the page, and the page closes. On failure, clear `submitting`, show the sentence, and leave the modal open.
+7. Wait for the dispatcher. On success, show the record toast (`use-record-toast`), then the feature tells the page, and the page closes. On edit, the body contains only the fields that changed, and the call runs when the user saves. On failure, clear `submitting`, show the sentence, and leave the modal open.
 
 ## Menus
 
