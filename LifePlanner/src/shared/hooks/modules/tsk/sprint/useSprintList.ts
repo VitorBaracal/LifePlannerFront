@@ -53,7 +53,7 @@ export function useSprintList() {
     void tskDispatcher
       .getSprintFilterStructure(
         {
-          page: 1,
+          currentPage: 1,
           recordsPerPage: 1,
         },
         { signal: abortController.signal },
@@ -93,7 +93,7 @@ export function useSprintList() {
     void tskDispatcher
       .getSprints(
         {
-          page: currentPage,
+          currentPage,
           recordsPerPage: pageSize,
           filters: hasActiveBaseTableFilterValues(appliedFilters) ? appliedFilters : undefined,
         },

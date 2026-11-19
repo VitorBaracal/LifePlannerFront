@@ -5,7 +5,7 @@
  * Description: Query parameters for GET getSprint.
  */
 export type RequestGetSprintType = {
-  readonly page: number
+  readonly currentPage: number
   readonly recordsPerPage: number
   readonly structure?: boolean
   readonly filters?: Record<string, readonly string[]>

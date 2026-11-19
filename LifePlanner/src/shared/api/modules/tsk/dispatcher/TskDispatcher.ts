@@ -34,7 +34,7 @@ export class TskDispatcher {
    * Returns the dynamic filter structure for the sprint list web service.
    */
   public async getSprintFilterStructure(
-    request: Pick<RequestGetSprintType, 'page' | 'recordsPerPage'>,
+    request: Pick<RequestGetSprintType, 'currentPage' | 'recordsPerPage'>,
     options?: ApiCallOptions,
   ): Promise<PaginatedDataResponse<ResponseGetSprintFilterStructureType>> {
     return this.getSprintCall.executeFilterStructure(request, options)
