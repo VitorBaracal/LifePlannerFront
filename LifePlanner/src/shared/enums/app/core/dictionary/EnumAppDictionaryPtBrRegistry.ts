@@ -194,4 +194,6 @@ export const EnumAppDictionaryPtBrRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.structures.DATAVIEW_NEW_ITEM]: 'Novo item',
   [EnumAppDictionary.structures.DATAVIEW_SEARCH]: 'Buscar',
   [EnumAppDictionary.structures.DATAVIEW_SEARCH_RECORDS]: 'Buscar registros',
+  [EnumAppDictionary.structures.DATAVIEW_CLEAR_SELECTION]: 'Limpar seleção',
+  [EnumAppDictionary.structures.DATAVIEW_BULK_ACTIONS]: 'Ações da seleção',
 }

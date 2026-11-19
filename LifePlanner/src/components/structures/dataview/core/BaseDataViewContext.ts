@@ -18,6 +18,7 @@ export type BaseDataViewContextValue = {
   readonly toggleDrawer: (panel: BaseDataViewDrawerPanel) => void
   readonly drawerNavigation: BaseTableDrawerNavigation | null
   readonly setDrawerNavigation: (navigation: BaseTableDrawerNavigation | null) => void
+  readonly hasSettingsPanel: boolean
 }
 
 export const BaseDataViewContext = createContext<BaseDataViewContextValue | null>(null)

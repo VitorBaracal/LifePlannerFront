@@ -205,6 +205,8 @@ export const EnumAppDictionary = {
     DATAVIEW_NEW_ITEM: 'structures.dataview.newItem',
     DATAVIEW_SEARCH: 'structures.dataview.search',
     DATAVIEW_SEARCH_RECORDS: 'structures.dataview.searchRecords',
+    DATAVIEW_BULK_ACTIONS: 'structures.dataview.bulkActions',
+    DATAVIEW_CLEAR_SELECTION: 'structures.dataview.clearSelection',
   },
 } as const
 

@@ -22,3 +22,21 @@ export const BASE_DATA_VIEW_PRESENTATION_OPTIONS: readonly BaseDataViewPresentat
   { id: 'timeline', label: EnumAppDictionary.structures.DATAVIEW_TIMELINE },
   { id: 'chart', label: EnumAppDictionary.structures.DATAVIEW_CHART },
 ]
+
+/**
+ * Returns the full switcher catalog, or the subset a screen asked to offer, in that order.
+ */
+export function resolveBaseDataViewPresentationOptions(
+  presentations?: readonly BaseDataViewPresentation[],
+): readonly BaseDataViewPresentationOption[] {
+  if (presentations == null || presentations.length === 0) {
+    return BASE_DATA_VIEW_PRESENTATION_OPTIONS
+  }
+
+  const byId = new Map(BASE_DATA_VIEW_PRESENTATION_OPTIONS.map((option) => [option.id, option]))
+
+  return presentations.flatMap((id) => {
+    const option = byId.get(id)
+    return option == null ? [] : [option]
+  })
+}

@@ -194,4 +194,6 @@ export const EnumAppDictionaryEnRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.structures.DATAVIEW_NEW_ITEM]: 'New item',
   [EnumAppDictionary.structures.DATAVIEW_SEARCH]: 'Search',
   [EnumAppDictionary.structures.DATAVIEW_SEARCH_RECORDS]: 'Search records',
+  [EnumAppDictionary.structures.DATAVIEW_CLEAR_SELECTION]: 'Clear selection',
+  [EnumAppDictionary.structures.DATAVIEW_BULK_ACTIONS]: 'Actions for the selection',
 }

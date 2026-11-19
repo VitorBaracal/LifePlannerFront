@@ -61,8 +61,9 @@ export function BaseDataView({
         }),
       drawerNavigation,
       setDrawerNavigation,
+      hasSettingsPanel: settingsPanel != null,
     }),
-    [activeDrawer, closeDrawer, drawerNavigation],
+    [activeDrawer, closeDrawer, drawerNavigation, settingsPanel],
   )
 
   const shellStyle = accentColor

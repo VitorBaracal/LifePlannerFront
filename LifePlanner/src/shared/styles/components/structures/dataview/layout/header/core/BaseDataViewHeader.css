@@ -9,7 +9,7 @@
   justify-content: space-between;
   gap: 1rem;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
   padding: 1.25rem 1.5rem;
   border-bottom: var(--dv-grid-border-width, 2px) solid var(--dv-grid-border, var(--dv-border));
 }
@@ -18,11 +18,13 @@
   flex: 0 1 auto;
   min-width: 0;
   max-width: 12rem;
+  overflow: hidden;
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.2;
   color: var(--dv-text);
   white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 @media (max-width: 960px) {
