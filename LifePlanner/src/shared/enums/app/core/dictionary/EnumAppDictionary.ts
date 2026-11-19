@@ -157,6 +157,7 @@ export const EnumAppDictionary = {
     CHART_HORIZONTAL: 'structures.chart.horizontal',
     CHART_STACKED: 'structures.chart.stacked',
     CHART_AREA: 'structures.chart.area',
+    CHART_GANTT: 'structures.chart.gantt',
     CHART_COMING_SOON: 'structures.chart.comingSoon',
     TABLE_EMPTY: 'structures.table.empty',
     TABLE_FIELDS: 'structures.table.fields',

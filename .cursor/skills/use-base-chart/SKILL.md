@@ -21,7 +21,7 @@ description: >-
 
 `chartType`, `data`, `xKey`, `series`, optional `config`, `height`, `showGrid`, `showLegend`, `loading`, `emptyMessage`.
 
-Implemented types: `line`, `bar` (grouped when several series are passed), `bar-horizontal`, `bar-stacked` (100%), and `area`. Progress, calendar heatmap, and donut are not views yet. Mark a type implemented only in `IMPLEMENTED_BASE_CHART_TYPES` after the view is wired in `BaseChart`.
+Implemented types: `line`, `bar` (grouped when several series are passed), `bar-horizontal`, `bar-stacked` (100%), `area`, and `gantt` (simplified timeline; the caller positions the bars and centers today). Progress, calendar heatmap, and donut are not views yet. Mark a type implemented only in `IMPLEMENTED_BASE_CHART_TYPES` after the view is wired in `BaseChart`.
 
 ## Usage
 

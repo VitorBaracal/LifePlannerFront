@@ -146,6 +146,7 @@ export const EnumAppDictionaryEnRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.structures.CHART_HORIZONTAL]: 'Horizontal bar',
   [EnumAppDictionary.structures.CHART_STACKED]: 'Stacked bar',
   [EnumAppDictionary.structures.CHART_AREA]: 'Area',
+  [EnumAppDictionary.structures.CHART_GANTT]: 'Gantt',
   [EnumAppDictionary.structures.CHART_COMING_SOON]: '{type} chart coming soon.',
   [EnumAppDictionary.structures.TABLE_EMPTY]: 'No results found.',
   [EnumAppDictionary.structures.TABLE_FIELDS]: 'Fields',
