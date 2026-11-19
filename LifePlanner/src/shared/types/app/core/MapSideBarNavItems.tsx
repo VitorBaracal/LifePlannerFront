@@ -12,6 +12,7 @@ import {
   NavIconPack,
   NavIconPlane,
   NavIconPreferences,
+  NavIconSprint,
   NavIconTag,
   NavIconTarget,
   NavIconTemplate,
@@ -27,6 +28,7 @@ import type { SideBarNavItem, SideBarQuickAction } from '@/shared/types/app/core
 
 const SIDEBAR_NAV_ICONS: Record<SideBarNavIconKey, ComponentType> = {
   dashboard: NavIconDashboard,
+  sprint: NavIconSprint,
   list: NavIconList,
   folder: NavIconFolder,
   calendar: NavIconCalendar,

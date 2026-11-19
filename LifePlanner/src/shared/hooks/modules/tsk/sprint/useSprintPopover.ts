@@ -1,0 +1,44 @@
+import { useEffect, useRef, useState } from 'react'
+
+/**
+ * Created at: 18/11/2026
+ * Author: Vitor Guimarães TI
+ * Module: Tsk
+ * Description: Open state for a sprint toolbar menu that closes on outside click and Escape.
+ */
+
+/**
+ * Keeps a menu open until the pointer leaves the root or Escape is pressed.
+ */
+export function useSprintPopover() {
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) {
+      return
+    }
+
+    function handlePointerDown(event: PointerEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false)
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [open])
+
+  return { open, setOpen, rootRef }
+}

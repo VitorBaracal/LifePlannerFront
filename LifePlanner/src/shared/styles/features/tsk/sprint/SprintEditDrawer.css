@@ -1,0 +1,9 @@
+/**
+ * Sprint edit sheet. Fields only, saved when focus leaves each one.
+ */
+
+.sprint-edit-drawer__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

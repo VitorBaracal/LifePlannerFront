@@ -18,6 +18,7 @@ import {
   Target,
   Trash2,
   Wallet,
+  Zap,
 } from 'lucide-react'
 
 /**
@@ -35,6 +36,10 @@ const NAV_ICON_PROPS: LucideProps = {
 
 export function NavIconDashboard() {
   return <LayoutDashboard {...NAV_ICON_PROPS} />
+}
+
+export function NavIconSprint() {
+  return <Zap {...NAV_ICON_PROPS} />
 }
 
 export function NavIconList() {

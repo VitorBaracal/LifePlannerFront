@@ -1,0 +1,44 @@
+/**
+ * Sprint page shell: title and create action, then overview or timeline.
+ */
+
+.tasks-sprints-page {
+  gap: 0.85rem;
+}
+
+.tasks-sprints-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tasks-sprints-page__header .module-page__title {
+  font-size: 1.5rem;
+}
+
+.tasks-sprints-page__header .module-page__subtitle {
+  margin-top: 0.25rem;
+}
+
+.tasks-sprints-page > .base-data-view {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.tasks-sprints-page__timeline {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (max-width: 720px) {
+  .tasks-sprints-page__header {
+    flex-direction: column;
+  }
+}

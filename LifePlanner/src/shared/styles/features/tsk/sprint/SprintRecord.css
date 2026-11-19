@@ -1,0 +1,162 @@
+/**
+ * Sprint card. Status and the edit menu sit on the first row. Progress and the period sit below.
+ */
+
+.sprint-record {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.9rem 1rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.85rem;
+  background: var(--color-surface);
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sprint-record:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 1px 2px rgb(17 28 43 / 6%);
+}
+
+.sprint-record--selected,
+.sprint-record--selected:hover {
+  border-color: var(--dv-accent, var(--color-primary));
+  background: color-mix(in srgb, var(--primary-subtle) 40%, var(--color-surface));
+  box-shadow: inset 0 0 0 1px var(--dv-accent, var(--color-primary));
+}
+
+.sprint-record__top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-right: 2rem;
+}
+
+.sprint-record__check {
+  display: inline-flex;
+  flex: none;
+}
+
+.sprint-record__title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sprint-record__description {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sprint-record__progress {
+  width: 100%;
+  min-width: 0;
+}
+
+.sprint-status-badge,
+.sprint-priority-badge {
+  gap: 0.3rem;
+}
+
+.sprint-status-badge svg,
+.sprint-priority-badge svg {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.sprint-status-badge svg {
+  color: var(--status-icon, currentColor);
+}
+
+.base-table-badge--status-launched.sprint-status-badge {
+  --status-icon: var(--text-muted);
+}
+
+.base-table-badge--status-in-progress.sprint-status-badge {
+  --status-icon: var(--info);
+}
+
+.base-table-badge--status-suspended.sprint-status-badge {
+  --status-icon: var(--warning-icon);
+}
+
+.base-table-badge--status-finished.sprint-status-badge {
+  --status-icon: var(--success);
+}
+
+.sprint-record__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.sprint-record__date {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sprint-record__overdue {
+  flex: none;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  color: var(--danger);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sprint-record__name {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sprint-record__name:hover {
+  color: var(--module-accent, var(--dv-accent, #2563eb));
+}
+
+.sprint-record__name:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.sprint-table__period {
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sprint-table__progress {
+  width: 10rem;
+  max-width: 100%;
+}

@@ -10,6 +10,7 @@ import type { SideBarNavDefinition } from '@/shared/types/app/core/SideBarNavDef
  */
 export const EnumSideBarTasksNav = {
   DASHBOARD: 'dashboard',
+  SPRINTS: 'sprints',
   MY_TASKS: 'my-tasks',
   PROJECTS: 'projects',
   CALENDAR: 'calendar',
@@ -37,12 +38,19 @@ export const EnumSideBarTasksNavRegistry: Record<
     navigate: AppRoutes.TASKS_DASHBOARD,
     navigable: true,
   },
+  [EnumSideBarTasksNav.SPRINTS]: {
+    id: EnumSideBarTasksNav.SPRINTS,
+    name: EnumAppDictionary.tsk.NAV_SPRINTS,
+    icon: 'sprint',
+    navigate: AppRoutes.TASKS_SPRINTS,
+    navigable: true,
+  },
   [EnumSideBarTasksNav.MY_TASKS]: {
     id: EnumSideBarTasksNav.MY_TASKS,
     name: EnumAppDictionary.tsk.NAV_MY_TASKS,
     icon: 'list',
-    navigate: '/tasks/my-tasks',
-    navigable: false,
+    navigate: AppRoutes.TASKS_MY_TASKS,
+    navigable: true,
   },
   [EnumSideBarTasksNav.PROJECTS]: {
     id: EnumSideBarTasksNav.PROJECTS,
@@ -76,6 +84,7 @@ export const EnumSideBarTasksNavRegistry: Record<
 
 export const SIDEBAR_TASKS_NAV_LIST: readonly SideBarNavDefinition[] = [
   EnumSideBarTasksNavRegistry[EnumSideBarTasksNav.DASHBOARD],
+  EnumSideBarTasksNavRegistry[EnumSideBarTasksNav.SPRINTS],
   EnumSideBarTasksNavRegistry[EnumSideBarTasksNav.MY_TASKS],
   EnumSideBarTasksNavRegistry[EnumSideBarTasksNav.PROJECTS],
   EnumSideBarTasksNavRegistry[EnumSideBarTasksNav.CALENDAR],

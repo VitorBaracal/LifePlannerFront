@@ -8,6 +8,8 @@ import { AppRoutes } from '@/app/router/routes/AppRoutes'
 import { FinanceOverviewPage } from '@/pages/modules/fin/FinanceOverviewPage'
 import { TravelTripsPage } from '@/pages/modules/trv/TravelTripsPage'
 import { TasksDashboardPage } from '@/pages/modules/tsk/TasksDashboardPage'
+import { TasksMyTasksPage } from '@/pages/modules/tsk/TasksMyTasksPage'
+import { TasksSprintsPage } from '@/pages/modules/tsk/TasksSprintsPage'
 import { LoginPage } from '@/pages/modules/usr/LoginPage'
 
 /**
@@ -27,6 +29,8 @@ export function AppRouter() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AuthenticatedLayout />}>
               <Route path={AppRoutes.TASKS_DASHBOARD} element={<TasksDashboardPage />} />
+              <Route path={AppRoutes.TASKS_SPRINTS} element={<TasksSprintsPage />} />
+              <Route path={AppRoutes.TASKS_MY_TASKS} element={<TasksMyTasksPage />} />
               <Route path={AppRoutes.FINANCE_OVERVIEW} element={<FinanceOverviewPage />} />
               <Route path={AppRoutes.TRAVEL_TRIPS} element={<TravelTripsPage />} />
             </Route>
