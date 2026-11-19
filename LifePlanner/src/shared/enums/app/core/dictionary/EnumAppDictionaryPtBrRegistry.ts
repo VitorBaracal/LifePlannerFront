@@ -105,6 +105,7 @@ export const EnumAppDictionaryPtBrRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.core.NO_RESULTS]: 'Nenhum resultado',
   [EnumAppDictionary.core.SELECT]: 'Selecionar',
   [EnumAppDictionary.core.CLOSE_DRAWER]: 'Fechar painel',
+  [EnumAppDictionary.core.CLEAR]: 'Limpar',
   [EnumAppDictionary.structures.LIST_LOADING]: 'Carregando...',
   [EnumAppDictionary.structures.LIST_EMPTY]: 'Nenhum resultado encontrado.',
   [EnumAppDictionary.structures.LIST_ROW_ACTIONS]: 'Ações da linha',

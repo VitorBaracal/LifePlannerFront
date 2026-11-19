@@ -114,6 +114,7 @@ export const EnumAppDictionary = {
     NO_RESULTS: 'core.noResults',
     SELECT: 'core.select',
     CLOSE_DRAWER: 'core.closeDrawer',
+    CLEAR: 'core.clear',
   },
   structures: {
     LIST_LOADING: 'structures.list.loading',

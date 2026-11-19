@@ -105,6 +105,7 @@ export const EnumAppDictionaryEnRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.core.NO_RESULTS]: 'No results',
   [EnumAppDictionary.core.SELECT]: 'Select',
   [EnumAppDictionary.core.CLOSE_DRAWER]: 'Close drawer',
+  [EnumAppDictionary.core.CLEAR]: 'Clear',
   [EnumAppDictionary.structures.LIST_LOADING]: 'Loading...',
   [EnumAppDictionary.structures.LIST_EMPTY]: 'No results found.',
   [EnumAppDictionary.structures.LIST_ROW_ACTIONS]: 'Row actions',

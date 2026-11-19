@@ -32,6 +32,20 @@ export type TwelveHourTimeParts = {
 const DEFAULT_DATE_TIME_HOUR = 9
 const DEFAULT_DATE_TIME_MINUTE = 0
 
+const API_LOCAL_TIMESTAMP =
+  /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?$/
+
+function padDateTimePart(value: number): string {
+  return String(value).padStart(2, '0')
+}
+
+/**
+ * Local timestamp accepted by the API: `yyyy-MM-ddTHH:mm:ss`, without a timezone.
+ */
+export function formatApiDateTime(parts: Pick<DateTimeParts, 'year' | 'month' | 'day' | 'hours' | 'minutes'>): string {
+  return `${parts.year}-${padDateTimePart(parts.month + 1)}-${padDateTimePart(parts.day)}T${padDateTimePart(parts.hours)}:${padDateTimePart(parts.minutes)}:00`
+}
+
 /**
  * Converts a datetime-local input value to ISO 8601 when valid.
  */
@@ -46,7 +60,13 @@ export function toIsoDateTimeValue(localValue: string): string {
     return localValue.trim()
   }
 
-  return parsedDate.toISOString()
+  return formatApiDateTime({
+    year: parsedDate.getFullYear(),
+    month: parsedDate.getMonth(),
+    day: parsedDate.getDate(),
+    hours: parsedDate.getHours(),
+    minutes: parsedDate.getMinutes(),
+  })
 }
 
 /**
@@ -73,11 +93,25 @@ export function toDateTimeLocalInputValue(isoValue: string): string {
  * Parses an ISO 8601 value into local date and time parts.
  */
 export function parseIsoToDateTimeParts(isoValue: string): DateTimeParts | null {
-  if (!isoValue.trim()) {
+  const trimmed = isoValue.trim()
+
+  if (!trimmed) {
     return null
   }
 
-  const parsedDate = new Date(isoValue)
+  const localMatch = API_LOCAL_TIMESTAMP.exec(trimmed)
+
+  if (localMatch) {
+    return {
+      year: Number(localMatch[1]),
+      month: Number(localMatch[2]) - 1,
+      day: Number(localMatch[3]),
+      hours: Number(localMatch[4]),
+      minutes: Number(localMatch[5]),
+    }
+  }
+
+  const parsedDate = new Date(trimmed)
 
   if (Number.isNaN(parsedDate.getTime())) {
     return null
@@ -96,17 +130,7 @@ export function parseIsoToDateTimeParts(isoValue: string): DateTimeParts | null 
  * Builds an ISO 8601 value from local date and time parts.
  */
 export function buildIsoFromDateTimeParts(parts: DateTimeParts): string {
-  const localDate = new Date(
-    parts.year,
-    parts.month,
-    parts.day,
-    parts.hours,
-    parts.minutes,
-    0,
-    0,
-  )
-
-  return localDate.toISOString()
+  return formatApiDateTime(parts)
 }
 
 /**
@@ -590,4 +614,34 @@ export function isCalendarDayToday(
     month: today.getMonth(),
     day: today.getDate(),
   })
+}
+
+export type DateTimePanelBox = {
+  readonly top: number
+  readonly left: number
+  readonly width: number
+}
+
+/**
+ * Places the datetime panel over the page, beside the trigger, without growing the parent.
+ */
+export function resolveDateTimePanelBox(
+  trigger: Pick<DOMRect, 'top' | 'bottom' | 'left' | 'width'>,
+  panelHeight: number,
+  viewportWidth: number,
+  viewportHeight: number,
+): DateTimePanelBox {
+  const margin = 8
+  const gap = 6
+  const width = Math.max(trigger.width, 264)
+  const maxLeft = Math.max(margin, viewportWidth - width - margin)
+  const left = Math.min(Math.max(trigger.left, margin), maxLeft)
+  const spaceBelow = viewportHeight - trigger.bottom
+  const spaceAbove = trigger.top
+  const openAbove = spaceBelow < panelHeight + gap && spaceAbove > spaceBelow
+  const top = openAbove
+    ? Math.max(margin, trigger.top - gap - panelHeight)
+    : Math.min(trigger.bottom + gap, Math.max(margin, viewportHeight - panelHeight - margin))
+
+  return { top, left, width }
 }
