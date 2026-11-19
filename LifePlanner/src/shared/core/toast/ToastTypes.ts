@@ -22,7 +22,7 @@ export type ToastShowOptions = {
   readonly action?: ToastAction
   /**
    * Auto-dismiss duration in ms. `0` keeps the toast until closed.
-   * When omitted, duration follows the HTML type table (and action minimum).
+   * When omitted, the toast closes after 3 seconds.
    */
   readonly duration?: number
 }
