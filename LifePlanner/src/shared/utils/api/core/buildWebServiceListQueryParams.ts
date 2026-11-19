@@ -6,20 +6,21 @@
  */
 
 export type WebServiceListQueryParams = {
-  readonly page: number
+  readonly currentPage: number
   readonly recordsPerPage: number
   readonly structure?: boolean
   readonly filters?: Record<string, readonly string[]>
 }
 
 /**
- * Appends list query params. Multi-value filters repeat the same query key per value.
+ * Appends list query params. The page query key is `currentPage`.
+ * Multi-value filters repeat the same query key per value.
  */
 export function buildWebServiceListQueryParams(
   request: WebServiceListQueryParams,
 ): URLSearchParams {
   const params = new URLSearchParams({
-    page: String(request.page),
+    currentPage: String(request.currentPage),
     recordsPerPage: String(request.recordsPerPage),
   })
 

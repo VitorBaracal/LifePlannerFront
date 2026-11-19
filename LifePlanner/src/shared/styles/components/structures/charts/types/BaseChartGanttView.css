@@ -1,0 +1,180 @@
+/**
+ * Simplified Gantt plot. The caller centers today and passes bar colors.
+ */
+
+.base-chart-gantt__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.base-chart-gantt__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.base-chart-gantt__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--gantt-bar);
+}
+
+.base-chart-gantt__plot {
+  --gantt-label: 200px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.base-chart-gantt__axis,
+.base-chart-gantt__row {
+  display: grid;
+  grid-template-columns: var(--gantt-label) minmax(0, 1fr);
+  min-width: 0;
+}
+
+.base-chart-gantt__axis {
+  height: 26px;
+}
+
+.base-chart-gantt__axis-scale {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.base-chart-gantt__axis-scale span {
+  position: absolute;
+  top: 0;
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  transform: translateX(0.25rem);
+}
+
+.base-chart-gantt__axis-scale span.is-today {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.base-chart-gantt__rows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.base-chart-gantt__gridline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--color-border-subtle);
+  pointer-events: none;
+}
+
+.base-chart-gantt__row {
+  align-items: center;
+  min-height: 40px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.base-chart-gantt__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.base-chart-gantt__track {
+  position: relative;
+  height: 40px;
+  min-width: 0;
+}
+
+.base-chart-gantt__bar {
+  position: absolute;
+  top: 10px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.base-chart-gantt__track-fill,
+.base-chart-gantt__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  background: var(--gantt-bar);
+}
+
+.base-chart-gantt__track-fill {
+  right: 0;
+  opacity: 0.25;
+}
+
+.base-chart-gantt__fill {
+  opacity: 1;
+}
+
+.base-chart-gantt__today {
+  position: absolute;
+  z-index: 1;
+  top: -1.6rem;
+  bottom: 0;
+  border-left: 1.5px dashed var(--danger);
+  pointer-events: none;
+}
+
+.base-chart-gantt__today span {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.3rem;
+  color: var(--danger);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.base-chart-gantt__tip {
+  position: fixed;
+  z-index: 1400;
+  display: flex;
+  pointer-events: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-width: 16rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  box-shadow: 0 10px 24px rgb(17 28 43 / 16%);
+}
+
+.base-chart-gantt__tip strong {
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 720px) {
+  .base-chart-gantt__plot {
+    --gantt-label: 120px;
+  }
+}

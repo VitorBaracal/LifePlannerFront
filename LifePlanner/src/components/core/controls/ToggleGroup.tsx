@@ -118,9 +118,8 @@ export function ToggleGroup<TId extends string>({
               <span className="toggle-group__icon" aria-hidden="true">
                 {option.icon}
               </span>
-            ) : (
-              <span className="toggle-group__label">{option.label}</span>
-            )}
+            ) : null}
+            <span className="toggle-group__label">{option.label}</span>
           </button>
         )
       })}

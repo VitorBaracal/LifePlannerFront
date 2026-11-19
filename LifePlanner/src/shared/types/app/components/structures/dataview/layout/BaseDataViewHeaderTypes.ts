@@ -14,10 +14,18 @@ export type BaseDataViewHeaderSearchProps = {
   readonly placeholder?: string
 }
 
+/** Places the search and the quick filters on the start or the end of the header. */
+export type BaseDataViewHeaderToolbarAlign = 'start' | 'end'
+
 export type BaseDataViewHeaderProps = {
   readonly title: ReactNode
+  readonly toolbarAlign?: BaseDataViewHeaderToolbarAlign
+  /** Control in the header toolbar that filters the collection at once. */
+  readonly quickFilter?: ReactNode
   readonly search?: BaseDataViewHeaderSearchProps
   readonly presentation?: BaseDataViewPresentation
+  /** Limits the switcher. Omit to offer every presentation. */
+  readonly presentations?: readonly BaseDataViewPresentation[]
   readonly onPresentationChange?: (presentation: BaseDataViewPresentation) => void
   /** When true, highlights the groups drawer trigger with the module accent. */
   readonly hasActiveGroups?: boolean
@@ -27,8 +35,11 @@ export type BaseDataViewHeaderProps = {
 }
 
 export type BaseDataViewHeaderToolbarProps = {
+  readonly toolbarAlign?: BaseDataViewHeaderToolbarAlign
+  readonly quickFilter?: ReactNode
   readonly search?: BaseDataViewHeaderSearchProps
   readonly presentation?: BaseDataViewPresentation
+  readonly presentations?: readonly BaseDataViewPresentation[]
   readonly onPresentationChange?: (presentation: BaseDataViewPresentation) => void
   readonly hasActiveGroups?: boolean
   readonly primaryActionLabel?: string
@@ -38,6 +49,7 @@ export type BaseDataViewHeaderToolbarProps = {
 
 export type BaseDataViewPresentationSwitcherProps = {
   readonly value: BaseDataViewPresentation
+  readonly presentations?: readonly BaseDataViewPresentation[]
   readonly onChange: (presentation: BaseDataViewPresentation) => void
   readonly className?: string
 }

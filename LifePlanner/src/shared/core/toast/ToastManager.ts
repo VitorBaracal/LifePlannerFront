@@ -29,7 +29,7 @@ import type {
 const TOAST_STACK_ID = 'lifeplanner-toast-stack'
 const TOAST_DEDUPE_WINDOW_MS = 2000
 const TOAST_MAX_VISIBLE = 3
-const TOAST_ACTION_MIN_MS = 8000
+const TOAST_DISMISS_MS = 3000
 const TOAST_EXIT_MS = 170
 
 const TOAST_MODIFIER: Record<EnumToastRegistryValue, string> = {
@@ -40,13 +40,13 @@ const TOAST_MODIFIER: Record<EnumToastRegistryValue, string> = {
   [EnumToastRegistry.Loading]: 'loading',
 }
 
-/** Auto-dismiss durations from LifePlanner.html (0 = persistent). */
+/** Every toast closes after 3s. Hover pauses that timer until the pointer leaves. */
 const TOAST_DURATION_MS: Record<EnumToastRegistryValue, number> = {
-  [EnumToastRegistry.Success]: 5000,
-  [EnumToastRegistry.Information]: 6000,
-  [EnumToastRegistry.Warning]: 8000,
-  [EnumToastRegistry.Error]: 0,
-  [EnumToastRegistry.Loading]: 0,
+  [EnumToastRegistry.Success]: TOAST_DISMISS_MS,
+  [EnumToastRegistry.Information]: TOAST_DISMISS_MS,
+  [EnumToastRegistry.Warning]: TOAST_DISMISS_MS,
+  [EnumToastRegistry.Error]: TOAST_DISMISS_MS,
+  [EnumToastRegistry.Loading]: TOAST_DISMISS_MS,
 }
 
 function renderLucideIcon(
@@ -135,8 +135,6 @@ export class ToastManager {
     }
 
     let dismissTimer = 0
-    let remainingMs = 0
-    let startedAt = 0
 
     const clearDismissTimer = () => {
       if (dismissTimer) {
@@ -151,21 +149,22 @@ export class ToastManager {
 
     const armDismiss = () => {
       clearDismissTimer()
-      if (remainingMs > 0) {
-        startedAt = Date.now()
-        dismissTimer = window.setTimeout(close, remainingMs)
-        toast.dataset.dismissTimer = String(dismissTimer)
-      } else {
+      const duration = resolveDuration()
+      if (duration <= 0) {
         delete toast.dataset.dismissTimer
+        return
       }
+
+      dismissTimer = window.setTimeout(close, duration)
+      toast.dataset.dismissTimer = String(dismissTimer)
     }
 
     const pauseDismiss = () => {
-      if (remainingMs <= 0 || !dismissTimer) {
+      if (resolveDuration() <= 0) {
         return
       }
+
       clearDismissTimer()
-      remainingMs = Math.max(0, remainingMs - (Date.now() - startedAt))
       delete toast.dataset.dismissTimer
     }
 
@@ -173,11 +172,7 @@ export class ToastManager {
       if (typeof state.duration === 'number') {
         return state.duration
       }
-      const byType = TOAST_DURATION_MS[state.type]
-      if (state.action) {
-        return Math.max(TOAST_ACTION_MIN_MS, byType)
-      }
-      return byType
+      return TOAST_DURATION_MS[state.type]
     }
 
     const render = () => {
@@ -222,7 +217,6 @@ export class ToastManager {
         })
       }
 
-      remainingMs = resolveDuration()
       armDismiss()
     }
 

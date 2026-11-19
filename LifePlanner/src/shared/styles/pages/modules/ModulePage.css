@@ -1,14 +1,25 @@
-﻿.module-page {
-  padding: 1.5rem 2rem;
+/**
+ * Page body shared by module screens. Matches LifePlanner.html `.page`:
+ * on wide screens the body stops at `--content-max` and stays centered.
+ * `--narrow` matches `.page--narrow` for a form-width body.
+ */
+.module-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 24px var(--content-pad) 48px;
+}
+
+.module-page--narrow {
+  max-width: calc(var(--form-max) + var(--content-pad) * 2);
 }
 
 .module-page--dashboard {
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
   height: 100%;
   min-height: 0;
-  padding: 1.5rem;
   background: var(--color-bg);
 }
 

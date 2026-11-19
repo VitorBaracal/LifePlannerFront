@@ -7,7 +7,9 @@
 .base-data-view-card-grid {
   display: grid;
   flex: 1 1 auto;
-  grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr));
+  /* Flexible max: the minimum decides how many fit, so four cards fill the wide page. */
+  grid-template-columns: repeat(auto-fill, minmax(16.75rem, 1fr));
+  justify-content: start;
   gap: 1rem;
   width: 100%;
   min-height: 0;

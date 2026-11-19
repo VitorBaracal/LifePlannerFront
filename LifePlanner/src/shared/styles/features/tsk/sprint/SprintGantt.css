@@ -1,0 +1,61 @@
+/**
+ * Sprint timeline chart. Bars use the status color. The fill is the finished percent.
+ */
+
+.sprint-gantt {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem 1.1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-lg);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.sprint-gantt__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sprint-gantt__title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.sprint-gantt__subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.sprint-gantt__empty {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.sprint-gantt__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.sprint-gantt__table th,
+.sprint-gantt__table td {
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: start;
+}
+
+.sprint-gantt__table thead th {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+

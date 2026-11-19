@@ -1,0 +1,47 @@
+/**
+ * Selection bar shown above a DataView collection.
+ */
+
+.base-data-view-bulk {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.375rem 0.25rem 0.875rem;
+  border-radius: var(--r-lg);
+  background: var(--primary-subtle);
+  color: var(--on-primary-subtle);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.base-data-view-bulk__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.base-data-view-bulk__divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 1.25rem;
+  margin-inline: 0.25rem;
+  background: color-mix(in srgb, var(--on-primary-subtle) 28%, transparent);
+}
+
+.base-data-view-bulk .base-button--ghost {
+  color: var(--on-primary-subtle);
+}
+
+.base-data-view-bulk .base-button--ghost:hover:not(:disabled) {
+  background: var(--primary-subtle-hover);
+  color: var(--on-primary-subtle);
+}
+
+.base-data-view-bulk .base-button--danger-ghost {
+  color: var(--danger-text);
+}
+
+.base-data-view-bulk__clear {
+  margin-left: auto;
+}

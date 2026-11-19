@@ -6,7 +6,7 @@ import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseDataViewPresentationSwitcherProps } from '@/shared/types/app/components/structures/dataview/layout/BaseDataViewHeaderTypes'
 import type { BaseDataViewPresentation } from '@/shared/types/app/components/structures/dataview/BaseDataViewTypes'
-import { BASE_DATA_VIEW_PRESENTATION_OPTIONS } from '@/shared/utils/components/structures/dataview/layout/header/baseDataViewPresentationSwitcherHelpers'
+import { resolveBaseDataViewPresentationOptions } from '@/shared/utils/components/structures/dataview/layout/header/baseDataViewPresentationSwitcherHelpers'
 
 const PRESENTATION_ICONS: Record<BaseDataViewPresentation, ReactElement> = {
   table: <Table2 size={16} aria-hidden="true" />,
@@ -26,11 +26,12 @@ const PRESENTATION_ICONS: Record<BaseDataViewPresentation, ReactElement> = {
  */
 export function BaseDataViewPresentationSwitcher({
   value,
+  presentations,
   onChange,
   className,
 }: BaseDataViewPresentationSwitcherProps) {
   const dictionary = useAppDictionary()
-  const options = BASE_DATA_VIEW_PRESENTATION_OPTIONS.map((option) => ({
+  const options = resolveBaseDataViewPresentationOptions(presentations).map((option) => ({
     id: option.id,
     label: dictionary(option.label),
     icon: PRESENTATION_ICONS[option.id],

@@ -7,11 +7,12 @@ import { DEFAULT_BASE_TABLE_PAGE_SIZE } from '@/shared/types/app/components/stru
 import { buildSprintTableColumns } from '@/shared/utils/modules/tsk/sprint/buildSprintTableColumns'
 import { filterRowsByQuickSearch } from '@/shared/utils/components/structures/table/core/filterRowsByQuickSearch'
 import { filterVisibleColumns } from '@/shared/utils/components/structures/table/core/filterVisibleColumns'
-import { getBaseTableCellValue } from '@/shared/utils/components/structures/table/core/getBaseTableCellValue'
 import { getDefaultVisibleColumnIds } from '@/shared/utils/components/structures/table/core/getDefaultVisibleColumnIds'
-import { getSortableColumnOptions } from '@/shared/utils/components/structures/table/core/getSortableColumnOptions'
 import { hasActiveBaseTableFilterValues } from '@/shared/utils/components/structures/table/layout/panels/filters/baseTableFilterValueHelpers'
 import { tskDispatcher } from '@/shared/api/modules/tsk/dispatcher/TskDispatcher'
+import { isSprintPriority, type SprintPriority } from '@/shared/enums/app/modules/tsk/EnumSprintPriority'
+import { isSprintStatus, type SprintStatus } from '@/shared/enums/app/modules/tsk/EnumSprintStatus'
+import { EnumSprintTableColumn } from '@/shared/enums/app/modules/tsk/EnumSprintTableColumnRegistry'
 import type { ResponseGetSprintRowType } from '@/shared/types/api/modules/tsk/sprint/webServiceGetSprint/types/ResponseGetSprintRowType'
 
 /**
@@ -23,16 +24,14 @@ import type { ResponseGetSprintRowType } from '@/shared/types/api/modules/tsk/sp
  */
 export function useSprintList() {
   const allColumns = useMemo(() => buildSprintTableColumns(), [])
-  const sortOptions = useMemo(() => getSortableColumnOptions(allColumns), [allColumns])
   const [visibleColumnIds, setVisibleColumnIds] = useState<readonly string[]>(() =>
     getDefaultVisibleColumnIds(allColumns),
   )
   const [searchQuery, setSearchQuery] = useState('')
-  const [sort, setSort] = useState<BaseTableSortState | null>(() =>
-    sortOptions[0]
-      ? { columnId: sortOptions[0].id, direction: 'asc' }
-      : null,
-  )
+  const [sort, setSort] = useState<BaseTableSortState | null>({
+    columnId: EnumSprintTableColumn.DUE_DATE,
+    direction: 'asc',
+  })
   const [selectedRowIds, setSelectedRowIds] = useState<readonly string[]>([])
   const [pageSize, setPageSize] = useState(DEFAULT_BASE_TABLE_PAGE_SIZE)
   const [currentPage, setCurrentPage] = useState(1)
@@ -45,6 +44,8 @@ export function useSprintList() {
   const [structureLoading, setStructureLoading] = useState(true)
   const [draftFilters, setDraftFilters] = useState<BaseTableFilterValues>({})
   const [appliedFilters, setAppliedFilters] = useState<BaseTableFilterValues>({})
+  const [requestId, setRequestId] = useState(0)
+  const [collectionTotal, setCollectionTotal] = useState<number | null>(null)
 
   useEffect(() => {
     const abortController = new AbortController()
@@ -53,7 +54,7 @@ export function useSprintList() {
     void tskDispatcher
       .getSprintFilterStructure(
         {
-          page: 1,
+          currentPage: 1,
           recordsPerPage: 1,
         },
         { signal: abortController.signal },
@@ -93,7 +94,7 @@ export function useSprintList() {
     void tskDispatcher
       .getSprints(
         {
-          page: currentPage,
+          currentPage,
           recordsPerPage: pageSize,
           filters: hasActiveBaseTableFilterValues(appliedFilters) ? appliedFilters : undefined,
         },
@@ -125,39 +126,47 @@ export function useSprintList() {
       isActive = false
       abortController.abort()
     }
-  }, [appliedFilters, currentPage, pageSize])
+  }, [appliedFilters, currentPage, pageSize, requestId])
 
   const visibleColumns = useMemo(
     () => filterVisibleColumns(allColumns, visibleColumnIds),
     [allColumns, visibleColumnIds],
   )
 
-  const filteredRows = useMemo(() => {
-    const searchedRows = filterRowsByQuickSearch(rows, allColumns, searchQuery)
+  const filteredRows = useMemo(
+    () => filterRowsByQuickSearch(rows, allColumns, searchQuery),
+    [allColumns, rows, searchQuery],
+  )
 
-    if (!sort) {
-      return searchedRows
+  const filtersActive = hasActiveBaseTableFilterValues(appliedFilters)
+
+  useEffect(() => {
+    if (!filtersActive) {
+      setCollectionTotal(null)
+      return
     }
 
-    const sortColumn = allColumns.find((column) => column.id === sort.columnId)
+    const abortController = new AbortController()
+    let isActive = true
 
-    if (!sortColumn) {
-      return searchedRows
-    }
-
-    return [...searchedRows].sort((left, right) => {
-      const leftValue = getBaseTableCellValue(left, sortColumn)
-      const rightValue = getBaseTableCellValue(right, sortColumn)
-      const leftText = leftValue == null ? '' : String(leftValue)
-      const rightText = rightValue == null ? '' : String(rightValue)
-      const comparison = leftText.localeCompare(rightText, undefined, {
-        numeric: true,
-        sensitivity: 'base',
+    void tskDispatcher
+      .countSprints(undefined, { signal: abortController.signal })
+      .then((total) => {
+        if (isActive) {
+          setCollectionTotal(total)
+        }
+      })
+      .catch(() => {
+        if (isActive) {
+          setCollectionTotal(null)
+        }
       })
 
-      return sort.direction === 'asc' ? comparison : -comparison
-    })
-  }, [allColumns, rows, searchQuery, sort])
+    return () => {
+      isActive = false
+      abortController.abort()
+    }
+  }, [filtersActive, requestId])
 
   function handleVisibleColumnIdsChange(nextIds: readonly string[]) {
     if (nextIds.length === 0) {
@@ -188,6 +197,44 @@ export function useSprintList() {
     setCurrentPage(1)
   }
 
+  function handleQuickFilterChange(field: 'status' | 'priority', values: readonly string[]) {
+    const nextFilters = { ...appliedFilters }
+
+    if (values.length === 0) {
+      delete nextFilters[field]
+    } else {
+      nextFilters[field] = values
+    }
+
+    setDraftFilters(nextFilters)
+    setAppliedFilters(nextFilters)
+    setCurrentPage(1)
+  }
+
+  function handleClearAppliedFilter(field: string) {
+    const nextFilters = { ...appliedFilters }
+    delete nextFilters[field]
+    setDraftFilters(nextFilters)
+    setAppliedFilters(nextFilters)
+    setCurrentPage(1)
+  }
+
+  const statusFilter = (appliedFilters.status ?? []).filter(isSprintStatus)
+  const priorityFilter = (appliedFilters.priority ?? []).filter(isSprintPriority)
+
+  function replaceRow(next: ResponseGetSprintRowType) {
+    setRows((current) => current.map((row) => (row.id === next.id ? next : row)))
+  }
+
+  function removeRow(id: number) {
+    setRows((current) => current.filter((row) => row.id !== id))
+    setPagination((current) =>
+      current == null
+        ? current
+        : { ...current, totalRecords: Math.max(0, current.totalRecords - 1) },
+    )
+  }
+
   return {
     allColumns,
     visibleColumns,
@@ -211,6 +258,19 @@ export function useSprintList() {
     onDraftFiltersChange: setDraftFilters,
     onApplyFilters: handleApplyFilters,
     onClearFilters: handleClearFilters,
-    hasAppliedFilters: hasActiveBaseTableFilterValues(appliedFilters),
+    appliedFilters,
+    collectionTotal,
+    revision: requestId,
+    statusFilter,
+    priorityFilter,
+    onStatusFilterChange: (statuses: readonly SprintStatus[]) =>
+      handleQuickFilterChange('status', statuses),
+    onPriorityFilterChange: (priorities: readonly SprintPriority[]) =>
+      handleQuickFilterChange('priority', priorities),
+    onClearAppliedFilter: handleClearAppliedFilter,
+    hasAppliedFilters: filtersActive,
+    replaceRow,
+    removeRow,
+    reload: () => setRequestId((current) => current + 1),
   }
 }

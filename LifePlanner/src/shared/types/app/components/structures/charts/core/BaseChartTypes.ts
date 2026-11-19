@@ -23,8 +23,41 @@ export type BaseChartConfigEntry = {
 
 export type BaseChartConfig = Record<string, BaseChartConfigEntry>
 
-export type BaseChartProps = {
-  readonly chartType: BaseChartType
+export type BaseChartGanttBar = {
+  readonly id: string
+  readonly label: string
+  readonly left: number
+  readonly width: number
+  readonly percent: number
+  readonly color: string
+}
+
+export type BaseChartGanttTick = {
+  readonly id: string
+  readonly at: number
+  readonly label: string
+}
+
+export type BaseChartGanttLegendItem = {
+  readonly id: string
+  readonly label: string
+  readonly color: string
+}
+
+export type BaseChartGanttToday = {
+  readonly at: number
+  readonly label: string
+}
+
+type BaseChartFrameProps = {
+  readonly loading?: boolean
+  readonly emptyMessage?: ReactNode
+  readonly className?: string
+  readonly 'aria-label'?: string
+}
+
+export type BaseChartCartesianProps = BaseChartFrameProps & {
+  readonly chartType: Exclude<BaseChartType, 'gantt'>
   readonly data: readonly BaseChartDataPoint[]
   readonly xKey: string
   readonly series: readonly BaseChartSeriesDefinition[]
@@ -32,11 +65,18 @@ export type BaseChartProps = {
   readonly height?: number
   readonly showGrid?: boolean
   readonly showLegend?: boolean
-  readonly loading?: boolean
-  readonly emptyMessage?: ReactNode
-  readonly className?: string
-  readonly 'aria-label'?: string
 }
+
+export type BaseChartGanttProps = BaseChartFrameProps & {
+  readonly chartType: 'gantt'
+  readonly bars: readonly BaseChartGanttBar[]
+  readonly ticks: readonly BaseChartGanttTick[]
+  readonly today?: BaseChartGanttToday | null
+  readonly legend?: readonly BaseChartGanttLegendItem[]
+  readonly renderTip?: (bar: BaseChartGanttBar) => ReactNode
+}
+
+export type BaseChartProps = BaseChartCartesianProps | BaseChartGanttProps
 
 export type BaseChartContainerProps = {
   readonly height: number

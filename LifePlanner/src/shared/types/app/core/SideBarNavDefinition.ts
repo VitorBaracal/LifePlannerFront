@@ -8,6 +8,7 @@ import type { AppDictionaryId } from '@/shared/enums/app/core/dictionary/EnumApp
  */
 export type SideBarNavIconKey =
   | 'dashboard'
+  | 'sprint'
   | 'list'
   | 'folder'
   | 'calendar'

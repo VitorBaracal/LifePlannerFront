@@ -16,7 +16,7 @@ export function BaseDataViewHeaderDrawerTools({
   hasActiveGroups = false,
   className,
 }: BaseDataViewHeaderDrawerToolsProps) {
-  const { isDrawerOpen, toggleDrawer } = useBaseDataView()
+  const { isDrawerOpen, toggleDrawer, hasSettingsPanel } = useBaseDataView()
   const dictionary = useAppDictionary()
   const showGroupsTool = presentation === 'table'
 
@@ -48,15 +48,17 @@ export function BaseDataViewHeaderDrawerTools({
         </button>
       ) : null}
 
-      <button
-        type="button"
-        className="base-data-view-header-toolbar__icon-tool"
-        aria-label={dictionary(EnumAppDictionary.structures.DATAVIEW_VIEW_SETTINGS)}
-        aria-expanded={isDrawerOpen('settings')}
-        onClick={() => toggleDrawer('settings')}
-      >
-        <Settings size={18} strokeWidth={2} aria-hidden="true" />
-      </button>
+      {hasSettingsPanel ? (
+        <button
+          type="button"
+          className="base-data-view-header-toolbar__icon-tool"
+          aria-label={dictionary(EnumAppDictionary.structures.DATAVIEW_VIEW_SETTINGS)}
+          aria-expanded={isDrawerOpen('settings')}
+          onClick={() => toggleDrawer('settings')}
+        >
+          <Settings size={18} strokeWidth={2} aria-hidden="true" />
+        </button>
+      ) : null}
     </div>
   )
 }

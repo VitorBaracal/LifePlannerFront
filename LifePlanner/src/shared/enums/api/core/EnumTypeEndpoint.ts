@@ -17,6 +17,10 @@ export const EnumTypeEndpoint = {
    * Tasks WebServices
    */
   GET_SPRINT: `${ENDPOINT_PREFIX}getSprint`,
+  POST_SPRINT: `${ENDPOINT_PREFIX}postSprint`,
+  PUT_SPRINT: `${ENDPOINT_PREFIX}putSprint`,
+  DELETE_SPRINT: `${ENDPOINT_PREFIX}deleteSprint`,
+  GET_TASK: `${ENDPOINT_PREFIX}getTask`,
 
 } as const
 

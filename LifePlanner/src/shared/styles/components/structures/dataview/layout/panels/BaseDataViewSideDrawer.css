@@ -2,6 +2,16 @@
  * BaseDataView right-side drawer panel styles.
  */
 
+.base-data-view-side-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+
 .base-data-view-side-drawer {
   position: absolute;
   top: 0;
@@ -87,4 +97,9 @@
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
+}
+
+.base-data-view-side-drawer__body > * {
+  flex: 1 1 auto;
+  min-height: 0;
 }

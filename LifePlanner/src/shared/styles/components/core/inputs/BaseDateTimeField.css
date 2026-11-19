@@ -176,6 +176,12 @@
   box-shadow: var(--shadow-surface);
 }
 
+.base-datetime-field__panel--floating {
+  position: fixed;
+  z-index: 1100;
+  width: auto;
+}
+
 .base-datetime-field__calendar {
   display: grid;
   gap: 0.625rem;
@@ -438,7 +444,7 @@
 
 .base-datetime-field__time-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
   gap: 0.75rem;
 }
@@ -455,22 +461,19 @@
   outline-offset: 2px;
 }
 
-.base-datetime-field__time-action--cancel {
-  color: var(--module-accent, var(--color-primary));
+.base-datetime-field__time-action--clear {
+  padding: 0.25rem 0.15rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
   font-size: 0.875rem;
   font-weight: 500;
-  border-radius: var(--radius-sm);
 }
 
-.base-datetime-field__time-action--apply {
-  padding: 0.4375rem 1rem;
-  border-radius: var(--radius-sm);
-  background: var(--module-accent, var(--color-primary));
-  color: #fff;
-  font-size: 0.875rem;
-  font-weight: 600;
+.base-datetime-field__time-action--clear:hover:not(:disabled) {
+  color: var(--color-text);
 }
 
-.base-datetime-field__time-action--apply:focus-visible {
-  outline-offset: 2px;
+.base-datetime-field__time-action--clear:disabled {
+  cursor: default;
+  opacity: 0.45;
 }

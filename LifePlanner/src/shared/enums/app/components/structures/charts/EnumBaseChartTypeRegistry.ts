@@ -38,6 +38,10 @@ export const EnumBaseChartTypeRegistry: Record<BaseChartType, BaseChartTypeRegis
       id: EnumBaseChartType.AREA,
       label: EnumAppDictionary.structures.CHART_AREA,
     },
+    [EnumBaseChartType.GANTT]: {
+      id: EnumBaseChartType.GANTT,
+      label: EnumAppDictionary.structures.CHART_GANTT,
+    },
   }
 
 const IMPLEMENTED_BASE_CHART_TYPES = new Set<BaseChartType>([
@@ -46,6 +50,7 @@ const IMPLEMENTED_BASE_CHART_TYPES = new Set<BaseChartType>([
   EnumBaseChartType.BAR_HORIZONTAL,
   EnumBaseChartType.BAR_STACKED,
   EnumBaseChartType.AREA,
+  EnumBaseChartType.GANTT,
 ])
 
 /**

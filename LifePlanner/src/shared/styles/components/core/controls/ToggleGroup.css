@@ -57,7 +57,7 @@
 }
 
 .toggle-group__option--icon {
-  padding: 0;
+  gap: 0.375rem;
 }
 
 .toggle-group__option:focus-visible {

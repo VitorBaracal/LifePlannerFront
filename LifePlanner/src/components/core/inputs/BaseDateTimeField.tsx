@@ -1,6 +1,9 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Calendar, ChevronLeft, ChevronRight, Clock } from 'lucide-react'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
+import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
+import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   addCalendarMonth,
@@ -30,6 +33,8 @@ import {
   resolveDateTimeFieldSizeClass,
   resolveDateTimeNextParts,
   resolveDateTimeOpenBaseline,
+  resolveDateTimePanelBox,
+  type DateTimePanelBox,
   subtractCalendarMonth,
   toTwentyFourHourTime,
   type CalendarDayCell,
@@ -67,7 +72,7 @@ function BaseDateTimeFieldErrorIcon() {
 /**
  * Created at: 10/09/2026
  * Author: Vitor Guimarães TI
- * Description: Compact datetime field with expandable calendar and typed time selection.
+ * Description: Datetime field. A day or time change is kept at once. Clear empties the value.
  */
 export function BaseDateTimeField({
   size = 'md',
@@ -83,7 +88,10 @@ export function BaseDateTimeField({
   onChange,
   className,
 }: BaseDateTimeFieldProps) {
+  const dictionary = useAppDictionary()
   const containerRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
   const fieldId = useId()
   const labelId = `${fieldId}-label`
   const panelId = `${fieldId}-panel`
@@ -91,6 +99,7 @@ export function BaseDateTimeField({
   const errorId = buildDateTimeFieldErrorId(fieldId)
   const selectedParts = parseIsoToDateTimeParts(value)
   const [isOpen, setIsOpen] = useState(false)
+  const [panelBox, setPanelBox] = useState<DateTimePanelBox | null>(null)
   const [viewYear, setViewYear] = useState(
     () => selectedParts?.year ?? new Date().getFullYear(),
   )
@@ -98,7 +107,6 @@ export function BaseDateTimeField({
     () => selectedParts?.month ?? new Date().getMonth(),
   )
   const [timeDraft, setTimeDraft] = useState<TwelveHourTimeParts>(createDefaultTwelveHourTime)
-  const [timeBaseline, setTimeBaseline] = useState<TwelveHourTimeParts>(createDefaultTwelveHourTime)
   const [hourText, setHourText] = useState(() =>
     formatDateTimeHourInputValue(createDefaultTwelveHourTime()),
   )
@@ -154,7 +162,6 @@ export function BaseDateTimeField({
     const { time: baselineTime } = resolveDateTimeOpenBaseline(value)
 
     setTimeDraft(baselineTime)
-    setTimeBaseline(baselineTime)
     setHourText(formatDateTimeHourInputValue(baselineTime))
     setMinuteText(formatDateTimeMinuteInputValue(baselineTime))
   }, [isOpen, value])
@@ -165,12 +172,12 @@ export function BaseDateTimeField({
     }
 
     function handlePointerDown(event: MouseEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false)
+      const target = event.target as Node
+      if (containerRef.current?.contains(target) || panelRef.current?.contains(target)) {
+        return
       }
+
+      setIsOpen(false)
     }
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -187,6 +194,35 @@ export function BaseDateTimeField({
       document.removeEventListener('keydown', handleKeyDown)
     }
   }, [isOpen])
+
+  useLayoutEffect(() => {
+    if (!isOpen) {
+      setPanelBox(null)
+      return
+    }
+
+    function placePanel() {
+      const trigger = triggerRef.current
+      if (!trigger) {
+        return
+      }
+
+      const rect = trigger.getBoundingClientRect()
+      const height = panelRef.current?.offsetHeight ?? 360
+      setPanelBox(resolveDateTimePanelBox(rect, height, window.innerWidth, window.innerHeight))
+    }
+
+    placePanel()
+    const frame = window.requestAnimationFrame(placePanel)
+    window.addEventListener('resize', placePanel)
+    window.addEventListener('scroll', placePanel, true)
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('resize', placePanel)
+      window.removeEventListener('scroll', placePanel, true)
+    }
+  }, [isOpen, viewMonth, viewYear])
 
   function openPanel() {
     if (disabled) {
@@ -215,17 +251,33 @@ export function BaseDateTimeField({
     setViewMonth(nextMonth.month)
   }
 
+  function publishTime(draft: TwelveHourTimeParts, nextHourText = hourText, nextMinuteText = minuteText) {
+    const committed = commitDateTimeInputDraft(nextHourText, nextMinuteText, draft)
+
+    setHourText(committed.hourText)
+    setMinuteText(committed.minuteText)
+    setTimeDraft(committed.nextDraft)
+
+    if (selectedParts == null) {
+      return
+    }
+
+    const { hours, minutes } = toTwentyFourHourTime(committed.nextDraft)
+    emitChange(resolveDateTimeNextParts(selectedParts, { hours, minutes }))
+  }
+
   function handleDaySelect(day: CalendarDayCell) {
+    const committed = commitDateTimeInputDraft(hourText, minuteText, timeDraft)
+    const { hours, minutes } = toTwentyFourHourTime(committed.nextDraft)
+
     emitChange(
-      resolveDateTimeNextParts(
-        selectedParts,
-        {
-          year: day.year,
-          month: day.month,
-          day: day.day,
-        },
-        day,
-      ),
+      resolveDateTimeNextParts(selectedParts, {
+        year: day.year,
+        month: day.month,
+        day: day.day,
+        hours,
+        minutes,
+      }),
     )
   }
 
@@ -255,34 +307,20 @@ export function BaseDateTimeField({
   function handleHourBlur() {
     const nextHour = normalizeDateTimeHourBlur(hourText, timeDraft.hour)
 
-    setHourText(nextHour.hourText)
-    setTimeDraft((current) => ({ ...current, hour: nextHour.hour }))
+    publishTime({ ...timeDraft, hour: nextHour.hour }, nextHour.hourText, minuteText)
   }
 
   function handleMinuteBlur() {
     const nextMinute = normalizeDateTimeMinuteBlur(minuteText, timeDraft.minute)
-
-    setMinuteText(nextMinute.minuteText)
-    setTimeDraft((current) => ({ ...current, minute: nextMinute.minute }))
+    publishTime({ ...timeDraft, minute: nextMinute.minute }, hourText, nextMinute.minuteText)
   }
 
-  function handleApplyTime() {
-    const committedDraft = commitDateTimeInputDraft(hourText, minuteText, timeDraft)
-
-    setHourText(committedDraft.hourText)
-    setMinuteText(committedDraft.minuteText)
-    setTimeDraft(committedDraft.nextDraft)
-
-    const { hours, minutes } = toTwentyFourHourTime(committedDraft.nextDraft)
-
-    emitChange(resolveDateTimeNextParts(selectedParts, { hours, minutes }))
-    setTimeBaseline(committedDraft.nextDraft)
+  function handleMeridiem(meridiem: TwelveHourTimeParts['meridiem']) {
+    publishTime({ ...timeDraft, meridiem })
   }
 
-  function handleCancelTime() {
-    setTimeDraft(timeBaseline)
-    setHourText(formatDateTimeHourInputValue(timeBaseline))
-    setMinuteText(formatDateTimeMinuteInputValue(timeBaseline))
+  function handleClear() {
+    onChange?.('')
   }
 
   const showFooter = hasError || hasHint
@@ -313,6 +351,7 @@ export function BaseDateTimeField({
       ) : null}
 
       <button
+        ref={triggerRef}
         type="button"
         className={joinClassNames(
           'base-datetime-field__trigger',
@@ -354,12 +393,19 @@ export function BaseDateTimeField({
         </div>
       ) : null}
 
-      {isOpen ? (
+      {isOpen
+        ? createPortal(
         <div
+          ref={panelRef}
           id={panelId}
-          className="base-datetime-field__panel"
+          className="base-datetime-field__panel base-datetime-field__panel--floating"
           role="dialog"
           aria-label={label ? `${label} picker` : ariaLabel ?? 'Date and time picker'}
+          style={
+            panelBox
+              ? { top: panelBox.top, left: panelBox.left, width: panelBox.width }
+              : { visibility: 'hidden' }
+          }
         >
           <div className="base-datetime-field__calendar">
             <div className="base-datetime-field__calendar-header">
@@ -473,9 +519,7 @@ export function BaseDateTimeField({
                         'base-datetime-field__meridiem-button--selected',
                     )}
                     aria-pressed={timeDraft.meridiem === meridiem}
-                    onClick={() =>
-                      setTimeDraft((current) => ({ ...current, meridiem }))
-                    }
+                    onClick={() => handleMeridiem(meridiem)}
                   >
                     {meridiem}
                   </button>
@@ -497,22 +541,18 @@ export function BaseDateTimeField({
             <div className="base-datetime-field__time-actions">
               <button
                 type="button"
-                className="base-datetime-field__time-action base-datetime-field__time-action--cancel"
-                onClick={handleCancelTime}
+                className="base-datetime-field__time-action base-datetime-field__time-action--clear"
+                disabled={value === ''}
+                onClick={handleClear}
               >
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="base-datetime-field__time-action base-datetime-field__time-action--apply"
-                onClick={handleApplyTime}
-              >
-                Apply
+                {dictionary(EnumAppDictionary.core.CLEAR)}
               </button>
             </div>
           </div>
-        </div>
-      ) : null}
+        </div>,
+          document.body,
+        )
+        : null}
     </div>
   )
 }

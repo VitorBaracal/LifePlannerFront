@@ -43,7 +43,7 @@ export class GetSprintCall {
    * Fetches the dynamic filter structure for GET getSprint (structure=true).
    */
   public async executeFilterStructure(
-    request: Pick<RequestGetSprintType, 'page' | 'recordsPerPage'>,
+    request: Pick<RequestGetSprintType, 'currentPage' | 'recordsPerPage'>,
     options?: ApiCallOptions,
   ): Promise<PaginatedDataResponse<ResponseGetSprintFilterStructureType>> {
     const query = buildWebServiceListQueryParams({

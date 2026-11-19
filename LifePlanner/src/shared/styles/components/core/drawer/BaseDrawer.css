@@ -2,7 +2,7 @@
  * Side drawer primitive (portal overlay).
  * Tokens: --color-surface / --overlay / --shadow-surface / --color-border /
  * --color-text / --color-text-muted / --color-focus / --radius-md (z-index 1000).
- * Widths: sm/filter ≈ 380px, md/detail ≈ 480px.
+ * Widths: sm/filter 16–23.75rem, md/detail 18–30rem, shrinking with the viewport.
  */
 
 .base-drawer {
@@ -28,12 +28,19 @@
   animation: base-drawer-backdrop-in 0.28s ease forwards;
 }
 
+.base-drawer:has(.record-detail-drawer) .base-drawer__backdrop {
+  background: rgb(10 18 29 / 55%);
+  backdrop-filter: blur(12px);
+}
+
 .base-drawer__panel {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
-  width: min(100%, 480px);
+  width: clamp(18rem, 32vw, 30rem);
+  min-width: min(18rem, calc(100vw - 3rem));
+  max-width: min(30rem, calc(100vw - 3rem));
   height: 100%;
   max-height: 100%;
   background: var(--color-surface);
@@ -43,11 +50,15 @@
 }
 
 .base-drawer__panel--sm {
-  width: min(100%, 380px);
+  width: clamp(16rem, 28vw, 23.75rem);
+  min-width: min(16rem, calc(100vw - 3rem));
+  max-width: min(23.75rem, calc(100vw - 3rem));
 }
 
 .base-drawer__panel--md {
-  width: min(100%, 480px);
+  width: clamp(18rem, 32vw, 30rem);
+  min-width: min(18rem, calc(100vw - 3rem));
+  max-width: min(30rem, calc(100vw - 3rem));
 }
 
 .base-drawer__panel--right {
@@ -145,14 +156,6 @@
   to {
     opacity: 1;
     transform: translateX(0);
-  }
-}
-
-@media (max-width: 767px) {
-  .base-drawer__panel,
-  .base-drawer__panel--sm,
-  .base-drawer__panel--md {
-    width: 100%;
   }
 }
 
