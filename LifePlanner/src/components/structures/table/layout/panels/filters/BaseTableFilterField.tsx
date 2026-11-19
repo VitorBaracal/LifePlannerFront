@@ -1,3 +1,6 @@
+import { useId } from 'react'
+import { Info } from 'lucide-react'
+import { BaseTooltip } from '@/components/core/tooltip/BaseTooltip'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { WebServiceFilterFieldDataType } from '@/shared/types/api/core/structures/WebServiceFilterFieldDefinitionType'
@@ -23,6 +26,45 @@ type BaseTableFilterFieldProps = {
   readonly onChange: (nextValues: readonly string[]) => void
 }
 
+function FilterFieldDescription({ description }: { readonly description?: string }) {
+  const text = description?.trim()
+
+  if (!text) {
+    return null
+  }
+
+  return (
+    <BaseTooltip content={text} placement="bottom">
+      <button
+        type="button"
+        className="base-table-filter-field__description"
+        aria-label={text}
+      >
+        <Info size={14} strokeWidth={2} aria-hidden="true" />
+      </button>
+    </BaseTooltip>
+  )
+}
+
+function FilterFieldHeading({
+  label,
+  description,
+  labelId,
+}: {
+  readonly label: string
+  readonly description?: string
+  readonly labelId?: string
+}) {
+  return (
+    <div className="base-table-filter-field__heading">
+      <span id={labelId} className="base-table-filter-field__label">
+        {label}
+      </span>
+      <FilterFieldDescription description={description} />
+    </div>
+  )
+}
+
 function EnumFilterField({
   definition,
   values,
@@ -30,12 +72,15 @@ function EnumFilterField({
 }: BaseTableFilterFieldProps) {
   const alternatives = definition.alternatives ?? []
   const dictionary = useAppDictionary()
+  const labelId = useId()
+  const label = formatBaseTableFilterFieldLabel(definition.name)
 
   if (definition.multiValue) {
     return (
       <fieldset className="base-table-filter-field__enum-set">
         <legend className="base-table-filter-field__legend">
-          {formatBaseTableFilterFieldLabel(definition.name)}
+          <span>{label}</span>
+          <FilterFieldDescription description={definition.description} />
         </legend>
         {alternatives.map((alternative) => {
           const checked = values.includes(alternative)
@@ -63,12 +108,15 @@ function EnumFilterField({
   }
 
   return (
-    <label className="base-table-filter-field">
-      <span className="base-table-filter-field__label">
-        {formatBaseTableFilterFieldLabel(definition.name)}
-      </span>
+    <div className="base-table-filter-field">
+      <FilterFieldHeading
+        label={label}
+        description={definition.description}
+        labelId={labelId}
+      />
       <select
         className="base-table-filter-field__select"
+        aria-labelledby={labelId}
         value={values[0] ?? ''}
         onChange={(event) => {
           const nextValue = event.target.value
@@ -83,7 +131,7 @@ function EnumFilterField({
           </option>
         ))}
       </select>
-    </label>
+    </div>
   )
 }
 
@@ -92,43 +140,51 @@ function ScalarFilterField({
   values,
   onChange,
 }: BaseTableFilterFieldProps) {
+  const dictionary = useAppDictionary()
+  const label = formatBaseTableFilterFieldLabel(definition.name)
   const isNumeric =
     definition.type === WebServiceFilterFieldDataType.LONG ||
     definition.type === WebServiceFilterFieldDataType.INTEGER
   if (definition.type === WebServiceFilterFieldDataType.TIMESTAMP) {
     return (
-      <BaseDateTimeField
-        className="base-table-filter-field__input"
-        label={formatBaseTableFilterFieldLabel(definition.name)}
-        value={values[0] ?? ''}
-        placeholder={definition.description}
-        onChange={(isoValue) => onChange(isoValue ? [isoValue] : [])}
-      />
+      <div className="base-table-filter-field">
+        <FilterFieldHeading label={label} description={definition.description} />
+        <BaseDateTimeField
+          className="base-table-filter-field__input"
+          ariaLabel={label}
+          value={values[0] ?? ''}
+          placeholder={dictionary(EnumAppDictionary.structures.TABLE_DATE_PLACEHOLDER)}
+          onChange={(isoValue) => onChange(isoValue ? [isoValue] : [])}
+        />
+      </div>
     )
   }
 
   return (
-    <BaseTextField
-      className="base-table-filter-field__input"
-      label={formatBaseTableFilterFieldLabel(definition.name)}
-      type={isNumeric ? 'number' : 'text'}
-      value={values.join(', ')}
-      placeholder={
-        definition.multiValue
-          ? 'Comma-separated values'
-          : definition.description
-      }
-      onChange={(event) => {
-        const nextInput = event.target.value
-
-        if (definition.multiValue) {
-          onChange(parseMultiValueFilterInput(nextInput))
-          return
+    <div className="base-table-filter-field">
+      <FilterFieldHeading label={label} description={definition.description} />
+      <BaseTextField
+        className="base-table-filter-field__input"
+        ariaLabel={label}
+        type={isNumeric ? 'number' : 'text'}
+        value={values.join(', ')}
+        placeholder={
+          definition.multiValue
+            ? dictionary(EnumAppDictionary.structures.TABLE_FILTER_VALUES)
+            : undefined
         }
+        onChange={(event) => {
+          const nextInput = event.target.value
 
-        onChange(nextInput.trim() ? [nextInput.trim()] : [])
-      }}
-    />
+          if (definition.multiValue) {
+            onChange(parseMultiValueFilterInput(nextInput))
+            return
+          }
+
+          onChange(nextInput.trim() ? [nextInput.trim()] : [])
+        }}
+      />
+    </div>
   )
 }
 
@@ -173,9 +229,6 @@ export function BaseTableFilterFieldList({
             values={values[definition.name] ?? []}
             onChange={(nextValues) => handleFieldChange(definition.name, nextValues)}
           />
-          {definition.description ? (
-            <p className="base-table-filter-field-list__hint">{definition.description}</p>
-          ) : null}
         </div>
       ))}
     </div>

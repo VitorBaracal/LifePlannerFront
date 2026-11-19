@@ -169,6 +169,8 @@ export const EnumAppDictionary = {
     TABLE_ENTITY_FILTERS: 'structures.table.entityFilters',
     TABLE_DATE_FILTERS: 'structures.table.dateFilters',
     TABLE_ANY: 'structures.table.any',
+    TABLE_FILTER_VALUES: 'structures.table.filterValues',
+    TABLE_DATE_PLACEHOLDER: 'structures.table.datePlaceholder',
     TABLE_NO_FIELDS: 'structures.table.noFields',
     TABLE_SHOW: 'structures.table.show',
     TABLE_EXPORT_CSV: 'structures.table.exportCsv',

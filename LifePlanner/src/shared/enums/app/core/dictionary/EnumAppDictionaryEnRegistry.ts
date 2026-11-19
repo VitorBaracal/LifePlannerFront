@@ -158,6 +158,8 @@ export const EnumAppDictionaryEnRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.structures.TABLE_ENTITY_FILTERS]: 'Entity filters',
   [EnumAppDictionary.structures.TABLE_DATE_FILTERS]: 'Date filters',
   [EnumAppDictionary.structures.TABLE_ANY]: 'Any',
+  [EnumAppDictionary.structures.TABLE_FILTER_VALUES]: 'Comma-separated values',
+  [EnumAppDictionary.structures.TABLE_DATE_PLACEHOLDER]: 'Select date and time',
   [EnumAppDictionary.structures.TABLE_NO_FIELDS]: 'No fields available.',
   [EnumAppDictionary.structures.TABLE_SHOW]: 'Show',
   [EnumAppDictionary.structures.TABLE_EXPORT_CSV]: 'Export As CSV',

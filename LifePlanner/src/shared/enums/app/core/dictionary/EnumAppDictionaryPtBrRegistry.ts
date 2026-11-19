@@ -158,6 +158,8 @@ export const EnumAppDictionaryPtBrRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.structures.TABLE_ENTITY_FILTERS]: 'Filtros da entidade',
   [EnumAppDictionary.structures.TABLE_DATE_FILTERS]: 'Filtros de data',
   [EnumAppDictionary.structures.TABLE_ANY]: 'Qualquer',
+  [EnumAppDictionary.structures.TABLE_FILTER_VALUES]: 'Valores separados por vírgula',
+  [EnumAppDictionary.structures.TABLE_DATE_PLACEHOLDER]: 'Selecione data e hora',
   [EnumAppDictionary.structures.TABLE_NO_FIELDS]: 'Nenhum campo disponível.',
   [EnumAppDictionary.structures.TABLE_SHOW]: 'Mostrar',
   [EnumAppDictionary.structures.TABLE_EXPORT_CSV]: 'Exportar como CSV',
