@@ -21,6 +21,10 @@ export const EnumTypeEndpoint = {
   PUT_SPRINT: `${ENDPOINT_PREFIX}putSprint`,
   DELETE_SPRINT: `${ENDPOINT_PREFIX}deleteSprint`,
   GET_TASK: `${ENDPOINT_PREFIX}getTask`,
+  POST_TASK: `${ENDPOINT_PREFIX}postTask`,
+  PUT_TASK: `${ENDPOINT_PREFIX}putTask`,
+  DELETE_TASK: `${ENDPOINT_PREFIX}deleteTask`,
+  FINISH_TASK: `${ENDPOINT_PREFIX}finishTask`,
 
 } as const
 

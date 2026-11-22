@@ -4,6 +4,7 @@ import type { PaginatedDataResponse } from '@/shared/api/core/structures/Paginat
 import { EnumTypeEndpoint } from '@/shared/enums/api/core/EnumTypeEndpoint'
 import { EnumTypeMethod } from '@/shared/enums/api/core/EnumTypeMethod'
 import type { RequestGetTaskType } from '@/shared/types/api/modules/tsk/task/webServiceGetTask/structures/RequestGetTaskType'
+import type { ResponseGetTaskFilterStructureType } from '@/shared/types/api/modules/tsk/task/webServiceGetTask/types/ResponseGetTaskFilterStructureType'
 import type { ResponseGetTaskRowType } from '@/shared/types/api/modules/tsk/task/webServiceGetTask/types/ResponseGetTaskRowType'
 import { buildWebServiceListQueryParams } from '@/shared/utils/api/core/buildWebServiceListQueryParams'
 
@@ -37,6 +38,26 @@ export class GetTaskCall {
       undefined,
       options,
     )
+
+    return this.apiManager.resolvePaginatedResponse(response)
+  }
+
+  /**
+   * Fetches the dynamic filter structure for GET getTask (structure=true).
+   */
+  public async executeFilterStructure(
+    request: Pick<RequestGetTaskType, 'currentPage' | 'recordsPerPage'>,
+    options?: ApiCallOptions,
+  ): Promise<PaginatedDataResponse<ResponseGetTaskFilterStructureType>> {
+    const query = buildWebServiceListQueryParams({
+      ...request,
+      structure: true,
+    })
+    const endpoint = `${EnumTypeEndpoint.GET_TASK}?${query.toString()}` as EnumTypeEndpoint
+
+    const response = await this.apiManager.call<
+      BaseResponse<ResponseGetTaskFilterStructureType>
+    >(EnumTypeMethod.GET, endpoint, undefined, options)
 
     return this.apiManager.resolvePaginatedResponse(response)
   }
