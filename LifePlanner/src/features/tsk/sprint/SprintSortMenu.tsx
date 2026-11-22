@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUp, Check, ChevronDown } from 'lucide-react'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
-import { useSprintPopover } from '@/shared/hooks/modules/tsk/sprint/useSprintPopover'
+import { useTskPopover } from '@/shared/hooks/modules/tsk/useTskPopover'
 import type { BaseTableSortState } from '@/shared/types/app/components/structures/table/core/BaseTableTypes'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import { SprintSortColumn } from '@/shared/utils/modules/tsk/sprint/sortSprintRows'
@@ -10,21 +10,26 @@ import { SprintSortColumn } from '@/shared/utils/modules/tsk/sprint/sortSprintRo
  * Created at: 18/11/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
- * Description: Sort menu for the sprint overview: field, then ascending or descending.
+ * Description: Sort menu for the sprint overview: field, then ascending or descending. Another list can pass its own fields.
  */
+
+export type SprintSortMenuColumn = {
+  readonly id: string
+  readonly label: string
+}
 
 export type SprintSortMenuProps = {
   readonly sort: BaseTableSortState | null
+  readonly columns?: readonly SprintSortMenuColumn[]
   readonly onChange: (sort: BaseTableSortState) => void
 }
 
-export function SprintSortMenu({ sort, onChange }: SprintSortMenuProps) {
+export function SprintSortMenu({ sort, columns: columnsProp, onChange }: SprintSortMenuProps) {
   const dictionary = useAppDictionary()
-  const { open, setOpen, rootRef } = useSprintPopover()
-  const columnId = sort?.columnId ?? SprintSortColumn.PERIOD
+  const { open, setOpen, rootRef } = useTskPopover()
   const direction = sort?.direction ?? 'asc'
 
-  const columns = [
+  const columns = columnsProp ?? [
     { id: SprintSortColumn.NAME, label: dictionary(EnumAppDictionary.tsk.SPRINT_SORT_SPRINT) },
     { id: SprintSortColumn.STATUS, label: dictionary(EnumAppDictionary.tsk.SPRINT_STATUS) },
     { id: SprintSortColumn.PERIOD, label: dictionary(EnumAppDictionary.tsk.SPRINT_SORT_PERIOD) },
@@ -32,6 +37,7 @@ export function SprintSortMenu({ sort, onChange }: SprintSortMenuProps) {
     { id: SprintSortColumn.PRIORITY, label: dictionary(EnumAppDictionary.tsk.SPRINT_PRIORITY) },
     { id: SprintSortColumn.OVERDUE, label: dictionary(EnumAppDictionary.tsk.SPRINT_SORT_OVERDUE) },
   ]
+  const columnId = sort?.columnId ?? columnsProp?.[0]?.id ?? SprintSortColumn.PERIOD
   const current = columns.find((column) => column.id === columnId) ?? columns[0]
   const Arrow = direction === 'asc' ? ArrowUp : ArrowDown
 

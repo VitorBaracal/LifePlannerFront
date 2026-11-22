@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from 'react'
  * Created at: 18/11/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
- * Description: Open state for a sprint toolbar menu that closes on outside click and Escape.
+ * Description: Open state for a Tasks dropdown that closes on outside click and Escape.
  */
 
 /**
  * Keeps a menu open until the pointer leaves the root or Escape is pressed.
  */
-export function useSprintPopover() {
+export function useTskPopover() {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 

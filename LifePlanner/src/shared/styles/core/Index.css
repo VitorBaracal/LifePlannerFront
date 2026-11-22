@@ -80,6 +80,8 @@
 @import '../components/modules/fnt/navigation/topbar/TopBar.css';
 @import '../components/modules/fnt/navigation/profile/ProfileDropdown.css';
 @import '../components/modules/fnt/navigation/sidebar/SideBar.css';
+@import '../components/modules/tsk/dropdown/TskOptionPill.css';
+@import '../components/modules/tsk/dropdown/TskQuickFilter.css';
 @import '../components/structures/table/core/BaseTable.css';
 @import '../components/structures/table/grouping/BaseTableGroupedView.css';
 @import '../components/structures/table/actions/BaseTableRowActionsMenu.css';
