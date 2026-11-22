@@ -1,0 +1,66 @@
+/**
+ * Created at: 22/11/2026
+ * Author: Vitor Guimarães TI
+ * Description: Activity list for a record page. A marker, a label, and the time.
+ */
+
+.record-activity {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-activity__item {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+}
+
+.record-activity__item:last-child {
+  padding-bottom: 0;
+}
+
+.record-activity__item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 1.75rem;
+  bottom: 0.25rem;
+  left: 0.8125rem;
+  width: 1px;
+  background: var(--color-border);
+}
+
+.record-activity__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  color: var(--color-text-secondary);
+}
+
+.record-activity__item--completed .record-activity__icon {
+  background: color-mix(in srgb, var(--success) 16%, transparent);
+  color: var(--success);
+}
+
+.record-activity__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding-top: 0.2rem;
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.record-activity__body time {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}

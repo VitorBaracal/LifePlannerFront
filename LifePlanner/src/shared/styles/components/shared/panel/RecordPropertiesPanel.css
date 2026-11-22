@@ -1,0 +1,108 @@
+/**
+ * Record properties column of a detail page. Label on the left, value on the right.
+ */
+
+.record-properties-panel {
+  min-width: 0;
+}
+
+.record-properties-panel__title {
+  margin: 0 0 0.75rem;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.record-properties-panel__rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.record-properties-panel__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 8rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.record-properties-panel__row:has(.tsk-inline-edit__pencil) {
+  cursor: pointer;
+}
+
+.record-properties-panel__row .tsk-inline-edit:not(.is-editing),
+.record-properties-panel__row .tsk-value-select {
+  position: relative;
+}
+
+.record-properties-panel__row .tsk-inline-edit__pencil {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: calc(100% + 0.35rem);
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  opacity: 0;
+  transform: translateY(-50%);
+}
+
+.record-properties-panel__row .tsk-inline-edit__pencil svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.record-properties-panel__row .tsk-inline-edit__pencil:hover:not(:disabled),
+.record-properties-panel__row .tsk-inline-edit__pencil:active:not(:disabled) {
+  background: transparent;
+  color: var(--color-text-muted);
+  transform: translateY(-50%);
+}
+
+.record-properties-panel__row:hover .tsk-inline-edit__pencil,
+.record-properties-panel__row:focus-within .tsk-inline-edit__pencil,
+.record-properties-panel__row .tsk-value-select.is-open .tsk-inline-edit__pencil,
+.record-properties-panel__row .tsk-inline-edit__pencil[aria-busy='true'] {
+  opacity: 1;
+}
+
+.record-properties-panel__row:last-child {
+  border-bottom: 0;
+}
+
+.record-properties-panel__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.record-properties-panel__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.record-properties-panel__value {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.record-properties-panel__footer {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}

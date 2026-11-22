@@ -1,0 +1,32 @@
+/**
+ * Created at: 22/11/2026
+ * Author: Vitor Guimarães TI
+ * Description: Breadcrumb trail for a record page.
+ */
+
+.record-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.record-breadcrumbs a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.record-breadcrumbs a:hover {
+  color: var(--module-accent, var(--color-primary));
+  text-decoration: underline;
+}
+
+.record-breadcrumbs [aria-current='page'] {
+  max-width: 24rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

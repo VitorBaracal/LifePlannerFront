@@ -52,8 +52,14 @@
 @import '../components/structures/dataview/layout/panels/BaseDataViewSideDrawer.css';
 @import '../components/structures/dataview/layout/bulk/BaseDataViewBulkBar.css';
 @import '../components/shared/modal/CreateModal.css';
+@import '../components/shared/navigation/RecordBreadcrumbs.css';
 @import '../components/shared/drawer/RecordDetailDrawer.css';
 @import '../components/shared/panel/DashboardPanel.css';
+@import '../components/shared/panel/RecordDetailHeader.css';
+@import '../components/shared/panel/RecordDetailLayout.css';
+@import '../components/shared/panel/RecordDescription.css';
+@import '../components/shared/panel/RecordActivity.css';
+@import '../components/shared/panel/RecordPropertiesPanel.css';
 @import '../features/tsk/sprint/CreateSprintModal.css';
 @import '../features/tsk/sprint/SprintRecord.css';
 @import '../features/tsk/sprint/SprintTaskList.css';
