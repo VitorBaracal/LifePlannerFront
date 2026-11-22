@@ -1,0 +1,54 @@
+/**
+ * Read value with a pencil that opens a single-choice menu. Menu rows mark the current option.
+ */
+
+.tsk-value-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tsk-value-select__value {
+  display: inline-flex;
+  flex: none;
+  white-space: nowrap;
+}
+
+.tsk-value-select__menu {
+  min-width: 12rem;
+  box-sizing: border-box;
+}
+
+.tsk-value-select__menu .tsk-dropdown-menu__options {
+  gap: 2px;
+}
+
+.tsk-value-select__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.25rem 0.4rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tsk-value-select__item:hover,
+.tsk-value-select__item:focus-visible,
+.tsk-value-select__item.is-selected {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+.tsk-value-select__item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}

@@ -136,6 +136,11 @@
   --badge-bg: var(--badge-status-finished-bg);
 }
 
+.base-table-badge--group-header.base-table-badge--status-cancelled {
+  --badge-accent: var(--badge-status-cancelled-text);
+  --badge-bg: var(--badge-status-cancelled-bg);
+}
+
 .base-table-badge--group-header.base-table-badge--priority-low {
   --badge-accent: var(--badge-priority-low-text);
   --badge-bg: var(--badge-priority-low-bg);

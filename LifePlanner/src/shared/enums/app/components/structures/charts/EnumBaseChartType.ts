@@ -12,6 +12,7 @@ export const EnumBaseChartType = {
   BAR_STACKED: 'bar-stacked',
   AREA: 'area',
   GANTT: 'gantt',
+  DONUT: 'donut',
 } as const
 
 export type BaseChartType = (typeof EnumBaseChartType)[keyof typeof EnumBaseChartType]

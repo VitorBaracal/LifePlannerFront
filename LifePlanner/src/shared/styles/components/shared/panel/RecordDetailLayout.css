@@ -1,0 +1,53 @@
+/**
+ * Created at: 22/11/2026
+ * Author: Vitor Guimarães TI
+ * Description: Record page body. Content on the left, properties column on the right.
+ */
+
+.record-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+  gap: 1rem;
+  align-items: start;
+}
+
+.record-detail-layout__main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.record-detail-layout > .record-properties-panel {
+  position: sticky;
+  top: 0;
+}
+
+.record-detail-section__head {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.record-detail-section__title {
+  margin: 0 0 0.85rem;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.record-detail-section__head .record-detail-section__title {
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .record-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .record-detail-layout > .record-properties-panel {
+    position: static;
+    order: -1;
+  }
+}

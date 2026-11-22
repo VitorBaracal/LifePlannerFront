@@ -1,14 +1,12 @@
 /**
- * Sprint overview toolbar: quick filters and the sort menu.
+ * Sprint overview toolbar: the sort menu and the board body. Quick filters live in the Tasks dropdown components.
  */
 
-.sprint-quick-filter,
 .sprint-sort {
   position: relative;
   flex: 0 0 auto;
 }
 
-.sprint-quick-filter__trigger,
 .sprint-sort__trigger {
   display: inline-flex;
   align-items: center;
@@ -25,35 +23,17 @@
   cursor: pointer;
 }
 
-.sprint-quick-filter__trigger:hover,
 .sprint-sort__trigger:hover,
-.sprint-quick-filter__trigger.is-open,
 .sprint-sort__trigger.is-open {
   border-color: var(--color-border);
   background: var(--search-field-background);
 }
 
-.sprint-quick-filter__trigger:focus-visible,
 .sprint-sort__trigger:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
-.sprint-quick-filter__count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 1.15rem;
-  height: 1.15rem;
-  padding: 0 0.3rem;
-  border-radius: 999px;
-  background: var(--dv-accent, var(--color-primary));
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.sprint-quick-filter__menu,
 .sprint-sort__menu {
   position: absolute;
   z-index: 30;
@@ -67,13 +47,6 @@
   box-shadow: 0 12px 32px rgb(17 28 43 / 16%);
 }
 
-.sprint-quick-filter__menu {
-  width: max-content;
-  min-width: 11.25rem;
-  padding: 12px;
-}
-
-.sprint-quick-filter__head,
 .sprint-sort__heading {
   display: flex;
   align-items: center;
@@ -84,115 +57,6 @@
   color: var(--color-text);
   font-size: 0.8125rem;
   font-weight: 600;
-}
-
-.sprint-quick-filter__head {
-  padding: 0 2px;
-  margin-bottom: 10px;
-}
-
-.sprint-quick-filter__clear {
-  min-height: 0;
-  padding: 0.1rem 0.35rem;
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-.sprint-quick-filter__options {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sprint-quick-filter__option .base-checkbox {
-  align-items: center;
-  width: 100%;
-  min-height: 24px;
-  padding: 2px 0;
-}
-
-.sprint-quick-filter__option .base-checkbox__label {
-  display: inline-flex;
-  width: auto;
-}
-
-.sprint-quick-filter__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 22px;
-  padding: 0 8px 0 6px;
-  border-radius: var(--r-sm);
-  background: var(--quick-filter-bg, var(--surface-sunken));
-  color: var(--quick-filter-fg, var(--text-secondary));
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  white-space: nowrap;
-}
-
-.sprint-quick-filter__mark {
-  display: inline-flex;
-  flex: none;
-  color: var(--quick-filter-ic, currentColor);
-}
-
-.sprint-quick-filter__mark svg {
-  display: block;
-  width: 14px;
-  height: 14px;
-}
-
-.sprint-quick-filter__option--launched {
-  --quick-filter-bg: var(--surface-sunken);
-  --quick-filter-fg: var(--text-secondary);
-  --quick-filter-ic: var(--text-muted);
-}
-
-.sprint-quick-filter__option--in-progress {
-  --quick-filter-bg: var(--info-bg);
-  --quick-filter-fg: var(--info-text);
-  --quick-filter-ic: var(--info);
-}
-
-.sprint-quick-filter__option--suspended {
-  --quick-filter-bg: var(--warning-bg);
-  --quick-filter-fg: var(--warning-text);
-  --quick-filter-ic: var(--warning-icon);
-}
-
-.sprint-quick-filter__option--finished {
-  --quick-filter-bg: var(--success-bg);
-  --quick-filter-fg: var(--success-text);
-  --quick-filter-ic: var(--success);
-}
-
-.sprint-quick-filter__option--low {
-  --quick-filter-bg: var(--info-bg);
-  --quick-filter-fg: var(--info-text);
-  --quick-filter-ic: var(--info);
-}
-
-.sprint-quick-filter__option--medium {
-  --quick-filter-bg: var(--warning-bg);
-  --quick-filter-fg: var(--badge-priority-medium-text);
-  --quick-filter-ic: var(--warning-icon);
-}
-
-.sprint-quick-filter__option--high {
-  --quick-filter-bg: var(--badge-priority-high-bg);
-  --quick-filter-fg: var(--badge-priority-high-text);
-  --quick-filter-ic: var(--badge-priority-high-text);
-}
-
-.sprint-quick-filter__option--critical {
-  --quick-filter-bg: var(--danger-bg);
-  --quick-filter-fg: var(--danger-text);
-  --quick-filter-ic: var(--danger);
 }
 
 .sprint-sort__item {

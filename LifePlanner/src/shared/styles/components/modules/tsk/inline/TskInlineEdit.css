@@ -1,0 +1,38 @@
+/**
+ * Read value with a pencil beside it. In the properties column the pencil shows when the row is hovered.
+ */
+
+.tsk-inline-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tsk-inline-edit.is-editing {
+  display: flex;
+  width: 100%;
+}
+
+.tsk-inline-edit__value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tsk-inline-edit__pencil {
+  flex: none;
+  color: var(--color-text-muted);
+  opacity: 0.55;
+  transition:
+    opacity 0.15s ease,
+    color 0.15s ease;
+}
+
+.tsk-inline-edit:hover .tsk-inline-edit__pencil,
+.tsk-value-select:hover .tsk-inline-edit__pencil,
+.tsk-value-select.is-open .tsk-inline-edit__pencil,
+.tsk-inline-edit__pencil:focus-visible {
+  color: var(--color-text-muted);
+  opacity: 1;
+}

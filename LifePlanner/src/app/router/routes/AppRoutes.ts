@@ -9,7 +9,8 @@ export const AppRoutes = {
   HOME: '/home',
   TASKS_DASHBOARD: '/tasks/dashboard',
   TASKS_SPRINTS: '/tasks/sprints',
-  TASKS_MY_TASKS: '/tasks/my-tasks',
+  TASKS_TASKS: '/tasks/tasks',
+  TASKS_TASK_DETAIL: '/tasks/tasks/:taskId',
   FINANCE_OVERVIEW: '/finance/overview',
   TRAVEL_TRIPS: '/travel/trips',
 } as const

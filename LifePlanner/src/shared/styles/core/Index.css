@@ -52,7 +52,14 @@
 @import '../components/structures/dataview/layout/panels/BaseDataViewSideDrawer.css';
 @import '../components/structures/dataview/layout/bulk/BaseDataViewBulkBar.css';
 @import '../components/shared/modal/CreateModal.css';
+@import '../components/shared/navigation/RecordBreadcrumbs.css';
 @import '../components/shared/drawer/RecordDetailDrawer.css';
+@import '../components/shared/panel/DashboardPanel.css';
+@import '../components/shared/panel/RecordDetailHeader.css';
+@import '../components/shared/panel/RecordDetailLayout.css';
+@import '../components/shared/panel/RecordDescription.css';
+@import '../components/shared/panel/RecordActivity.css';
+@import '../components/shared/panel/RecordPropertiesPanel.css';
 @import '../features/tsk/sprint/CreateSprintModal.css';
 @import '../features/tsk/sprint/SprintRecord.css';
 @import '../features/tsk/sprint/SprintTaskList.css';
@@ -61,6 +68,12 @@
 @import '../features/tsk/sprint/SprintStatusSummary.css';
 @import '../features/tsk/sprint/SprintGantt.css';
 @import '../features/tsk/sprint/SprintEditDrawer.css';
+@import '../features/tsk/task/TaskRecord.css';
+@import '../features/tsk/task/TaskDayList.css';
+@import '../features/tsk/task/TaskDashboard.css';
+@import '../features/tsk/task/TaskSprintPicker.css';
+@import '../features/tsk/task/detail/TaskDetail.css';
+@import '../features/tsk/task/detail/TaskDetail.css';
 @import '../components/shared/menu/BasePointerMenu.css';
 @import '../components/structures/cards/BaseDataViewCardGrid.css';
 @import '../components/structures/list/core/BaseRecordList.css';
@@ -74,11 +87,18 @@
 @import '../components/structures/timeline/core/BaseTimeline.css';
 @import '../components/structures/charts/core/BaseChart.css';
 @import '../components/structures/charts/types/BaseChartGanttView.css';
+@import '../components/structures/charts/types/BaseChartDonutView.css';
 @import '../components/structures/charts/cartesian/tooltip/BaseChartTooltipContent.css';
 @import '../components/shared/inputs/BaseDateRangeField.css';
 @import '../components/modules/fnt/navigation/topbar/TopBar.css';
 @import '../components/modules/fnt/navigation/profile/ProfileDropdown.css';
 @import '../components/modules/fnt/navigation/sidebar/SideBar.css';
+@import '../components/modules/tsk/dropdown/TskOptionPill.css';
+@import '../components/modules/tsk/dropdown/TskQuickFilter.css';
+@import '../components/modules/tsk/dropdown/TskValueSelect.css';
+@import '../components/modules/tsk/inline/TskInlineEdit.css';
+@import '../components/modules/tsk/dropdown/TskValueSelect.css';
+@import '../components/modules/tsk/inline/TskInlineEdit.css';
 @import '../components/structures/table/core/BaseTable.css';
 @import '../components/structures/table/grouping/BaseTableGroupedView.css';
 @import '../components/structures/table/actions/BaseTableRowActionsMenu.css';
@@ -107,6 +127,8 @@
  */
 @import '../pages/modules/usr/LoginPage.css';
 @import '../pages/modules/ModulePage.css';
-@import '../pages/modules/tsk/TasksMyTasksPage.css';
+@import '../pages/modules/tsk/TasksTasksPage.css';
+@import '../pages/modules/tsk/TasksTaskDetailPage.css';
+@import '../pages/modules/tsk/TasksTaskDetailPage.css';
 @import '../pages/modules/tsk/TasksSprintsPage.css';
 @import '../pages/modules/sys/HomePage.css';

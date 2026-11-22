@@ -102,6 +102,10 @@
   --status-icon: var(--success);
 }
 
+.base-table-badge--status-cancelled.sprint-status-badge {
+  --status-icon: var(--danger);
+}
+
 .sprint-record__foot {
   display: flex;
   align-items: center;

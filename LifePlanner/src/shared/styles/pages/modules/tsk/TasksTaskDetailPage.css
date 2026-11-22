@@ -1,0 +1,8 @@
+/**
+ * Task detail page shell. The shared record layout owns the two columns.
+ */
+
+.tasks-task-detail-page {
+  gap: 1.25rem;
+  overflow-y: auto;
+}

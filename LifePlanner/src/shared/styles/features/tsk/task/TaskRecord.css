@@ -1,0 +1,135 @@
+/**
+ * Task card on top of the sprint card. Tags, the sprint, and the due label sit below the title.
+ */
+
+.task-record {
+  height: 100%;
+}
+
+.task-record__description {
+  height: calc(0.8125rem * 1.45 * 2);
+}
+
+.task-record__description--empty {
+  color: var(--color-text-muted);
+}
+
+.task-record__foot {
+  margin-top: auto;
+}
+
+.task-record--closed .task-record__title {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--color-text-muted) 60%, transparent);
+}
+
+.task-record__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-record__tag {
+  --task-tag-color: var(--chart-6);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 10rem;
+  padding: 0.1rem 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--task-tag-color) 14%, transparent);
+  color: var(--color-text-secondary);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.task-record__tag::before {
+  content: '';
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--task-tag-color);
+}
+
+.task-record__tag--more {
+  background: color-mix(in srgb, var(--color-text-muted) 12%, transparent);
+}
+
+.task-record__tag--more::before {
+  content: none;
+}
+
+.task-record__sprint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.task-record__sprint svg {
+  flex: none;
+}
+
+.task-record__sprint span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-record__meta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.task-table__sprint {
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.task-due {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.task-due--overdue,
+.task-due--today {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.task-due--overdue {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger-text);
+}
+
+.task-due--today {
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+  color: var(--warning-text);
+}
+
+.task-due--tomorrow,
+.task-due--soon {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}

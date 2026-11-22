@@ -34,10 +34,19 @@
   background: var(--color-grid-border);
 }
 
+.base-data-view-card-grid:has(.task-record) {
+  align-items: stretch;
+}
+
 .base-data-view-card-grid__item {
   position: relative;
   display: flex;
   min-width: 0;
+}
+
+.base-data-view-card-grid__item:has(.task-record),
+.base-data-view-card-grid__item:has(.task-record) .base-data-view-card-grid__body {
+  height: 100%;
 }
 
 .base-data-view-card-grid__body {

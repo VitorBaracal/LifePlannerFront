@@ -1,0 +1,66 @@
+/**
+ * Created at: 20/11/2026
+ * Author: Vitor Guimarães TI
+ * Description: Dashboard panel. Header row, then a body that a chart or a list fills. A chart inside drops its own frame.
+ */
+
+.dashboard-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.dashboard-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.dashboard-panel__heading {
+  min-width: 0;
+}
+
+.dashboard-panel__title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dashboard-panel__subtitle {
+  margin: 0.15rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.dashboard-panel__actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dashboard-panel__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dashboard-panel__body > .base-chart {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.dashboard-panel__body > .base-chart .base-chart__viewport {
+  padding: 0;
+}
+
+.dashboard-panel__body > .base-chart-donut {
+  padding: 0;
+}

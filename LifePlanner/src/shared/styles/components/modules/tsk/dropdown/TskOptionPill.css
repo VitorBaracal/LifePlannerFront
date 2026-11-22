@@ -1,0 +1,84 @@
+/**
+ * Tinted option pill shared by the Tasks dropdowns. Tones follow the status and priority ids.
+ */
+
+.tsk-option-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px 0 6px;
+  border-radius: var(--r-sm);
+  background: var(--tsk-pill-bg, var(--surface-sunken));
+  color: var(--tsk-pill-fg, var(--text-secondary));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.tsk-option-pill__mark {
+  display: inline-flex;
+  flex: none;
+  color: var(--tsk-pill-ic, currentColor);
+}
+
+.tsk-option-pill__mark svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.tsk-option-pill--launched {
+  --tsk-pill-bg: var(--surface-sunken);
+  --tsk-pill-fg: var(--text-secondary);
+  --tsk-pill-ic: var(--text-muted);
+}
+
+.tsk-option-pill--in-progress {
+  --tsk-pill-bg: var(--info-bg);
+  --tsk-pill-fg: var(--info-text);
+  --tsk-pill-ic: var(--info);
+}
+
+.tsk-option-pill--suspended {
+  --tsk-pill-bg: var(--warning-bg);
+  --tsk-pill-fg: var(--warning-text);
+  --tsk-pill-ic: var(--warning-icon);
+}
+
+.tsk-option-pill--finished {
+  --tsk-pill-bg: var(--success-bg);
+  --tsk-pill-fg: var(--success-text);
+  --tsk-pill-ic: var(--success);
+}
+
+.tsk-option-pill--cancelled {
+  --tsk-pill-bg: var(--danger-bg);
+  --tsk-pill-fg: var(--danger-text);
+  --tsk-pill-ic: var(--danger);
+}
+
+.tsk-option-pill--low {
+  --tsk-pill-bg: var(--info-bg);
+  --tsk-pill-fg: var(--info-text);
+  --tsk-pill-ic: var(--info);
+}
+
+.tsk-option-pill--medium {
+  --tsk-pill-bg: var(--warning-bg);
+  --tsk-pill-fg: var(--badge-priority-medium-text);
+  --tsk-pill-ic: var(--warning-icon);
+}
+
+.tsk-option-pill--high {
+  --tsk-pill-bg: var(--badge-priority-high-bg);
+  --tsk-pill-fg: var(--badge-priority-high-text);
+  --tsk-pill-ic: var(--badge-priority-high-text);
+}
+
+.tsk-option-pill--critical {
+  --tsk-pill-bg: var(--danger-bg);
+  --tsk-pill-fg: var(--danger-text);
+  --tsk-pill-ic: var(--danger);
+}

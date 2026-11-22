@@ -51,7 +51,7 @@ import {
 import { SprintProgressBar } from '@/features/tsk/sprint/SprintProgressBar'
 import { SprintAppliedFilters } from '@/features/tsk/sprint/SprintAppliedFilters'
 import { SprintPriorityIcon } from '@/features/tsk/sprint/SprintPriorityIcon'
-import { SprintQuickFilter } from '@/features/tsk/sprint/SprintQuickFilter'
+import { TskQuickFilter } from '@/components/modules/tsk/dropdown/TskQuickFilter'
 import { SprintStatusIcon } from '@/features/tsk/sprint/SprintStatusIcon'
 import { SprintRecord } from '@/features/tsk/sprint/SprintRecord'
 import { SprintSortMenu } from '@/features/tsk/sprint/SprintSortMenu'
@@ -298,7 +298,7 @@ export function SprintBoard({
           toolbarAlign="start"
           quickFilter={
             <>
-              <SprintQuickFilter
+              <TskQuickFilter
                 label={dictionary(EnumAppDictionary.tsk.SPRINT_STATUS)}
                 value={statusFilter}
                 options={getSprintStatusList().map((status) => ({
@@ -309,7 +309,7 @@ export function SprintBoard({
                 }))}
                 onChange={(next) => onStatusFilterChange(next.filter(isSprintStatus))}
               />
-              <SprintQuickFilter
+              <TskQuickFilter
                 label={dictionary(EnumAppDictionary.tsk.SPRINT_PRIORITY)}
                 value={priorityFilter}
                 options={getSprintPriorityList().map((priority) => ({

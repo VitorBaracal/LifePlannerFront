@@ -1,10 +1,14 @@
 import type { ApiCallOptions } from '@/shared/api/core/manager/ApiManager'
 import { apiManager } from '@/shared/api/core/manager/ApiManagerInstance'
 import { DeleteSprintCall } from '@/shared/api/modules/tsk/calls/DeleteSprintCall'
+import { DeleteTaskCall } from '@/shared/api/modules/tsk/calls/DeleteTaskCall'
+import { FinishTaskCall } from '@/shared/api/modules/tsk/calls/FinishTaskCall'
 import { GetSprintCall } from '@/shared/api/modules/tsk/calls/GetSprintCall'
 import { GetTaskCall } from '@/shared/api/modules/tsk/calls/GetTaskCall'
 import { PostSprintCall } from '@/shared/api/modules/tsk/calls/PostSprintCall'
+import { PostTaskCall } from '@/shared/api/modules/tsk/calls/PostTaskCall'
 import { PutSprintCall } from '@/shared/api/modules/tsk/calls/PutSprintCall'
+import { PutTaskCall } from '@/shared/api/modules/tsk/calls/PutTaskCall'
 import type { PaginatedDataResponse } from '@/shared/api/core/structures/PaginatedDataResponse'
 import type { RequestGetSprintType } from '@/shared/types/api/modules/tsk/sprint/webServiceGetSprint/structures/RequestGetSprintType'
 import type { ResponseGetSprintFilterStructureType } from '@/shared/types/api/modules/tsk/sprint/webServiceGetSprint/types/ResponseGetSprintFilterStructureType'
@@ -15,7 +19,15 @@ import type { RequestDeleteSprintType } from '@/shared/types/api/modules/tsk/spr
 import type { RequestPutSprintType } from '@/shared/types/api/modules/tsk/sprint/webServicePutSprint/structures/RequestPutSprintType'
 import type { ResponsePutSprintType } from '@/shared/types/api/modules/tsk/sprint/webServicePutSprint/structures/ResponsePutSprintType'
 import type { RequestGetTaskType } from '@/shared/types/api/modules/tsk/task/webServiceGetTask/structures/RequestGetTaskType'
+import type { ResponseGetTaskFilterStructureType } from '@/shared/types/api/modules/tsk/task/webServiceGetTask/types/ResponseGetTaskFilterStructureType'
 import type { ResponseGetTaskRowType } from '@/shared/types/api/modules/tsk/task/webServiceGetTask/types/ResponseGetTaskRowType'
+import type { RequestPostTaskType } from '@/shared/types/api/modules/tsk/task/webServicePostTask/structures/RequestPostTaskType'
+import type { ResponsePostTaskType } from '@/shared/types/api/modules/tsk/task/webServicePostTask/structures/ResponsePostTaskType'
+import type { RequestPutTaskType } from '@/shared/types/api/modules/tsk/task/webServicePutTask/structures/RequestPutTaskType'
+import type { ResponsePutTaskType } from '@/shared/types/api/modules/tsk/task/webServicePutTask/structures/ResponsePutTaskType'
+import type { RequestDeleteTaskType } from '@/shared/types/api/modules/tsk/task/webServiceDeleteTask/structures/RequestDeleteTaskType'
+import type { RequestFinishTaskType } from '@/shared/types/api/modules/tsk/task/webServiceFinishTask/structures/RequestFinishTaskType'
+import type { ResponseFinishTaskType } from '@/shared/types/api/modules/tsk/task/webServiceFinishTask/structures/ResponseFinishTaskType'
 
 /**
  * Created at: 31/08/2026
@@ -30,6 +42,10 @@ export class TskDispatcher {
   private readonly putSprintCall: PutSprintCall
   private readonly deleteSprintCall: DeleteSprintCall
   private readonly getTaskCall: GetTaskCall
+  private readonly postTaskCall: PostTaskCall
+  private readonly putTaskCall: PutTaskCall
+  private readonly deleteTaskCall: DeleteTaskCall
+  private readonly finishTaskCall: FinishTaskCall
 
   public constructor(
     getSprintCall: GetSprintCall,
@@ -37,12 +53,20 @@ export class TskDispatcher {
     putSprintCall: PutSprintCall,
     deleteSprintCall: DeleteSprintCall,
     getTaskCall: GetTaskCall,
+    postTaskCall: PostTaskCall,
+    putTaskCall: PutTaskCall,
+    deleteTaskCall: DeleteTaskCall,
+    finishTaskCall: FinishTaskCall,
   ) {
     this.getSprintCall = getSprintCall
     this.postSprintCall = postSprintCall
     this.putSprintCall = putSprintCall
     this.deleteSprintCall = deleteSprintCall
     this.getTaskCall = getTaskCall
+    this.postTaskCall = postTaskCall
+    this.putTaskCall = putTaskCall
+    this.deleteTaskCall = deleteTaskCall
+    this.finishTaskCall = finishTaskCall
   }
 
   /**
@@ -133,6 +157,44 @@ export class TskDispatcher {
 
     return result.pagination.totalRecords
   }
+
+  /**
+   * Returns the dynamic filter structure for the task list web service.
+   */
+  public async getTaskFilterStructure(
+    request: Pick<RequestGetTaskType, 'currentPage' | 'recordsPerPage'>,
+    options?: ApiCallOptions,
+  ): Promise<PaginatedDataResponse<ResponseGetTaskFilterStructureType>> {
+    return this.getTaskCall.executeFilterStructure(request, options)
+  }
+
+  /**
+   * Creates a task under a sprint.
+   */
+  public async createTask(request: RequestPostTaskType): Promise<ResponsePostTaskType> {
+    return this.postTaskCall.execute(request)
+  }
+
+  /**
+   * Updates a task. Fields left out of the request stay as they are.
+   */
+  public async updateTask(request: RequestPutTaskType): Promise<ResponsePutTaskType> {
+    return this.putTaskCall.execute(request)
+  }
+
+  /**
+   * Deletes a task.
+   */
+  public async deleteTask(request: RequestDeleteTaskType): Promise<void> {
+    return this.deleteTaskCall.execute(request)
+  }
+
+  /**
+   * Marks a task as finished. The update call does not accept FINISHED.
+   */
+  public async finishTask(request: RequestFinishTaskType): Promise<ResponseFinishTaskType> {
+    return this.finishTaskCall.execute(request)
+  }
 }
 
 /**
@@ -144,4 +206,8 @@ export const tskDispatcher = new TskDispatcher(
   new PutSprintCall(apiManager),
   new DeleteSprintCall(apiManager),
   new GetTaskCall(apiManager),
+  new PostTaskCall(apiManager),
+  new PutTaskCall(apiManager),
+  new DeleteTaskCall(apiManager),
+  new FinishTaskCall(apiManager),
 )
