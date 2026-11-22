@@ -81,11 +81,13 @@ export function BaseDateTimeField({
   value = '',
   disabled = false,
   required = false,
+  defaultOpen = false,
   label,
   hint,
   error,
   placeholder = 'Select date and time',
   onChange,
+  onOpenChange,
   className,
 }: BaseDateTimeFieldProps) {
   const dictionary = useAppDictionary()
@@ -98,7 +100,9 @@ export function BaseDateTimeField({
   const hintId = buildDateTimeFieldHintId(fieldId)
   const errorId = buildDateTimeFieldErrorId(fieldId)
   const selectedParts = parseIsoToDateTimeParts(value)
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(defaultOpen && !disabled)
+  const openChangeRef = useRef(onOpenChange)
+  const reportedOpenRef = useRef(isOpen)
   const [panelBox, setPanelBox] = useState<DateTimePanelBox | null>(null)
   const [viewYear, setViewYear] = useState(
     () => selectedParts?.year ?? new Date().getFullYear(),
@@ -165,6 +169,17 @@ export function BaseDateTimeField({
     setHourText(formatDateTimeHourInputValue(baselineTime))
     setMinuteText(formatDateTimeMinuteInputValue(baselineTime))
   }, [isOpen, value])
+
+  useEffect(() => {
+    openChangeRef.current = onOpenChange
+  })
+
+  useEffect(() => {
+    if (reportedOpenRef.current !== isOpen) {
+      reportedOpenRef.current = isOpen
+      openChangeRef.current?.(isOpen)
+    }
+  }, [isOpen])
 
   useEffect(() => {
     if (!isOpen) {
