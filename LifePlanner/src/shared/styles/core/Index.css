@@ -72,6 +72,8 @@
 @import '../features/tsk/task/TaskDayList.css';
 @import '../features/tsk/task/TaskDashboard.css';
 @import '../features/tsk/task/TaskSprintPicker.css';
+@import '../features/tsk/task/detail/TaskDetail.css';
+@import '../features/tsk/task/detail/TaskDetail.css';
 @import '../components/shared/menu/BasePointerMenu.css';
 @import '../components/structures/cards/BaseDataViewCardGrid.css';
 @import '../components/structures/list/core/BaseRecordList.css';
@@ -93,6 +95,10 @@
 @import '../components/modules/fnt/navigation/sidebar/SideBar.css';
 @import '../components/modules/tsk/dropdown/TskOptionPill.css';
 @import '../components/modules/tsk/dropdown/TskQuickFilter.css';
+@import '../components/modules/tsk/dropdown/TskValueSelect.css';
+@import '../components/modules/tsk/inline/TskInlineEdit.css';
+@import '../components/modules/tsk/dropdown/TskValueSelect.css';
+@import '../components/modules/tsk/inline/TskInlineEdit.css';
 @import '../components/structures/table/core/BaseTable.css';
 @import '../components/structures/table/grouping/BaseTableGroupedView.css';
 @import '../components/structures/table/actions/BaseTableRowActionsMenu.css';
@@ -122,5 +128,7 @@
 @import '../pages/modules/usr/LoginPage.css';
 @import '../pages/modules/ModulePage.css';
 @import '../pages/modules/tsk/TasksTasksPage.css';
+@import '../pages/modules/tsk/TasksTaskDetailPage.css';
+@import '../pages/modules/tsk/TasksTaskDetailPage.css';
 @import '../pages/modules/tsk/TasksSprintsPage.css';
 @import '../pages/modules/sys/HomePage.css';

@@ -9,6 +9,7 @@ import { SprintGantt } from '@/features/tsk/sprint/SprintGantt'
 import { SprintStatusSummary } from '@/features/tsk/sprint/SprintStatusSummary'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
+import { useSprintDeepLink } from '@/shared/hooks/modules/tsk/sprint/useSprintDeepLink'
 import { useSprintList } from '@/shared/hooks/modules/tsk/sprint/useSprintList'
 import { useSprintProgress } from '@/shared/hooks/modules/tsk/sprint/useSprintProgress'
 import { useSprintStatusCounts } from '@/shared/hooks/modules/tsk/sprint/useSprintStatusCounts'
@@ -45,6 +46,12 @@ export function TasksSprintsPage() {
   const [selected, setSelected] = useState<ResponseGetSprintRowType | null>(null)
   const [editing, setEditing] = useState<ResponseGetSprintRowType | null>(null)
   const [deleting, setDeleting] = useState<ResponseGetSprintRowType | null>(null)
+
+  useSprintDeepLink((sprint) => {
+    setView('overview')
+    setEditing(null)
+    setSelected(sprint)
+  })
 
   function refreshTimeline() {
     setTimelineRevision((current) => current + 1)
