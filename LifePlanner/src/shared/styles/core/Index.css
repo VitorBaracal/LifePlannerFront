@@ -74,6 +74,7 @@
 @import '../components/structures/timeline/core/BaseTimeline.css';
 @import '../components/structures/charts/core/BaseChart.css';
 @import '../components/structures/charts/types/BaseChartGanttView.css';
+@import '../components/structures/charts/types/BaseChartDonutView.css';
 @import '../components/structures/charts/cartesian/tooltip/BaseChartTooltipContent.css';
 @import '../components/shared/inputs/BaseDateRangeField.css';
 @import '../components/modules/fnt/navigation/topbar/TopBar.css';

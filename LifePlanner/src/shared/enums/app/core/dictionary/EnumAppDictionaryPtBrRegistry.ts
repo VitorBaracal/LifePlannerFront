@@ -230,6 +230,7 @@ export const EnumAppDictionaryPtBrRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.structures.CHART_STACKED]: 'Barra empilhada',
   [EnumAppDictionary.structures.CHART_AREA]: 'Área',
   [EnumAppDictionary.structures.CHART_GANTT]: 'Gantt',
+  [EnumAppDictionary.structures.CHART_DONUT]: 'Rosca',
   [EnumAppDictionary.structures.CHART_COMING_SOON]: 'Gráfico de {type} em breve.',
   [EnumAppDictionary.structures.TABLE_EMPTY]: 'Nenhum resultado encontrado.',
   [EnumAppDictionary.structures.TABLE_FIELDS]: 'Campos',

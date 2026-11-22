@@ -3,6 +3,7 @@ import { BaseChartAreaView } from '@/components/structures/charts/types/BaseChar
 import { BaseChartBarHorizontalView } from '@/components/structures/charts/types/BaseChartBarHorizontalView'
 import { BaseChartBarStackedView } from '@/components/structures/charts/types/BaseChartBarStackedView'
 import { BaseChartBarView } from '@/components/structures/charts/types/BaseChartBarView'
+import { BaseChartDonutView } from '@/components/structures/charts/types/BaseChartDonutView'
 import { BaseChartGanttView } from '@/components/structures/charts/types/BaseChartGanttView'
 import { BaseChartLineView } from '@/components/structures/charts/types/BaseChartLineView'
 import { EnumBaseChartType } from '@/shared/enums/app/components/structures/charts/EnumBaseChartType'
@@ -33,7 +34,50 @@ export function BaseChart(props: BaseChartProps) {
     return <BaseChartGanttBranch {...props} />
   }
 
+  if (props.chartType === EnumBaseChartType.DONUT) {
+    return <BaseChartDonutBranch {...props} />
+  }
+
   return <BaseChartCartesian {...props} />
+}
+
+function BaseChartDonutBranch({
+  slices,
+  centerLabel,
+  height,
+  loading = false,
+  emptyMessage,
+  className,
+  'aria-label': ariaLabel = 'Chart',
+}: Extract<BaseChartProps, { chartType: 'donut' }>) {
+  const dictionary = useAppDictionary()
+
+  if (loading || slices.length === 0) {
+    return (
+      <div
+        className={joinClassNames('base-chart', 'base-chart--state', className)}
+        style={height != null ? { ['--base-chart-height' as string]: `${height}px` } : undefined}
+        role="status"
+        aria-label={ariaLabel}
+      >
+        <p className="base-chart__state">
+          {loading
+            ? dictionary(EnumAppDictionary.structures.CHART_LOADING)
+            : (emptyMessage ?? dictionary(EnumAppDictionary.structures.CHART_EMPTY))}
+        </p>
+      </div>
+    )
+  }
+
+  return (
+    <BaseChartDonutView
+      slices={slices}
+      centerLabel={centerLabel}
+      height={height}
+      className={className}
+      aria-label={ariaLabel}
+    />
+  )
 }
 
 function BaseChartGanttBranch({
@@ -91,7 +135,7 @@ function BaseChartCartesian({
   emptyMessage,
   className,
   'aria-label': ariaLabel = 'Chart',
-}: Exclude<BaseChartProps, { chartType: 'gantt' }>) {
+}: Exclude<BaseChartProps, { chartType: 'gantt' | 'donut' }>) {
   const dictionary = useAppDictionary()
   const resolvedEmpty = emptyMessage ?? dictionary(EnumAppDictionary.structures.CHART_EMPTY)
   const mergedConfig = mergeBaseChartConfig(series, config ?? {})
