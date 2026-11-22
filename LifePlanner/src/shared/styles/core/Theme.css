@@ -292,6 +292,8 @@
   --badge-status-suspended-text: var(--warning-text);
   --badge-status-finished-bg: var(--success-bg);
   --badge-status-finished-text: var(--success-text);
+  --badge-status-cancelled-bg: var(--danger-bg);
+  --badge-status-cancelled-text: var(--danger-text);
   --badge-priority-low-bg: var(--info-bg);
   --badge-priority-low-text: var(--info-text);
   --badge-priority-medium-bg: var(--warning-bg);
@@ -448,6 +450,8 @@
   --badge-status-suspended-text: var(--warning-text);
   --badge-status-finished-bg: var(--success-bg);
   --badge-status-finished-text: var(--success-text);
+  --badge-status-cancelled-bg: var(--danger-bg);
+  --badge-status-cancelled-text: var(--danger-text);
   --badge-priority-low-bg: var(--info-bg);
   --badge-priority-low-text: var(--info-text);
   --badge-priority-medium-bg: var(--warning-bg);

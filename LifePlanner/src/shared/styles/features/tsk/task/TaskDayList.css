@@ -1,0 +1,121 @@
+/**
+ * Compact dashboard task list. A round mark finishes the task; the title opens it.
+ */
+
+.task-day-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-day-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.task-day-list__item:last-child {
+  border-bottom: 0;
+}
+
+.task-day-list__mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.05rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.task-day-list__mark:hover:not(:disabled) {
+  color: var(--success);
+}
+
+.task-day-list__mark:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.task-day-list__mark:disabled {
+  cursor: default;
+}
+
+.task-day-list__mark.is-done {
+  background: var(--success);
+  color: #fff;
+}
+
+.task-day-list__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.task-day-list__title {
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.task-day-list__title:hover {
+  color: var(--module-accent, var(--dv-accent, var(--color-primary)));
+}
+
+.task-day-list__title:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.task-day-list__item.is-closed .task-day-list__title {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.task-day-list__sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.task-day-list__sprint {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.task-day-list__more {
+  margin: 0.4rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.task-day-list__empty {
+  padding-block: 1.25rem;
+}

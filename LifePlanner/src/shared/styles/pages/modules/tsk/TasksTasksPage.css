@@ -1,0 +1,33 @@
+/**
+ * Tasks page shell: title, then overview or dashboard.
+ */
+
+.tasks-tasks-page {
+  gap: 0.85rem;
+}
+
+.tasks-tasks-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tasks-tasks-page__header .module-page__title {
+  font-size: 1.5rem;
+}
+
+.tasks-tasks-page__header .module-page__subtitle {
+  margin-top: 0.25rem;
+}
+
+.tasks-tasks-page > .base-data-view {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+@media (max-width: 720px) {
+  .tasks-tasks-page__header {
+    flex-direction: column;
+  }
+}

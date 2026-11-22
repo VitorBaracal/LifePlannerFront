@@ -53,6 +53,7 @@
 @import '../components/structures/dataview/layout/bulk/BaseDataViewBulkBar.css';
 @import '../components/shared/modal/CreateModal.css';
 @import '../components/shared/drawer/RecordDetailDrawer.css';
+@import '../components/shared/panel/DashboardPanel.css';
 @import '../features/tsk/sprint/CreateSprintModal.css';
 @import '../features/tsk/sprint/SprintRecord.css';
 @import '../features/tsk/sprint/SprintTaskList.css';
@@ -61,6 +62,10 @@
 @import '../features/tsk/sprint/SprintStatusSummary.css';
 @import '../features/tsk/sprint/SprintGantt.css';
 @import '../features/tsk/sprint/SprintEditDrawer.css';
+@import '../features/tsk/task/TaskRecord.css';
+@import '../features/tsk/task/TaskDayList.css';
+@import '../features/tsk/task/TaskDashboard.css';
+@import '../features/tsk/task/TaskSprintPicker.css';
 @import '../components/shared/menu/BasePointerMenu.css';
 @import '../components/structures/cards/BaseDataViewCardGrid.css';
 @import '../components/structures/list/core/BaseRecordList.css';
@@ -110,6 +115,6 @@
  */
 @import '../pages/modules/usr/LoginPage.css';
 @import '../pages/modules/ModulePage.css';
-@import '../pages/modules/tsk/TasksMyTasksPage.css';
+@import '../pages/modules/tsk/TasksTasksPage.css';
 @import '../pages/modules/tsk/TasksSprintsPage.css';
 @import '../pages/modules/sys/HomePage.css';

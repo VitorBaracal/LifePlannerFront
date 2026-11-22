@@ -1,0 +1,140 @@
+/**
+ * Task detail pieces that stay on the task: the finish toggle, the outlook, and the delete button.
+ */
+
+.task-detail-header__toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.3rem;
+  padding: 0;
+  border: 2px solid var(--border-strong, var(--color-border));
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: transparent;
+  cursor: pointer;
+}
+
+.task-detail-header__toggle:hover:not(:disabled) {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.task-detail-header__toggle.is-done {
+  border-color: var(--success);
+  background: var(--success);
+  color: #fff;
+}
+
+.task-detail-header__toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.task-detail-header__toggle:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.record-detail-header__title.is-closed {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--color-text-muted) 60%, transparent);
+}
+
+.task-detail-outlook {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.task-detail-outlook.is-late {
+  color: var(--danger-text);
+}
+
+.task-detail-outlook.is-today {
+  color: var(--warning-text);
+}
+
+.task-detail-outlook.is-done {
+  color: var(--success-text);
+}
+
+.task-detail-outlook__sep {
+  margin-inline: 0.35rem;
+  color: var(--color-text-muted);
+}
+
+.task-detail-header__delete.base-icon-button {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-error-text);
+}
+
+.task-detail-header__delete.base-icon-button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-error-text) 40%, var(--color-border));
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+}
+
+.task-detail-date {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.task-detail-date__picker {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.task-detail-date__picker .base-datetime-field__trigger {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+}
+
+.task-detail-date__picker .base-datetime-field__panel {
+  pointer-events: auto;
+}
+
+.task-detail-properties .base-datetime-field {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+}
+
+.task-detail-properties .base-datetime-field__trigger-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.task-detail-properties__muted {
+  color: var(--color-text-muted);
+}
+
+.task-detail-properties__note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.task-detail-properties__note--saved {
+  color: var(--success-text);
+}
+
+.task-detail-properties__note--error {
+  color: var(--danger-text);
+}

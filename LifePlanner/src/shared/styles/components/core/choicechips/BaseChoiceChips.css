@@ -87,6 +87,10 @@
   --choice-chip-accent: var(--badge-status-finished-text);
 }
 
+.base-choice-chips__chip--tone-cancelled {
+  --choice-chip-accent: var(--badge-status-cancelled-text);
+}
+
 .base-choice-chips__icon {
   display: inline-flex;
   flex: none;

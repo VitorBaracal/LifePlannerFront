@@ -1,0 +1,105 @@
+/**
+ * Sprint choice inside the task form: a short list of selectable sprint rows.
+ */
+
+.task-sprint-picker {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.task-sprint-picker__label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.task-sprint-picker__required {
+  color: var(--color-error-text);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.task-sprint-picker__list {
+  max-height: 14.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--field-border-radius, 0.5rem);
+  background: var(--color-surface);
+}
+
+.task-sprint-picker__list .base-radio-group__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.task-sprint-picker__option {
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.task-sprint-picker__option:last-child {
+  border-bottom: 0;
+}
+
+.task-sprint-picker__option.base-radio--checked {
+  background: color-mix(in srgb, var(--module-accent, var(--color-primary)) 8%, var(--color-surface));
+}
+
+.task-sprint-picker__option:not(.base-radio--checked) .base-radio__control {
+  border-color: var(--border-strong, var(--color-text-muted));
+}
+
+.task-sprint-picker__option .base-radio__text {
+  min-width: 0;
+}
+
+.task-sprint-picker__name {
+  overflow: hidden;
+  color: var(--color-text);
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.task-sprint-picker__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.task-sprint-picker__meta svg {
+  flex: none;
+  width: 0.8125rem;
+  height: 0.8125rem;
+}
+
+.task-sprint-picker__locked {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--field-border-radius, 0.5rem);
+  background: var(--surface-muted);
+}
+
+.task-sprint-picker__empty {
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--field-border-radius, 0.5rem);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.task-sprint-picker__hint {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}

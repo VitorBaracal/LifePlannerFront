@@ -48,6 +48,26 @@ export const EnumTaskStatusRegistry: Record<TaskStatus, TaskStatusDefinition> = 
 }
 
 /**
+ * Returns task statuses in board order. Cancelled closes the list.
+ */
+export function getTaskStatusList(): readonly TaskStatusDefinition[] {
+  return [
+    EnumTaskStatusRegistry[EnumTaskStatus.LAUNCHED],
+    EnumTaskStatusRegistry[EnumTaskStatus.IN_PROGRESS],
+    EnumTaskStatusRegistry[EnumTaskStatus.SUSPENDED],
+    EnumTaskStatusRegistry[EnumTaskStatus.FINISHED],
+    EnumTaskStatusRegistry[EnumTaskStatus.CANCELLED],
+  ]
+}
+
+/**
+ * True when the task no longer counts as open work.
+ */
+export function isTaskClosed(status: string): boolean {
+  return status === EnumTaskStatus.FINISHED || status === EnumTaskStatus.CANCELLED
+}
+
+/**
  * True when `value` is a persisted task status.
  */
 export function isTaskStatus(value: string | null | undefined): value is TaskStatus {

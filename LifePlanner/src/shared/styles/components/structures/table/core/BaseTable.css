@@ -295,6 +295,11 @@
   color: var(--badge-status-finished-text);
 }
 
+.base-table-badge--status-cancelled {
+  background: var(--badge-status-cancelled-bg);
+  color: var(--badge-status-cancelled-text);
+}
+
 .base-table-badge--priority-low {
   background: var(--badge-priority-low-bg);
   color: var(--badge-priority-low-text);
