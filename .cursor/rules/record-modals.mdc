@@ -9,7 +9,7 @@ Create and edit use `CreateModal`. Delete uses `BaseModal`. The modal never call
 
 ## Who owns what
 
-- The feature (`features/<mod>/<feature>/`) holds the fields, builds the request, and calls the dispatcher inside `onSubmit`.
+- The feature (`features/<mod>/<page>/`, files only, no subfolders) holds the fields, builds the request, and calls the dispatcher inside `onSubmit`.
 - The page holds `open`, the initial value, and close. It passes that initial value into the feature. A field that arrives filled stays visible.
 - `onSubmit` takes no arguments. `CreateModal` does not close when it finishes. The page closes only after the call succeeds. On failure the feature clears `submitting`, renders the error sentence as the last child, and leaves the modal open.
 

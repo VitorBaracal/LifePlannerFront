@@ -1,14 +1,13 @@
 ---
 name: use-record-page
 description: >-
-  LifePlannerFront record page. Use when a record leaves the side drawer and
-  opens on its own screen: breadcrumbs, header, description, activity, and the
-  properties column.
+  LifePlannerFront record page. Use when a record opens on its own screen:
+  breadcrumbs, header, description, activity, and the properties column.
 ---
 
 # Use a record page
 
-A record page is a screen, not a sheet. `RecordDetailDrawer` stays for a record that opens over the list. This skill is the page.
+A record page is a screen. The record opens on its own route.
 
 The shared pieces do not call the API and do not read the dictionary. The feature builds the rows, the sentences, and the save.
 
@@ -22,8 +21,8 @@ The shared pieces do not call the API and do not read the dictionary. The featur
 | Description | `components/shared/panel/RecordDescription.tsx` |
 | Activity | `components/shared/panel/RecordActivity.tsx` |
 | Properties | `components/shared/panel/RecordPropertiesPanel.tsx` |
-| Sheet, not this page | `components/shared/drawer/RecordDetailDrawer.tsx` |
 | Task page | `pages/modules/tsk/TasksTaskDetailPage.tsx` |
+| Sprint page | `pages/modules/tsk/TasksSprintDetailPage.tsx` |
 
 ## Page
 
@@ -37,4 +36,4 @@ The shared pieces do not call the API and do not read the dictionary. The featur
 
 ## What stays on the feature
 
-The finish control, the outlook line, the delete button, the property editors, and the activity events stay in `features/<mod>/<feature>/`. A later record, such as a sprint page, reuses the shared pieces and supplies its own fields. Do not copy the task markup into that screen.
+The finish control, the outlook line, the delete button, the property editors, and the activity events stay in `features/<mod>/<page>/`. That folder is the page. Its files sit directly inside it. Do not add `detail/`, `sections/`, or any other subfolder. A mark used by more than one page is module UI in `components/modules/<mod>/`, not a feature folder. A later record, such as a sprint page, reuses the shared pieces and supplies its own fields. Do not copy the task markup into that screen.

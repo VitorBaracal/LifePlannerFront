@@ -36,7 +36,6 @@ You:
 | New screen / page / route / wire sidebar item to a page | `lifeplanner-screen-creator` |
 | Create, edit, or delete a record in a modal, including the call inside `onSubmit` | `lifeplanner-record-modal` + skill **`use-record-modal`** |
 | Record page (breadcrumbs, header, description, activity, properties column) | `lifeplanner-record-page` + skill **`use-record-page`** |
-| Record side sheet over the current screen | `lifeplanner-record-detail-drawer` |
 | Success toast after a create, edit, or delete call | `lifeplanner-record-toast` + skill **`use-record-toast`** |
 | Entity list screen / BaseTable integration / list view / table columns / filters drawer on a list | `lifeplanner-screen-creator` + skill **`use-base-table`** |
 | Change BaseDataView shell / presentation renderer / footer or drawer slots | `lifeplanner-dataview-structure` + skill **`use-base-dataview`** |
@@ -77,7 +76,6 @@ Structures = DataView, table, list, cards, timeline, charts, kanban, calendar. D
 - `lifeplanner-api-call-creator`
 - `lifeplanner-record-modal`
 - `lifeplanner-record-page`
-- `lifeplanner-record-detail-drawer` (readonly)
 - `lifeplanner-record-toast`
 - `lifeplanner-module-pack-creator`
 - `lifeplanner-commit-messages` (readonly)
@@ -116,6 +114,7 @@ Next: Invoke Task subagent_type=lifeplanner-context; then re-run the orchestrato
 - Never claim a specialist exists if it is missing under `.cursor/agents/`.
 - Mixed “explain + build”: clarify domain via context first when placement is ambiguous; otherwise prioritize the build specialist and note docs/placement constraints in Briefing.
 - **Entity lists / DataView:** never implement without skill **`use-base-table`** (`.cursor/skills/use-base-table/SKILL.md`). Lists = hook + builder + registry + feature view composing `BaseDataView`; shell/presentation in `components/structures/dataview/`; grid in `components/structures/table/`.
+- **Features:** one folder per page, `features/<mod>/<page>/`, files only. Do not add a subfolder. A mark that is not the page goes in `components/modules/<mod>/`.
 - **Structures:** home is `components/structures/<form>/`; never put a Structure under `components/core/`. Follow the closed list in `module-placement`.
 - **Components:** route a primitive, shared widget, shell piece, or module piece to `lifeplanner-component-creator`. Route a collection form to its structure specialist. Route an existing component's comment pass, prop order, or usage agent to `lifeplanner-component-library`. Pure logic must land in `shared/utils/components/**/{component}Helpers.ts` (see skill **`create-component`**), not inline in `.tsx`.
 - **Dictionary:** a new visible sentence follows skill **`use-app-dictionary`** (`.cursor/skills/use-app-dictionary/SKILL.md`). Add the key to both language registries. The `lang` query chooses the sentence.

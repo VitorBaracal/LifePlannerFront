@@ -28,7 +28,8 @@ Ask until clear (do not invent conflicting paths):
 3. Wire route in `LifePlanner/src/app/router/routes/AppRouter.tsx` under the correct middleware/layout.
 4. If sidebar requested: update `EnumSideBar*NavRegistry` for that module (`navigable: true`, `navigate: AppRoutes.<KEY>`).
 5. Do not invent API calls or heavy UI unless asked. A create, edit, or delete modal follows `.cursor/skills/use-record-modal/SKILL.md`: the page keeps `open` and the initial value, and the feature keeps the form and the dispatcher call.
-6. A visible sentence follows `.cursor/skills/use-app-dictionary/SKILL.md`. `AppRoutes` stays without a language segment. `useLocalizedPath` adds `?lang=`.
+6. The feature folder is that page: `features/<mod>/<page>/`. Put the screen's files directly in it. Do not add a subfolder. A mark or widget that is not the page goes in `components/modules/<mod>/`.
+7. A visible sentence follows `.cursor/skills/use-app-dictionary/SKILL.md`. `AppRoutes` stays without a language segment. `useLocalizedPath` adds `?lang=`.
 
 ## Done checklist
 

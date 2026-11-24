@@ -36,7 +36,7 @@ The guide classifies filter, group, and settings panels as Shared, not as a stru
 
 ## Workflow
 
-1. Choose the piece (`core` / `shared` / `modules/fnt` / `modules/<mod>`) before coding. If it is a structure, stop and name the form agent.
+1. Choose the piece (`core` / `shared` / `modules/fnt` / `modules/<mod>`) before coding. If it is a structure, stop and name the form agent. A mark used by screens is module UI. Do not create `features/<mod>/<name>/` for it. A feature folder is one page and has no subfolders.
 2. Follow the skill steps; reuse Base* and existing peers.
 3. Mirror CSS under `shared/styles/components/` and wire `Index.css` when needed.
 4. **Helpers first when logic exists:** if the component needs formatting, parsing, selection math, or any pure transform, create or extend `{component}Helpers.ts` under `shared/utils/components/` (mirroring core vs shared vs module path). The `.tsx` must not accumulate helper functions.
@@ -49,6 +49,7 @@ The guide classifies filter, group, and settings panels as Shared, not as a stru
 | Thin handlers: guard → helper → `setState` / callback | Format, parse, validate, resolve next state |
 | Presentational sub-components (UI-only) | Calendar/range/sort/filter calculations |
 
+- A hook shared by more than one component of a module lives in `shared/hooks/modules/<mod>/<category>/`, the same category as the component. Do not leave it loose next to the entity folders. An entity hook stays in `<entity>/`.
 - Import `joinClassNames` from `@/shared/utils/core/joinClassNames` — never redefine it in a component.
 - Reuse peer helpers (e.g. `dateTimeFieldHelpers`) before duplicating datetime/time logic.
 - Peers: `dateTimeFieldHelpers`, `dateRangeFieldHelpers`, `baseDropdownHelpers`, `baseTableHelpers`, `baseDataViewShellHelpers`.

@@ -32,7 +32,7 @@ When building or extending a Structure form:
 
 ## Steps
 
-1. Place the file under `components/core/`, `components/shared/`, or `components/modules/`. Do not put a primitive in a module, and do not put a structure here.
+1. Place the file under `components/core/`, `components/shared/`, or `components/modules/`. Do not put a primitive in a module, and do not put a structure here. A mark used by a screen is module UI. Do not open `features/<mod>/<something>/` for it. A feature folder is one page and has no subfolders.
 2. Named export; `readonly` props; extend Base* when possible.
 3. Add CSS next to the mirrored styles tree; import in `Index.css` if peers are there.
 4. File header only (`Created at`, `Author`, `Module` when the folder uses it, `Description`). No TSDoc on the props type, the function, or a prop. Order props as in skill `component-library`: appearance, semantics, state, content, events, `className` last. The destructure matches. Enums, calls, and helpers keep their TSDoc.
@@ -71,7 +71,7 @@ Mirror the same relative folder structure as the component when the helper is ca
 ### What stays in the component
 
 - JSX and layout
-- `useState` / `useMemo` / `useEffect` / refs
+- `useState` / `useMemo` / `useEffect` / refs. A hook shared by more than one component of a module lives in `shared/hooks/modules/<mod>/<category>/`, the same category as the component. Do not leave it loose in `shared/hooks/modules/<mod>/`. An entity hook stays in `<entity>/`.
 - Handlers that **only** guard + call a helper + apply result via `setState` / `onChange`
 - Small **presentational sub-components** in the same file (`SortIcon`, endpoint panel shell) when they are UI-only
 
