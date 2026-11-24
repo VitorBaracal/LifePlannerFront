@@ -16,7 +16,7 @@ description: >-
 | --- | --- |
 | Create and edit shell | `components/shared/modal/CreateModal.tsx` |
 | Delete shell | `components/core/modal/BaseModal.tsx` |
-| Feature form | `features/<mod>/<feature>/` |
+| Feature form | `features/<mod>/<page>/` — the page folder, files only, no subfolders |
 | Page | `pages/modules/<mod>/` |
 | Call | Dispatcher method. The feature calls it. The modal does not. |
 

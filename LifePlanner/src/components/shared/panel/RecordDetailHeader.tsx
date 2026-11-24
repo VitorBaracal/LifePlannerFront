@@ -8,7 +8,7 @@ import { joinClassNames } from '@/shared/utils/core/joinClassNames'
  */
 
 export type RecordDetailHeaderProps = {
-  readonly title: string
+  readonly title: ReactNode
   readonly leading?: ReactNode
   readonly meta?: ReactNode
   readonly actions?: ReactNode
@@ -33,7 +33,11 @@ export function RecordDetailHeader({
         <div className="record-detail-header__heading">
           {leading}
           <div className="record-detail-header__titles">
-            <h1 className={joinClassNames('record-detail-header__title', titleClassName)}>{title}</h1>
+            {typeof title === 'string' ? (
+              <h1 className={joinClassNames('record-detail-header__title', titleClassName)}>{title}</h1>
+            ) : (
+              title
+            )}
             {meta}
           </div>
         </div>

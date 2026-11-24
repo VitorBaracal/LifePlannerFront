@@ -1,0 +1,49 @@
+/**
+ * Thin rounded scrollbar. The thumb is a lighter primary and reaches the button fill on hover.
+ */
+
+.base-scroll {
+  --base-scroll-thumb: color-mix(in srgb, var(--color-primary) 78%, #fff);
+  --base-scroll-thumb-hover: var(--color-primary);
+
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--base-scroll-thumb) transparent;
+}
+
+.base-scroll--vertical {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.base-scroll--horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.base-scroll--both {
+  overflow: auto;
+}
+
+.base-scroll::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.base-scroll::-webkit-scrollbar-track,
+.base-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.base-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: var(--base-scroll-thumb);
+  background-clip: padding-box;
+}
+
+.base-scroll:hover::-webkit-scrollbar-thumb,
+.base-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--base-scroll-thumb-hover);
+}

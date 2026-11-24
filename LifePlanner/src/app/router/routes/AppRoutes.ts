@@ -9,6 +9,7 @@ export const AppRoutes = {
   HOME: '/home',
   TASKS_DASHBOARD: '/tasks/dashboard',
   TASKS_SPRINTS: '/tasks/sprints',
+  TASKS_SPRINT_DETAIL: '/tasks/sprints/:sprintId',
   TASKS_TASKS: '/tasks/tasks',
   TASKS_TASK_DETAIL: '/tasks/tasks/:taskId',
   FINANCE_OVERVIEW: '/finance/overview',

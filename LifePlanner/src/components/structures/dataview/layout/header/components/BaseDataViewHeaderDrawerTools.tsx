@@ -1,4 +1,5 @@
 import { Filter, Layers, Settings } from 'lucide-react'
+import { BaseDataViewToolPopover } from '@/components/structures/dataview/layout/header/components/BaseDataViewToolPopover'
 import { useBaseDataView } from '@/components/structures/dataview/core/BaseDataViewContext'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
@@ -9,43 +10,50 @@ import type { BaseDataViewHeaderDrawerToolsProps } from '@/shared/types/app/comp
  * Created at: 20/09/2026
  * Author: Vitor Guimarães TI
  * Module: Core
- * Description: Drawer trigger buttons for BaseDataView header toolbar — filters, groups, and settings.
+ * Description: Toolbar buttons for BaseDataView filters, groups, and settings. Filters and groups float.
  */
 export function BaseDataViewHeaderDrawerTools({
   presentation = 'table',
   hasActiveGroups = false,
   className,
 }: BaseDataViewHeaderDrawerToolsProps) {
-  const { isDrawerOpen, toggleDrawer, hasSettingsPanel } = useBaseDataView()
+  const {
+    isDrawerOpen,
+    toggleDrawer,
+    hasGroupsPanel,
+    hasSettingsPanel,
+    filtersPanel,
+    filtersPanelTitle,
+    groupsPanel,
+    groupsPanelTitle,
+  } = useBaseDataView()
   const dictionary = useAppDictionary()
-  const showGroupsTool = presentation === 'table'
+  const showGroupsTool = presentation === 'table' || (presentation === 'list' && hasGroupsPanel)
+  const filtersLabel = filtersPanelTitle ?? dictionary(EnumAppDictionary.structures.DATAVIEW_APPLY_FILTERS)
+  const groupsLabel = groupsPanelTitle ?? dictionary(EnumAppDictionary.structures.DATAVIEW_GROUP_FIELD)
 
   return (
     <div className={joinClassNames('base-data-view-header-toolbar__drawer-tools', className)}>
-      <button
-        type="button"
-        className="base-data-view-header-toolbar__icon-tool"
-        aria-label={dictionary(EnumAppDictionary.structures.DATAVIEW_APPLY_FILTERS)}
-        aria-expanded={isDrawerOpen('filters')}
-        onClick={() => toggleDrawer('filters')}
+      <BaseDataViewToolPopover
+        label={filtersLabel}
+        open={isDrawerOpen('filters')}
+        icon={<Filter size={18} strokeWidth={2} aria-hidden="true" />}
+        onToggle={() => toggleDrawer('filters')}
       >
-        <Filter size={18} strokeWidth={2} aria-hidden="true" />
-      </button>
+        {filtersPanel}
+      </BaseDataViewToolPopover>
 
       {showGroupsTool ? (
-        <button
-          type="button"
-          className={joinClassNames(
-            'base-data-view-header-toolbar__icon-tool',
-            hasActiveGroups && 'base-data-view-header-toolbar__icon-tool--active',
-          )}
-          aria-label={dictionary(EnumAppDictionary.structures.DATAVIEW_GROUP_FIELD)}
-          aria-expanded={isDrawerOpen('groups')}
-          aria-pressed={hasActiveGroups}
-          onClick={() => toggleDrawer('groups')}
+        <BaseDataViewToolPopover
+          label={groupsLabel}
+          open={isDrawerOpen('groups')}
+          pressed={hasActiveGroups}
+          icon={<Layers size={18} strokeWidth={2} aria-hidden="true" />}
+          onToggle={() => toggleDrawer('groups')}
+          className="base-data-view-popover__panel--compact"
         >
-          <Layers size={18} strokeWidth={2} aria-hidden="true" />
-        </button>
+          {groupsPanel}
+        </BaseDataViewToolPopover>
       ) : null}
 
       {hasSettingsPanel ? (

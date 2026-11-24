@@ -9,6 +9,23 @@ import type { ResponseGetTaskRowType } from '@/shared/types/api/modules/tsk/task
  */
 
 /**
+ * True when the task has a due date in the past and is still open.
+ */
+export function isTaskOverdue(task: ResponseGetTaskRowType, now: Date = new Date()): boolean {
+  if (task.dueDate == null || task.dueDate === '') {
+    return false
+  }
+
+  if (task.status === EnumTaskStatus.FINISHED || task.status === EnumTaskStatus.CANCELLED) {
+    return false
+  }
+
+  const due = new Date(task.dueDate)
+
+  return !Number.isNaN(due.getTime()) && due.getTime() < now.getTime()
+}
+
+/**
  * Groups overdue tasks by sprint id. A task without a due date is not overdue.
  */
 export function countOverdueTasks(
@@ -18,17 +35,7 @@ export function countOverdueTasks(
   const counts = new Map<number, number>()
 
   for (const task of tasks) {
-    if (task.dueDate == null || task.dueDate === '') {
-      continue
-    }
-
-    if (task.status === EnumTaskStatus.FINISHED || task.status === EnumTaskStatus.CANCELLED) {
-      continue
-    }
-
-    const due = new Date(task.dueDate)
-
-    if (Number.isNaN(due.getTime()) || due.getTime() >= now.getTime()) {
+    if (!isTaskOverdue(task, now)) {
       continue
     }
 

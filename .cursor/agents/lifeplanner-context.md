@@ -87,7 +87,7 @@ LifePlanner/src/
     modules/
       fnt/       # shell: topbar, sidebar frame, profile
       tsk|fin|trv|usr|sys/
-  features/      # screen flows (e.g. login). A list hook is not a feature
+  features/      # one folder per page, files only, no subfolders. A list hook is not a feature
   pages/modules/ # one thin file per route
   shared/
     enums/app/core|modules|exceptions|api/
@@ -103,7 +103,7 @@ Decide in this order. The first line that fits wins. If none fits, ask. Do not o
 3. It is the smallest visual atom (button, field, select, modal, alert, tag, divider, `BaseCard`, `BaseList`) → `components/core/<category>/`. Prefix `Base`.
 4. It shows many records in a known form → `components/structures/<form>/`.
 5. It serves several modules and is neither an atom nor a collection form → `components/shared/`.
-6. It is a screen use case → `features/<code>/<flow>/`.
+6. It is one page's flow → `features/<code>/<page>/`. Files only. No subfolders. A shared mark is not a feature; it is module UI.
 7. It is only the address of a URL → `pages/modules/<code>/`.
 
 A primitive does not mention a task or a ledger entry. A structure does not import another structure. They meet in DataView. Core `BaseList` is a menu list. Core `BaseCard` is a shell. Neither is the record list or the card grid.

@@ -23,6 +23,7 @@ import {
   getModuleDefinition,
 } from '@/shared/enums/app/core/module/EnumModuleSystem'
 import {
+  EnumSprintPriority,
   EnumSprintPriorityRegistry,
   getSprintPriorityList,
   isSprintPriority,
@@ -470,6 +471,10 @@ export function TaskBoard({
       groupsPanel={
         <BaseTableGroupsPanel
           columns={groupColumns}
+          icons={{
+            status: <TaskStatusIcon status={EnumTaskStatus.IN_PROGRESS} />,
+            priority: <SprintPriorityIcon priority={EnumSprintPriority.MEDIUM} />,
+          }}
           selectedGroupColumnIds={groupColumnIds}
           onSelectedGroupColumnIdsChange={setGroupColumnIds}
         />

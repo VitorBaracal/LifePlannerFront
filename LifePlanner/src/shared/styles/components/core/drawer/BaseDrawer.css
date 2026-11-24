@@ -28,11 +28,6 @@
   animation: base-drawer-backdrop-in 0.28s ease forwards;
 }
 
-.base-drawer:has(.record-detail-drawer) .base-drawer__backdrop {
-  background: rgb(10 18 29 / 55%);
-  backdrop-filter: blur(12px);
-}
-
 .base-drawer__panel {
   position: relative;
   z-index: 1;

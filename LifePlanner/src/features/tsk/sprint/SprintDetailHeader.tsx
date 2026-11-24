@@ -4,70 +4,66 @@ import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
 import { RecordBreadcrumbs } from '@/components/shared/navigation/RecordBreadcrumbs'
 import { RecordDetailHeader } from '@/components/shared/panel/RecordDetailHeader'
 import { AppRoutes } from '@/app/router/routes/AppRoutes'
-import { TaskDetailOutlook } from '@/features/tsk/task/detail/TaskDetailOutlook'
+import { SprintDetailName } from '@/features/tsk/sprint/SprintDetailName'
+import { TaskDetailOutlook } from '@/features/tsk/task/TaskDetailOutlook'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
-import { EnumTaskStatus, isTaskClosed } from '@/shared/enums/app/modules/tsk/EnumTaskStatus'
+import { EnumSprintStatus } from '@/shared/enums/app/modules/tsk/EnumSprintStatus'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { useLocalizedPath } from '@/shared/hooks/app/useLocalizedPath'
-import type { ResponseGetTaskRowType } from '@/shared/types/api/modules/tsk/task/webServiceGetTask/types/ResponseGetTaskRowType'
+import type { ResponseGetSprintRowType } from '@/shared/types/api/modules/tsk/sprint/webServiceGetSprint/types/ResponseGetSprintRowType'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
-import { buildSprintScreenPath } from '@/shared/utils/modules/tsk/sprint/sprintScreenPath'
 
 /**
- * Created at: 20/11/2026
+ * Created at: 22/11/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
- * Description: Task detail header. Breadcrumbs, the finish toggle beside the title, the outlook, and the page actions.
+ * Description: Sprint detail header. Breadcrumbs, the finish toggle beside the name, the outlook, and delete.
  */
 
 const ICON_PROPS = { size: 16, strokeWidth: 2, 'aria-hidden': true as const }
 
-export type TaskDetailHeaderProps = {
-  readonly task: ResponseGetTaskRowType
-  readonly sprintName?: string
+export type SprintDetailHeaderProps = {
+  readonly savingName?: boolean
+  readonly busy?: boolean
+  readonly sprint: ResponseGetSprintRowType
   readonly now: Date
-  readonly busy: boolean
+  readonly onSaveName: (name: string) => Promise<boolean>
   readonly onFinish: () => void
   readonly onReopen: () => void
   readonly onDelete: () => void
 }
 
-export function TaskDetailHeader({
-  task,
-  sprintName,
+export function SprintDetailHeader({
+  savingName = false,
+  busy = false,
+  sprint,
   now,
-  busy,
+  onSaveName,
   onFinish,
   onReopen,
   onDelete,
-}: TaskDetailHeaderProps) {
+}: SprintDetailHeaderProps) {
   const dictionary = useAppDictionary()
   const localize = useLocalizedPath()
-  const done = task.status === EnumTaskStatus.FINISHED
-  const crumbs = [
-    {
-      id: 'tasks',
-      label: dictionary(EnumAppDictionary.tsk.PAGE_TASKS),
-      to: localize(AppRoutes.TASKS_TASKS),
-    },
-    ...(sprintName
-      ? [
-          {
-            id: 'sprint',
-            label: sprintName,
-            to: localize(buildSprintScreenPath(task.sprint)),
-          },
-        ]
-      : []),
-    { id: 'task', label: task.title },
-  ]
+  const done = sprint.status === EnumSprintStatus.FINISHED
 
   return (
     <RecordDetailHeader
-      title={task.title}
-      titleClassName={joinClassNames(isTaskClosed(task.status) && 'is-closed')}
+      title={
+        <SprintDetailName isLoading={savingName} closed={done} name={sprint.name} onSave={onSaveName} />
+      }
       breadcrumbs={
-        <RecordBreadcrumbs aria-label={dictionary(EnumAppDictionary.tsk.TASK_BREADCRUMBS)} items={crumbs} />
+        <RecordBreadcrumbs
+          aria-label={dictionary(EnumAppDictionary.tsk.SPRINT_BREADCRUMBS)}
+          items={[
+            {
+              id: 'sprints',
+              label: dictionary(EnumAppDictionary.tsk.PAGE_SPRINTS),
+              to: localize(AppRoutes.TASKS_SPRINTS),
+            },
+            { id: 'sprint', label: sprint.name },
+          ]}
+        />
       }
       leading={
         <button
@@ -75,10 +71,10 @@ export function TaskDetailHeader({
           className={joinClassNames('task-detail-header__toggle', done && 'is-done')}
           aria-pressed={done}
           aria-label={dictionary(
-            done ? EnumAppDictionary.tsk.TASK_REOPEN_NAMED : EnumAppDictionary.tsk.TASK_FINISH_NAMED,
-            { name: task.title },
+            done ? EnumAppDictionary.tsk.SPRINT_REOPEN_NAMED : EnumAppDictionary.tsk.SPRINT_FINISH_NAMED,
+            { name: sprint.name },
           )}
-          disabled={busy || task.status === EnumTaskStatus.CANCELLED}
+          disabled={busy}
           onClick={done ? onReopen : onFinish}
         >
           <Check size={14} strokeWidth={3} aria-hidden="true" />
@@ -86,11 +82,11 @@ export function TaskDetailHeader({
       }
       meta={
         <TaskDetailOutlook
-          status={task.status}
-          priority={task.priority}
-          startDate={task.startDate}
-          dueDate={task.dueDate}
-          completedAt={task.completedAt}
+          status={sprint.status}
+          priority={sprint.priority}
+          startDate={sprint.startDate}
+          dueDate={sprint.dueDate}
+          completedAt={sprint.completedAt}
           now={now}
         />
       }
@@ -99,17 +95,12 @@ export function TaskDetailHeader({
           {done ? (
             <BaseButton variant="primary" isLoading={busy} onClick={onReopen}>
               <RotateCcw {...ICON_PROPS} />
-              {dictionary(EnumAppDictionary.tsk.TASK_REOPEN)}
+              {dictionary(EnumAppDictionary.tsk.SPRINT_REOPEN)}
             </BaseButton>
           ) : (
-            <BaseButton
-              variant="primary"
-              isLoading={busy}
-              disabled={task.status === EnumTaskStatus.CANCELLED}
-              onClick={onFinish}
-            >
+            <BaseButton variant="primary" isLoading={busy} onClick={onFinish}>
               <Check {...ICON_PROPS} />
-              {dictionary(EnumAppDictionary.tsk.TASK_FINISH)}
+              {dictionary(EnumAppDictionary.tsk.SPRINT_FINISH)}
             </BaseButton>
           )}
           <BaseIconButton

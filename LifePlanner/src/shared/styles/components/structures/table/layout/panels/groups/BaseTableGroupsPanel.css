@@ -1,61 +1,85 @@
 /**
  * Created at: 21/09/2026
  * Author: Vitor Guimarães TI
- * Description: Groups drawer panel styles for the shared data table.
+ * Description: Group menu. Title and Clear share the first row, then the field checkboxes.
  */
 
 .base-table-groups-panel {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  min-height: 0;
+  min-width: 11.25rem;
+  padding: 12px;
 }
 
 .base-table-groups-panel__state {
   margin: 0;
-  padding: 1rem 1.25rem;
   font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
-.base-table-groups-panel__content {
+.base-table-groups-panel__head {
   display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 1rem;
-  min-height: 0;
-  padding: 1rem 1.25rem;
-  overflow-y: auto;
-}
-
-.base-table-groups-panel__hint {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--color-text-muted);
-}
-
-.base-table-groups-panel__section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
-}
-
-.base-table-groups-panel__section-title {
-  margin: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 10px;
+  padding: 0 2px;
+  color: var(--color-text);
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+}
+
+.base-table-groups-panel__clear {
+  min-height: 0;
+  padding: 0.1rem 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.base-table-groups-panel__options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.base-table-groups-panel__options .base-checkbox {
+  align-items: center;
+  width: 100%;
+  min-height: 24px;
+  padding: 2px 0;
+}
+
+.base-table-groups-panel__options .base-checkbox__label {
+  display: inline-flex;
+  width: auto;
+}
+
+.base-table-groups-panel__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.base-table-groups-panel__mark {
+  display: inline-flex;
+  flex: none;
   color: var(--color-text-muted);
 }
 
-.base-table-groups-panel__footer {
-  display: flex;
-  flex-shrink: 0;
-  justify-content: flex-end;
-  gap: 0.625rem;
-  padding: 0.875rem 1.25rem 1.25rem;
-  border-top: 1px solid var(--color-border);
-  background: var(--color-surface);
+.base-table-groups-panel__mark svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.base-table-groups-panel__mark--status {
+  color: var(--info);
+}
+
+.base-table-groups-panel__mark--priority {
+  color: var(--warning-icon);
 }

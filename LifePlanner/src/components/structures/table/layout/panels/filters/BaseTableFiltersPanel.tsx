@@ -1,4 +1,5 @@
 import { BaseButton } from '@/components/core/buttons/BaseButton'
+import { BaseScroll } from '@/components/core/scroll/BaseScroll'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
@@ -43,7 +44,7 @@ export function BaseTableFiltersPanel({
 
   return (
     <div className={joinClassNames('base-table-filters-panel', className)}>
-      <div className="base-table-filters-panel__content">
+      <BaseScroll className="base-table-filters-panel__content">
         {entityFilters.length > 0 ? (
           <section className="base-table-filters-panel__section">
             <h3 className="base-table-filters-panel__section-title">{dictionary(EnumAppDictionary.structures.TABLE_ENTITY_FILTERS)}</h3>
@@ -65,7 +66,7 @@ export function BaseTableFiltersPanel({
             />
           </section>
         ) : null}
-      </div>
+      </BaseScroll>
 
       <footer className="base-table-filters-panel__footer">
         <BaseButton variant="secondary" type="button" disabled={isBusy} onClick={onClear}>

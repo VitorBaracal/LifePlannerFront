@@ -36,4 +36,4 @@ One trail. The current page truncates. Links pick up the module accent on hover.
 
 ## Peer
 
-`LifePlanner/src/features/tsk/task/detail/TaskDetailHeader.tsx`.
+`LifePlanner/src/features/tsk/task/TaskDetailHeader.tsx`.

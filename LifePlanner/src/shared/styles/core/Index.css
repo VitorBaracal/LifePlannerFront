@@ -32,6 +32,7 @@
 @import '../components/core/choicechips/BaseChoiceChips.css';
 @import '../components/core/choicechips/BaseFilterChip.css';
 @import '../components/core/divider/BaseDivider.css';
+@import '../components/core/scroll/BaseScroll.css';
 @import '../components/core/spinner/BaseSpinner.css';
 @import '../components/core/list/BaseList.css';
 @import '../components/core/modal/BaseModal.css';
@@ -53,7 +54,6 @@
 @import '../components/structures/dataview/layout/bulk/BaseDataViewBulkBar.css';
 @import '../components/shared/modal/CreateModal.css';
 @import '../components/shared/navigation/RecordBreadcrumbs.css';
-@import '../components/shared/drawer/RecordDetailDrawer.css';
 @import '../components/shared/panel/DashboardPanel.css';
 @import '../components/shared/panel/RecordDetailHeader.css';
 @import '../components/shared/panel/RecordDetailLayout.css';
@@ -68,12 +68,12 @@
 @import '../features/tsk/sprint/SprintStatusSummary.css';
 @import '../features/tsk/sprint/SprintGantt.css';
 @import '../features/tsk/sprint/SprintEditDrawer.css';
+@import '../features/tsk/sprint/SprintTaskBoard.css';
 @import '../features/tsk/task/TaskRecord.css';
 @import '../features/tsk/task/TaskDayList.css';
 @import '../features/tsk/task/TaskDashboard.css';
 @import '../features/tsk/task/TaskSprintPicker.css';
-@import '../features/tsk/task/detail/TaskDetail.css';
-@import '../features/tsk/task/detail/TaskDetail.css';
+@import '../features/tsk/task/TaskDetail.css';
 @import '../components/shared/menu/BasePointerMenu.css';
 @import '../components/structures/cards/BaseDataViewCardGrid.css';
 @import '../components/structures/list/core/BaseRecordList.css';
@@ -131,4 +131,5 @@
 @import '../pages/modules/tsk/TasksTaskDetailPage.css';
 @import '../pages/modules/tsk/TasksTaskDetailPage.css';
 @import '../pages/modules/tsk/TasksSprintsPage.css';
+@import '../pages/modules/tsk/TasksSprintDetailPage.css';
 @import '../pages/modules/sys/HomePage.css';

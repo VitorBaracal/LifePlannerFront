@@ -3,8 +3,8 @@ import { Check, Pencil } from 'lucide-react'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
 import { TskOptionPill } from '@/components/modules/tsk/dropdown/TskOptionPill'
 import type { TskQuickFilterOption } from '@/components/modules/tsk/dropdown/TskQuickFilter'
-import { useTskPopover } from '@/shared/hooks/modules/tsk/useTskPopover'
-import { useTskRowClick } from '@/shared/hooks/modules/tsk/useTskRowClick'
+import { useTskPopover } from '@/shared/hooks/modules/tsk/dropdown/useTskPopover'
+import { useTskRowClick } from '@/shared/hooks/modules/tsk/inline/useTskRowClick'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 /**

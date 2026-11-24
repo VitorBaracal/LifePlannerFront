@@ -17,12 +17,13 @@ export type RecordPropertiesPanelRow = {
 
 export type RecordPropertiesPanelProps = {
   readonly title: string
+  readonly intro?: ReactNode
   readonly rows: readonly RecordPropertiesPanelRow[]
   readonly footer?: ReactNode
   readonly className?: string
 }
 
-export function RecordPropertiesPanel({ title, rows, footer, className }: RecordPropertiesPanelProps) {
+export function RecordPropertiesPanel({ title, intro, rows, footer, className }: RecordPropertiesPanelProps) {
   const titleId = useId()
 
   return (
@@ -31,6 +32,7 @@ export function RecordPropertiesPanel({ title, rows, footer, className }: Record
         <h2 id={titleId} className="record-properties-panel__title">
           {title}
         </h2>
+        {intro ? <div className="record-properties-panel__intro">{intro}</div> : null}
         <dl className="record-properties-panel__rows">
           {rows.map((row) => (
             <div key={row.id} className="record-properties-panel__row">

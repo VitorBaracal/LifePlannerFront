@@ -14,7 +14,7 @@ alwaysApply: true
 | Shared | `components/shared/` | Cross-module widgets that are not Structures (filter/groups/settings panels, modals, date range) |
 | Fnt | `components/modules/fnt/` | App chrome only (topbar, sidebar shell, profile) |
 | Modules | `components/modules/<tsk\|fin\|trv\|usr\|sys>/` | Product-specific UI |
-| Features | `features/<mod>/` | User flows composing primitives |
+| Features | `features/<mod>/<page>/` | One page. Files sit in that folder. No subfolders. |
 | Pages | `pages/modules/<mod>/` | Routed screens |
 
 See `module-placement` for the closed Structures list. Do **not** put a Structure under `components/core/` or `components/shared/`.
@@ -28,6 +28,7 @@ See `module-placement` for the closed Structures list. Do **not** put a Structur
 - Structure packages: many internal classes → **one public export** with params; no cross-imports between Structures.
 - Prefer named exports matching the file name.
 - Match existing peers (e.g. Finance sidebar pack) instead of new architecture for the same problem.
+- A feature folder is one page and has no subfolders. UI that is not that page goes in `components/modules/<mod>/`, not a new feature folder.
 - Keep diffs scoped to the request; no unrelated refactors.
 - **Component helpers:** pure logic (format, parse, validate, resolve next selection/sort/filter state) lives in `shared/utils/components/{core|shared|structures|modules/...}/**/{component}Helpers.ts`, not inline in `.tsx`. Components keep UI + hooks + thin handlers only. See skill `create-component`.
 

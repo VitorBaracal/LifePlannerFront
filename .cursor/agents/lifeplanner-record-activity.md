@@ -37,4 +37,4 @@ One vertical list. A line connects every marker except the last.
 
 ## Peer
 
-`LifePlanner/src/features/tsk/task/detail/sections/TaskActivitySection.tsx`.
+`LifePlanner/src/features/tsk/task/TaskActivitySection.tsx`.

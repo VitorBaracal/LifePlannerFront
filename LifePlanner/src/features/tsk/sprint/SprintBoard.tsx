@@ -24,6 +24,7 @@ import type { ResponseGetSprintRowType } from '@/shared/types/api/modules/tsk/sp
 import type { WebServiceFilterStructureDataType } from '@/shared/types/api/core/structures/WebServiceFilterFieldDefinitionType'
 import type { BaseTableFilterValues } from '@/shared/types/app/components/structures/table/layout/panels/filters/BaseTableFiltersPanelTypes'
 import {
+  EnumSprintPriority,
   EnumSprintPriorityRegistry,
   getSprintPriorityList,
   isSprintPriority,
@@ -469,6 +470,10 @@ export function SprintBoard({
       groupsPanel={
         <BaseTableGroupsPanel
           columns={groupColumns}
+          icons={{
+            status: <SprintStatusIcon status={EnumSprintStatus.IN_PROGRESS} />,
+            priority: <SprintPriorityIcon priority={EnumSprintPriority.MEDIUM} />,
+          }}
           selectedGroupColumnIds={groupColumnIds}
           onSelectedGroupColumnIdsChange={setGroupColumnIds}
         />

@@ -51,6 +51,35 @@
   gap: 0.375rem;
 }
 
+.base-data-view-popover {
+  position: relative;
+}
+
+.base-data-view-popover__panel {
+  position: fixed;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  width: 22rem;
+  max-height: min(40rem, 85vh);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 12px 32px rgb(17 28 43 / 16%);
+}
+
+.base-data-view-popover__panel--compact {
+  width: max-content;
+  min-width: 11.25rem;
+}
+
+.base-data-view-popover__panel > .base-table-filters-panel,
+.base-data-view-popover__panel > .base-table-groups-panel {
+  height: auto;
+  max-height: inherit;
+}
+
 .base-data-view-header-toolbar__presentation.toggle-group {
   flex: 0 0 auto;
   box-sizing: border-box;

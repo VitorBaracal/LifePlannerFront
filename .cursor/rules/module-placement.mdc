@@ -57,6 +57,16 @@ A structure catalog follows the component: `shared/enums/app/components/structur
 - `LifePlanner/src/shared/styles/components/**` must mirror `LifePlanner/src/components/**`
 - Runtime-only CSS (e.g. toast) may live under `shared/styles/core/` when there is no matching component
 
+## Hooks
+
+`shared/hooks/modules/<mod>/` has no loose files.
+
+- An entity hook sits in `<entity>/` (`sprint/`, `task/`).
+- A hook for a module control sits in the same category as the component (`dropdown/`, `inline/`).
+
 ## Features
 
-- Feature compositions (forms, flows) → `LifePlanner/src/features/<mod>/<feature>/`
+A feature folder is one page. Path: `LifePlanner/src/features/<mod>/<page>/`.
+
+- Every file of that screen sits directly in the folder. The folder has no subfolders (`detail/`, `sections/`, `field/`, or any other).
+- A mark, a field icon, or any UI that is not that page does not get a feature folder. It belongs in `components/modules/<mod>/`.

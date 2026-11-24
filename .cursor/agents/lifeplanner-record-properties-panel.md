@@ -16,11 +16,11 @@ Shared widget. `LifePlanner/src/components/shared/panel/RecordPropertiesPanel.ts
 
 ## Guide
 
-No guide section. The properties column of a record page. A title, then labeled rows, then an optional note.
+No guide section. The properties column of a record page. A title, an optional block under it, labeled rows, then an optional note.
 
 The feature builds each row. The value can be text or an inline editor. The panel does not call the API.
 
-Mount it as the `aside` of `RecordDetailLayout`. Do not use it inside the side drawer. That sheet is `RecordDetailDrawer`.
+Mount it as the `aside` of `RecordDetailLayout`.
 
 ## Variants and states
 
@@ -31,10 +31,11 @@ Label on the left, value on the right. A row can carry an icon. The footer note 
 | Prop | Type | Default | Effect |
 | --- | --- | --- | --- |
 | `title` | `string` | required | Column heading. |
+| `intro` | `ReactNode` | none | Block under the heading, before the rows. |
 | `rows` | `readonly RecordPropertiesPanelRow[]` | required | `id`, optional `icon`, `label`, and `value`. |
 | `footer` | `ReactNode` | none | Note under the rows. |
 | `className` | `string` | none | Extra classes, appended last. |
 
 ## Peer
 
-`LifePlanner/src/features/tsk/task/detail/TaskDetailProperties.tsx`.
+`LifePlanner/src/features/tsk/task/TaskDetailProperties.tsx`.

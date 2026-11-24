@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUp, Check, ChevronDown } from 'lucide-react'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
-import { useTskPopover } from '@/shared/hooks/modules/tsk/useTskPopover'
+import { useTskPopover } from '@/shared/hooks/modules/tsk/dropdown/useTskPopover'
 import type { BaseTableSortState } from '@/shared/types/app/components/structures/table/core/BaseTableTypes'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import { SprintSortColumn } from '@/shared/utils/modules/tsk/sprint/sortSprintRows'

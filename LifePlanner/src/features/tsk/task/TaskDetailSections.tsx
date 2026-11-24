@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { BaseCard } from '@/components/core/cards/BaseCard'
 import { BaseTabPanel } from '@/components/core/tabs/BaseTabPanel'
 import { BaseTabs } from '@/components/core/tabs/BaseTabs'
-import { TaskActivitySection } from '@/features/tsk/task/detail/sections/TaskActivitySection'
+import { TaskActivitySection } from '@/features/tsk/task/TaskActivitySection'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import {
   EnumTaskDetailSection,

@@ -25,6 +25,7 @@ is_background: false
 3. Keep pages as placeholders unless the user asks for richer UI.
 4. Do not add API calls here unless explicitly requested (route to api-call-creator).
 5. A create, edit, or delete modal on the page follows `use-record-modal` (`lifeplanner-record-modal`). The page keeps `open` and the initial value. The feature keeps the form and the dispatcher call.
+6. The feature folder is the page (`features/<mod>/<page>/`). Files only. No subfolders. A shared mark belongs in `components/modules/<mod>/`.
 
 ## Out of scope
 

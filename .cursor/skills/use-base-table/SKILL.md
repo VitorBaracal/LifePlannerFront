@@ -40,7 +40,7 @@ Deep API and file map: [reference.md](reference.md). Sprint example paths: [exam
 | Entity column registry | `shared/enums/app/modules/<mod>/Enum<Entity>TableColumnRegistry.ts` |
 | Entity column builder (`.ts`) | `shared/utils/modules/<mod>/<entity>/build<Entity>TableColumns.ts` |
 | Entity list hook (`.ts`) | `shared/hooks/modules/<mod>/<entity>/use<Entity>List.ts` |
-| Screen composition (`.tsx`) | `features/<mod>/<entity>/<Entity>ListView.tsx` |
+| Screen composition (`.tsx`) | `features/<mod>/<page>/<Entity>ListView.tsx` — that page folder, files only, no subfolders |
 | Routed page | `pages/modules/<mod>/` — renders the feature view |
 
 **Features** hold only the view composition (`SprintListView`). Hooks and builders are **not** features.
