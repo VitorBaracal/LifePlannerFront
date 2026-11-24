@@ -30,7 +30,7 @@ The title wraps. Actions stay on the right and wrap under the title when the row
 
 | Prop | Type | Default | Effect |
 | --- | --- | --- | --- |
-| `title` | `string` | required | The page heading. |
+| `title` | `ReactNode` | required | The page heading. A string is wrapped in the heading. A node is the heading itself, used when the title edits in place. `titleClassName` applies only to the string heading. |
 | `leading` | `ReactNode` | none | Control before the title, such as the finish toggle. |
 | `meta` | `ReactNode` | none | Line under the title. |
 | `actions` | `ReactNode` | none | Buttons on the right. Omitted when unset. |

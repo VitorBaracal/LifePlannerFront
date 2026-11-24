@@ -13,6 +13,10 @@
   font-weight: 600;
 }
 
+.record-properties-panel__intro {
+  margin-bottom: 0.85rem;
+}
+
 .record-properties-panel__rows {
   display: flex;
   flex-direction: column;

@@ -1,0 +1,54 @@
+/**
+ * Sprint detail page shell. The shared record layout owns the two columns.
+ */
+
+.tasks-sprint-detail-page {
+  gap: 1.25rem;
+  overflow-y: auto;
+}
+
+.sprint-detail-name {
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.sprint-detail-name.is-editing {
+  align-self: stretch;
+  width: 100%;
+}
+
+.sprint-detail-name .tsk-inline-edit__pencil {
+  opacity: 0;
+}
+
+.sprint-detail-name:hover .tsk-inline-edit__pencil,
+.sprint-detail-name:focus-within .tsk-inline-edit__pencil,
+.sprint-detail-name .tsk-inline-edit__pencil[aria-busy='true'] {
+  opacity: 1;
+}
+
+.sprint-detail-properties .base-datetime-field {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+}
+
+.sprint-detail-properties .base-datetime-field__trigger-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sprint-detail-properties__note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.sprint-detail-properties__note--saved {
+  color: var(--success-text);
+}
+
+.sprint-detail-properties__note--error {
+  color: var(--danger-text);
+}
