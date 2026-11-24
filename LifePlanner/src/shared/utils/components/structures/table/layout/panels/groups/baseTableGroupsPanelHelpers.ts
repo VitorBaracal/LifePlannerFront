@@ -78,6 +78,7 @@ export function mapGroupableColumnsToOptions(
   return getGroupableTableColumnDefinitions(columns).map((column) => ({
     id: column.id,
     label: resolveGroupableColumnLabel(column),
+    presentation: resolveBaseTableColumnPresentation(column),
   }))
 }
 

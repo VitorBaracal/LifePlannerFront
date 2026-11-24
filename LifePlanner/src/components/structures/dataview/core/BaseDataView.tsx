@@ -61,9 +61,23 @@ export function BaseDataView({
         }),
       drawerNavigation,
       setDrawerNavigation,
+      hasGroupsPanel: groupsPanel != null,
       hasSettingsPanel: settingsPanel != null,
+      filtersPanel,
+      filtersPanelTitle,
+      groupsPanel,
+      groupsPanelTitle,
     }),
-    [activeDrawer, closeDrawer, drawerNavigation, settingsPanel],
+    [
+      activeDrawer,
+      closeDrawer,
+      drawerNavigation,
+      filtersPanel,
+      filtersPanelTitle,
+      groupsPanel,
+      groupsPanelTitle,
+      settingsPanel,
+    ],
   )
 
   const shellStyle = accentColor
@@ -92,13 +106,13 @@ export function BaseDataView({
         ) : null}
 
         <BaseDataViewSideDrawer
-          isOpen={activeDrawer != null}
+          isOpen={activeDrawer === 'settings'}
           onClose={shellContext.closeDrawer}
           title={drawerNavigation?.titleOverride ?? activeDrawerContent?.title ?? ''}
           showBack={drawerNavigation?.showBack ?? false}
           onBack={drawerNavigation?.onBack}
         >
-          {activeDrawerContent?.content}
+          {activeDrawer === 'settings' ? activeDrawerContent?.content : null}
         </BaseDataViewSideDrawer>
       </section>
     </BaseDataViewContext.Provider>

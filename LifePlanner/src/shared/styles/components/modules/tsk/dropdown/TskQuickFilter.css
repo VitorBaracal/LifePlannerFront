@@ -48,6 +48,12 @@
   box-shadow: 0 12px 32px rgb(17 28 43 / 16%);
 }
 
+.tsk-dropdown-menu--floating {
+  position: fixed;
+  z-index: 200;
+  overflow: auto;
+}
+
 .tsk-dropdown-menu__head {
   display: flex;
   align-items: center;

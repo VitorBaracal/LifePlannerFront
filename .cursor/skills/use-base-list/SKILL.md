@@ -27,7 +27,7 @@ The structure does not call the API. `rowActions` is a list the feature builds. 
 
 ## Usage
 
-Standalone: render `BaseRecordList`. Inside DataView: pass the same props as `list` on `BaseDataViewPresentationRenderer` when `presentation` is `list`. The grid uses presentation `table` and the `table` prop. The footer may paginate a list. Groups in the toolbar appear only for `table`.
+Standalone: render `BaseRecordList`. Inside DataView: pass the same props as `list` on `BaseDataViewPresentationRenderer` when `presentation` is `list`. The grid uses presentation `table` and the `table` prop. The footer may paginate a list. The groups tool appears for `table`, and for `list` when the shell receives `groupsPanel`. The list itself stays one column; the screen draws the sections.
 
 ## Do not
 

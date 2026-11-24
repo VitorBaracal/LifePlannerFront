@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import type { BaseTableDrawerNavigation } from '@/shared/types/app/components/structures/table/layout/panels/settings/BaseTableSettingsPanelTypes'
 
 /**
@@ -18,7 +18,12 @@ export type BaseDataViewContextValue = {
   readonly toggleDrawer: (panel: BaseDataViewDrawerPanel) => void
   readonly drawerNavigation: BaseTableDrawerNavigation | null
   readonly setDrawerNavigation: (navigation: BaseTableDrawerNavigation | null) => void
+  readonly hasGroupsPanel: boolean
   readonly hasSettingsPanel: boolean
+  readonly filtersPanel?: ReactNode
+  readonly filtersPanelTitle?: string
+  readonly groupsPanel?: ReactNode
+  readonly groupsPanelTitle?: string
 }
 
 export const BaseDataViewContext = createContext<BaseDataViewContextValue | null>(null)
