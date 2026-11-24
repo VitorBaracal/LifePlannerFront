@@ -40,4 +40,4 @@ The title wraps. Actions stay on the right and wrap under the title when the row
 
 ## Peer
 
-`LifePlanner/src/features/tsk/task/detail/TaskDetailHeader.tsx`.
+`LifePlanner/src/features/tsk/task/TaskDetailHeader.tsx`.

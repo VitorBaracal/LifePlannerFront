@@ -72,8 +72,7 @@
 @import '../features/tsk/task/TaskDayList.css';
 @import '../features/tsk/task/TaskDashboard.css';
 @import '../features/tsk/task/TaskSprintPicker.css';
-@import '../features/tsk/task/detail/TaskDetail.css';
-@import '../features/tsk/task/detail/TaskDetail.css';
+@import '../features/tsk/task/TaskDetail.css';
 @import '../components/shared/menu/BasePointerMenu.css';
 @import '../components/structures/cards/BaseDataViewCardGrid.css';
 @import '../components/structures/list/core/BaseRecordList.css';

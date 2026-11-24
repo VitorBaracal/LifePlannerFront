@@ -37,4 +37,4 @@ Label on the left, value on the right. A row can carry an icon. The footer note 
 
 ## Peer
 
-`LifePlanner/src/features/tsk/task/detail/TaskDetailProperties.tsx`.
+`LifePlanner/src/features/tsk/task/TaskDetailProperties.tsx`.

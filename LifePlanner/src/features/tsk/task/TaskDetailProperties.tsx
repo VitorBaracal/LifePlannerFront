@@ -3,7 +3,7 @@ import { TskValueSelect } from '@/components/modules/tsk/dropdown/TskValueSelect
 import { RecordPropertiesPanel } from '@/components/shared/panel/RecordPropertiesPanel'
 import { SprintPriorityBadge } from '@/features/tsk/sprint/SprintFieldBadge'
 import { SprintPriorityIcon } from '@/features/tsk/sprint/SprintPriorityIcon'
-import { TaskDetailDateField } from '@/features/tsk/task/detail/TaskDetailDateField'
+import { TaskDetailDateField } from '@/features/tsk/task/TaskDetailDateField'
 import { TaskStatusBadge } from '@/features/tsk/task/TaskStatusBadge'
 import { TaskStatusIcon } from '@/features/tsk/task/TaskStatusIcon'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'

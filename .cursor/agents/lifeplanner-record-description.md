@@ -46,4 +46,4 @@ Reading with text and a pencil. Empty, with the add action. Editing, with Cancel
 
 ## Peer
 
-`LifePlanner/src/features/tsk/task/detail/TaskDetailDescription.tsx`.
+`LifePlanner/src/features/tsk/task/TaskDetailDescription.tsx`.
