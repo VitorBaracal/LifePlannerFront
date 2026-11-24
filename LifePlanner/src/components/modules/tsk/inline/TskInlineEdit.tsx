@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { Pencil } from 'lucide-react'
 import { BaseIconButton } from '@/components/core/buttons/BaseIconButton'
-import { useTskRowClick } from '@/shared/hooks/modules/tsk/useTskRowClick'
+import { useTskRowClick } from '@/shared/hooks/modules/tsk/inline/useTskRowClick'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 /**
@@ -42,7 +42,7 @@ export function TskInlineEdit({
 
   return (
     <div ref={rootRef} className={joinClassNames('tsk-inline-edit', className)}>
-      <span className="tsk-inline-edit__value">{children}</span>
+      <div className="tsk-inline-edit__value">{children}</div>
       <BaseIconButton
         variant="ghost"
         size="sm"

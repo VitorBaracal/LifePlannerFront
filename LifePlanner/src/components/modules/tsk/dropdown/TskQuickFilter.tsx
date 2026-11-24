@@ -5,7 +5,7 @@ import { BaseCheckbox } from '@/components/core/checkbox/BaseCheckbox'
 import { TskOptionPill } from '@/components/modules/tsk/dropdown/TskOptionPill'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
-import { useTskPopover } from '@/shared/hooks/modules/tsk/useTskPopover'
+import { useTskPopover } from '@/shared/hooks/modules/tsk/dropdown/useTskPopover'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 
 /**

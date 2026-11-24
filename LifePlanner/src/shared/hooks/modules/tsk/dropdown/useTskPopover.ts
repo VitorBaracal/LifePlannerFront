@@ -8,11 +8,13 @@ import { useEffect, useRef, useState } from 'react'
  */
 
 /**
- * Keeps a menu open until the pointer leaves the root or Escape is pressed.
+ * Keeps a menu open until the pointer leaves the trigger and its menu, or Escape is pressed.
+ * `panelRef` covers a menu rendered on the document, outside the trigger.
  */
 export function useTskPopover() {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!open) {
@@ -20,9 +22,13 @@ export function useTskPopover() {
     }
 
     function handlePointerDown(event: PointerEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false)
+      const target = event.target as Node
+
+      if (rootRef.current?.contains(target) || panelRef.current?.contains(target)) {
+        return
       }
+
+      setOpen(false)
     }
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -40,5 +46,5 @@ export function useTskPopover() {
     }
   }, [open])
 
-  return { open, setOpen, rootRef }
+  return { open, setOpen, rootRef, panelRef }
 }
