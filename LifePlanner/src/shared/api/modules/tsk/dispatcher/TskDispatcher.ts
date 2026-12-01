@@ -4,6 +4,7 @@ import { DeleteSprintCall } from '@/shared/api/modules/tsk/calls/DeleteSprintCal
 import { DeleteTaskCall } from '@/shared/api/modules/tsk/calls/DeleteTaskCall'
 import { FinishTaskCall } from '@/shared/api/modules/tsk/calls/FinishTaskCall'
 import { GetSprintCall } from '@/shared/api/modules/tsk/calls/GetSprintCall'
+import { GetTaskActivityLogCall } from '@/shared/api/modules/tsk/calls/GetTaskActivityLogCall'
 import { GetTaskCall } from '@/shared/api/modules/tsk/calls/GetTaskCall'
 import { PostSprintCall } from '@/shared/api/modules/tsk/calls/PostSprintCall'
 import { PostTaskCall } from '@/shared/api/modules/tsk/calls/PostTaskCall'
@@ -28,6 +29,8 @@ import type { ResponsePutTaskType } from '@/shared/types/api/modules/tsk/task/we
 import type { RequestDeleteTaskType } from '@/shared/types/api/modules/tsk/task/webServiceDeleteTask/structures/RequestDeleteTaskType'
 import type { RequestFinishTaskType } from '@/shared/types/api/modules/tsk/task/webServiceFinishTask/structures/RequestFinishTaskType'
 import type { ResponseFinishTaskType } from '@/shared/types/api/modules/tsk/task/webServiceFinishTask/structures/ResponseFinishTaskType'
+import type { RequestGetTaskActivityLogType } from '@/shared/types/api/modules/tsk/taskActivityLog/webServiceGetTaskActivityLog/structures/RequestGetTaskActivityLogType'
+import type { ResponseGetTaskActivityLogRowType } from '@/shared/types/api/modules/tsk/taskActivityLog/webServiceGetTaskActivityLog/types/ResponseGetTaskActivityLogRowType'
 
 /**
  * Created at: 31/08/2026
@@ -46,6 +49,7 @@ export class TskDispatcher {
   private readonly putTaskCall: PutTaskCall
   private readonly deleteTaskCall: DeleteTaskCall
   private readonly finishTaskCall: FinishTaskCall
+  private readonly getTaskActivityLogCall: GetTaskActivityLogCall
 
   public constructor(
     getSprintCall: GetSprintCall,
@@ -57,6 +61,7 @@ export class TskDispatcher {
     putTaskCall: PutTaskCall,
     deleteTaskCall: DeleteTaskCall,
     finishTaskCall: FinishTaskCall,
+    getTaskActivityLogCall: GetTaskActivityLogCall,
   ) {
     this.getSprintCall = getSprintCall
     this.postSprintCall = postSprintCall
@@ -67,6 +72,7 @@ export class TskDispatcher {
     this.putTaskCall = putTaskCall
     this.deleteTaskCall = deleteTaskCall
     this.finishTaskCall = finishTaskCall
+    this.getTaskActivityLogCall = getTaskActivityLogCall
   }
 
   /**
@@ -190,6 +196,16 @@ export class TskDispatcher {
   }
 
   /**
+   * Returns one page of the task activity timeline. Filter with `task`.
+   */
+  public async getTaskActivityLog(
+    request: RequestGetTaskActivityLogType,
+    options?: ApiCallOptions,
+  ): Promise<PaginatedDataResponse<readonly ResponseGetTaskActivityLogRowType[]>> {
+    return this.getTaskActivityLogCall.execute(request, options)
+  }
+
+  /**
    * Marks a task as finished. The update call does not accept FINISHED.
    */
   public async finishTask(request: RequestFinishTaskType): Promise<ResponseFinishTaskType> {
@@ -210,4 +226,5 @@ export const tskDispatcher = new TskDispatcher(
   new PutTaskCall(apiManager),
   new DeleteTaskCall(apiManager),
   new FinishTaskCall(apiManager),
+  new GetTaskActivityLogCall(apiManager),
 )

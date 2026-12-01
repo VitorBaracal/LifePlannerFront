@@ -19,10 +19,14 @@ import type { ResponseGetTaskRowType } from '@/shared/types/api/modules/tsk/task
  * Description: Task detail sections from {@link getTaskDetailSectionList}. One section shows as a card; more become tabs.
  */
 
-function renderSection(section: TaskDetailSection, task: ResponseGetTaskRowType): ReactNode {
+function renderSection(
+  section: TaskDetailSection,
+  task: ResponseGetTaskRowType,
+  activityRevision: number,
+): ReactNode {
   switch (section) {
     case EnumTaskDetailSection.ACTIVITY:
-      return <TaskActivitySection task={task} />
+      return <TaskActivitySection task={task} revision={activityRevision} />
     default:
       return null
   }
@@ -30,9 +34,10 @@ function renderSection(section: TaskDetailSection, task: ResponseGetTaskRowType)
 
 export type TaskDetailSectionsProps = {
   readonly task: ResponseGetTaskRowType
+  readonly activityRevision: number
 }
 
-export function TaskDetailSections({ task }: TaskDetailSectionsProps) {
+export function TaskDetailSections({ task, activityRevision }: TaskDetailSectionsProps) {
   const dictionary = useAppDictionary()
   const sections = getTaskDetailSectionList()
   const [active, setActive] = useState<TaskDetailSection>(sections[0]?.id ?? EnumTaskDetailSection.ACTIVITY)
@@ -47,7 +52,7 @@ export function TaskDetailSections({ task }: TaskDetailSectionsProps) {
     return (
       <BaseCard as="article" padding="md" aria-label={dictionary(section.label)}>
         <h2 className="record-detail-section__title">{dictionary(section.label)}</h2>
-        {renderSection(section.id, task)}
+        {renderSection(section.id, task, activityRevision)}
       </BaseCard>
     )
   }
@@ -60,7 +65,9 @@ export function TaskDetailSections({ task }: TaskDetailSectionsProps) {
         tabs={sections.map((section) => ({ id: section.id, label: dictionary(section.label) }))}
         onChange={setActive}
       >
-        {(activeId) => <BaseTabPanel tabId={activeId}>{renderSection(activeId, task)}</BaseTabPanel>}
+        {(activeId) => (
+          <BaseTabPanel tabId={activeId}>{renderSection(activeId, task, activityRevision)}</BaseTabPanel>
+        )}
       </BaseTabs>
     </BaseCard>
   )

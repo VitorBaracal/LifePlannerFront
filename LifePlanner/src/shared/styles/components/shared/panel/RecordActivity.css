@@ -1,7 +1,8 @@
 /**
  * Created at: 22/11/2026
  * Author: Vitor Guimarães TI
- * Description: Activity list for a record page. A marker, a label, and the time.
+ * Description: Activity list for a record page. Date and time share one line on the left; marker and content sit on the right.
+ * The marker is the vertical center of each row. The rail runs behind every marker.
  */
 
 .record-activity {
@@ -13,54 +14,135 @@
 }
 
 .record-activity__item {
+  --record-activity-when-width: 7.5rem;
+  --record-activity-gap: 1.25rem;
+  --record-activity-icon-size: 1.625rem;
+  --record-activity-row-gap: 1.75rem;
+
   position: relative;
-  display: flex;
-  gap: 0.75rem;
-  padding-bottom: 1rem;
+  display: grid;
+  grid-template-columns: var(--record-activity-when-width) var(--record-activity-icon-size) minmax(0, 1fr);
+  column-gap: var(--record-activity-gap);
+  align-items: center;
+  margin-bottom: var(--record-activity-row-gap);
 }
 
 .record-activity__item:last-child {
-  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
 .record-activity__item:not(:last-child)::before {
   content: '';
   position: absolute;
-  top: 1.75rem;
-  bottom: 0.25rem;
-  left: 0.8125rem;
+  top: 50%;
+  left: calc(
+    var(--record-activity-when-width) + var(--record-activity-gap) + (var(--record-activity-icon-size) / 2) - 0.5px
+  );
   width: 1px;
+  height: calc(50% + var(--record-activity-row-gap) + 50%);
   background: var(--color-border);
+  z-index: 0;
+}
+
+.record-activity__when {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.record-activity__date {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.record-activity__clock {
+  color: var(--color-text-muted);
 }
 
 .record-activity__icon {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 1.625rem;
-  height: 1.625rem;
+  width: var(--record-activity-icon-size);
+  height: var(--record-activity-icon-size);
   border-radius: 50%;
   background: var(--surface-muted);
   color: var(--color-text-secondary);
 }
 
+.record-activity__item--launched .record-activity__icon {
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+}
+
+.record-activity__item--in-progress .record-activity__icon {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.record-activity__item--suspended .record-activity__icon {
+  background: var(--warning-bg);
+  color: var(--warning-icon);
+}
+
+.record-activity__item--finished .record-activity__icon,
 .record-activity__item--completed .record-activity__icon {
-  background: color-mix(in srgb, var(--success) 16%, transparent);
+  background: var(--success-bg);
   color: var(--success);
+}
+
+.record-activity__item--cancelled .record-activity__icon {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.record-activity__item--low .record-activity__icon {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.record-activity__item--medium .record-activity__icon {
+  background: var(--warning-bg);
+  color: var(--warning-icon);
+}
+
+.record-activity__item--high .record-activity__icon {
+  background: var(--badge-priority-high-bg);
+  color: var(--badge-priority-high-text);
+}
+
+.record-activity__item--critical .record-activity__icon {
+  background: var(--danger-bg);
+  color: var(--danger);
 }
 
 .record-activity__body {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
-  padding-top: 0.2rem;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 0;
   color: var(--color-text);
   font-size: 0.875rem;
 }
 
-.record-activity__body time {
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
+.record-activity__label {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.record-activity__detail {
+  min-width: 0;
 }

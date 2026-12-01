@@ -32,11 +32,18 @@ export function TasksTaskDetailPage() {
   const navigate = useNavigate()
   const { taskId } = useParams()
   const [now] = useState(() => new Date())
+  const [activityRevision, setActivityRevision] = useState(0)
   const detail = useTaskDetail(taskId)
+
+  function replaceTask(next: Parameters<typeof detail.replace>[0]) {
+    detail.replace(next)
+    setActivityRevision((current) => current + 1)
+  }
+
   const { sprintNames } = useTaskSprints()
-  const { finish, finishing } = useTaskFinish(detail.replace)
-  const { reopen, reopening } = useTaskReopen(detail.replace)
-  const { save, state: saveState, savingField } = useTaskInlineSave(detail.replace)
+  const { finish, finishing } = useTaskFinish(replaceTask)
+  const { reopen, reopening } = useTaskReopen(replaceTask)
+  const { save, state: saveState, savingField } = useTaskInlineSave(replaceTask)
   const [deleting, setDeleting] = useState(false)
   const task = detail.task
   const listPath = localize(AppRoutes.TASKS_TASKS)
@@ -106,7 +113,7 @@ export function TasksTaskDetailPage() {
           isLoading={savingField === 'description'}
           onSave={(description) => save('description', { id: task.id, description })}
         />
-        <TaskDetailSections task={task} />
+        <TaskDetailSections task={task} activityRevision={activityRevision} />
       </RecordDetailLayout>
       <DeleteTaskDialog
         task={deleting ? task : null}
