@@ -1,0 +1,63 @@
+/**
+ * Tasks calendar page shell.
+ */
+
+.module-page.tasks-calendar-page {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  padding-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.tasks-calendar-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 0;
+  height: 100%;
+}
+
+.tasks-calendar-page .task-calendar-board {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tasks-calendar-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.tasks-calendar-page__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.tasks-calendar-page__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.tasks-calendar-page__header .module-page__title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.tasks-calendar-page__header .module-page__subtitle {
+  margin-top: 0;
+}
+
+@media (max-width: 720px) {
+  .tasks-calendar-page__title-row {
+    flex-wrap: wrap;
+  }
+}

@@ -63,8 +63,8 @@ export const EnumSideBarTasksNavRegistry: Record<
     id: EnumSideBarTasksNav.CALENDAR,
     name: EnumAppDictionary.tsk.NAV_CALENDAR,
     icon: 'calendar',
-    navigate: '/tasks/calendar',
-    navigable: false,
+    navigate: AppRoutes.TASKS_CALENDAR,
+    navigable: true,
   },
   [EnumSideBarTasksNav.GOALS]: {
     id: EnumSideBarTasksNav.GOALS,

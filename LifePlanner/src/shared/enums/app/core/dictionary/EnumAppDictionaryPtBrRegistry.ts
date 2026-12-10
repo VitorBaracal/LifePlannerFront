@@ -170,8 +170,14 @@ export const EnumAppDictionaryPtBrRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.tsk.SPRINT_TASK_GROUP_LATER]: 'Depois',
   [EnumAppDictionary.tsk.SPRINT_TASK_GROUP_DONE]: 'Concluídas',
   [EnumAppDictionary.tsk.PAGE_TASKS]: 'Tarefas',
+  [EnumAppDictionary.tsk.PAGE_CALENDAR]: 'Calendário',
   [EnumAppDictionary.tsk.TASK_NOT_FOUND]: 'Tarefa não encontrada.',
   [EnumAppDictionary.tsk.TASK_PAGE_DESCRIPTION]: 'Tudo o que você precisa fazer, por sprint, status e prazo.',
+  [EnumAppDictionary.tsk.TASK_CALENDAR_DESCRIPTION]:
+    'Organize prazos e datas de início em dia, semana e mês — arraste tarefas, filtre e volte para hoje.',
+  [EnumAppDictionary.tsk.TASK_CALENDAR_EMPTY]: 'Nenhuma tarefa com data para mostrar',
+  [EnumAppDictionary.tsk.TASK_CALENDAR_EMPTY_HINT]:
+    'Limpe os filtros ou crie uma tarefa com data de prazo ou início.',
   [EnumAppDictionary.tsk.TASK_VIEW_OVERVIEW]: 'Visão geral',
   [EnumAppDictionary.tsk.TASK_VIEW_DASHBOARD]: 'Painel',
   [EnumAppDictionary.tsk.TASK_TITLE]: 'Título',
@@ -365,6 +371,7 @@ export const EnumAppDictionaryPtBrRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.structures.CALENDAR_DAY]: 'Dia',
   [EnumAppDictionary.structures.CALENDAR_WEEK]: 'Semana',
   [EnumAppDictionary.structures.CALENDAR_MONTH]: 'Mês',
+  [EnumAppDictionary.structures.CALENDAR_YEAR]: 'Ano',
   [EnumAppDictionary.structures.CALENDAR_ALL_DAY]: 'Dia inteiro',
   [EnumAppDictionary.structures.CALENDAR_EVENT_ACTIONS]: 'Ações do evento',
   [EnumAppDictionary.structures.TIMELINE_VERTICAL]: 'Vertical',

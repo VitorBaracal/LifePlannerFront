@@ -74,6 +74,8 @@
 @import '../features/tsk/task/TaskDashboard.css';
 @import '../features/tsk/task/TaskSprintPicker.css';
 @import '../features/tsk/task/TaskDetail.css';
+@import '../features/tsk/calendar/TaskCalendarBoard.css';
+@import '../features/tsk/calendar/TaskCalendarEvent.css';
 @import '../components/shared/menu/BasePointerMenu.css';
 @import '../components/structures/cards/BaseDataViewCardGrid.css';
 @import '../components/structures/list/core/BaseRecordList.css';
@@ -129,6 +131,7 @@
 @import '../pages/modules/usr/LoginPage.css';
 @import '../pages/modules/ModulePage.css';
 @import '../pages/modules/tsk/TasksTasksPage.css';
+@import '../pages/modules/tsk/TasksCalendarPage.css';
 @import '../pages/modules/tsk/TasksTaskDetailPage.css';
 @import '../pages/modules/tsk/TasksTaskDetailPage.css';
 @import '../pages/modules/tsk/TasksSprintsPage.css';

@@ -11,6 +11,7 @@ export const AppRoutes = {
   TASKS_SPRINTS: '/tasks/sprints',
   TASKS_SPRINT_DETAIL: '/tasks/sprints/:sprintId',
   TASKS_TASKS: '/tasks/tasks',
+  TASKS_CALENDAR: '/tasks/calendar',
   TASKS_TASK_DETAIL: '/tasks/tasks/:taskId',
   FINANCE_OVERVIEW: '/finance/overview',
   TRAVEL_TRIPS: '/travel/trips',
