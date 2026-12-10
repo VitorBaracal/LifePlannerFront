@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
+import { BaseTooltip } from '@/components/core/tooltip/BaseTooltip'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { useLocalizedPath } from '@/shared/hooks/app/useLocalizedPath'
@@ -33,7 +34,7 @@ export function SideBarNav({
       <ul className="side-bar__nav-list">
         {items.map((item) => {
           const label = dictionary(item.label)
-          const tooltip = isCollapsed ? label : undefined
+          const tip = isCollapsed ? label : null
           const content = (
             <>
               {item.icon ? (
@@ -48,35 +49,37 @@ export function SideBarNav({
           if (item.navigable === false) {
             return (
               <li key={item.id}>
-                <button
-                  type="button"
-                  className="side-bar__nav-item"
-                  title={tooltip}
-                  onClick={(event) => event.preventDefault()}
-                >
-                  {content}
-                </button>
+                <BaseTooltip content={tip} placement="right" disabled={tip == null} className="side-bar__tooltip">
+                  <button
+                    type="button"
+                    className="side-bar__nav-item"
+                    onClick={(event) => event.preventDefault()}
+                  >
+                    {content}
+                  </button>
+                </BaseTooltip>
               </li>
             )
           }
 
           return (
             <li key={item.id}>
-              <NavLink
-                to={localize(item.to)}
-                title={tooltip}
-                className={({ isActive }) =>
-                  [
-                    'side-bar__nav-item',
-                    isActive ? 'side-bar__nav-item--active' : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')
-                }
-                end
-              >
-                {content}
-              </NavLink>
+              <BaseTooltip content={tip} placement="right" disabled={tip == null} className="side-bar__tooltip">
+                <NavLink
+                  to={localize(item.to)}
+                  className={({ isActive }) =>
+                    [
+                      'side-bar__nav-item',
+                      isActive ? 'side-bar__nav-item--active' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')
+                  }
+                  end
+                >
+                  {content}
+                </NavLink>
+              </BaseTooltip>
             </li>
           )
         })}

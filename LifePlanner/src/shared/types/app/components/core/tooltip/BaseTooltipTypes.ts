@@ -10,6 +10,8 @@ export type BaseTooltipPlacement = 'top' | 'bottom' | 'start' | 'end'
 
 export type BaseTooltipProps = {
   readonly placement?: BaseTooltipPlacement
+  /** When true, the tip tracks the pointer instead of anchoring to the trigger. */
+  readonly followCursor?: boolean
   readonly delayMs?: number
   readonly focusDelayMs?: number
   readonly disabled?: boolean

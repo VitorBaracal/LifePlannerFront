@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
+import { BaseTooltip } from '@/components/core/tooltip/BaseTooltip'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 import { useLocalizedPath } from '@/shared/hooks/app/useLocalizedPath'
@@ -33,7 +34,7 @@ export function SideBarQuickActions({ actions }: SideBarQuickActionsProps) {
       <ul className="side-bar__nav-list side-bar__quick-actions-list">
         {actions.map((action) => {
           const label = dictionary(action.label)
-          const tooltip = isCollapsed ? label : undefined
+          const tip = isCollapsed ? label : null
           const content = (
             <>
               {action.icon ? (
@@ -48,28 +49,22 @@ export function SideBarQuickActions({ actions }: SideBarQuickActionsProps) {
           if (action.navigable === false) {
             return (
               <li key={action.id}>
-                <button
-                  type="button"
-                  className="side-bar__nav-item"
-                  title={tooltip}
-                  onClick={action.onClick}
-                >
-                  {content}
-                </button>
+                <BaseTooltip content={tip} placement="right" disabled={tip == null} className="side-bar__tooltip">
+                  <button type="button" className="side-bar__nav-item" onClick={action.onClick}>
+                    {content}
+                  </button>
+                </BaseTooltip>
               </li>
             )
           }
 
           return (
             <li key={action.id}>
-              <Link
-                to={localize(action.to)}
-                title={tooltip}
-                className="side-bar__nav-item"
-                onClick={action.onClick}
-              >
-                {content}
-              </Link>
+              <BaseTooltip content={tip} placement="right" disabled={tip == null} className="side-bar__tooltip">
+                <Link to={localize(action.to)} className="side-bar__nav-item" onClick={action.onClick}>
+                  {content}
+                </Link>
+              </BaseTooltip>
             </li>
           )
         })}

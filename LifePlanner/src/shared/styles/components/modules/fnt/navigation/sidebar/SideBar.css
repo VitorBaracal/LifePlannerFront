@@ -168,6 +168,18 @@
   background: var(--module-accent, var(--color-primary));
 }
 
+.side-bar__tooltip {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.side-bar__tooltip > .side-bar__nav-item,
+.side-bar__tooltip > .side-bar__header {
+  width: 100%;
+}
+
 .side-bar__nav-item {
   display: flex;
   align-items: center;

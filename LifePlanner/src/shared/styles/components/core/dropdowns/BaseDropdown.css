@@ -255,11 +255,13 @@
 }
 
 .base-dropdown__list {
+  max-height: 15rem;
+}
+
+.base-dropdown__options {
   margin: 0;
   padding: 0;
   list-style: none;
-  max-height: 15rem;
-  overflow: auto;
 }
 
 .base-dropdown__empty {
