@@ -44,10 +44,14 @@ export type BaseCalendarProps<TRow> = {
   readonly data: readonly TRow[]
   readonly renderEvent: (context: BaseCalendarEventContext<TRow>) => ReactNode
   readonly eventActions?: (context: BaseCalendarEventContext<TRow>) => readonly BaseMenuEntry[]
+  readonly getDaySummary?: (day: Date, rows: readonly TRow[]) => ReactNode
   readonly getRowId: (row: TRow) => string
   readonly getOccurrence: (row: TRow) => BaseCalendarOccurrence | null
   readonly onScaleChange?: (scale: BaseCalendarScale) => void
   readonly onAnchorChange?: (anchor: Date) => void
   readonly onMove?: (change: BaseCalendarOccurrenceChange<TRow>) => void
+  /** Optional left slot on the chrome row (e.g. applied filters). Shrinks before wrapping. */
+  readonly toolbarLeading?: ReactNode
+  readonly onActivate?: (context: BaseCalendarEventContext<TRow>) => void
   readonly className?: string
 }
