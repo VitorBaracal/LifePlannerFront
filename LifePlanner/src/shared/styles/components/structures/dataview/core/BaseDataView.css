@@ -52,6 +52,8 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   min-height: 0;
   overflow: hidden;
   padding: var(--dv-body-padding);

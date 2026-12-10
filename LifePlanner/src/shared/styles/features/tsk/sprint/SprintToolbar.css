@@ -94,13 +94,18 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   gap: 0.75rem;
   min-height: 0;
+  width: 100%;
 }
 
 .sprint-board__body > .base-data-view-card-grid,
 .sprint-board__body > .base-table,
 .sprint-board__body > .base-table-grouped {
   flex: 1 1 auto;
+  align-self: stretch;
+  width: 100%;
   min-height: 0;
 }
