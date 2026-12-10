@@ -15,6 +15,7 @@ export const BASE_TOOLTIP_FOCUS_DELAY_MS = 0
 const TIP_GAP_BLOCK_PX = 8
 const TIP_GAP_INLINE_PX = 10
 const VIEWPORT_PADDING_PX = 6
+const CURSOR_OFFSET_PX = 12
 
 export type BaseTooltipShowIntent = 'hover' | 'focus'
 
@@ -153,6 +154,46 @@ export function resolveBaseTooltipPosition({
     top,
     left,
     resolvedPlacement: toLogicalPlacement(resolvedPhysical, direction),
+  }
+}
+
+export type ResolveBaseTooltipCursorPositionOptions = {
+  readonly clientX: number
+  readonly clientY: number
+  readonly tipWidth: number
+  readonly tipHeight: number
+  readonly viewport: BaseTooltipViewportSize
+}
+
+/**
+ * Places the tip near the pointer (offset below-right) and clamps to the viewport.
+ */
+export function resolveBaseTooltipCursorPosition({
+  clientX,
+  clientY,
+  tipWidth,
+  tipHeight,
+  viewport,
+}: ResolveBaseTooltipCursorPositionOptions): BaseTooltipPosition {
+  let left = clientX + CURSOR_OFFSET_PX
+  let top = clientY + CURSOR_OFFSET_PX
+
+  const maxLeft = Math.max(
+    VIEWPORT_PADDING_PX,
+    viewport.width - tipWidth - VIEWPORT_PADDING_PX,
+  )
+  const maxTop = Math.max(
+    VIEWPORT_PADDING_PX,
+    viewport.height - tipHeight - VIEWPORT_PADDING_PX,
+  )
+
+  left = clamp(left, VIEWPORT_PADDING_PX, maxLeft)
+  top = clamp(top, VIEWPORT_PADDING_PX, maxTop)
+
+  return {
+    top,
+    left,
+    resolvedPlacement: 'bottom',
   }
 }
 

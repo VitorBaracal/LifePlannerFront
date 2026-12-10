@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react'
 import { Check, ChevronDown, Search } from 'lucide-react'
+import { BaseScroll } from '@/components/core/scroll/BaseScroll'
 import { BaseTextField } from '@/components/core/inputs/BaseTextField'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
@@ -308,78 +309,80 @@ export function BaseDropdown<TId extends string>(props: BaseDropdownProps<TId>) 
             </div>
           ) : null}
 
-          <ul
-            id={listId}
-            className="base-dropdown__list"
-            role="listbox"
-            aria-label={ariaLabel}
-            aria-multiselectable={props.selectionMode === 'multiple'}
-          >
-            {filteredOptions.length === 0 ? (
-              <li className="base-dropdown__empty">{dictionary(EnumAppDictionary.core.NO_RESULTS)}</li>
-            ) : (
-              filteredOptions.map((option) => {
-                const isOptionSelected = selectedIds.has(option.id)
-                const showIcon = showOptionIcons && option.icon
+          <BaseScroll className="base-dropdown__list">
+            <ul
+              id={listId}
+              className="base-dropdown__options"
+              role="listbox"
+              aria-label={ariaLabel}
+              aria-multiselectable={props.selectionMode === 'multiple'}
+            >
+              {filteredOptions.length === 0 ? (
+                <li className="base-dropdown__empty">{dictionary(EnumAppDictionary.core.NO_RESULTS)}</li>
+              ) : (
+                filteredOptions.map((option) => {
+                  const isOptionSelected = selectedIds.has(option.id)
+                  const showIcon = showOptionIcons && option.icon
 
-                if (isCheckboxMenu) {
+                  if (isCheckboxMenu) {
+                    return (
+                      <li key={option.id} role="presentation">
+                        <label
+                          className={joinClassNames(
+                            'base-dropdown__option',
+                            'base-dropdown__option--checkbox',
+                          )}
+                        >
+                          <input
+                            type="checkbox"
+                            className="base-dropdown__checkbox"
+                            checked={isOptionSelected}
+                            onChange={() => handleSelect(option.id)}
+                          />
+                          <span className="base-dropdown__option-label">
+                            {option.label}
+                          </span>
+                        </label>
+                      </li>
+                    )
+                  }
+
                   return (
                     <li key={option.id} role="presentation">
-                      <label
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={isOptionSelected}
+                        data-selected={isOptionSelected ? 'true' : 'false'}
                         className={joinClassNames(
                           'base-dropdown__option',
-                          'base-dropdown__option--checkbox',
+                          isOptionSelected && 'base-dropdown__option--selected',
                         )}
+                        onClick={() => handleSelect(option.id)}
                       >
-                        <input
-                          type="checkbox"
-                          className="base-dropdown__checkbox"
-                          checked={isOptionSelected}
-                          onChange={() => handleSelect(option.id)}
-                        />
+                        {showIcon ? (
+                          <span className="base-dropdown__option-icon">
+                            {option.icon}
+                          </span>
+                        ) : null}
                         <span className="base-dropdown__option-label">
                           {option.label}
                         </span>
-                      </label>
+                        {isOptionSelected ? (
+                          <Check
+                            className="base-dropdown__option-check"
+                            size={16}
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          />
+                        ) : null}
+                      </button>
                     </li>
                   )
-                }
-
-                return (
-                  <li key={option.id} role="presentation">
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={isOptionSelected}
-                      data-selected={isOptionSelected ? 'true' : 'false'}
-                      className={joinClassNames(
-                        'base-dropdown__option',
-                        isOptionSelected && 'base-dropdown__option--selected',
-                      )}
-                      onClick={() => handleSelect(option.id)}
-                    >
-                      {showIcon ? (
-                        <span className="base-dropdown__option-icon">
-                          {option.icon}
-                        </span>
-                      ) : null}
-                      <span className="base-dropdown__option-label">
-                        {option.label}
-                      </span>
-                      {isOptionSelected ? (
-                        <Check
-                          className="base-dropdown__option-check"
-                          size={16}
-                          strokeWidth={2.5}
-                          aria-hidden="true"
-                        />
-                      ) : null}
-                    </button>
-                  </li>
-                )
-              })
-            )}
-          </ul>
+                })
+              )}
+            </ul>
+          </BaseScroll>
         </div>
       ) : null}
     </div>

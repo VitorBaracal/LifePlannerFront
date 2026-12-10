@@ -7,12 +7,14 @@ import {
   useRef,
   useState,
   type FocusEvent,
+  type MouseEvent as ReactMouseEvent,
   type ReactElement,
 } from 'react'
 import { createPortal } from 'react-dom'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import {
   hasBaseTooltipContent,
+  resolveBaseTooltipCursorPosition,
   resolveBaseTooltipDescribedBy,
   resolveBaseTooltipPosition,
   resolveBaseTooltipShowDelay,
@@ -29,14 +31,20 @@ type TriggerElement = ReactElement<{
   'aria-describedby'?: string
 }>
 
+type PointerPoint = {
+  readonly clientX: number
+  readonly clientY: number
+}
+
 /**
  * Created at: 05/11/2026
  * Author: Vitor Guimarães TI
  * Description: Accessible hover/focus tip primitive (LifePlanner.html `.tip`) with
- * ~400 ms hover delay, focus show, Esc dismiss, and body portal.
+ * ~400 ms hover delay, optional cursor follow, focus show, Esc dismiss, and body portal.
  */
 export function BaseTooltip({
   placement = 'top',
+  followCursor = false,
   delayMs,
   focusDelayMs,
   disabled = false,
@@ -49,7 +57,9 @@ export function BaseTooltip({
   const triggerRef = useRef<HTMLSpanElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
   const showTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const pointerRef = useRef<PointerPoint | null>(null)
   const [open, setOpen] = useState(false)
+  const [pointer, setPointer] = useState<PointerPoint | null>(null)
   const [position, setPosition] = useState<BaseTooltipPosition | null>(null)
   const [isPositioned, setIsPositioned] = useState(false)
 
@@ -70,7 +80,7 @@ export function BaseTooltip({
   }
 
   function scheduleShow(intent: 'hover' | 'focus') {
-    if (!canShow) {
+    if (!canShow || document.body.classList.contains('base-calendar--dragging')) {
       return
     }
 
@@ -118,29 +128,54 @@ export function BaseTooltip({
     }
 
     function updatePosition() {
-      const trigger = triggerRef.current
       const tip = tipRef.current
 
-      if (!trigger || !tip) {
+      if (!tip) {
+        return
+      }
+
+      const viewport = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+      }
+
+      if (followCursor) {
+        const point = pointerRef.current ?? pointer
+        if (point == null) {
+          return
+        }
+
+        setPosition(
+          resolveBaseTooltipCursorPosition({
+            clientX: point.clientX,
+            clientY: point.clientY,
+            tipWidth: tip.offsetWidth,
+            tipHeight: tip.offsetHeight,
+            viewport,
+          }),
+        )
+        setIsPositioned(true)
+        return
+      }
+
+      const trigger = triggerRef.current
+      if (!trigger) {
         return
       }
 
       const direction =
         getComputedStyle(trigger).direction === 'rtl' ? 'rtl' : 'ltr'
 
-      const next = resolveBaseTooltipPosition({
-        triggerRect: trigger.getBoundingClientRect(),
-        tipWidth: tip.offsetWidth,
-        tipHeight: tip.offsetHeight,
-        placement,
-        viewport: {
-          width: window.innerWidth,
-          height: window.innerHeight,
-        },
-        direction,
-      })
-
-      setPosition(next)
+      setPosition(
+        resolveBaseTooltipPosition({
+          triggerRect: trigger.getBoundingClientRect(),
+          tipWidth: tip.offsetWidth,
+          tipHeight: tip.offsetHeight,
+          placement,
+          viewport,
+          direction,
+        }),
+      )
       setIsPositioned(true)
     }
 
@@ -157,7 +192,7 @@ export function BaseTooltip({
       window.removeEventListener('resize', updatePosition)
       window.removeEventListener('scroll', handleScroll, true)
     }
-  }, [open, placement, content])
+  }, [open, placement, content, followCursor, pointer])
 
   useEffect(() => {
     if (!open) {
@@ -183,8 +218,19 @@ export function BaseTooltip({
     }
   }, [open])
 
-  function handleMouseEnter() {
+  function handleMouseEnter(event: ReactMouseEvent<HTMLSpanElement>) {
+    pointerRef.current = { clientX: event.clientX, clientY: event.clientY }
+    if (followCursor) {
+      setPointer(pointerRef.current)
+    }
     scheduleShow('hover')
+  }
+
+  function handleMouseMove(event: ReactMouseEvent<HTMLSpanElement>) {
+    pointerRef.current = { clientX: event.clientX, clientY: event.clientY }
+    if (followCursor) {
+      setPointer(pointerRef.current)
+    }
   }
 
   function handleMouseLeave() {
@@ -251,6 +297,7 @@ export function BaseTooltip({
       ref={triggerRef}
       className={joinClassNames('base-tooltip', className)}
       onMouseEnter={handleMouseEnter}
+      onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onFocus={handleFocus}
       onBlur={handleBlur}

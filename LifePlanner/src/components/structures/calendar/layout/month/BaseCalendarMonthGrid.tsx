@@ -3,7 +3,6 @@ import { useAppLanguage } from '@/shared/hooks/app/useAppLanguage'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseCalendarDropSlot, BaseCalendarOccurrence } from '@/shared/types/app/components/structures/calendar/BaseCalendarTypes'
 import {
-  BASE_CALENDAR_MONTH_EVENT_LIMIT,
   buildCalendarMonthCells,
   filterRowsOnCalendarDay,
   isSameCalendarDay,
@@ -13,7 +12,7 @@ import {
  * Created at: 11/11/2026
  * Author: Vitor Guimarães TI
  * Module: Shared
- * Description: Month grid. Each day keeps at most three events and reports a drop on the cell.
+ * Description: Month grid. Each day scrolls its events and reports a drop on the cell.
  */
 
 export type BaseCalendarMonthGridProps<TRow> = {
@@ -59,8 +58,6 @@ export function BaseCalendarMonthGrid<TRow>({
       ))}
       {cells.map((cell) => {
         const rows = filterRowsOnCalendarDay(data, cell.date, getOccurrence)
-        const visible = rows.slice(0, BASE_CALENDAR_MONTH_EVENT_LIMIT)
-        const hidden = rows.length - visible.length
 
         return (
           <div
@@ -71,17 +68,33 @@ export function BaseCalendarMonthGrid<TRow>({
               isSameCalendarDay(cell.date, today) && 'base-calendar__day--today',
             )}
             role="gridcell"
-            onDragOver={onDragOver}
+            onDragOver={(event) => {
+              onDragOver?.(event)
+              event.currentTarget.classList.add('base-calendar__day--drop-target')
+            }}
+            onDragLeave={(event) => {
+              const next = event.relatedTarget
+              if (next instanceof Node && event.currentTarget.contains(next)) {
+                return
+              }
+              event.currentTarget.classList.remove('base-calendar__day--drop-target')
+            }}
             onDrop={(event) => {
               event.preventDefault()
+              event.currentTarget.classList.remove('base-calendar__day--drop-target')
               onDrop?.(cell.date, 'day')
             }}
           >
             <span className="base-calendar__day-number">{cell.date.getDate()}</span>
-            {visible.map((row) => (
-              <div key={getRowId(row)}>{renderEvent(row)}</div>
-            ))}
-            {hidden > 0 ? <span className="base-calendar__more">+{hidden}</span> : null}
+            {rows.length > 0 ? (
+              <div className="base-calendar__day-events">
+                {rows.map((row) => (
+                  <div key={getRowId(row)} className="base-calendar__day-events-item">
+                    {renderEvent(row)}
+                  </div>
+                ))}
+              </div>
+            ) : null}
           </div>
         )
       })}

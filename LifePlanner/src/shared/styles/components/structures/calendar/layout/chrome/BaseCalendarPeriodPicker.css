@@ -1,0 +1,196 @@
+/**
+ * Floating period picker for BaseCalendarChrome (day / week / month).
+ */
+
+.base-calendar-period-picker--month {
+  display: flex;
+  flex-direction: column;
+  width: 13.75rem;
+  min-width: 13.75rem;
+}
+
+.base-calendar-period-picker__year-bar {
+  display: grid;
+  grid-template-columns: 2rem 1fr 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0.1rem 0.85rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.base-calendar-period-picker__year-label {
+  min-width: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.base-calendar-period-picker__year-label--month {
+  overflow: hidden;
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.base-calendar-period-picker__year-nav {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
+}
+
+.base-calendar-period-picker__year-nav:hover {
+  background: color-mix(in srgb, var(--color-bg) 70%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-border) 70%, var(--color-text-muted));
+}
+
+.base-calendar-period-picker__year-nav:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.base-calendar-period-picker__month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem 0.4rem;
+  padding-top: 0.85rem;
+}
+
+.base-calendar-period-picker__month-cell {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 2.35rem;
+  margin: 0;
+  padding: 0.45rem 0.35rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.base-calendar-period-picker__month-cell:hover {
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-surface));
+}
+
+.base-calendar-period-picker__month-cell--selected,
+.base-calendar-period-picker__month-cell--selected:hover {
+  background: var(--module-accent, var(--color-primary));
+  color: var(--color-primary-text);
+  font-weight: 600;
+}
+
+.base-calendar-period-picker__month-cell:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.base-calendar-period-picker--day,
+.base-calendar-period-picker--week {
+  width: 16.25rem;
+}
+
+.base-calendar-period-picker--day > .base-calendar-period-picker__year-bar,
+.base-calendar-period-picker--week > .base-calendar-period-picker__year-bar {
+  margin-bottom: 0.55rem;
+}
+
+.base-calendar-period-picker__dows,
+.base-calendar-period-picker__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.base-calendar-period-picker__dow {
+  padding: 0.35rem 0 0.45rem;
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.base-calendar-period-picker__day {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.base-calendar-period-picker__day:hover:not(.base-calendar-period-picker__day--week) {
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+}
+
+.base-calendar-period-picker__day--outside {
+  color: var(--color-text-muted);
+}
+
+.base-calendar-period-picker__day--week {
+  background: color-mix(in srgb, var(--module-accent, var(--color-primary)) 16%, transparent);
+  border-radius: 0;
+}
+
+.base-calendar-period-picker__day--week:nth-child(7n + 1) {
+  border-top-left-radius: var(--radius-sm);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.base-calendar-period-picker__day--week:nth-child(7n) {
+  border-top-right-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.base-calendar-period-picker__day--selected {
+  color: var(--color-primary-text);
+  font-weight: 600;
+}
+
+.base-calendar-period-picker__day--selected::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--module-accent, var(--color-primary));
+}
+
+.base-calendar-period-picker__day--selected:not(.base-calendar-period-picker__day--week) {
+  background: transparent;
+}

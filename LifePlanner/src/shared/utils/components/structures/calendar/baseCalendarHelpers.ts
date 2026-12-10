@@ -10,7 +10,13 @@ import type {
  * Description: Date math for the collection calendar grid.
  */
 
-export const BASE_CALENDAR_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] as const
+export const BASE_CALENDAR_HOURS = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22] as const
+
+/** Height of one 2-hour row in the day/week time grid. */
+export const BASE_CALENDAR_HOUR_ROW_REM = 4.75
+
+/** Minutes in a local calendar day. */
+export const BASE_CALENDAR_DAY_MINUTES = 24 * 60
 
 export const BASE_CALENDAR_MONTH_EVENT_LIMIT = 3
 
@@ -24,6 +30,14 @@ export type BaseCalendarDayCell = {
  */
 export function startOfCalendarDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate())
+}
+
+/**
+ * Keeps the day inside the target month when the month or year changes.
+ */
+export function clampCalendarDayInMonth(year: number, month: number, day: number): Date {
+  const lastDay = new Date(year, month + 1, 0).getDate()
+  return startOfCalendarDay(new Date(year, month, Math.min(day, lastDay)))
 }
 
 /**
@@ -102,7 +116,28 @@ export function shiftCalendarAnchor(
 }
 
 /**
- * Short heading for the toolbar.
+ * Short month labels for the month period picker (locale-aware, no trailing dots).
+ */
+export function buildCalendarMonthShortLabels(locale: string): readonly string[] {
+  return Array.from({ length: 12 }, (_, month) =>
+    new Date(2020, month, 1).toLocaleDateString(locale, { month: 'short' }).replace(/\./g, ''),
+  )
+}
+
+/**
+ * Narrow weekday labels Monday-first for the day/week period pickers.
+ */
+export function buildCalendarWeekdayNarrowLabels(locale: string): readonly string[] {
+  const monday = new Date(2024, 0, 1)
+  return Array.from({ length: 7 }, (_, index) => {
+    const day = new Date(monday)
+    day.setDate(monday.getDate() + index)
+    return day.toLocaleDateString(locale, { weekday: 'narrow' })
+  })
+}
+
+/**
+ * Viewed-period title for the calendar frame header (day, week range, or month).
  */
 export function formatCalendarHeading(anchor: Date, scale: BaseCalendarScale, locale: string): string {
   if (scale === 'month') {
@@ -114,11 +149,33 @@ export function formatCalendarHeading(anchor: Date, scale: BaseCalendarScale, lo
     return `${start.toLocaleDateString(locale, { day: 'numeric', month: 'short' })} – ${end.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' })}`
   }
   return anchor.toLocaleDateString(locale, {
-    weekday: 'long',
-    day: 'numeric',
     month: 'long',
+    day: '2-digit',
     year: 'numeric',
   })
+}
+
+/**
+ * Vertical offset of the current-time line as a fraction of the day/week time-frame height (0–1).
+ * Maps minutes from midnight onto the 12 × 2-hour rows.
+ */
+export function calendarNowLineOffsetRatio(now: Date): number {
+  const minutes = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60
+  return Math.min(1, Math.max(0, minutes / BASE_CALENDAR_DAY_MINUTES))
+}
+
+/**
+ * Vertical offset of the current-time line in rem inside the day/week time frame.
+ */
+export function calendarNowLineOffsetRem(now: Date): number {
+  return calendarNowLineOffsetRatio(now) * BASE_CALENDAR_HOURS.length * BASE_CALENDAR_HOUR_ROW_REM
+}
+
+/**
+ * Compact clock label for the current-time badge (e.g. 3:30).
+ */
+export function formatCalendarNowBadge(now: Date, locale: string): string {
+  return now.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' })
 }
 
 /**
@@ -163,7 +220,7 @@ export function moveCalendarOccurrenceToDay(
 }
 
 /**
- * All-day band, or one hour cell on `day`.
+ * One hour cell on `day`, or `allDay` when a caller still requests that slot.
  */
 export function moveCalendarOccurrenceToSlot(
   day: Date,
@@ -180,13 +237,20 @@ export function moveCalendarOccurrenceToSlot(
 
 /**
  * Patch the feature can send on the date field. `allDay` travels beside it.
+ * Uses local `yyyy-MM-ddTHH:mm:ss` (no timezone), matching the task API.
  */
 export function buildCalendarFieldPatch(change: {
   readonly field: string
   readonly to: BaseCalendarOccurrence
 }): Record<string, string | boolean> {
+  const at = change.to.at
+  const month = String(at.getMonth() + 1).padStart(2, '0')
+  const day = String(at.getDate()).padStart(2, '0')
+  const hours = String(at.getHours()).padStart(2, '0')
+  const minutes = String(at.getMinutes()).padStart(2, '0')
+
   return {
-    [change.field]: change.to.at.toISOString(),
+    [change.field]: `${at.getFullYear()}-${month}-${day}T${hours}:${minutes}:00`,
     allDay: Boolean(change.to.allDay),
   }
 }

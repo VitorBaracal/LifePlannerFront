@@ -6,7 +6,6 @@ import { BaseCalendarMonthGrid } from '@/components/structures/calendar/layout/m
 import { BaseCalendarTimeGrid } from '@/components/structures/calendar/layout/week/BaseCalendarTimeGrid'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
-import { useAppLanguage } from '@/shared/hooks/app/useAppLanguage'
 import { joinClassNames } from '@/shared/utils/core/joinClassNames'
 import type { BaseMenuEntry } from '@/shared/types/app/components/core/menu/BaseMenuTypes'
 import type { BasePointerMenuPoint } from '@/shared/utils/components/shared/menu/basePointerMenuHelpers'
@@ -19,7 +18,6 @@ import type {
 } from '@/shared/types/app/components/structures/calendar/BaseCalendarTypes'
 import {
   buildCalendarWeekDays,
-  formatCalendarHeading,
   isSameCalendarSlot,
   moveCalendarOccurrenceToDay,
   moveCalendarOccurrenceToSlot,
@@ -31,7 +29,7 @@ import {
  * Created at: 05/11/2026
  * Author: Vitor Guimarães TI
  * Module: Shared
- * Description: Day, week, and month grid for a collection. Not a form date picker.
+ * Description: Day, week, and month grid for a collection, with chrome as the frame header. Not a form date picker.
  */
 
 type CalendarMenuState = {
@@ -52,18 +50,20 @@ export function BaseCalendar<TRow>({
   data,
   renderEvent,
   eventActions,
+  getDaySummary,
   getRowId,
   getOccurrence,
   onScaleChange,
   onAnchorChange,
   onMove,
+  toolbarLeading,
+  onActivate,
   className,
 }: BaseCalendarProps<TRow>) {
   const [internalScale, setInternalScale] = useState<BaseCalendarScale>('month')
   const [internalAnchor, setInternalAnchor] = useState(() => startOfCalendarDay(new Date()))
   const [menu, setMenu] = useState<CalendarMenuState | null>(null)
   const dictionary = useAppDictionary()
-  const language = useAppLanguage()
   const dragRowId = useRef<string | null>(null)
   const activeScale = scale ?? internalScale
   const activeAnchor = anchor ?? internalAnchor
@@ -137,6 +137,7 @@ export function BaseCalendar<TRow>({
         onDragEnd={() => {
           dragRowId.current = null
         }}
+        onActivate={onActivate != null ? () => onActivate(context) : undefined}
         onOpenMenu={(point) => setMenu({ rowId, point, items })}
         onToggleMenu={(point) => {
           setMenu((current) => (current?.rowId === rowId ? null : { rowId, point, items }))
@@ -149,39 +150,50 @@ export function BaseCalendar<TRow>({
 
   return (
     <div className={joinClassNames('base-calendar', className)}>
-      <BaseCalendarChrome
-        heading={formatCalendarHeading(activeAnchor, activeScale, language)}
-        scale={activeScale}
-        onScaleChange={setScale}
-        onPrevious={() => setAnchor(shiftCalendarAnchor(activeAnchor, activeScale, -1))}
-        onToday={() => setAnchor(startOfCalendarDay(new Date()))}
-        onNext={() => setAnchor(shiftCalendarAnchor(activeAnchor, activeScale, 1))}
-      />
-      {activeScale === 'month' ? (
-        <BaseCalendarMonthGrid
+      <div className="base-calendar__frame">
+        <BaseCalendarChrome
           anchor={activeAnchor}
-          today={today}
-          label={ariaLabel}
-          data={data}
-          getRowId={getRowId}
-          getOccurrence={getOccurrence}
-          renderEvent={renderRecord}
-          onDragOver={allowDrop}
-          onDrop={dropOn}
+          scale={activeScale}
+          leading={toolbarLeading}
+          onAnchorChange={setAnchor}
+          onScaleChange={setScale}
+          onPrevious={() => setAnchor(shiftCalendarAnchor(activeAnchor, activeScale, -1))}
+          onToday={() => setAnchor(startOfCalendarDay(new Date()))}
+          onNext={() => setAnchor(shiftCalendarAnchor(activeAnchor, activeScale, 1))}
         />
-      ) : (
-        <BaseCalendarTimeGrid
-          days={activeScale === 'day' ? [startOfCalendarDay(activeAnchor)] : buildCalendarWeekDays(activeAnchor)}
-          today={today}
-          label={ariaLabel}
-          data={data}
-          getRowId={getRowId}
-          getOccurrence={getOccurrence}
-          renderEvent={renderRecord}
-          onDragOver={allowDrop}
-          onDrop={dropOn}
-        />
-      )}
+        <div className="base-calendar__body">
+          {activeScale === 'month' ? (
+            <BaseCalendarMonthGrid
+              anchor={activeAnchor}
+              today={today}
+              label={ariaLabel}
+              data={data}
+              getRowId={getRowId}
+              getOccurrence={getOccurrence}
+              renderEvent={renderRecord}
+              onDragOver={allowDrop}
+              onDrop={dropOn}
+            />
+          ) : (
+            <BaseCalendarTimeGrid
+              days={
+                activeScale === 'day'
+                  ? [startOfCalendarDay(activeAnchor)]
+                  : buildCalendarWeekDays(activeAnchor)
+              }
+              today={today}
+              label={ariaLabel}
+              data={data}
+              getRowId={getRowId}
+              getOccurrence={getOccurrence}
+              getDaySummary={getDaySummary}
+              renderEvent={renderRecord}
+              onDragOver={allowDrop}
+              onDrop={dropOn}
+            />
+          )}
+        </div>
+      </div>
       <BasePointerMenu
         aria-label={dictionary(EnumAppDictionary.structures.CALENDAR_EVENT_ACTIONS)}
         open={menu != null}

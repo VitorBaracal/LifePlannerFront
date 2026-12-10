@@ -170,8 +170,14 @@ export const EnumAppDictionaryEnRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.tsk.SPRINT_TASK_GROUP_LATER]: 'Later',
   [EnumAppDictionary.tsk.SPRINT_TASK_GROUP_DONE]: 'Completed',
   [EnumAppDictionary.tsk.PAGE_TASKS]: 'Tasks',
+  [EnumAppDictionary.tsk.PAGE_CALENDAR]: 'Calendar',
   [EnumAppDictionary.tsk.TASK_NOT_FOUND]: 'Task not found.',
   [EnumAppDictionary.tsk.TASK_PAGE_DESCRIPTION]: 'Everything you need to do, by sprint, status, and due date.',
+  [EnumAppDictionary.tsk.TASK_CALENDAR_DESCRIPTION]:
+    'Plan due and start dates across day, week, and month — drag tasks, filter, and jump to today.',
+  [EnumAppDictionary.tsk.TASK_CALENDAR_EMPTY]: 'No dated tasks to show',
+  [EnumAppDictionary.tsk.TASK_CALENDAR_EMPTY_HINT]:
+    'Clear filters or create a task with a due or start date.',
   [EnumAppDictionary.tsk.TASK_VIEW_OVERVIEW]: 'Overview',
   [EnumAppDictionary.tsk.TASK_VIEW_DASHBOARD]: 'Dashboard',
   [EnumAppDictionary.tsk.TASK_TITLE]: 'Title',
@@ -365,6 +371,7 @@ export const EnumAppDictionaryEnRegistry: Record<AppDictionaryId, string> = {
   [EnumAppDictionary.structures.CALENDAR_DAY]: 'Day',
   [EnumAppDictionary.structures.CALENDAR_WEEK]: 'Week',
   [EnumAppDictionary.structures.CALENDAR_MONTH]: 'Month',
+  [EnumAppDictionary.structures.CALENDAR_YEAR]: 'Year',
   [EnumAppDictionary.structures.CALENDAR_ALL_DAY]: 'All day',
   [EnumAppDictionary.structures.CALENDAR_EVENT_ACTIONS]: 'Event actions',
   [EnumAppDictionary.structures.TIMELINE_VERTICAL]: 'Vertical',

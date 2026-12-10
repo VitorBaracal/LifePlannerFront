@@ -1,5 +1,6 @@
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { useSideBarCollapse } from '@/app/providers/UseSideBarCollapse'
+import { BaseTooltip } from '@/components/core/tooltip/BaseTooltip'
 import { EnumAppDictionary } from '@/shared/enums/app/core/dictionary/EnumAppDictionary'
 import { useAppDictionary } from '@/shared/hooks/app/useAppDictionary'
 
@@ -27,30 +28,34 @@ export function SideBarCollapseControl({ placement }: SideBarCollapseControlProp
     }
 
     return (
-      <button
-        type="button"
-        className="side-bar__collapse-trigger"
-        onClick={toggleCollapsed}
-        title={actionLabel}
-        aria-label={actionLabel}
-      >
-        <CollapseIcon size={16} strokeWidth={2} aria-hidden="true" />
-      </button>
+      <BaseTooltip content={actionLabel} placement="bottom">
+        <button
+          type="button"
+          className="side-bar__collapse-trigger"
+          onClick={toggleCollapsed}
+          aria-label={actionLabel}
+        >
+          <CollapseIcon size={16} strokeWidth={2} aria-hidden="true" />
+        </button>
+      </BaseTooltip>
     )
   }
 
+  const tip = isCollapsed ? actionLabel : null
+
   return (
-    <button
-      type="button"
-      className="side-bar__nav-item side-bar__nav-item--collapse"
-      onClick={toggleCollapsed}
-      title={isCollapsed ? actionLabel : undefined}
-      aria-label={actionLabel}
-    >
-      <span className="side-bar__nav-icon" aria-hidden="true">
-        <CollapseIcon size={18} strokeWidth={2} />
-      </span>
-      <span className="side-bar__nav-label">{dictionary(EnumAppDictionary.fnt.SIDEBAR_COLLAPSE)}</span>
-    </button>
+    <BaseTooltip content={tip} placement="right" disabled={tip == null} className="side-bar__tooltip">
+      <button
+        type="button"
+        className="side-bar__nav-item side-bar__nav-item--collapse"
+        onClick={toggleCollapsed}
+        aria-label={actionLabel}
+      >
+        <span className="side-bar__nav-icon" aria-hidden="true">
+          <CollapseIcon size={18} strokeWidth={2} />
+        </span>
+        <span className="side-bar__nav-label">{dictionary(EnumAppDictionary.fnt.SIDEBAR_COLLAPSE)}</span>
+      </button>
+    </BaseTooltip>
   )
 }

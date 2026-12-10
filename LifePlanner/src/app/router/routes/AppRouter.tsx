@@ -9,6 +9,7 @@ import { FinanceOverviewPage } from '@/pages/modules/fin/FinanceOverviewPage'
 import { TravelTripsPage } from '@/pages/modules/trv/TravelTripsPage'
 import { TasksDashboardPage } from '@/pages/modules/tsk/TasksDashboardPage'
 import { TasksTaskDetailPage } from '@/pages/modules/tsk/TasksTaskDetailPage'
+import { TasksCalendarPage } from '@/pages/modules/tsk/TasksCalendarPage'
 import { TasksTasksPage } from '@/pages/modules/tsk/TasksTasksPage'
 import { TasksSprintDetailPage } from '@/pages/modules/tsk/TasksSprintDetailPage'
 import { TasksSprintsPage } from '@/pages/modules/tsk/TasksSprintsPage'
@@ -34,6 +35,7 @@ export function AppRouter() {
               <Route path={AppRoutes.TASKS_SPRINTS} element={<TasksSprintsPage />} />
               <Route path={AppRoutes.TASKS_SPRINT_DETAIL} element={<TasksSprintDetailPage />} />
               <Route path={AppRoutes.TASKS_TASKS} element={<TasksTasksPage />} />
+              <Route path={AppRoutes.TASKS_CALENDAR} element={<TasksCalendarPage />} />
               <Route path={AppRoutes.TASKS_TASK_DETAIL} element={<TasksTaskDetailPage />} />
               <Route path={AppRoutes.FINANCE_OVERVIEW} element={<FinanceOverviewPage />} />
               <Route path={AppRoutes.TRAVEL_TRIPS} element={<TravelTripsPage />} />
